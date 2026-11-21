@@ -86,8 +86,9 @@ def best(options, target, total):
     return (int(a[i]), int(b[i])), len(cur)
 
 
-def draw(pool, date):
-    """pool: {video id: [question records]} of the discovery videos. One question per video (see the module text)."""
+def draw(pool, date, kind="question"):
+    """pool: {video id: [question records]} of the discovery videos. One question per video (see the module text).
+    kind: the second part of the hashed string (contrast_prep.py draws pairs with "pair")."""
     lab = lambda d: (d["question_type"].split("_")[-1], answer_text(d))
     allq = [d for v in pool for d in pool[v]]
     total = len(allq)
@@ -95,7 +96,7 @@ def draw(pool, date):
     assert set(target) <= set(DIFFICULTY + DIRECTION), set(target)
     open_ = {v: {int(d["id"]): code(lab(d)) for d in pool[v]} for v in pool}       # still admissible, per video
     opt, states = best([list(o.values()) for o in open_.values()], target, total)
-    qhash = {int(d["id"]): digest(date, "question", v, int(d["id"])) for v in pool for d in pool[v]}
+    qhash = {int(d["id"]): digest(date, kind, v, int(d["id"])) for v in pool for d in pool[v]}
     video = {int(d["id"]): v for v in pool for d in pool[v]}
     chosen = {}
     for q in sorted(qhash, key=lambda q: (qhash[q], q)):
