@@ -14,6 +14,9 @@
 #   fine <contrast> <n> <B>
 #                    patch_contrast.py (module x row x layer maps) of one contrast (C, A, B_reflection, B_natural) for the
 #                    two geometry checkpoints of seed 0, n shards by video per checkpoint, B rows per forward pass
+#   objects <n> <B>  patch_contrast.py --contrast B_reflection --object-rows: the rows V_target, V_random, V_rest (and
+#                    V_mirror again, to compare with the fine map) for the two geometry checkpoints of seed 0, suffix
+#                    _objects, preceded by a one-case smoke task per checkpoint (suffix _objects_smoke)
 #
 # Before it: split_prep.py (split.json), forward_prep.py (donors.json, pairs.json), aligned_prep.py (pairs_aligned.json);
 # the code committed, since every task records `git rev-parse HEAD`.
@@ -71,6 +74,17 @@ while (( $# )); do
             for (( k = 0; k < n; k++ )); do
                 for run in $GEOMETRY; do
                     add 3 "fine_${c}_${run}_s0_${k}of${n}" python -m mvp.explain.patch_contrast --rev $REV --run ${run}_s0 --contrast $c --shard $k/$n --batch $B
+                done
+            done ;;
+        objects)
+            n=$2; B=$3; shift 2
+            rows="V_mirror V_target V_random V_rest"
+            for run in $GEOMETRY; do
+                add 1 "objects_smoke_${run}_s0" python -m mvp.explain.patch_contrast --rev $REV --run ${run}_s0 --contrast B_reflection --object-rows --rows $rows --limit 1 --suffix _objects_smoke --batch $B
+            done
+            for (( k = 0; k < n; k++ )); do
+                for run in $GEOMETRY; do
+                    add 3 "objects_${run}_s0_${k}of${n}" python -m mvp.explain.patch_contrast --rev $REV --run ${run}_s0 --contrast B_reflection --object-rows --rows $rows --shard $k/$n --suffix _objects --batch $B
                 done
             done ;;
         *) echo "unknown part: $1" >&2; exit 1 ;;

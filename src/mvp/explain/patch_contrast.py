@@ -26,7 +26,8 @@ Modules (columns)
   mix@l    output of the token mixer of decoder layer l before the residual addition (softmax attention in layers
            3, 7, 11, 15, 19, 23, Gated DeltaNet in the other 18)
   mlp@l    output of the MLP of decoder layer l before the residual addition
-  fuse@l   the update that the fusion adds at the visual tokens after decoder layer l (rows V and V_mirror only)
+  fuse@l   the update that the fusion adds at the visual tokens after decoder layer l (visual rows only: V, V_mirror
+           and the object rows)
 
 Rows. Disjoint, and together every position after the system prompt:
   V                the visual tokens, matched by index in the token grid (a location in the grid, not an object)
@@ -46,6 +47,17 @@ Rows. Disjoint, and together every position after the system prompt:
 Overlapping aggregates, kept apart from the partition: question (the whole question), options (all option lines).
 B_reflection only: V_mirror, the visual tokens matched by mirrored index: the cell (frame, row, column) of the recipient
 receives the cell (frame, row, width - 1 - column) of the source, which shows the same part of the room.
+Object rows (--object-rows; C and B_reflection). c_i is the fraction of visual token i covered by the SAM 3 mask of
+the question's target object (the <target> of the question), area-pooled to the token grid of the unmirrored video
+(--masks, the file object_attention uses; the masks depend only on the frames). Indices are those of the unmirrored
+video; in the mirrored run of B_reflection each set is mirrored left-right, so it covers the same part of the room.
+  V_target   the visual tokens with c_i > 0 (every token the mask touches)
+  V_random   in every frame with a target token, as many tokens as V_target has in that frame, drawn without
+             replacement from the frame's tokens with c_i = 0 (numpy default_rng seeded with the first 16 hex digits
+             of sha256("<split date>|V_random|<case>")); fewer when the frame has too few, recorded as "shortfall"
+  V_rest     the visual tokens with c_i = 0 (V without V_target)
+A recipient token receives the source token at the same index (C) or at the mirrored index (B_reflection), as in
+V_mirror.
 
 A row is patched when recipient and source have the same number of positions in it and, outside the role slots and the
 visual tokens, the same tokens there; V needs equal token grids. Otherwise it is listed under "skipped" with the reason
@@ -83,6 +95,8 @@ AFTER = ["option_other", "tail_wo_last", "last"]
 AGGREGATE = ["question", "options"]
 SLOTS = ["anchor", "facing"]                # rows whose tokens differ between the runs of contrast A by design
 STATE = 11                                  # the layer of the whole-state check
+OBJECT_ROWS = ["V_target", "V_random", "V_rest"]
+VISUAL = ["V", "V_mirror"] + OBJECT_ROWS
 CODE = ["src/mvp/explain/patch_contrast.py", "src/mvp/explain/patch_donor.py", "src/mvp/explain/patch_modules.py",
         "src/mvp/explain/patch_both.py", "src/mvp/explain/contrast_prep.py", "src/mvp/explain/split_prep.py",
         "src/mvp/fusion/model.py", "src/mvp/fusion/inputs.py", "src/mvp/benchmarks/vsibench.py"]
@@ -154,6 +168,7 @@ class Case:
         self.aligned, self.fusion = m.arm in ALIGNED, sorted(m.pairs)
         self.runs, self.Z, self.REC, self._inputs, self.t = {}, {}, {}, {}, {"vision_tower": 0.0, "geometry": 0.0, "record_runs": 0.0}
         self.rows_extra = list(rows_extra)
+        self.mirror, self.objinfo = False, None
 
     def add(self, name, doc, vis_in=None, like=None, vggt_images=None):
         """A run. vis_in: the video (inputs.visual of its frames). like: a run whose Qwen vision features are reused;
@@ -196,6 +211,41 @@ class Case:
         self.Z[name], self.REC[name] = z[0], hk.rec
         torch.cuda.synchronize(); self.t["record_runs"] += time.time() - t0
         return r
+
+    def object_rows(self, cov, frame_of_cell, seed, flipped, mirror):
+        """Add V_target, V_random and V_rest to every run (module docstring). cov, frame_of_cell: per visual token of the
+        unmirrored video; flipped: the runs that see the mirrored frames; mirror: source tokens at the mirrored index."""
+        import numpy as np
+        r0 = next(iter(self.runs.values()))
+        n, mg = len(r0.S["V"]), self.m.inputs.merge
+        cells = [(h // mg) * (w // mg) for _, h, w in r0.grid.tolist()]
+        assert len(cov) == len(frame_of_cell) == n == sum(cells), (len(cov), len(frame_of_cell), n, sum(cells))
+        assert np.array_equal(np.bincount(frame_of_cell, minlength=len(cells)), cells), "the masks were pooled on another grid"
+        tgt, rest = np.flatnonzero(cov > 0), np.flatnonzero(cov == 0)
+        assert len(tgt) > 0, "the target is not detected in any frame"
+        rng, rnd, short = np.random.default_rng(int(seed[:16], 16)), [], {}
+        for f in np.unique(frame_of_cell[tgt]):
+            k, cand = int((frame_of_cell[tgt] == f).sum()), rest[frame_of_cell[rest] == f]
+            take = min(k, len(cand))
+            if take < k:
+                short[int(f)] = k - take
+            rnd += rng.choice(cand, take, replace=False).tolist()
+        loc = {"V_target": tgt.tolist(), "V_random": sorted(rnd), "V_rest": rest.tolist()}
+        assert sorted(loc["V_target"] + loc["V_rest"]) == list(range(n)), "V_target and V_rest must partition V"
+        assert set(loc["V_random"]) <= set(loc["V_rest"]) and len(set(rnd)) == len(rnd)
+        assert all(int((frame_of_cell[rnd] == f).sum()) + short.get(int(f), 0) == int((frame_of_cell[tgt] == f).sum())
+                   for f in np.unique(frame_of_cell[tgt])), "V_random must match V_target frame by frame"
+        mi = mirror_index(r0.grid, mg, n).tolist()
+        for name, r in self.runs.items():
+            assert torch.equal(r.grid, r0.grid), "token grids differ"
+            r.VL = {row: sorted(mi[i] for i in v) if name in flipped else list(v) for row, v in loc.items()}
+            for row, v in r.VL.items():
+                r.S[row] = [r.S["V"][i] for i in v]
+                r.IX[row] = torch.tensor(r.S[row], dtype=torch.long, device="cuda")
+        self.mirror = mirror
+        self.objinfo = {"threshold": "c > 0", "n": {row: len(v) for row, v in loc.items()}, "seed_sha256": seed,
+                        "frames": sorted(int(f) for f in np.unique(frame_of_cell[tgt])), "shortfall": short,
+                        "coverage_sum": float(cov.sum()), "flipped": sorted(flipped), "mirror": mirror}
 
     @property
     def cached_bytes(self):
@@ -247,6 +297,14 @@ class Case:
     def align(self, row, rcp, src):
         """(recipient positions, source positions) of a row, or (None, reason)."""
         a, b = self.runs[rcp], self.runs[src]
+        if row in OBJECT_ROWS:                                           # recipient token i <- source token i (C) or mirror(i)
+            if not torch.equal(a.grid, b.grid):
+                return None, "token grids differ"
+            mi = mirror_index(b.grid, self.m.inputs.merge, len(b.S["V"])).tolist() if self.mirror else None
+            la = a.VL[row]
+            if not la:
+                return None, "no position"
+            return ([a.S["V"][i] for i in la], [b.S["V"][mi[i] if mi else i] for i in la]), ""
         base = "V" if row == "V_mirror" else row
         pa, pb = a.S[base], b.S[base]
         if not pa or not pb:
@@ -297,7 +355,7 @@ class Case:
                     continue
                 prefix = first is not None and max(pos[0]) < first and pos[0] == pos[1]
                 sites = [f"{c}@{l}" for l in range(n_layers) for c in ("mix", "mlp")]
-                if row in ("V", "V_mirror"):
+                if row in VISUAL:
                     sites += [f"fuse@{l}" for l in self.fusion]
                 for site in sites:
                     piece, d, dn = self.cell(site, row, rcp, src, pos)
@@ -370,6 +428,21 @@ def cases_of(args, split, by_id, donors, rel):
     return cases
 
 
+def add_object_rows(args, q, doc, key, flipped, mirror):
+    """The object rows of a case when --object-rows is given (module docstring); returns the row names."""
+    if not args.object_rows:
+        return []
+    import numpy as np
+    from mvp.explain.forward_prep import OBJECTS
+    target = OBJECTS.search(doc["question"]).group(3)
+    f = f"{ROOT}/{args.masks}/{doc['id']}_masks.npz"
+    z = np.load(f)
+    assert target in z, (doc["id"], target, list(z.keys()))
+    q.object_rows(z[target].astype(np.float64), z["frame_of_cell"], sha(f"{args.date}|V_random|{key}"), flipped, mirror)
+    q.objinfo.update(target=target, masks=os.path.relpath(f, ROOT), masks_sha256=file_sha(f))
+    return list(OBJECT_ROWS)
+
+
 def build(args, m, sites, record, spec, donors, rel):
     """The runs of one case: (case, directions, rows, description of the runs)."""
     from PIL import Image
@@ -387,9 +460,10 @@ def build(args, m, sites, record, spec, donors, rel):
             assert torch.equal(d["image_grid_thw"], vis_in["image_grid_thw"]) and d["vggt_images"].shape == vis_in["vggt_images"].shape, (dv, "grid differs")
             q.add(f"donor{j + 1}", doc, like="clean", vggt_images=d["vggt_images"].cuda())
         directions = [x for j in range(len(names)) for x in ((f"donor{j + 1}", "clean"), ("clean", f"donor{j + 1}"))]
+        extra = add_object_rows(args, q, doc, str(doc["id"]), flipped=set(), mirror=False)
         info = {"clean": {"id": int(doc["id"]), "video": rel(doc["video_path"]), "gt": letter(doc)},
                 **{f"donor{j + 1}": {"id": int(doc["id"]), "video": rel(doc["video_path"]), "gt": letter(doc), "vggt_video": dv} for j, dv in enumerate(names)}}
-        return q, directions, q.disjoint + AGGREGATE, info
+        return q, directions, q.disjoint + extra + AGGREGATE, info
     a, b = spec["a"], spec["b"]
     answers = {"a": letter(a), "b": letter(b)} if letter(a) != letter(b) else {"a": letter(a)}
     extra = ["V_mirror"] if args.contrast == "B_reflection" else []
@@ -401,6 +475,9 @@ def build(args, m, sites, record, spec, donors, rel):
         q.add("b", b, visual(b["video_path"], flip=args.contrast == "B_reflection"))
     info = {n: {"id": int(d["id"]), "video": rel(d["video_path"]), "gt": letter(d), "options": list(d["options"]),
                 "mirrored": args.contrast == "B_reflection" and n == "b"} for n, d in (("a", a), ("b", b))}
+    if args.object_rows:
+        assert args.contrast == "B_reflection", "object rows are defined for C and B_reflection"
+        extra += add_object_rows(args, q, a, str(a["id"]), flipped={"b"}, mirror=True)
     return q, [("b", "a"), ("a", "b")], q.disjoint + extra + AGGREGATE, info
 
 
@@ -415,16 +492,19 @@ def main():
     ap.add_argument("--review", default="contrast_b_natural_review.csv", help="B_natural: the review sheet, in --out")
     ap.add_argument("--shard", default="0/1", help="k/n: every n-th video starting at k")
     ap.add_argument("--limit", type=int, help="stop after this many cases (smoke test)")
-    ap.add_argument("--rows", nargs="*", help="only these rows (smoke test)")
+    ap.add_argument("--rows", nargs="*", help="only these rows (a smoke test, or the object rows with V_mirror)")
     ap.add_argument("--suffix", default="", help="added to the output file names (smoke tests)")
     ap.add_argument("--rev", default="", help="commit of the code that runs")
     ap.add_argument("--out", default="results/patch_donor")
+    ap.add_argument("--object-rows", action="store_true", help="add V_target, V_random, V_rest (C and B_reflection)")
+    ap.add_argument("--masks", default="results/detail_v10/2B_v10_xa3_qknu_s0", help="folder of <id>_masks.npz")
     args = ap.parse_args()
     k, n = map(int, args.shard.split("/"))
     from mvp.fusion.model import ALIGNED, FusionVL
     import transformers
 
     split = json.load(open(f"{ROOT}/{args.split}"))
+    args.date = split["date"]
     rel = lambda v: os.path.relpath(v, ROOT)
     donors = json.load(open(f"{ROOT}/{args.prep}/donors.json"))["donors"]
     df = load_vsibench("full")
@@ -457,7 +537,8 @@ def main():
               "transformers": transformers.__version__, "code_rev": args.rev, "code_sha256": {f: file_sha(f"{ROOT}/{f}") for f in CODE},
               "split_sha256": file_sha(f"{ROOT}/{args.split}"), "donors_sha256": file_sha(f"{ROOT}/{args.prep}/donors.json"),
               "contrasts_sha256": file_sha(f"{ROOT}/{args.out}/contrasts.json") if args.contrast != "C" else None,
-              "tolerance": {"logit": TOL_LOGIT, "tensor": TOL_TENSOR}, "whole_state_layer": STATE}
+              "tolerance": {"logit": TOL_LOGIT, "tensor": TOL_TENSOR}, "whole_state_layer": STATE,
+              "object_rows": args.object_rows, "masks": args.masks if args.object_rows else None}
     print(f"arm {m.arm}, fusion after layers {fusion}, {config['gpu']} on {config['host']}, loaded in {time.time() - t0:.0f}s", flush=True)
     json.dump(config, open(f"{out}/fine_{args.contrast}{args.suffix}_config_shard{k}of{n}.json", "w"), indent=1, default=str)
 
@@ -495,7 +576,7 @@ def main():
         failed += [(key, c) for c in bad_checks]
         rec = {"case": key, "contrast": args.contrast, "video": rel(video), "runs": info, "letters": q.letters, "answers": q.answers,
                "directions": [f"{r}<-{s}" for r, s in directions], "rows": rows, "disjoint": q.disjoint,
-               "manifest": spec.get("manifest"), "config": config,
+               "manifest": spec.get("manifest"), "config": config, "object_rows": q.objinfo,
                "one_row": {s: q.read(z) for s, z in q.Z.items()}, "baseline": {s: q.read(z) for s, (z, _) in base.items()},
                "cells": [{"dir": tag, "site": site, "row": row, "z": [round(v, 5) for v in z.tolist()]} for ((tag, site, row), _), z in zip(jobs, zs)],
                "noop": noop, "skipped": skipped, "prefix_failures": bad, "checks": ck, "failed": bad_checks,
