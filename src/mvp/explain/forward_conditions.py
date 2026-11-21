@@ -21,11 +21,15 @@ Every pass reads, at the last prompt position t (float32 logits),
 
 Questions (--set): "sample", the 211 questions of patch_both.sample (70 per difficulty, seed 0, plus 3584), or
 "partners", the questions outside the sample that form an anchor/facing swap pair with one of them (pairs.json of
-forward_prep.py). A shard (--shard k/n) is every n-th video, so a video is loaded once.
+forward_prep.py), or "aligned", the second questions of the swap pairs whose options the benchmark prints in another
+order than their partner's, presented with the partner's option list (pairs_aligned.json of aligned_prep.py: only the
+option lines and the correct letter differ from the printed question; the SHA-256 of the prompt is asserted).
+A shard (--shard k/n) is every n-th video, so a video is loaded once. Every record keeps the options as presented and
+the SHA-256 of the prompt text.
 
   python -m mvp.explain.forward_conditions --run 2B_v10_xa3_qknu_s0 --conditions clean off mirror donor1 donor2 donor3
 """
-import argparse, json, os, sys, time
+import argparse, hashlib, json, os, sys, time
 sys.path.insert(0, "src")
 import torch
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench
@@ -56,7 +60,7 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--step", type=int, default=5750)
     ap.add_argument("--conditions", nargs="+", choices=CONDITIONS, default=["clean"])
-    ap.add_argument("--set", choices=["sample", "partners"], default="sample")
+    ap.add_argument("--set", choices=["sample", "partners", "aligned"], default="sample")
     ap.add_argument("--per-type", type=int, default=70, help="sample: questions per difficulty (easy / medium / hard), seed 0")
     ap.add_argument("--add", type=int, nargs="*", default=[3584], help="sample: ids always included")
     ap.add_argument("--prep", default="results/forward_conditions", help="folder of donors.json and pairs.json (forward_prep.py)")
@@ -72,8 +76,17 @@ def main():
     df = load_vsibench("full")
     if args.set == "sample":
         docs = sample(df, args.per_type, args.add)
-    else:
+    elif args.set == "partners":
         docs = sample(df, 0, [], json.load(open(f"{ROOT}/{args.prep}/pairs.json"))["partners_outside_sample"])
+    else:
+        entry = {e["id"]: e for e in json.load(open(f"{ROOT}/{args.prep}/pairs_aligned.json"))["rerun"]}
+        docs = sample(df, 0, [], sorted(entry))
+        assert len(docs) == len(entry)
+        for d in docs:
+            e = entry[int(d["id"])]
+            assert list(d["options"]) == e["options_printed"] and str(d["ground_truth"]).strip()[0] == e["gt_printed"], d["id"]
+            d["options"], d["ground_truth"], d["pair"] = e["options"], e["ground_truth"], e["pair"]
+            assert hashlib.sha256(build_prompt(d).encode("utf-8")).hexdigest() == e["prompt_sha256"], d["id"]
     videos = sorted({d["video_path"] for d in docs})
     docs = [d for d in docs if videos.index(d["video_path"]) % n == k]
     rel = lambda v: os.path.relpath(v, ROOT)
@@ -126,12 +139,15 @@ def main():
                 assert torch.equal(d["image_grid_thw"], vis_in["image_grid_thw"]), (video, c, "token grid differs")
                 assert d["vggt_images"].shape == vis_in["vggt_images"].shape, (video, c, "VGGT input shape differs")
                 donor_images[c] = d["vggt_images"].cuda()
-        text = m.inputs.text([build_prompt(doc)], vis_in["image_grid_thw"], padding_side="left")
+        prompt = build_prompt(doc)
+        text = m.inputs.text([prompt], vis_in["image_grid_thw"], padding_side="left")
         batch = {key: v.cuda() for key, v in {**vis_in, **text}.items()}
         inp = m.llm_inputs(batch)
         rec = {"id": int(doc["id"]), "type": doc["question_type"], "gt": str(doc["ground_truth"]).strip()[0],
                "video": rel(video), "frame_indices": [int(i) for i in frame_idx], "n_input_tokens": int(batch["input_ids"].shape[1]),
-               "donors": {c: donors[rel(video)][int(c[5:]) - 1] for c in donor_conditions}, "runs": {}}
+               "donors": {c: donors[rel(video)][int(c[5:]) - 1] for c in donor_conditions},
+               "options": list(doc["options"]), "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+               **({"pair": doc["pair"]} if "pair" in doc else {}), "runs": {}}
         for cond in args.conditions:
             condition(batch, cond, donor_images)
             try:
