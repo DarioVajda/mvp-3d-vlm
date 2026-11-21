@@ -11,6 +11,9 @@
 #                    option list (pairs_aligned.json of aligned_prep.py), for the three models of seeds 0 and 1 (clean)
 #   broad <n> <B>    patch_donor.py --stage broad for the two geometry checkpoints of seed 0, n shards by video per
 #                    checkpoint, B rows per forward pass (both chosen from the pilot's timing)
+#   fine <contrast> <n> <B>
+#                    patch_contrast.py (module x row x layer maps) of one contrast (C, A, B_reflection, B_natural) for the
+#                    two geometry checkpoints of seed 0, n shards by video per checkpoint, B rows per forward pass
 #
 # Before it: split_prep.py (split.json), forward_prep.py (donors.json, pairs.json), aligned_prep.py (pairs_aligned.json);
 # the code committed, since every task records `git rev-parse HEAD`.
@@ -61,6 +64,13 @@ while (( $# )); do
             for (( k = 0; k < n; k++ )); do
                 for run in $GEOMETRY; do
                     add 6 "broad_${run}_s0_${k}of${n}" $donor --run ${run}_s0 --stage broad --shard $k/$n --batch $B
+                done
+            done ;;
+        fine)
+            c=$2; n=$3; B=$4; shift 3
+            for (( k = 0; k < n; k++ )); do
+                for run in $GEOMETRY; do
+                    add 3 "fine_${c}_${run}_s0_${k}of${n}" python -m mvp.explain.patch_contrast --rev $REV --run ${run}_s0 --contrast $c --shard $k/$n --batch $B
                 done
             done ;;
         *) echo "unknown part: $1" >&2; exit 1 ;;
