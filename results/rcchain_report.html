@@ -1,0 +1,180 @@
+<title>Route-Chain Evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; headline table, chart, per-type table, set notes. Light lab-notebook neutrals. */
+:root {
+  --bg: #fbfbfa; --panel: #ffffff; --fg: #17181a; --fg2: #50535a; --muted: #80838b; --rule: #e3e4e6; --hi: #eef4fc;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --ref: #8b8e96;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161718; --panel: #1d1e20; --fg: #eeeeec; --fg2: #c0c1c4; --muted: #8f9198; --rule: #33353a; --hi: #1f2a38;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --ref: #9a9ca3; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161718; --panel: #1d1e20; --fg: #eeeeec; --fg2: #c0c1c4; --muted: #8f9198; --rule: #33353a; --hi: #1f2a38;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --ref: #9a9ca3; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 860px; margin: 0 auto; padding-block: 40px 64px; display: flex; flex-direction: column; gap: 36px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 30px; line-height: 1.2; }
+h2 { font-size: 19px; margin-bottom: 10px; }
+p { margin: 0; max-width: 68ch; color: var(--fg2); }
+.eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+header { display: flex; flex-direction: column; gap: 12px; }
+section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+ul { margin: 0; padding-left: 20px; color: var(--fg2); max-width: 68ch; display: flex; flex-direction: column; gap: 6px; }
+.scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+th, td { padding: 8px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font: 500 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.ours td { background: var(--hi); }
+tr.sep td { font: 500 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; background: var(--bg); }
+td .sub { color: var(--muted); }
+.num b { font-weight: 600; }
+.chart { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; position: relative; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--fg2); margin-bottom: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 18px; height: 0; border-top: 2px solid; display: inline-block; }
+svg text { font-family: var(--body); }
+.tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12px; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+.foot { font-size: 13px; color: var(--muted); }
+code { font: 13px var(--mono); }
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">DK-VLM Table 4 protocol · Qwen3.5-2B arms · 22 Nov 2026</div>
+  <h1>Route-chain training works on chains, and the 3D model carries it further</h1>
+  <p>Trained on DK-VLM's route-chain questions, our 2B models go from almost zero to DK-VLM's own 8B level on 2-step
+  chains. On 4-step chains, which no model saw in training, the 3D cross-attention model with the most route-chain data
+  is the best of ours, though still below DK-VLM.</p>
+</header>
+
+<section>
+  <h2>Against DK-VLM's Table 4</h2>
+  <p>Each cell is Progress / Chain accuracy (%). Progress is the share of steps right before the first mistake; chain
+  accuracy counts a chain only if every step is right (within 10°, or the exact action).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Model</th><th>Route-chain Qs in training</th><th>2 steps</th><th>3 steps</th><th>4 steps (unseen)</th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="5">DK-VLM, 8B (their paper)</td></tr>
+      <tr><td>Without route chains</td><td>0</td><td>10.6 / 2.2</td><td>9.0 / 0.3</td><td>8.2 / 0.0</td></tr>
+      <tr><td>With route chains</td><td>~150k</td><td>52.2 / 45.6</td><td>50.0 / 37.5</td><td>35.4 / 20.6</td></tr>
+      <tr class="sep"><td colspan="5">Ours, 2B</td></tr>
+      <tr><td>Qwen3.5-2B, zero-shot</td><td>0</td><td>1.7 / 0.3</td><td>3.1 / 0.0</td><td>2.9 / 0.0</td></tr>
+      <tr><td>Ablation, 3D <span class="sub">(3 seeds)</span></td><td>0</td><td>2.6 / 0.0</td><td>2.1 / 0.0</td><td>1.9 / 0.0</td></tr>
+      <tr><td>Ablation, LoRA <span class="sub">(3 seeds)</span></td><td>0</td><td>3.6 / 0.0</td><td>3.2 / 0.0</td><td>2.4 / 0.0</td></tr>
+      <tr class="ours"><td>450k mix, 3D</td><td>25k</td><td><b>55.0 / 44.4</b></td><td><b>48.1</b> / 26.3</td><td>34.4 / 8.0</td></tr>
+      <tr><td>450k mix, LoRA</td><td>25k</td><td>36.2 / 24.1</td><td>21.1 / 7.7</td><td>15.8 / 1.2</td></tr>
+      <tr class="ours"><td>500k mix, 3D</td><td>75k</td><td>52.3 / 43.8</td><td>43.9 / <b>26.6</b></td><td><b>40.4 / 15.1</b></td></tr>
+      <tr><td>500k mix, LoRA</td><td>75k</td><td>56.9 / 47.2</td><td>41.6 / 25.1</td><td>32.1 / 3.2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">830 questions: 320 at 2 steps, 259 at 3, 251 at 4. With this many questions, differences under about
+  5 points are within noise. The 450k and 500k models are one seed each.</p>
+</section>
+
+<section>
+  <h2>Chain accuracy as chains get longer</h2>
+  <div class="chart" id="chart">
+    <div class="legend" id="legend"></div>
+    <svg id="svg" viewBox="0 0 640 300" width="100%" role="img" aria-label="Chain accuracy by chain length"></svg>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <p>All three stay close at 2 steps. With longer chains, the LoRA model falls off fastest, and the 3D model trained
+  on more route chains holds up best: at 4 steps it gets 15% of chains fully right, against 8% for the 450k 3D model
+  and 3% for the 500k LoRA model.</p>
+</section>
+
+<section>
+  <h2>By question type (chain accuracy, %)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Model</th><th>Image turns<br>2 · 3 · 4</th><th>Image headings<br>2 · 3 · 4</th><th>Video turns<br>2 · 3 · 4</th><th>Video actions<br>2 · 3 · 4</th></tr></thead>
+    <tbody>
+      <tr><td>450k mix, 3D</td><td>36 · 31 · 13</td><td>40 · 33 · 10</td><td>29 · 13 · 0</td><td>73 · 37 · 18</td></tr>
+      <tr><td>450k mix, LoRA</td><td>16 · 11 · 1</td><td>10 · 3 · 1</td><td>18 · 4 · 0</td><td>53 · 32 · 9</td></tr>
+      <tr><td>500k mix, 3D</td><td>49 · 39 · 21</td><td>40 · 35 · 26</td><td>23 · 3 · 0</td><td>64 · 42 · 0</td></tr>
+      <tr><td>500k mix, LoRA</td><td>54 · 38 · 6</td><td>49 · 29 · 4</td><td>26 · 6 · 0</td><td>60 · 37 · 0</td></tr>
+      <tr><td class="sub">Questions per cell</td><td class="sub">80 · 80 · 80</td><td class="sub">80 · 80 · 80</td><td class="sub">80 · 80 · 80</td><td class="sub">80 · 19 · 11</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>The 4-step gain of the 500k 3D model comes from the image questions: SPAR-style chains, whose share the 500k
+    mix raised most.</li>
+    <li>Turns read from video are the hardest type. No model gets a 4-step video chain fully right, and the 500k
+    models are worse than the 450k 3D model on them, even though the 500k mix repeats every video route chain twice.</li>
+    <li>The no-route-chain models score near zero mostly because they answer with one number (about 94% of the
+    time) instead of a list of turns. DK-VLM's no-route-chain model was trained on their full data mix, so it scores a
+    little higher.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How the eval set was built</h2>
+  <ul>
+    <li>DK-VLM did not release their eval set, so I rebuilt it with their procedure (Appendix A.8) from their released
+    route-chain data. The numbers are comparable to their Table 4, but the questions are not the identical ones.</li>
+    <li>Four types, up to 80 questions per type and length, spread round-robin over turn sizes and sources (for
+    actions, over action sequences), and scored with their rules.</li>
+    <li>No evaluated question is in any of our training mixes. All 2- and 3-step questions are on rooms none of our
+    mixes contain. The 4-step video questions are mostly on videos seen in training (87 of 91), as in DK-VLM's set,
+    since no mix contains any 4-step chain.</li>
+    <li>Two cells are smaller than DK-VLM's: 3-step video actions (19 questions, against their 80), because our mixes
+    use every 3-step video chain on their rooms; and 4-step video actions (11 questions, the 8 distinct action
+    sequences they also report).</li>
+    <li>Answers are read as a list; when a model gives no list, the numbers or action words in its answer are read
+    in order. The trained models always answered with a list.</li>
+  </ul>
+  <p class="foot">Code: <code>src/mvp/benchmarks/rcchain.py</code> · results: <code>results/train/&lt;run&gt;/branches/&lt;step&gt;/eval/rcchain_summary.json</code> · job 231284.
+  The 4B and 9B 500k models will be added when they finish.</p>
+</section>
+</main>
+
+<script>
+(function () {
+  const L = [2, 3, 4];
+  const S = [
+    { name: "DK-VLM 8B, with route chains", v: [45.6, 37.5, 20.6], c: "--ref", dash: "5 4" },
+    { name: "500k mix, 3D", v: [43.8, 26.6, 15.1], c: "--s1" },
+    { name: "450k mix, 3D", v: [44.4, 26.3, 8.0], c: "--s3" },
+    { name: "500k mix, LoRA", v: [47.2, 25.1, 3.2], c: "--s2" },
+  ];
+  const svg = document.getElementById("svg"), tip = document.getElementById("tip"), box = document.getElementById("chart");
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 640, H = 300, m = { l: 44, r: 150, t: 12, b: 36 };
+  const x = i => m.l + i * (W - m.l - m.r) / (L.length - 1);
+  const y = v => m.t + (1 - v / 50) * (H - m.t - m.b);
+  const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  for (let v = 0; v <= 50; v += 10) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--rule)", "stroke-width": 1 });
+    el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "var(--muted)" }).textContent = v + "%";
+  }
+  L.forEach((n, i) => { el("text", { x: x(i), y: H - 12, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }).textContent = n + " steps" + (n === 4 ? " (unseen)" : ""); });
+  const lg = document.getElementById("legend");
+  const endY = [];
+  S.forEach(s => {
+    const col = `var(${s.c})`;
+    el("polyline", { points: s.v.map((v, i) => `${x(i)},${y(v)}`).join(" "), fill: "none", stroke: col, "stroke-width": 2, "stroke-dasharray": s.dash || "", "stroke-linejoin": "round" });
+    s.v.forEach((v, i) => {
+      el("circle", { cx: x(i), cy: y(v), r: 4.5, fill: col, stroke: "var(--panel)", "stroke-width": 2 });
+      const hit = el("circle", { cx: x(i), cy: y(v), r: 12, fill: "transparent" });
+      hit.addEventListener("mouseenter", () => { tip.hidden = false; tip.textContent = `${s.name}: ${v}% at ${L[i]} steps`;
+        const r = svg.getBoundingClientRect(), b = box.getBoundingClientRect(), k = r.width / W;
+        tip.style.left = (r.left - b.left + x(i) * k + 10) + "px"; tip.style.top = (r.top - b.top + y(v) * k - 30) + "px"; });
+      hit.addEventListener("mouseleave", () => { tip.hidden = true; });
+    });
+    endY.push({ s, y: y(s.v[2]) });
+    const li = document.createElement("span"); li.innerHTML = `<i style="border-color:${col};${s.dash ? "border-top-style:dashed" : ""}"></i>`;
+    li.appendChild(document.createTextNode(s.name)); lg.appendChild(li);
+  });
+  endY.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < endY.length; i++) endY[i].y = Math.max(endY[i].y, endY[i - 1].y + 15);
+  endY.forEach(e => { el("text", { x: x(2) + 10, y: e.y + 4, "font-size": 12, fill: "var(--fg2)" }).textContent = `${e.s.name.replace("DK-VLM 8B, with route chains", "DK-VLM 8B")} ${e.s.v[2]}%`; });
+})();
+</script>
