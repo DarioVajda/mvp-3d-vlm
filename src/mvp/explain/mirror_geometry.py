@@ -257,11 +257,11 @@ def main():
         S_["checks"] = checks
         print(f"{run} checks {checks}", flush=True)
         del m; torch.cuda.empty_cache()
-    json.dump(summary, open(f"{ROOT}/{args.out}/summary.json", "w"), indent=1)
     tol = {"cells_clean_differ_from_model": 0, "cells_mirror_differ_from_model": 0, "geo_clean_rebuilt_max_rel": 1e-2,
            "geo_mirror_rebuilt_max_rel": 1e-2, "vggt_repeat_max_abs": float("inf")}   # VGGT repeat: reported only
     summary["tolerance"] = {k: v for k, v in tol.items() if v != float("inf")}
     bad = {r: {k: v for k, v in s["checks"].items() if v > tol[k]} for r, s in summary["runs"].items()}
+    json.dump(summary, open(f"{ROOT}/{args.out}/summary.json", "w"), indent=1)
     print("CHECKS", "PASSED" if not any(bad.values()) else f"FAILED {bad}", flush=True)
     if any(bad.values()):
         sys.exit(1)
