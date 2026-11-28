@@ -584,10 +584,38 @@ def sheets_digest(root):
     return h.hexdigest()
 
 
+def scale_unused_folders(root, scales):
+    """relations_v4.py's write_sheets scales the sheet folders index.csv points to. A folder whose every question got
+    a deduplicated copy of its own (<folder>__q<id>) is pointed to by none, so it is left in the reconstruction's units;
+    it is scaled here with write_sheets' own operation (positions and extents times the scene's scale, size by its
+    cube, the cameras' positions), so that every sheet of the root is in metres. No question reads these folders; the
+    sheet statistics (experiment 7) read them as the undeduplicated sheets. Returns how many were scaled."""
+    sys.path.insert(0, str(FORMATS_DIR))
+    import explore_sheets as es
+    used = {r["pipeline_sheet"] for r in read_index(root / "index.csv")}
+    n = 0
+    for folder in sorted(root.glob(f"*/{LABEL}/sheets/*")):
+        rel = str(folder.relative_to(root))
+        if rel in used or not (folder / "objects.csv").is_file():
+            continue
+        k = scales[folder.parents[2].name.replace("__", "/", 1)]["scale"]
+        rows, fields = es.read_csv(folder / "objects.csv")
+        for r in rows:
+            for col in es.POS + es.EXT:
+                r[col] = repr(float(r[col]) * k)
+            r["size"] = repr(float(r["size"]) * k ** 3)
+        es.write_csv(folder / "objects.csv", rows, fields)
+        es.scale_cameras(folder / "cameras.csv", folder / "cameras.csv", k)
+        n += 1
+    return n
+
+
 def finalize(root, scenes, expected_ids, frames, axes):
-    """Mark every pipeline sheet in metres, check the root, and return the report (README.md 2.5's list)."""
+    """Scale the folders no question points to (scale_unused_folders), mark every pipeline sheet in metres, check the
+    root, and return the report (README.md 2.5's list)."""
     root = Path(root)
     scales = json.loads((root / SCALES_FILE).read_text())
+    unused = scale_unused_folders(root, scales)
     for record_path in root.glob(f"*/{LABEL}/sheets/*/question.json"):
         scene = record_path.parents[3].name.replace("__", "/", 1)
         record = json.loads(record_path.read_text())
@@ -620,7 +648,7 @@ def finalize(root, scenes, expected_ids, frames, axes):
         "scenes": len(scenes), "questions": len(index), "axes": axes,
         "index_sha256": sha256(root / "index.csv"), "relations_sha256": sha256(root / RELATIONS_FILE),
         "scales_sha256": sha256(root / SCALES_FILE), "sheets_digest": sheets_digest(root),
-        "empty_sheets": empty, "rows_per_question_median": float(np.median(rows_per_question)) if rows_per_question
+        "empty_sheets": empty, "unused_folders_scaled": unused, "rows_per_question_median": float(np.median(rows_per_question)) if rows_per_question
         else None, "questions_with_relations": len(relations), "relations_by_type": by_type,
         "scenes_without_floor": sorted(s for s, f in frames.items() if f["method"] != "floor"),
         "frames": frames, "scales": scales, "problems": problems}
@@ -636,6 +664,7 @@ def report_markdown(report):
              f"- digest of every pipeline sheet: `{report['sheets_digest']}`",
              f"- empty sheets (questions whose sheet has no row): {report['empty_sheets']}",
              f"- questions with relations: {report['questions_with_relations']}",
+             f"- sheet folders no question points to, scaled to metres here: {report['unused_folders_scaled']}",
              f"- scenes without a floor plane (up from the cameras): {len(report['scenes_without_floor'])}"
              + (": " + ", ".join(report["scenes_without_floor"]) if report["scenes_without_floor"] else ""),
              "", "| Question type | Questions | With relations |", "|---|---:|---:|"]
@@ -662,7 +691,7 @@ def make_sheets(scenes, work, out, dense_root, axes, force, questions=QUESTIONS)
     done = out / "BUILD_DONE.json"
     if done.is_file():
         previous = json.loads(done.read_text())
-        if previous.get("run_digest") == digest and previous.get("axes") == axes:
+        if previous.get("run_digest") == digest and previous.get("axes") == axes and not force:
             log(f"{out} is already built from this run ({done}); nothing to do")
             return previous
         if not force:
