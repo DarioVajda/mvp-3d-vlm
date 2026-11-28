@@ -24,6 +24,7 @@ describes it as registered and run.
 | 4 | Camera path | `2026-11-20-camera`, as redesigned on 2026-11-25 | cameras, format | whether the camera's path adds anything to the pipeline's objects, and in which form |
 | 5 | Structured and concise CoT | `2026-11-19-structured-cot`, `2026-11-25-concise-math-cot` | reasoning, sheet source | whether step-by-step reasoning lets the model use a correct sheet, whether it recovers what the relations give, and whether a shorter CoT does better on the computing tasks |
 | 6 | Model size (new) | none | model | whether a larger model uses the gold sheet better, answering directly |
+| 7 | Sheet statistics (new, no model) | none | – | how far pipeline_v4's sheets are from gold's: what they find, count, size and place, and what their relations and simple rules give |
 
 The 2026-11-25 redesigns are in the Claude Doc "Scene-sheet final experiments: cluster run prompts" (prompts 2–4). The
 `varies` keys are TEMPLATE.md's, as follows:
@@ -59,6 +60,9 @@ How each one works:
    computing tasks (absolute distance, relative distance, object size) and is compared with these conditions on the
    same questions.
 6. **Model size.** Qwen3.5-2B, 4B and 9B, each with the video and the gold sheet, answering directly.
+7. **Sheet statistics.** No model: pipeline_v4's sheets measured against their gold counterparts on every question
+   (counts, misses and duplicates, box sizes, positions after a per-scene alignment, the scale, the relations, fixed
+   rules reading only the sheet). It says which of the pipeline's errors lie behind experiments 3 and 4.
 
 ## 2. Common methodology
 
@@ -375,6 +379,24 @@ All three have the video and the gold sheet (csv), answered directly, on all 5,1
   scale.
 - **Loading the 9B:** `--device-map auto`. `QwenVL` stops if any weight would go to the CPU or disk.
 
+### 3.7 Sheet statistics (new, no model)
+
+`7_sheet_statistics.md` holds the design; `sheet_statistics.py` computes it from the same pipeline_v4 root as
+experiments 3 and 4 (checked by its hashes) and the gold sheets beside each pipeline sheet in it.
+
+- **Question:** how close are pipeline_v4's sheets to gold's on all 288 scenes: what they find, how they count, size
+  and place objects, and how good the relations and the simplest answers they support are?
+- **Measures** (each with n, mean, std, median, 10th and 90th percentile): rows per sheet against gold; named objects
+  found; counts against gold; gold objects missed and split, false rows, merges; box sizes against gold (height,
+  sorted horizontal sides, longest side, volume; full-extent and trimmed boxes); position errors after a per-scene
+  alignment (rigid fits held out by class), and pair distances without one; the scale against the one gold implies, and
+  each of v4's three estimates; the tilt between the ups and the camera height; the relations against VSI-Bench's
+  answers and gold's; fixed rules on pipeline and gold sheets; all by dataset, object size and frames detected.
+- **Expected:** as the earlier measurements of the same pipeline (75 and 15 scenes): about three quarters of the
+  named objects found, about half the counts right, boxes too large (most for small objects), a few tenths of a metre
+  of position error.
+- **No runs** of section 4, and no GPU unless pipeline_v4 has to be built first.
+
 ## 4. Shared runs
 
 A run with the same flags serves every condition it matches, so it is made once. All on all 5,130 questions with
@@ -408,7 +430,8 @@ That is 19 runs. Each writes `results/zeroshot/vsibench/definitive/<model>_<run>
 made is skipped (`definitive.py`, section 6). The pipeline rows (R9–R16) all read pipeline_v4's sheets with
 `--metric-scale sheet` (`--sheets-root tasks/openvocab_adapter/out_v4`); `python
 experiments/definitive_experiments/definitive.py list` prints every run's full command.
-Experiments 3 and 4 also wait on the pipeline_v4 build; experiments 1, 5 and 6 do not.
+Experiments 3 and 4 also wait on the pipeline_v4 build; experiments 1, 5 and 6 do not. Experiment 7 has no runs: it
+reads the build alone.
 
 ## 5. Needed before the runs, and open questions
 
@@ -428,6 +451,9 @@ Experiments 3 and 4 also wait on the pipeline_v4 build; experiments 1, 5 and 6 d
    - the registered post-processing on that copy, unchanged: `pipeline_v3.py` with a `b4135e7` + `50fe543` `--code`
      tree, `dedup_sheets.py`, `trimmed_sheets.py`; then `relations_v4.py`'s build with the two substitutions of 2.5:
      heights along z for the room- and door-height scales, and the relative direction on the (x, y) floor;
+   - the sheet folders no question points to (each of their questions got a deduplicated copy) scaled to metres with
+     `write_sheets`' own operation, which only scales the folders index.csv names; no question reads them, and
+     experiment 7 reads them as the undeduplicated sheets;
    - one sheets root, `tasks/openvocab_adapter/out_v4`: index.csv of the 5,130 questions, `relations_v4.json`,
      `scales_v4.json`, every sheet's question.json with `"axes": "upright"` and `"units": "metres"`, and
      `build_report.md` with index.csv's SHA-256, the empty sheets, the scenes without a floor plane and each scene's
@@ -478,10 +504,13 @@ first; they all live in this folder and share their code (`definitive.py`, `comm
 | `run_4_camera_path.sh` | 4, camera path | R1, R9, R14, R10, R15, R16 | pipeline_v4's sheets |
 | `run_5_cot.sh` | 5, structured and concise CoT | R1, R2, R3, R4, R5, R17 | the gold sheets |
 | `run_6_model_size.sh` | 6, model size | R3, R20, R22 | the gold sheets; the 4B and 9B |
+| `run_7_sheet_statistics.sh` | 7, sheet statistics | none: no model, CPU only | pipeline_v4's sheets (with their gold sheets) |
 
 The scripts are independent: run them in any order, one after the other or at the same time on different GPUs. A run
 that experiments share (R1: 1, 3, 4, 5; R3: 1, 5, 6; R9: 3, 4) is made once, by whichever script reaches it first;
-the others skip it, or wait for it while it runs (6.3). Experiment 2 is done and has no script.
+the others skip it, or wait for it while it runs (6.3). Experiment 2 is done and has no script. Experiment 7 runs no
+model: its script needs a GPU only if it has to build pipeline_v4's sheets first, and can run on a CPU node once they
+are built (6.4).
 
 ### 6.1 Once, before the first job
 
@@ -559,9 +588,9 @@ files to get past a check.
 - `.venv/bin/python experiments/definitive_experiments/definitive.py status`, on any node, lists every run: questions
   answered, done or running, and the measured wall time, GPU and peak GPU memory of each part of it.
 
-### 6.4 pipeline_v4's sheets (experiments 3 and 4)
+### 6.4 pipeline_v4's sheets (experiments 3, 4 and 7)
 
-`run_3_pipeline_vs_video.sh` and `run_4_camera_path.sh` call `build_pipeline_v4.sh` when
+`run_3_pipeline_vs_video.sh`, `run_4_camera_path.sh` and `run_7_sheet_statistics.sh` call `build_pipeline_v4.sh` when
 `tasks/openvocab_adapter/out_v4` has no finished build. It can also run first, on its own, as a one-GPU job:
 
 ```bash
@@ -591,8 +620,8 @@ peak; don't change the batch size yourself.
   times, there are no estimates for this cluster), `results/zeroshot/vsibench/definitive/pipeline_v4_build_report.md`,
   and the log of any step that failed.
 - **Commit** only `results/zeroshot/vsibench/definitive/`: the predictions and their summaries, `run_log.jsonl`,
-  `environment.json`, `packages.txt`, `model_revision_*.txt`, `pipeline_v4_root.json` and the build report, `logs/`
-  and `analysis/`. Name the code commit the runs were made at in the commit message (`environment.json` has it). Not
+  `environment.json`, `packages.txt`, `model_revision_*.txt`, `pipeline_v4_root.json` and the build report, `logs/`,
+  `analysis/` and `sheet_statistics/`. Name the code commit the runs were made at in the commit message (`environment.json` has it). Not
   `results/_scratch/` (smoke runs and printed prompts) or `tasks/`.
 
 ### 6.7 Settings
@@ -622,4 +651,5 @@ The scripts read these environment variables (`common.sh`). Set them the same wa
 | `definitive.py` | the shared code: the runs of section 4, the checks, the smoke tests, each run made once, `status`, `list` (every run's full command) |
 | `build_pipeline_v4.py`, `build_pipeline_v4.sh` | pipeline_v4's sheets (section 5, item 2) |
 | `analysis.py` | each experiment's Results (section 5, item 5) |
-| `test_definitive.py` | tests of the three |
+| `sheet_statistics.py` | experiment 7: the sheet statistics, and its Results |
+| `test_definitive.py`, `test_sheet_statistics.py` | tests of the above |
