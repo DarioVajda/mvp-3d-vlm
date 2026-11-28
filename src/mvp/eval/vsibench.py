@@ -12,6 +12,8 @@
   python -m mvp.eval.vsibench ... --sheet-source pipeline --sheet-format narrative --time-unit frames
   python -m mvp.eval.vsibench ... --sheet-source gold_relations   # gold sheet + closest-point relations (csv)
   python -m mvp.eval.vsibench ... --sheet-source pipeline --metric-scale priors   # pipeline sheet in estimated metres
+  python -m mvp.eval.vsibench ... --sheet-source pipeline_relations --metric-scale sheet \
+      --sheets-root tasks/openvocab_adapter/out_v4   # pipeline_v4's sheet (in metres already) + its relations
   python -m mvp.eval.vsibench ... --sheet-source gold --no-video   # the scene sheet and the question, no video
   python -m mvp.eval.vsibench ... --print-prompt 3     # print the first 3 full prompts and exit (no weights loaded)
   python -m mvp.eval.vsibench ... --max-new-tokens 2048 --final-answer  # let the model reason; score its final answer
@@ -28,9 +30,9 @@ import pandas as pd
 
 from pathlib import Path
 
-from mvp.benchmarks.scene_sheet import (OBJECT_DIRECTIONS, SHEET_FORMATS, SHEET_SOURCES, STEP_ORDERS, TIME_UNITS,
-                                        VISIBILITY, camera_folder, check_options, folder_frames, load_index,
-                                        render_scene, sheet_kind)
+from mvp.benchmarks.scene_sheet import (OBJECT_DIRECTIONS, PIPELINE_SOURCES, SHEET_FORMATS, SHEET_SOURCES,
+                                        STEP_ORDERS, TIME_UNITS, VISIBILITY, camera_folder, check_options,
+                                        folder_frames, load_index, render_scene, sheet_kind)
 from mvp.benchmarks import cot_variants
 from mvp.benchmarks.vsibench import (ECHO_SYSTEM_PROMPT, LAYOUTS, REASONING, build_prompt_parts, load_vsibench, score,
                                      score_final, summarize, task_of)
@@ -51,9 +53,10 @@ def prompt_parts(d, args):
 
 
 def frames_in_sheet(args):
-    """Whether the scene information refers to video frames: pipeline sheets (their visibility and timestamps) and
-    cameras do; gold sheets have no frames, and a gold-only index has no pipeline sheet to read them from."""
-    return args.sheets and (args.sheet_source == "pipeline" or args.cameras)
+    """Whether the scene information refers to video frames: pipeline sheets (their visibility and timestamps, with
+    or without relations) and cameras do; gold sheets have no frames, and a gold-only index has no pipeline sheet to
+    read them from."""
+    return args.sheets and (args.sheet_source in PIPELINE_SOURCES or args.cameras)
 
 
 def check_sheet_frames(docs, indices, args):
@@ -142,10 +145,11 @@ def main():
     ap.add_argument("--cameras", action="store_true",
                     help="add the pipeline sheet's cameras after its objects, in --sheet-format; needs --sheet-source "
                          "pipeline and a format other than narrative, which has them already")
-    ap.add_argument("--metric-scale", default="none", choices=["none", "priors"],
+    ap.add_argument("--metric-scale", default="none", choices=["none", "priors", "sheet"],
                     help="priors: the pipeline sheet approximately in metres (its objects, and with --cameras or the "
                          "narrative its cameras), the scale estimated per question from typical object sizes "
-                         "(mvp.benchmarks.scene_scale)")
+                         "(mvp.benchmarks.scene_scale); sheet: a pipeline sheet in metres already (pipeline_v4's "
+                         "build, experiments/definitive_experiments): the texts say so and nothing is rescaled")
     ap.add_argument("--time-unit", default="seconds", choices=TIME_UNITS,
                     help="how the sheets write frames: as the video timestamps the model sees, or as frame numbers "
                          "1-16 (the video's own labels are always seconds)")

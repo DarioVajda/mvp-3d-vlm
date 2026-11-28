@@ -52,10 +52,11 @@ def parse_visibility(phrase):
     return ", ".join(f"[{a}, {b}]" for a, b in pairs)
 
 
-def parse(rendered, source, fmt, volume=False, time_unit="seconds", visibility="bridged"):
+def parse(rendered, source, fmt, volume=False, time_unit="seconds", visibility="bridged", axes="camera0",
+          metric_scale=None):
     """A rendered sheet back to the canonical list of {field: string}; the preamble must be the source's."""
     head, body = rendered.split("\n", 1)
-    assert head == ss.preamble(source, volume, time_unit, visibility), head
+    assert head == ss.preamble(source, volume, time_unit, visibility, metric_scale, axes), head
     if body == ss.EMPTY:
         return []
     return parse_body(body, fmt, ss.fields(source, volume))
@@ -205,6 +206,9 @@ class Synthetic(unittest.TestCase):
                         "s__1/subset-uniform16/sheets/chair+door", "s__1/gold/sheets/chair+door", True, True])
             w.writerow([2, "s/1", "room_size_estimation", "Room?", "", "9", "room",
                         "s__1/subset-uniform16/sheets/room", "s__1/gold/sheets/room", True, True])
+        # pipeline_relations' file (pipeline_v4's build writes it): question 1 has relations, question 2 none
+        (root / ss.PIPELINE_RELATIONS_FILE).write_text(json.dumps({"1": "RELATIONS OF QUESTION 1"}))
+        ss.relations_file.cache_clear()
         self.root = root
 
     def tearDown(self):
@@ -571,7 +575,7 @@ class Synthetic(unittest.TestCase):
             contradictory = (cameras and source != "pipeline") or source is not None and (
                 fmt is None or (source != "pipeline" and fmt == ss.NARRATIVE) or (fmt == ss.NARRATIVE and cameras))
             # nearby needs a sheet made on more frames than the VLM's 16; the synthetic sheets are 16-frame ones
-            contradictory = contradictory or (visibility == "nearby" and source == "pipeline")
+            contradictory = contradictory or (visibility == "nearby" and source in ss.PIPELINE_SOURCES)
             if contradictory:
                 with self.assertRaises(ValueError, msg=options):
                     ss.build_sheet_prompt(q, source, fmt, self.root, self.vggt, cameras=cameras,
@@ -591,12 +595,14 @@ class Synthetic(unittest.TestCase):
             self.assertEqual('"Answer: X"' in text, reasoning == "cot", options)
             self.assertEqual("scene information" in text, reasoning == "cot" and scene is not None, options)
             if scene is not None:
-                self.assertEqual("second" in scene, time_unit == "seconds" and source == "pipeline", options)
+                pipeline = source in ss.PIPELINE_SOURCES  # the pipeline's objects, with or without relations
+                self.assertEqual("RELATIONS OF QUESTION" in scene, source == "pipeline_relations" and q == 1, options)
+                self.assertEqual("second" in scene, time_unit == "seconds" and pipeline, options)
                 self.assertEqual("Frame 1:" in scene, time_unit == "frames"
                                  and (fmt == ss.NARRATIVE or (cameras and fmt == "text")), options)
                 self.assertEqual("Camera sheet" in scene, cameras and fmt != "text", options)  # the camera tables
                 self.assertEqual("Camera path" in scene, cameras and fmt == "text", options)  # the compass text
-                self.assertEqual(ss.BRIDGED_NOTE in scene, source == "pipeline" and visibility in ("bridged", "auto"),
+                self.assertEqual(ss.BRIDGED_NOTE in scene, pipeline and visibility in ("bridged", "auto"),
                                  options)  # auto is bridged on a 16-frame sheet
                 self.assertNotIn(ss.NEARBY_NOTE, scene, options)
                 self.assertNotIn("first_seen", scene, options)
@@ -997,6 +1003,177 @@ class MetricScale(unittest.TestCase):
         self.assertIn("relative units", unscaled)
 
 
+class SheetInMetres(unittest.TestCase):
+    """pipeline_v4's definitive sheets (experiments/definitive_experiments/build_pipeline_v4.py): upright, in metres
+    already (question.json "units": "metres"), with relations in the root's relations_v4.json. metric_scale "sheet"
+    says metres estimated from the scene and rescales nothing; pipeline_relations appends the file's relations."""
+
+    def setUp(self):
+        Upright.setUp(self)  # Synthetic's scene in the upright frame
+        self.relative = self.root  # the same numbers, said to be relative units (no "units" in question.json)
+        root = Path(self.tmp.name) / "metres"
+        shutil.copytree(self.relative, root)
+        for folder in (root / "s__1" / "subset-uniform16" / "sheets").iterdir():
+            record = json.loads((folder / "question.json").read_text())
+            (folder / "question.json").write_text(json.dumps({**record, "units": "metres"}))
+        self.relations = "Relations between the objects the question names: chair_1,door_1,1.234"
+        (root / ss.PIPELINE_RELATIONS_FILE).write_text(json.dumps({"1": self.relations}))
+        ss.relations_file.cache_clear()
+        self.root = root
+
+    def tearDown(self):
+        ss.relations_file.cache_clear()
+        self.tmp.cleanup()
+
+    def render(self, q, source, fmt, root=None, metric_scale="sheet", **kw):
+        return ss.render_sheet(q, source, fmt, root or self.root, vggt_root=self.vggt, metric_scale=metric_scale,
+                               **kw)
+
+    def test_preamble_and_numbers(self):
+        text = self.render(1, "pipeline", "csv")
+        head = text.split("\n", 1)[0]
+        self.assertTrue(head.startswith("Scene sheet. " + ss.upright_text(ss.PIPELINE_AXES_SHEET)))
+        self.assertIn("approximately in metres, " + ss.SHEET_ESTIMATE, head)
+        self.assertIn(ss.UPRIGHT_AXES, head)
+        self.assertNotIn("relative units", head)
+        self.assertNotIn("y down", head)
+        # nothing is rescaled: the body is the relative sheet's, number for number
+        self.assertEqual(text.split("\n", 1)[1], self.render(1, "pipeline", "csv", self.relative, None).split("\n", 1)[1])
+        canonical = ss.load_objects(1, "pipeline", self.root, vggt_root=self.vggt)
+        for fmt in ss.FORMATS:  # every format holds the same objects
+            self.assertEqual(parse(self.render(1, "pipeline", fmt), "pipeline", fmt, axes="upright",
+                                   metric_scale="sheet"), canonical, fmt)
+        self.assertEqual(ss.sheet_units(ss.camera_folder(1, self.root)), "metres")
+        self.assertEqual(ss.sheet_units(ss.camera_folder(1, self.relative)), "relative")
+
+    def test_units_must_match(self):
+        for metric_scale in (None, "priors"):  # a sheet in metres called relative units, or scaled again
+            with self.assertRaises(ValueError, msg=metric_scale):
+                self.render(1, "pipeline", "csv", metric_scale=metric_scale)
+            with self.assertRaises(ValueError, msg=metric_scale):
+                ss.render_cameras(1, "csv", self.root, self.vggt, metric_scale=metric_scale)
+            with self.assertRaises(ValueError, msg=metric_scale):
+                self.render(1, "pipeline", ss.NARRATIVE, metric_scale=metric_scale)
+        with self.assertRaises(ValueError):  # "sheet" on a sheet in relative units
+            self.render(1, "pipeline", "csv", self.relative)
+        with self.assertRaises(ValueError):
+            ss.render_cameras(1, "text", self.relative, self.vggt, metric_scale="sheet")
+        for source in ("gold", "gold_relations"):  # gold sheets say metres themselves
+            with self.assertRaises(ValueError, msg=source):
+                ss.check_options(source, "csv", metric_scale="sheet")
+        with self.assertRaises(ValueError):
+            ss.check_options("pipeline", "csv", metric_scale="metres")
+        self.assertEqual(self.render(1, "gold", "csv", metric_scale=None),
+                         ss.render_sheet(1, "gold", "csv", self.relative, vggt_root=self.vggt))  # gold: unchanged
+
+    def test_pipeline_relations(self):
+        for fmt in ss.FORMATS:  # the pipeline sheet, then the question's relations, in any table format
+            self.assertEqual(self.render(1, "pipeline_relations", fmt),
+                             self.render(1, "pipeline", fmt) + "\n" + self.relations, fmt)
+            self.assertEqual(self.render(2, "pipeline_relations", fmt), self.render(2, "pipeline", fmt), fmt)
+        self.assertEqual(ss.pipeline_relations(1, self.root), self.relations)
+        self.assertEqual(ss.pipeline_relations(2, self.root), "")
+        self.assertEqual(ss.load_objects(1, "pipeline_relations", self.root, vggt_root=self.vggt),
+                         ss.load_objects(1, "pipeline", self.root, vggt_root=self.vggt))
+        for fmt, cameras in [("csv", True), ("text", True), (ss.NARRATIVE, False)]:
+            with self.assertRaises(ValueError, msg=(fmt, cameras)):
+                ss.check_options("pipeline_relations", fmt, cameras, metric_scale="sheet")
+        (self.root / ss.PIPELINE_RELATIONS_FILE).unlink()  # no relations file: an error, not the sheet alone
+        ss.relations_file.cache_clear()
+        with self.assertRaises(FileNotFoundError):
+            self.render(2, "pipeline_relations", "csv")
+
+    def test_cameras_and_texts_in_metres(self):
+        """The camera table, the compass text and the narrative say metres and keep the sheet's numbers."""
+        for time_unit in ss.TIME_UNITS:
+            metres, plain = (ss.render_cameras(1, "csv", root, self.vggt, time_unit, metric_scale=m).split("\n", 1)
+                             for root, m in ((self.root, "sheet"), (self.relative, None)))
+            self.assertEqual(metres[0], ss.camera_preamble(time_unit, "sheet", "upright"))
+            self.assertIn(ss.SHEET_ESTIMATE, metres[0])
+            self.assertNotIn("relative units", metres[0])
+            self.assertEqual(metres[1], plain[1])
+            metres, plain = (ss.render_cameras(1, "text", root, self.vggt, time_unit, metric_scale=m).split("\n", 1)
+                             for root, m in ((self.root, "sheet"), (self.relative, None)))
+            self.assertEqual(metres[0], ss.upright_text(ss.DIRECTIONS_SHEET) + " " + ss.LINE_LABELS[time_unit])
+            self.assertEqual(metres[1], plain[1].replace(" units", " metres"))
+            self.assertIn(" metres ", metres[1])
+            for step_order in ss.STEP_ORDERS:
+                metres, plain = (self.render(1, "pipeline", ss.NARRATIVE, root, m, time_unit=time_unit,
+                                             step_order=step_order).split("\n", 1)
+                                 for root, m in ((self.root, "sheet"), (self.relative, None)))
+                self.assertEqual(metres[0], ss.narrative_preamble(time_unit, "bridged", step_order, "sheet",
+                                                                  "upright"))
+                self.assertIn(ss.upright_text(ss.NARRATIVE_DETAILS_SHEET), metres[0])
+                self.assertNotIn("relative units", metres[0])
+                self.assertEqual(metres[1], plain[1].replace(" units", " metres"))
+        scene = ss.render_scene(1, "pipeline", "text", True, self.root, self.vggt, metric_scale="sheet")
+        self.assertEqual(scene, self.render(1, "pipeline", "text") + "\n"
+                         + ss.render_cameras(1, "text", self.root, self.vggt, metric_scale="sheet"))
+
+    def test_prompt(self):
+        sheet = self.render(1, "pipeline_relations", "csv")
+        with_video = ss.build_sheet_prompt(1, "pipeline_relations", "csv", self.root, self.vggt, metric_scale="sheet")
+        self.assertIn("<|vision_end|>These are frames of a video.\n" + sheet + "\nHow many?\n", with_video)
+        without = ss.build_sheet_prompt(1, "pipeline_relations", "csv", self.root, self.vggt, metric_scale="sheet",
+                                        video=False)
+        self.assertEqual(without, ss.TEXT_CHAT.format(system=ss.SYSTEM_PROMPT, text=sheet + "\nHow many?\n"
+                                                      "Please answer the question using a single word or phrase."))
+        self.assertEqual(ss.sheet_kind("pipeline_relations", "sheet"), "pipeline_priors")
+        self.assertEqual(ss.sheet_kind("pipeline", "sheet"), "pipeline_priors")
+        self.assertEqual(ss.sheet_kind("pipeline_relations"), "pipeline")
+        self.assertEqual(ss.sheet_kind("gold_relations"), "gold_relations")
+
+    def test_eval_without_video(self):
+        """mvp.eval.vsibench --sheet-source pipeline_relations --metric-scale sheet --no-video, end to end with the
+        real renderer on this root and a stand-in model: each prompt is the sheet, its relations and the question, with
+        no frames; and pipeline_relations sheets get the frame check when there is a video."""
+        import contextlib
+        import io
+        import sys
+        import types
+        from unittest import mock
+        import pandas as pd
+        from mvp.eval import vsibench as ev
+
+        class StandIn:
+            prompts = []
+
+            def __init__(self, model_id):
+                pass
+
+            def generate_text(self, prompts, max_new_tokens=16, pres=None, system=None):
+                StandIn.prompts += [pre + post for pre, post in zip(pres, prompts)]
+                self.last_new_tokens = [(1, False)] * len(prompts)
+                self.last_prompt_tokens = [len(p.split()) for p in prompts]
+                return ["2"] * len(prompts), max(self.last_prompt_tokens)
+
+        docs = pd.DataFrame([{"id": 1, "dataset": "s", "scene_name": "1", "question_type": "object_counting",
+                              "question": "How many?", "options": None, "ground_truth": "2",
+                              "video_path": "/no/such/s/1.mp4"},
+                             {"id": 2, "dataset": "s", "scene_name": "1", "question_type": "room_size_estimation",
+                              "question": "Room?", "options": None, "ground_truth": "9",
+                              "video_path": "/no/such/s/1.mp4"}])
+        fake = types.ModuleType("mvp.models.qwen_vl")
+        fake.QwenVL, fake.SYSTEM_PROMPT = StandIn, "You are a helpful assistant."
+        with tempfile.TemporaryDirectory() as tmp:
+            out = f"{tmp}/R13.jsonl"
+            argv = ["vsibench", "--model", "m", "--nframes", "16", "--sampling", "uniform128", "--max-new-tokens", "16",
+                    "--final-answer", "--sheet-source", "pipeline_relations", "--sheet-format", "csv", "--no-video",
+                    "--metric-scale", "sheet", "--sheets-root", str(self.root), "--vggt-root", str(self.vggt),
+                    "--out", out]
+            with mock.patch.dict(sys.modules, {"mvp.models.qwen_vl": fake}), mock.patch.object(sys, "argv", argv), \
+                    mock.patch.object(ev, "load_vsibench", return_value=docs), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                ev.main()
+            rows = [json.loads(line) for line in Path(out).read_text().splitlines()]
+        self.assertEqual(sorted(r["id"] for r in rows), [1, 2])
+        self.assertTrue(all(r["n_frames"] == 0 and r["frame_indices"] == [] for r in rows))
+        self.assertEqual(StandIn.prompts[0], self.render(1, "pipeline_relations", "csv") + "\nHow many?\n"
+                         "Please answer the question using a single word or phrase.")
+        self.assertTrue(StandIn.prompts[1].startswith(self.render(2, "pipeline", "csv") + "\nRoom?\n"))
+        self.assertTrue(ev.frames_in_sheet(mock.Mock(sheets=True, sheet_source="pipeline_relations", cameras=False)))
+
+
 class Relations(unittest.TestCase):
     """gold_relations: the gold sheet, then closest-point distances between the objects the question names."""
     def setUp(self):
@@ -1353,13 +1530,22 @@ class PromptTemplate(unittest.TestCase):
 @unittest.skipUnless((SCENE_SHEETS / "index.csv").exists() and VGGT_ROOT.exists(),
                      "data/scene_sheets_75 or the VGGT meta.json files are not here")
 class RealSheets(unittest.TestCase):
+    @staticmethod
+    def sheet_options(q, source):
+        """The preamble options of the question's sheet: a pipeline sheet's own axes and visibility (a 128-frame,
+        upright data/scene_sheets_75 says so), a gold sheet's defaults."""
+        if source != "pipeline":
+            return {}
+        return {"visibility": ss.question_visibility(q, SCENE_SHEETS), "axes": ss.question_axes(q, SCENE_SHEETS)}
+
     def test_round_trip_every_question(self):
         for q in ss.load_index(SCENE_SHEETS):
             for source in ss.SOURCES:
                 canonical = ss.load_objects(q, source, vggt_root=VGGT_ROOT)
                 for fmt in ss.FORMATS:
                     rendered = ss.render_sheet(q, source, fmt, vggt_root=VGGT_ROOT)
-                    self.assertEqual(parse(rendered, source, fmt), canonical, (q, source, fmt))
+                    self.assertEqual(parse(rendered, source, fmt, **self.sheet_options(q, source)), canonical,
+                                     (q, source, fmt))
 
     def test_prompt_questions_are_vsibench(self):
         """build_sheet_prompt takes the question from index.csv; the eval takes it from VSI-Bench's test.jsonl."""
@@ -1376,7 +1562,8 @@ class RealSheets(unittest.TestCase):
         ids = random.Random(0).sample(sorted(ss.load_index(SCENE_SHEETS)), 50)
         for q in ids:
             for source in ss.SOURCES:
-                found = [triples(parse(ss.render_sheet(q, source, fmt, vggt_root=VGGT_ROOT), source, fmt))
+                found = [triples(parse(ss.render_sheet(q, source, fmt, vggt_root=VGGT_ROOT), source, fmt,
+                                       **self.sheet_options(q, source)))
                          for fmt in ss.FORMATS]
                 self.assertTrue(all(t == found[0] for t in found), (q, source))
 

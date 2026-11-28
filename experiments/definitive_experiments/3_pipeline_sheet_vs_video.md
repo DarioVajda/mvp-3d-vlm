@@ -13,8 +13,9 @@ depends_on: [README.md section 5, items 1–5, definitive-2-gold-sheet-relations
 
 **Outcome:**
 
-Everything not stated here is `README.md` section 2 (this folder). Text in `<angle brackets>` is filled in once the
-code of `README.md` section 5 exists.
+Everything not stated here is `README.md` section 2 (this folder). `run_3_pipeline_vs_video.sh` runs the checks and
+the runs below, through `definitive.py` (`README.md`, "Running on the cluster"). pipeline_v4's sheets come
+first (`build_pipeline_v4.sh`), unless they are built already.
 
 ## Question
 
@@ -106,25 +107,30 @@ gold. For distance questions with a relation, its error against VSI-Bench's answ
 C=experiments/2026-11-18-scene-sheet-formats   # cluster_checks.py and the check ids
 OUT=results/zeroshot/vsibench/definitive
 S=results/_scratch/definitive_smoke
-ROOT=tasks/openvocab_adapter/out_v4         # the pipeline_v4 build (README.md section 5, item 2)
+ROOT=tasks/openvocab_adapter/out_v4         # the pipeline_v4 build (build_pipeline_v4.sh)
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
-PIPE="--sheets-root $ROOT --sheet-format csv --metric-scale <SHEET_SCALE>"
+PIPE="--sheets-root $ROOT --sheet-format csv --metric-scale sheet"   # in metres already: said so, not rescaled
 ```
 
 **Checks** (`README.md` 2.8):
 
 1. **Inputs.** `test.jsonl`'s SHA-256 (`README.md` 2.3); 288 `data/vggt/*/*/frame_indices.npy`; `$ROOT/index.csv` and
-   the relations file with SHA-256 `<from the build>`.
-2. **Tests and render check.** `<README.md section 5, items 3–4>`, including a `--no-video` test of
-   `pipeline_relations`: all must pass, with none skipped.
-3. **Prompt check** for C:
+   the relations file with the SHA-256 in `$ROOT/build_report.md` (`definitive.py inputs --experiment 3` checks them
+   against `BUILD_DONE.json`, and after the first run against `pipeline_v4_root.json`); experiment 2's five runs.
+2. **Tests and render check.** `definitive.py tests --experiment 3`, including a `--no-video` test of
+   `pipeline_relations` (`test_scene_sheet.SheetInMetres`), and `definitive.py render-check --experiment 3`: all must
+   pass, with none skipped but `RealSheets`.
+3. **Prompt check** for C and E (`definitive.py prompt-check --experiment 3`): `--print-prompt 4` on
+   `prompt_check_ids.txt`, each prompt checked against `scene_sheet.build_sheet_prompt` with `--metric-scale sheet`
+   (`cluster_checks.py prompts` predates that option) and the video's frames and labels:
 
    ```bash
-   python -m mvp.eval.vsibench $COMMON $PIPE --sheet-source pipeline_relations --ids $C/prompt_check_ids.txt --print-prompt 4 > prompts_C.txt
-   python $C/cluster_checks.py prompts prompts_C.txt --sheets-root $ROOT --format csv
+   python -m mvp.eval.vsibench $COMMON $PIPE --sheet-source pipeline_relations --ids $C/prompt_check_ids.txt --print-prompt 4
+   python -m mvp.eval.vsibench $COMMON $PIPE --sheet-source pipeline_relations --no-video --ids $C/prompt_check_ids.txt --print-prompt 4
    ```
 
-4. **Smoke test** of A, C and E, then the model revision. E's 20 lines must each have `"n_frames": 0`.
+4. **Smoke test** of A, C and E, then the model revision (`definitive.py smoke --experiment 3`). E's 20 lines must
+   each have `"n_frames": 0`.
 
    ```bash
    python -m mvp.eval.vsibench $COMMON --ids $C/smoke_ids.txt --out $S/qwen3_5_2B_R1.jsonl
@@ -134,7 +140,7 @@ PIPE="--sheets-root $ROOT --sheet-format csv --metric-scale <SHEET_SCALE>"
    python $C/cluster_checks.py revision Qwen/Qwen3.5-2B $OUT/model_revision_qwen3_5_2B.txt
    ```
 
-**Runs**, each reporting 5,130 questions:
+**Runs**, each reporting 5,130 questions (`definitive.py run --experiment 3`: each run made once):
 
 ```bash
 python -m mvp.eval.vsibench $COMMON --out $OUT/qwen3_5_2B_R1.jsonl
@@ -144,8 +150,8 @@ python -m mvp.eval.vsibench $COMMON $PIPE --sheet-source pipeline           --no
 python -m mvp.eval.vsibench $COMMON $PIPE --sheet-source pipeline_relations --no-video --out $OUT/qwen3_5_2B_R13.jsonl
 ```
 
-**Analysis:** `<make_table_3.py>` (`README.md` section 5, item 5) writes the Results table, with pipeline − gold
-against experiment 2's runs.
+**Analysis:** `analysis.py 3` writes the Results table, with pipeline − gold against experiment 2's runs
+(`results/zeroshot/vsibench/definitive/analysis/3.md`; `--write-file` also puts it below).
 
 ## Results
 

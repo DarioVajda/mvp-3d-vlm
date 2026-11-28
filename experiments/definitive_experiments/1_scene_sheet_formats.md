@@ -13,8 +13,8 @@ depends_on: [gold sheets in tasks/openvocab_adapter/out_full (README.md 2.4)]
 
 **Outcome:**
 
-Everything not stated here is `README.md` section 2 (this folder). Text in `<angle brackets>` is filled in once the
-code of `README.md` section 5 exists.
+Everything not stated here is `README.md` section 2 (this folder). `run_1_formats.sh` runs the checks and
+the runs below, through `definitive.py` (`README.md`, "Running on the cluster").
 
 ## Question
 
@@ -109,11 +109,13 @@ GOLD="--sheet-source gold --sheets-root tasks/openvocab_adapter/out_full"
 
 1. **Inputs and gold sheets.** Build and check as `experiments/2026-11-19-gold-sheet-relations/README.md`, Runs step
    1. The build must end with `sheets failed: 0` and its two SHA-256, and `check_sheets.py` with `OK`.
-2. **Tests and render check.** `PYTHONPATH=src python -m unittest mvp.benchmarks.tests.test_scene_sheet` and
-   `<README.md section 5, item 4>`: all must pass, with none skipped.
-3. **Prompt check**, every format: as that README's Runs step 2, with `--model Qwen/Qwen3.5-2B --sheet-source gold`
-   and each `--sheet-format`.
-4. **Smoke test** of A and B, then the model revision:
+2. **Tests and render check.** `definitive.py tests --experiment 1` (each suite in its own process) and
+   `definitive.py render-check --experiment 1` (every run's prompt text for all 5,130 questions, without a model): all
+   must pass, with none skipped but `RealSheets`, which reads the 75-scene sheets these runs don't use.
+3. **Prompt check**, every format: `definitive.py prompt-check --experiment 1`, `--print-prompt 4` on
+   `prompt_check_ids.txt` for B–E, each prompt checked against the eval's text and the video's frames and labels
+   (from `data/vggt`).
+4. **Smoke test** of A and B, then the model revision (`definitive.py smoke --experiment 1`):
 
    ```bash
    python -m mvp.eval.vsibench $COMMON --ids $C/smoke_ids.txt --out $S/qwen3_5_2B_R1.jsonl
@@ -122,7 +124,8 @@ GOLD="--sheet-source gold --sheets-root tasks/openvocab_adapter/out_full"
    python $C/cluster_checks.py revision Qwen/Qwen3.5-2B $OUT/model_revision_qwen3_5_2B.txt
    ```
 
-**Runs**, each reporting 5,130 questions:
+**Runs**, each reporting 5,130 questions (`definitive.py run --experiment 1`: each run made once, `README.md`
+section 4):
 
 ```bash
 python -m mvp.eval.vsibench $COMMON --out $OUT/qwen3_5_2B_R1.jsonl
@@ -132,7 +135,8 @@ python -m mvp.eval.vsibench $COMMON $GOLD --sheet-format json           --out $O
 python -m mvp.eval.vsibench $COMMON $GOLD --sheet-format text           --out $OUT/qwen3_5_2B_R8.jsonl
 ```
 
-**Analysis:** `<make_table_1.py>` (`README.md` section 5, item 5) writes the Results table.
+**Analysis:** `analysis.py 1` writes the Results table (`results/zeroshot/vsibench/definitive/analysis/1.md`;
+`--write-file` also puts it below).
 
 ## Results
 

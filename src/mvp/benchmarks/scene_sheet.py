@@ -10,7 +10,9 @@ hold exactly the same information: one canonical object list per question (load_
 never written. Nothing here writes to the sheets folder.
 
   render_sheet(question_id, source, fmt)      the objects. source: pipeline | gold | gold_relations (the gold sheet,
-                                              then the relations between the objects the question names: relations);
+                                              then the relations between the objects the question names: relations) |
+                                              pipeline_relations (the pipeline sheet, then the question's relations
+                                              from the sheets root's relations_v4.json: pipeline_relations);
                                               fmt: one of SHEET_FORMATS, where "narrative" is objects and cameras told
                                               as one walk through the frames (pipeline only)
   render_cameras(question_id, fmt)            the pipeline's cameras. fmt: one of FORMATS, where "text" is the compass
@@ -18,6 +20,9 @@ never written. Nothing here writes to the sheets folder.
   render_sheet(..., metric_scale="priors")    pipeline objects approximately in metres, the scale estimated from
                                               typical object sizes (mvp.benchmarks.scene_scale); render_cameras and
                                               the narrative take the same option and the same scale
+  render_sheet(..., metric_scale="sheet")     a pipeline sheet that is in metres already (pipeline_v4's build, its
+                                              question.json says "units": "metres"): the texts say metres estimated
+                                              from the scene, and nothing is rescaled
   render_scene(question_id, source, fmt, cameras)   what the prompt carries: the objects, then with cameras=True the
                                               cameras in the same format (pipeline only; None: no objects)
   build_sheet_prompt(question_id, source, fmt)  the whole text input the eval sends with that sheet
@@ -66,12 +71,18 @@ from mvp.paths import SCENE_SHEETS, VGGT_DIR
 
 SOURCES = ["pipeline", "gold"]  # the two kinds of sheet folder
 RELATIONS_SOURCE = "gold_relations"  # the gold sheet, then the relations between the objects the question names
-SHEET_SOURCES = SOURCES + [RELATIONS_SOURCE]  # what render_sheet and the eval's --sheet-source take
+PIPELINE_RELATIONS_SOURCE = "pipeline_relations"  # the pipeline sheet, then its relations file's text for the question
+PIPELINE_SOURCES = ("pipeline", PIPELINE_RELATIONS_SOURCE)  # the sources whose objects are the pipeline sheet's
+SHEET_SOURCES = SOURCES + [RELATIONS_SOURCE, PIPELINE_RELATIONS_SOURCE]  # what render_sheet and --sheet-source take
+PIPELINE_RELATIONS_FILE = "relations_v4.json"  # {question id: relations}, in the sheets root (pipeline_v4's build)
 FORMATS = ["csv", "json", "markdown_kv", "markdown_table", "text"]  # the object sheet's layouts, both sources
 NARRATIVE = "narrative"  # objects and cameras as one walk through the frames: pipeline only
 SHEET_FORMATS = FORMATS + [NARRATIVE]  # cameras are written in the objects' format, so in one of FORMATS
 TIME_UNITS = ["seconds", "frames"]
-METRIC_SCALES = [None, "priors"]  # pipeline objects as they are, or approximately in metres (scene_scale)
+# pipeline objects as they are (relative units), approximately in metres by the scale from typical object sizes
+# (scene_scale), or in metres already (pipeline_v4's build; question.json "units": "metres"), which nothing rescales
+METRIC_SCALES = [None, "priors", "sheet"]
+UNITS = ["relative", "metres"]  # what a pipeline sheet folder's question.json says its numbers are in (sheet_units)
 VISIBILITY = ["auto", "nearby", "bridged", "exact"]  # see the module docstring; bridged: a gap of up to MAX_GAP missed
 MAX_GAP = 1  # frames between two sightings counts as seen
 NEARBY_FRAMES = 4  # nearby: frames on each side of a VLM frame, in the 128; the VLM's frames are 8 or 9 apart
@@ -123,6 +134,12 @@ PIPELINE_AXES_PRIORS = ("Positions x, y, z are object centres, approximately in 
                         "sizes. The origin is the camera of the first video frame: x points right, y down and z forward "
                         "as seen from that camera. size_x, size_y and size_z are each object's extent along x, y and z, "
                         "approximately in metres.")
+# metric_scale "sheet": the sheet is in metres already, by pipeline_v4's scale (per scene, the median of the scales
+# from typical object sizes, the room's height and the doors' height; experiments/definitive_experiments/README.md
+# 2.5). Each "priors" text, with this in place of PRIORS_ESTIMATE.
+PRIORS_ESTIMATE = "estimated from typical object sizes"
+SHEET_ESTIMATE = "estimated from typical object sizes, the room's height and its doors"
+PIPELINE_AXES_SHEET = PIPELINE_AXES_PRIORS.replace(PRIORS_ESTIMATE, SHEET_ESTIMATE)
 # Upright sheets (scene_sheet_creator.py --axes upright, the default since 2026-11-24; question.json says "axes":
 # "upright"): z up from the fitted floor, the floor at z = 0, the origin below the first camera, y the way it faces
 # (src/mvp/openvocab_adapter/upright.py). The sentence that replaces the first camera's axes in each text.
@@ -176,6 +193,7 @@ CAMERA_PREAMBLE = (
 CAMERA_PREAMBLE_PRIORS = CAMERA_PREAMBLE.replace(
     "position in the 3D reconstruction's relative units, not metres.",
     "position, approximately in metres, estimated from typical object sizes.")
+CAMERA_PREAMBLE_SHEET = CAMERA_PREAMBLE_PRIORS.replace(PRIORS_ESTIMATE, SHEET_ESTIMATE)  # metric_scale "sheet"
 CAMERA_KEY = {
     "seconds": ("time is the frame's video timestamp, in seconds, as the video's timestamps show it. The video shows "
                 "one timestamp per pair of frames, so two entries share each time."),
@@ -189,6 +207,7 @@ DIRECTIONS = (
     "and up or down.")
 DIRECTIONS_PRIORS = DIRECTIONS.replace("in the 3D reconstruction's relative units (not metres)",
                                        "approximately in metres (estimated from typical object sizes)")
+DIRECTIONS_SHEET = DIRECTIONS_PRIORS.replace(PRIORS_ESTIMATE, SHEET_ESTIMATE)
 NARRATIVE_PREAMBLE = (
     "Scene walkthrough: the camera's path through the 16 video frames, told from the camera's point of view, with the "
     "objects the detector found in each frame.")
@@ -208,7 +227,13 @@ NARRATIVE_DETAILS = (
 NARRATIVE_DETAILS_PRIORS = NARRATIVE_DETAILS.replace(
     "Distances and sizes are in the 3D reconstruction's relative units, not metres:",
     "Distances and sizes are approximately in metres, estimated from typical object sizes:")
-UNIT_WORD = {None: "units", "priors": "metres"}  # how the narrative and the camera text say a length
+NARRATIVE_DETAILS_SHEET = NARRATIVE_DETAILS_PRIORS.replace(PRIORS_ESTIMATE, SHEET_ESTIMATE)
+UNIT_WORD = {None: "units", "priors": "metres", "sheet": "metres"}  # how the narrative and the camera text say a length
+# each text by metric_scale
+AXES_TEXT = {None: PIPELINE_AXES, "priors": PIPELINE_AXES_PRIORS, "sheet": PIPELINE_AXES_SHEET}
+CAMERA_TEXT = {None: CAMERA_PREAMBLE, "priors": CAMERA_PREAMBLE_PRIORS, "sheet": CAMERA_PREAMBLE_SHEET}
+DIRECTIONS_TEXT = {None: DIRECTIONS, "priors": DIRECTIONS_PRIORS, "sheet": DIRECTIONS_SHEET}
+NARRATIVE_TEXT = {None: NARRATIVE_DETAILS, "priors": NARRATIVE_DETAILS_PRIORS, "sheet": NARRATIVE_DETAILS_SHEET}
 LINE_LABELS = {  # the line-per-frame texts: the camera directions and the narrative
     "seconds": ("Each line starts with a video timestamp, in seconds, as the video's timestamps show it, and holds the "
                 "sentences of the two frames shown under it."),
@@ -244,22 +269,29 @@ def bridged_note(visibility):
     return {"bridged": BRIDGED_NOTE, "nearby": NEARBY_NOTE}.get(visibility, "")
 
 
+def check_metric_scale(metric_scale):
+    if metric_scale not in METRIC_SCALES:
+        raise ValueError(f"metric_scale must be one of {METRIC_SCALES}, not {metric_scale!r}")
+
+
 def preamble(source, volume=False, time_unit="seconds", visibility="bridged", metric_scale=None, axes="camera0"):
     check_time_unit(time_unit)
     check_axes(axes)
-    if source == "pipeline":
-        text = PIPELINE_AXES_PRIORS if metric_scale == "priors" else PIPELINE_AXES
+    check_metric_scale(metric_scale)
+    if source in PIPELINE_SOURCES:
+        text = AXES_TEXT[metric_scale]
         text = "Scene sheet. " + (upright_text(text) if axes == "upright" else text) + " " + VISIBLE[time_unit] \
             + bridged_note(visibility)
     else:
-        text = PREAMBLES[source]
+        text = PREAMBLES["gold" if source == RELATIONS_SOURCE else source]
     return text + (VOLUME_NOTE if volume else "")
 
 
 def camera_preamble(time_unit="seconds", metric_scale=None, axes="camera0"):
     check_time_unit(time_unit)
     check_axes(axes)
-    text = CAMERA_PREAMBLE_PRIORS if metric_scale == "priors" else CAMERA_PREAMBLE
+    check_metric_scale(metric_scale)
+    text = CAMERA_TEXT[metric_scale]
     return (upright_text(text) if axes == "upright" else text) + " " + CAMERA_KEY[time_unit]
 
 
@@ -281,6 +313,30 @@ def sheet_axes(folder):
 def question_axes(question_id, root=SCENE_SHEETS):
     """The axes of the question's pipeline sheet (its objects and its cameras)."""
     return sheet_axes(camera_folder(question_id, root))
+
+
+@lru_cache(maxsize=None)
+def sheet_units(folder):
+    """What a pipeline sheet folder's numbers are in: question.json's "units", "relative" (VGGT's own scale) when it
+    names none (every sheet before pipeline_v4's definitive build, which writes "metres")."""
+    path = Path(folder) / "question.json"
+    units = json.loads(path.read_text()).get("units", "relative") if path.is_file() else "relative"
+    if units not in UNITS:
+        raise ValueError(f"{folder}: units must be one of {UNITS}, not {units!r}")
+    return units
+
+
+def check_units(question_id, root, metric_scale):
+    """ValueError unless metric_scale fits the units of the question's pipeline sheet: "sheet" only for a sheet in
+    metres, and a sheet in metres only with "sheet" (None would call it relative units, "priors" would scale it
+    again)."""
+    units = sheet_units(camera_folder(question_id, root))
+    if units == "metres" and metric_scale != "sheet":
+        raise ValueError(f"question {question_id}: its pipeline sheet is in metres already: use metric_scale 'sheet', "
+                         f"not {metric_scale!r}")
+    if units != "metres" and metric_scale == "sheet":
+        raise ValueError(f"question {question_id}: metric_scale 'sheet' is for a pipeline sheet in metres "
+                         f"(question.json \"units\": \"metres\"); this one is in relative units")
 
 
 def scale_of(question_id, root, metric_scale):
@@ -309,7 +365,8 @@ def sheet_folders(question_id, source, root=SCENE_SHEETS):
     """The sheet folders index.csv lists for this question and source (one in every row of the 75-scene index);
     gold_relations' objects are the gold sheet's."""
     row = load_index(root)[int(question_id)]
-    return [Path(root) / row["gold_sheet" if source == RELATIONS_SOURCE else f"{source}_sheet"]]
+    column = {RELATIONS_SOURCE: "gold_sheet", PIPELINE_RELATIONS_SOURCE: "pipeline_sheet"}.get(source, f"{source}_sheet")
+    return [Path(root) / row[column]]
 
 
 def camera_folder(question_id, root=SCENE_SHEETS):
@@ -523,8 +580,9 @@ def load_objects(question_id, source, root=SCENE_SHEETS, volume=False, stats=Non
                  time_unit="seconds", visibility="auto", scale=1.0):
     """The question's canonical object list: every sheet folder of this source merged, sorted by the frame it is first
     seen in, label and track_id (gold: label and track_id). stats, a dict, counts merged folders and dropped
-    duplicates."""
+    duplicates. pipeline_relations' objects are the pipeline sheet's, gold_relations' the gold sheet's."""
     folders = sheet_folders(question_id, source, root)
+    source = "pipeline" if source == PIPELINE_RELATIONS_SOURCE else source
     objects, dropped = merge([read_objects(folder, source, volume, vggt_root, time_unit, visibility, scale)
                               for folder in folders])
     if stats is not None:
@@ -677,8 +735,8 @@ def render_cameras(question_id, fmt, root=SCENE_SHEETS, vggt_root=VGGT_DIR, time
         raise ValueError(f"the cameras' format must be one of {FORMATS}, not {fmt!r}")
     check_time_unit(time_unit)
     check_step_order(step_order)
-    if metric_scale not in METRIC_SCALES:
-        raise ValueError(f"metric_scale must be one of {METRIC_SCALES}, not {metric_scale!r}")
+    check_metric_scale(metric_scale)
+    check_units(question_id, root, metric_scale)
     scale = scale_of(question_id, root, metric_scale)
     axes = question_axes(question_id, root)
     if fmt == "text":
@@ -689,7 +747,7 @@ def render_cameras(question_id, fmt, root=SCENE_SHEETS, vggt_root=VGGT_DIR, time
         if len(sentences) != N_FRAMES:
             raise ValueError(f"{folder}: cameras.csv does not have one row for each of the {N_FRAMES} frames")
         lines = label_lines(sentences, frame_labels(folder, time_unit, vggt_root), time_unit)
-        head = DIRECTIONS_PRIORS if metric_scale == "priors" else DIRECTIONS
+        head = DIRECTIONS_TEXT[metric_scale]
         head = upright_text(head) if axes == "upright" else head
         return head + " " + LINE_LABELS[time_unit] + "\n" + "\n".join(lines)
     cameras = load_cameras(question_id, root, vggt_root, time_unit, scale)
@@ -814,7 +872,8 @@ def narrative_preamble(time_unit="seconds", visibility="bridged", step_order="mo
     """The narrative's preamble; visibility resolved (not "auto"). On an upright sheet, up is the floor's."""
     check_step_order(step_order)
     check_axes(axes)
-    details = NARRATIVE_DETAILS_PRIORS if metric_scale == "priors" else NARRATIVE_DETAILS
+    check_metric_scale(metric_scale)
+    details = NARRATIVE_TEXT[metric_scale]
     details = upright_text(details) if axes == "upright" else details
     return (" ".join([NARRATIVE_PREAMBLE, NARRATIVE_STEPS[step_order], details]) + bridged_note(visibility)
             + " " + LINE_LABELS[time_unit])
@@ -834,8 +893,8 @@ def render_narrative(question_id, root=SCENE_SHEETS, vggt_root=VGGT_DIR, time_un
     check_time_unit(time_unit)
     check_step_order(step_order)
     check_object_directions(object_directions)
-    if metric_scale not in METRIC_SCALES:
-        raise ValueError(f"metric_scale must be one of {METRIC_SCALES}, not {metric_scale!r}")
+    check_metric_scale(metric_scale)
+    check_units(question_id, root, metric_scale)
     scale, unit = scale_of(question_id, root, metric_scale), UNIT_WORD[metric_scale]
     folder = camera_folder(question_id, root)
     visibility = question_visibility(question_id, root, visibility)
@@ -923,6 +982,25 @@ def relations(question_id, root=SCENE_SHEETS):
     return "\n".join(lines)
 
 
+@lru_cache(maxsize=None)
+def relations_file(root):
+    """{question id: relations} of a pipeline sheets root's PIPELINE_RELATIONS_FILE (FileNotFoundError without it: a
+    root without the file would silently give every question the sheet alone)."""
+    path = Path(root) / PIPELINE_RELATIONS_FILE
+    if not path.is_file():
+        raise FileNotFoundError(f"{path}: pipeline_relations needs the relations file of pipeline_v4's build "
+                                f"(experiments/definitive_experiments/build_pipeline_v4.py)")
+    return {int(q): text for q, text in json.loads(path.read_text()).items()}
+
+
+def pipeline_relations(question_id, root=SCENE_SHEETS):
+    """The relations pipeline_relations adds after the pipeline sheet: the question's text in the root's
+    PIPELINE_RELATIONS_FILE, "" for a question that has none there (pipeline_v4 gives relations to distance and
+    relative-direction questions whose sheet has a row for every object the question names). Written by the build in
+    metres, from the shown rows (directions) or their trimmed boxes (distances)."""
+    return relations_file(str(Path(root))).get(int(question_id), "")
+
+
 # ---- one question's scene information ----
 
 def check_options(source, fmt, cameras=False, time_unit="seconds", visibility="auto", step_order="move-turn",
@@ -934,8 +1012,11 @@ def check_options(source, fmt, cameras=False, time_unit="seconds", visibility="a
       - gold objects, as tables or in the narrative: gold sheets are in metres in the dataset's frame, and the only
         cameras are VGGT's, in another frame and scale, with nothing to align the two by
       - the narrative: it already tells the cameras
+      - pipeline_relations: its relations follow the objects, and no condition puts cameras or the narrative before
+        them (it is also not written as the narrative)
     metric_scale "priors" is for the pipeline's sheet only (objects, cameras, camera text and narrative alike, with one
-    scale per question): gold sheets are in metres already."""
+    scale per question): gold sheets are in metres already. metric_scale "sheet" is for pipeline sheets in metres
+    already (pipeline, pipeline_relations; check_units checks the sheet itself)."""
     if source is not None and source not in SHEET_SOURCES:
         raise ValueError(f"source must be one of {SHEET_SOURCES} or None, not {source!r}")
     if source is not None and fmt not in SHEET_FORMATS:
@@ -949,21 +1030,28 @@ def check_options(source, fmt, cameras=False, time_unit="seconds", visibility="a
     if source in ("gold", RELATIONS_SOURCE) and (cameras or fmt == NARRATIVE):
         raise ValueError("gold sheets have no cameras: they are in metres in the dataset's frame, and the only cameras "
                          "are VGGT's, in another frame and scale (so no cameras, and no narrative)")
+    if source == PIPELINE_RELATIONS_SOURCE and (cameras or fmt == NARRATIVE):
+        raise ValueError("pipeline_relations: the relations follow the objects as a table or text; not with the "
+                         "cameras or the narrative")
     if fmt == NARRATIVE and cameras:
         raise ValueError("the narrative already tells where the camera goes: don't ask for the cameras with it")
-    if metric_scale not in METRIC_SCALES:
-        raise ValueError(f"metric_scale must be one of {METRIC_SCALES}, not {metric_scale!r}")
+    check_metric_scale(metric_scale)
     if metric_scale == "priors" and source != "pipeline":
         raise ValueError("metric_scale 'priors' converts the pipeline's sheet to metres; gold sheets are in metres "
                          "already")
+    if metric_scale == "sheet" and source not in PIPELINE_SOURCES:
+        raise ValueError("metric_scale 'sheet' says a pipeline sheet is in metres already; gold sheets say so "
+                         "themselves")
 
 
 def render_sheet(question_id, source, fmt, root=SCENE_SHEETS, volume=False, vggt_root=VGGT_DIR, time_unit="seconds",
                  visibility="auto", step_order="move-turn", object_directions="floor", metric_scale=None):
     """One question's objects as prompt text. source: pipeline | gold | gold_relations (the gold sheet, then
-    relations()); fmt: one of SHEET_FORMATS ("narrative": pipeline only, with its cameras). vggt_root holds each video's
-    meta.json (its fps, for timestamps). metric_scale "priors": pipeline objects (and the narrative's moves) approximately
-    in metres, scaled by scale_of (typical object sizes; an object-size question's own class left out)."""
+    relations()) | pipeline_relations (the pipeline sheet, then pipeline_relations()); fmt: one of SHEET_FORMATS
+    ("narrative": pipeline only, with its cameras). vggt_root holds each video's meta.json (its fps, for timestamps).
+    metric_scale "priors": pipeline objects (and the narrative's moves) approximately in metres, scaled by scale_of
+    (typical object sizes; an object-size question's own class left out); "sheet": a pipeline sheet in metres already,
+    said so and not rescaled (check_units)."""
     if source not in SHEET_SOURCES or fmt not in SHEET_FORMATS:
         raise ValueError(f"source must be one of {SHEET_SOURCES} and fmt one of {SHEET_FORMATS}, not {source!r}, "
                          f"{fmt!r}")
@@ -973,6 +1061,13 @@ def render_sheet(question_id, source, fmt, root=SCENE_SHEETS, volume=False, vggt
                             object_directions)
         rel = relations(question_id, root)
         return text + "\n" + rel if rel else text
+    if source == PIPELINE_RELATIONS_SOURCE:
+        text = render_sheet(question_id, "pipeline", fmt, root, volume, vggt_root, time_unit, visibility, step_order,
+                            object_directions, metric_scale)
+        rel = pipeline_relations(question_id, root)
+        return text + "\n" + rel if rel else text
+    if source == "pipeline":
+        check_units(question_id, root, metric_scale)
     if fmt == NARRATIVE:
         return render_narrative(question_id, root, vggt_root, time_unit, visibility, step_order, object_directions,
                                 metric_scale)
@@ -1004,9 +1099,12 @@ def render_scene(question_id, source=None, fmt=None, cameras=False, root=SCENE_S
 # ---- the whole prompt ----
 
 def sheet_kind(source, metric_scale=None):
-    """What the chain-of-thought instructions are told about the sheet (vsibench.cot_prompt): its source, and
-    "pipeline_priors" for pipeline objects in estimated metres."""
-    return "pipeline_priors" if source == "pipeline" and metric_scale == "priors" else source
+    """What the chain-of-thought instructions are told about the sheet (vsibench.cot_prompt): its source, "pipeline"
+    for the pipeline's objects with or without relations, and "pipeline_priors" for pipeline objects in estimated
+    metres (metric_scale "priors" or "sheet")."""
+    if source in PIPELINE_SOURCES:
+        return "pipeline_priors" if metric_scale in ("priors", "sheet") else "pipeline"
+    return source
 
 
 # Qwen3.5's chat template with thinking off (enable_thinking=False), as QwenVL.generate_video applies it, with
@@ -1113,9 +1211,9 @@ def main():
                     help="for --prompt: add the pipeline's cameras, in the objects' format")
     ap.add_argument("--reasoning", choices=REASONING, default="direct", help="for --prompt")
     ap.add_argument("--time-unit", choices=TIME_UNITS, default="seconds", help="how the sheets write frames")
-    ap.add_argument("--metric-scale", choices=["none", "priors"], default="none",
+    ap.add_argument("--metric-scale", choices=["none", "priors", "sheet"], default="none",
                     help="for --prompt: the pipeline sheet (and its cameras) approximately in metres from typical "
-                         "object sizes")
+                         "object sizes (priors), or in metres already (sheet: pipeline_v4's build)")
     ap.add_argument("--visibility", choices=VISIBILITY, default="auto",
                     help="auto (default): nearby for a sheet made on more frames than the VLM's 16, bridged for one "
                          "made on those 16; nearby: seen in a frame, or in frames just before and after it; bridged: "

@@ -7,7 +7,8 @@ report: one file per experiment, each a clean version (Results, Conclusion and L
 2. the methodology they share;
 3. what each experiment changes;
 4. the runs they share;
-5. what must exist before any run.
+5. what must exist before any run, and the code that does it;
+6. how to run the experiments on the cluster.
 
 Where an experiment's own README (`experiments/<id>/README.md`) disagrees with this file, this file wins. The README
 stays the record of what was run before. Experiment 2 is the exception: it is done, and `2_gold_sheet_relations.md`
@@ -213,7 +214,8 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
   - the inputs, with their hashes and counts;
   - the tests;
   - a render check of the experiment's conditions for all its questions;
-  - the prompt check (`--print-prompt` on `prompt_check_ids.txt`, then `cluster_checks.py prompts`);
+  - the prompt check (`--print-prompt` on `prompt_check_ids.txt`, then `definitive.py prompt-check`, which extends
+    `cluster_checks.py prompts` to every source, `--metric-scale sheet`, the cameras, `--no-video` and CoT);
   - a 20-question smoke test (`smoke_ids.txt`, 2 per question type): every question answered and at least 90% of
     answers parsed. It also records the model's revision.
   - then one command per condition, each resuming from its `--out` file and reporting how many questions it answered.
@@ -403,32 +405,55 @@ Qwen3.5-2B unless the row says otherwise. Every row also has the common flags: `
 
 That is 19 runs. Each writes `results/zeroshot/vsibench/definitive/<model>_<run>.jsonl`: `qwen3_5_2B_R1.jsonl` to
 `qwen3_5_2B_R17.jsonl`, then `qwen3_5_4B_R20.jsonl` and `qwen3_5_9B_R22.jsonl`. A run another experiment has already
-made resumes from its file and answers nothing new.
+made is skipped (`definitive.py`, section 6). The pipeline rows (R9–R16) all read pipeline_v4's sheets with
+`--metric-scale sheet` (`--sheets-root tasks/openvocab_adapter/out_v4`); `python
+experiments/definitive_experiments/definitive.py list` prints every run's full command.
 Experiments 3 and 4 also wait on the pipeline_v4 build; experiments 1, 5 and 6 do not.
 
 ## 5. Needed before the runs, and open questions
 
-### Needed (work to do; the methodology is settled)
+### Needed (done)
 
-1. **Exports for all 288 scenes:** frames, cameras, `meta.json` with `video_fps`, and adapter reports at
-   `subset:uniform16`. Only 150 of the 288 scenes are exported. VGGT has run on all 288, but its outputs,
-   dense depth included, must be copied to the final cluster or made again there.
-2. **A build script for pipeline_v4** on any scene list:
-   - SAM 3 and the registered tracking (`rerun_detection.py`, `track_many.py`) on one GPU, then the post-processing on
-     CPU (`pipeline_v3.py`, `dedup_sheets.py`, `trimmed_sheets.py`, `relations_v4.py`), with the sheets written in
-     upright axes and with `visible` ranges (2.5);
-   - it writes one sheets root, with an index.csv of the 5,130 questions, the relations file and the scales file;
-   - finished scenes are skipped when it is run again;
-   - the registered v4 files are not edited (2.5).
-3. **Eval support** for pipeline_v4's sheets, with tests:
-   - a metres preamble without rescaling (a new `--metric-scale` value; `priors` would rescale sheets that are already
-     in metres);
-   - `--sheet-source pipeline_relations` with `--no-video` (as `NoVideo` tests `gold_relations`);
-   - cameras, the compass path and the narrative in metres on the sheet's scale;
-   - every format. Today pipeline_v4's sheets render through `explore_sheets.py`, in csv only.
-4. **A render check** that writes every condition of section 4 for all its questions, as `check_sheets.py` does for
-   gold, so that a rendering failure shows before any GPU time is spent.
-5. **Analysis scripts** for each experiment that read the shared runs and write its Results table.
+1. **Exports for all 288 scenes:** not needed here: the cluster has the scenes (each scene's 16 adapted frames, or the
+   128-frame export they are adapted from, and VGGT's outputs with the dense depth). `build_pipeline_v4.py inputs`
+   checks every scene before anything runs (section 6.1).
+2. **The pipeline_v4 build:** `build_pipeline_v4.py` (run by `build_pipeline_v4.sh`), on any scene list, all 288 by
+   default:
+   - SAM 3 and the registered tracking on one GPU: `rerun_detection.py`'s frozen run `pipeline_v3` through
+     `track_many.py`, with the tracker as registered (`git archive b4135e7`: `milestone4_video.py` has changed since),
+     as `rerun_detection_batch2_A.ipynb` ran them on Colab;
+   - the upright frame of each scene (`upright.py` on its 16 frames' cameras and dense depth) and a copy of the run
+     with every camera in that frame. Tracking is per pixel, so it is unchanged, and every row, box and camera the
+     sheets compute from those cameras comes out in upright axes;
+   - the registered post-processing on that copy, unchanged: `pipeline_v3.py` with a `b4135e7` + `50fe543` `--code`
+     tree, `dedup_sheets.py`, `trimmed_sheets.py`; then `relations_v4.py`'s build with the two substitutions of 2.5:
+     heights along z for the room- and door-height scales, and the relative direction on the (x, y) floor;
+   - one sheets root, `tasks/openvocab_adapter/out_v4`: index.csv of the 5,130 questions, `relations_v4.json`,
+     `scales_v4.json`, every sheet's question.json with `"axes": "upright"` and `"units": "metres"`, and
+     `build_report.md` with index.csv's SHA-256, the empty sheets, the scenes without a floor plane and each scene's
+     three scale estimates and their median;
+   - finished scenes are skipped when it runs again, and a finished root is never replaced without `--force`;
+   - the registered files are not edited, and their SHA-256 (`prereg_batch2_A.md`, Files) is checked first.
+
+   Checked on two local scenes (arkitscenes/42897528, scannet/scene0149_00; SAM 3, tracking and the sheets): with
+   `--axes camera0` (no upright frame, no substitutions) the sheets, relations and scales are byte-identical to
+   running the registered scripts by hand.
+3. **Eval support** (`src/mvp/benchmarks/scene_sheet.py`, `src/mvp/eval/vsibench.py`; tests in
+   `test_scene_sheet.SheetInMetres`):
+   - `--metric-scale sheet`: a pipeline sheet in metres already. The preamble, the camera table, the compass path and
+     the narrative say metres "estimated from typical object sizes, the room's height and its doors", with the upright
+     sentence, and nothing is rescaled. A sheet whose question.json says metres refuses any other `--metric-scale`,
+     and `sheet` refuses a sheet in relative units;
+   - `--sheet-source pipeline_relations`: the pipeline sheet, then the question's relations from the root's
+     `relations_v4.json`, in every table format and with `--no-video` (a root without the file is an error); its
+     sheets get the eval's video-frame check;
+   - every format renders pipeline_v4's sheets, with `visible` ranges from their frame flags.
+4. **A render check:** `definitive.py render-check` renders every run's prompt text for all its questions as the eval
+   does (`mvp.eval.vsibench.prompt_parts`), without a model. For pipeline sheets it also checks their frames against
+   the video's, their visible times against the video's labels, that they say metres, and the cameras or narrative.
+5. **Analysis scripts:** `analysis.py <n>` reads the shared runs and writes experiment n's Results block (the measures
+   of 2.7 and the comparisons of section 3) to `results/zeroshot/vsibench/definitive/analysis/<n>.md`; `--write-file`
+   also puts it in the experiment file.
 
 ### TODO (experiment 6 only)
 
@@ -438,3 +463,163 @@ Experiments 3 and 4 also wait on the pipeline_v4 build; experiments 1, 5 and 6 d
   - **Measured so far** (exploratory; `6_model_size.md`, Runs and cost): at `--batch-size 1` and `--device-map auto`
     on one L4 (23.7 GB), the 9B loaded entirely on the GPU (18.8 GB of weights) and peaked at 19.5 GB. 8 questions at
     a time has not been tried.
+  - **The scripts** use 8 (`BATCH_9B`, section 6.5). The 9B's smoke run measures its peak memory; if it does not fit,
+    the person running stops and reports it.
+
+## 6. Running on the cluster
+
+For the person running the experiments. Each experiment has a script that does everything it needs on one GPU, checks
+first; they all live in this folder and share their code (`definitive.py`, `common.sh`).
+
+| Script | Experiment | Its runs (section 4) | Also needs |
+|---|---|---|---|
+| `run_1_formats.sh` | 1, scene-sheet formats | R1, R3, R6, R7, R8 | the gold sheets |
+| `run_3_pipeline_vs_video.sh` | 3, pipeline sheet vs video | R1, R9, R11, R12, R13 | pipeline_v4's sheets; experiment 2's runs (in git) |
+| `run_4_camera_path.sh` | 4, camera path | R1, R9, R14, R10, R15, R16 | pipeline_v4's sheets |
+| `run_5_cot.sh` | 5, structured and concise CoT | R1, R2, R3, R4, R5, R17 | the gold sheets |
+| `run_6_model_size.sh` | 6, model size | R3, R20, R22 | the gold sheets; the 4B and 9B |
+
+The scripts are independent: run them in any order, one after the other or at the same time on different GPUs. A run
+that experiments share (R1: 1, 3, 4, 5; R3: 1, 5, 6; R9: 3, 4) is made once, by whichever script reaches it first;
+the others skip it, or wait for it while it runs (6.3). Experiment 2 is done and has no script.
+
+### 6.1 Once, before the first job
+
+1. **The code.** Check out `scene_sheet_formats` at the commit to run and note it. Change nothing in `src/`,
+   `experiments/` or `openvocab-4D-main/` until every run is done: the first job records git's tree ids of those
+   folders and the Python packages in `results/zeroshot/vsibench/definitive/environment.json`, and every later job
+   stops if they differ or if those folders have uncommitted changes. Committing results does not change them.
+2. **The environments.**
+   - `.venv`, the project's (`slurm/setup_venv.sh`), with Qwen3.5's linear-attention kernels
+     (`slurm/install_linear_attn_kernels.sh`). Every job checks that transformers finds `causal-conv1d` and
+     `flash-linear-attention`, and stops if not.
+   - `.venv-ov4d`, for experiments 3 and 4 only: SAM 3 and the tracker (`src/mvp/openvocab_adapter/hpc/setup_env.sh`,
+     which also clones VGGT and SAM 3 at OpenVocab-4D's commits). Only the build's GPU stage uses it.
+3. **The data**, at these paths in the repository (6.7 to point elsewhere):
+   - `data/raw/VSI-Bench/`: `test.jsonl` (its SHA-256 is checked), the 288 videos as `<dataset>/<scene>.mp4`,
+     `test_debiased.parquet`, and `meta_info/` (VSI-Bench's labels, which the gold sheets are built from);
+   - `data/vggt/<dataset>/<scene>/` for every scene: `frame_indices.npy` and `meta.json` (with `video_fps`); for
+     experiments 3 and 4 also the dense depth, `depth.npy` and `depth_conf.npy`;
+   - for experiments 3 and 4, each scene's 16 frames at `subset:uniform16` as the adapter wrote them
+     (`tasks/openvocab_adapter/out/<dataset>__<scene>/subset-uniform16/scene/`: `frames/`, `cameras.npz`,
+     `adapter_report.json`), or the 128-frame export to adapt them from (`tasks/vggt_data/out/scenes/<dataset>/<scene>/`).
+     The build checks every scene and lists the ones it cannot use;
+   - the gold sheets (`tasks/openvocab_adapter/out_full`) need nothing: the first script that uses them builds them on
+     the CPU and checks their registered SHA-256.
+4. **The models**, in the Hugging Face cache: the jobs run offline (`HF_HUB_OFFLINE=1`) and the inputs step checks
+   each snapshot.
+   - `hf download Qwen/Qwen3.5-2B` for every experiment; `Qwen/Qwen3.5-4B` and `Qwen/Qwen3.5-9B` for experiment 6.
+   - Experiments 3 and 4: `facebook/sam3` at revision `3c879f39826c281e95690f02c7821c4de09afae7`, which is gated
+     (accept the licence on https://huggingface.co/facebook/sam3 with the account whose token you use); and the
+     tracker's DINOv2, which torch keeps in `~/.cache/torch/hub`: run `.venv-ov4d/bin/python -c "import torch;
+     torch.hub.load('facebookresearch/dinov2', 'dinov2_vits14')"` once where there is network.
+5. **Experiments 3 and 4:** run `bash experiments/definitive_experiments/build_pipeline_v4.sh trees` on the login node.
+   It needs git, which the job containers may lack, and makes the two code trees the build runs: the registered
+   tracker (`b4135e7`) and the registered sizing (`50fe543`).
+
+### 6.2 Running an experiment
+
+Submit the experiment's script as a job with one GPU, from the repository root, with the cluster's scheduler
+(`slurm/submit.sh` was written for the earlier cluster, its partition and account):
+
+```bash
+bash experiments/definitive_experiments/run_1_formats.sh
+```
+
+If the job's time limit ends first, submit the same command again: it continues where it stopped. The script runs
+these steps in order; `run_1_formats.sh runs analysis` runs only the steps named.
+
+| Step | What it does | It stops if |
+|---|---|---|
+| `env` | the code, the packages, the kernels and the GPU, against `environment.json` | anything differs, the code has uncommitted changes, the kernels or the GPU are missing |
+| `inputs` | `test.jsonl`'s SHA-256, 5,130 questions on 288 scenes, the videos, `data/vggt`, `test_debiased.parquet`, the id lists' SHA-256, the gold sheets (built if missing) and pipeline_v4's root by their hashes, the model snapshots | a hash, a count or a file is wrong or missing |
+| `tests` | the unit tests of the code its runs use, each suite in a process of its own | a test fails or is skipped (only `RealSheets` may skip: it reads the 75-scene sheets, which these runs don't use) |
+| `render` | every run's prompt text for all its questions, without a model (section 5, item 4) | a question does not render, or a pipeline sheet's frames, times or units are wrong |
+| `prompts` | `--print-prompt 4` on `prompt_check_ids.txt` (no weights loaded), checked against the renderer and the video's frames and labels | a prompt differs |
+| `smoke` | each smoke run on 20 questions (2 per question type; F1 on its 6 computing questions, every prompt and reply printed), then each model's revision in `model_revision_<model>.txt` | an answer is missing, under 90% parse, a sheet adds no tokens, a `--no-video` answer has frames, an F1 reply has no "Answer:" line, a revision differs from the one recorded |
+| `runs` | the experiment's runs, each made once (6.3) | a run does not finish |
+| `analysis` | `analysis.py <n>`: the Results tables in `results/zeroshot/vsibench/definitive/analysis/<n>.md` | a run is missing or incomplete |
+
+Experiments 3 and 4 first build pipeline_v4's sheets unless they are built (6.4). Everything a script prints also goes
+to `results/zeroshot/vsibench/definitive/logs/`.
+
+**On any failure, stop and report** (2.8) with the end of the log. Don't edit code, settings, id lists or experiment
+files to get past a check.
+
+### 6.3 Shared runs, resuming, and two jobs at once
+
+- Before a run starts, its prediction file is read. If it answers every question once, the run is skipped without
+  loading the model; if it answers some, the eval resumes after them. A last line cut off by a kill is first moved to
+  `<file>.cut-<time>`.
+- A run is made under a lock: a folder `results/zeroshot/vsibench/definitive/locks/<model>_<run>.lock/` with its
+  owner's host, process and Slurm job. A job that finds a run locked does its other runs first, then waits for it.
+- A lock whose owner is gone is taken over when the job can tell: the same host and the process is dead, or a Slurm job
+  that `squeue` no longer lists. Otherwise the job waits and prints the owner every 10 minutes; if that job is no
+  longer running, delete the lock folder.
+- `.venv/bin/python experiments/definitive_experiments/definitive.py status`, on any node, lists every run: questions
+  answered, done or running, and the measured wall time, GPU and peak GPU memory of each part of it.
+
+### 6.4 pipeline_v4's sheets (experiments 3 and 4)
+
+`run_3_pipeline_vs_video.sh` and `run_4_camera_path.sh` call `build_pipeline_v4.sh` when
+`tasks/openvocab_adapter/out_v4` has no finished build. It can also run first, on its own, as a one-GPU job:
+
+```bash
+bash experiments/definitive_experiments/build_pipeline_v4.sh            # inputs (CPU), gpu, sheets (CPU)
+bash experiments/definitive_experiments/build_pipeline_v4.sh status
+```
+
+- Each stage skips what is done: after a stop, run the same command again. Only one build runs at a time; a second
+  waits for it.
+- A scene that fails is listed with the reason, the other scenes go on, and the stage ends with an error: report it.
+- At the end, `tasks/openvocab_adapter/out_v4/build_report.md` has index.csv's and the relations' SHA-256, the empty
+  sheets, the scenes without a floor plane and every scene's scales. The first experiment job that reads the sheets
+  records these hashes (its inputs step: `pipeline_v4_root.json`, and a copy of the report next to the runs) and every
+  later job checks them, so the sheets cannot change between runs. A finished build is never replaced unless `--force`
+  is passed.
+- `tasks/openvocab_adapter/out_v4_work/` keeps the SAM 3 masks and tracks: keep it until the experiments are done.
+
+### 6.5 Experiment 6's 9B
+
+It loads with `--device-map auto` (the eval stops if any weight would go to the CPU) and `--batch-size 8`, as the 2B
+and 4B (TODO C5). Its smoke run records its peak GPU memory. If it runs out of memory, stop and report the GPU and the
+peak; don't change the batch size yourself.
+
+### 6.6 What to send back, and what to commit
+
+- **Report:** the output of `definitive.py status` (each run's measured time, GPU and peak memory: report measured
+  times, there are no estimates for this cluster), `results/zeroshot/vsibench/definitive/pipeline_v4_build_report.md`,
+  and the log of any step that failed.
+- **Commit** only `results/zeroshot/vsibench/definitive/`: the predictions and their summaries, `run_log.jsonl`,
+  `environment.json`, `packages.txt`, `model_revision_*.txt`, `pipeline_v4_root.json` and the build report, `logs/`
+  and `analysis/`. Name the code commit the runs were made at in the commit message (`environment.json` has it). Not
+  `results/_scratch/` (smoke runs and printed prompts) or `tasks/`.
+
+### 6.7 Settings
+
+The scripts read these environment variables (`common.sh`). Set them the same way for every job, or not at all.
+
+| Variable | Default | What |
+|---|---|---|
+| `PY` | `.venv/bin/python` | the eval's Python |
+| `OV_PY` | `.venv-ov4d/bin/python` | SAM 3 and the tracker's Python |
+| `VGGT_ROOT` | `data/vggt` | VGGT's outputs: frame indices, `meta.json`, dense depth |
+| `ADAPTED` | `tasks/openvocab_adapter/out` | the 16-frame adapted scenes |
+| `EXPORT` | `tasks/vggt_data/out` | the 128-frame export, `scenes/<dataset>/<scene>/` |
+| `GOLD_ROOT` | `tasks/openvocab_adapter/out_full` | the gold sheets |
+| `PIPE_ROOT` | `tasks/openvocab_adapter/out_v4` | pipeline_v4's sheets |
+| `PIPE_WORK` | `tasks/openvocab_adapter/out_v4_work` | the build's work folder |
+| `DEF_OUT` | `results/zeroshot/vsibench/definitive` | the runs and everything recorded with them |
+| `BATCH_9B` | `8` | the 9B's `--batch-size` |
+| `HF_HUB_OFFLINE` | `1` | models from the cache only |
+
+### 6.8 The files
+
+| File | What |
+|---|---|
+| `run_<n>_*.sh` | one script per experiment (the table above) |
+| `common.sh` | the scripts' shared steps and settings |
+| `definitive.py` | the shared code: the runs of section 4, the checks, the smoke tests, each run made once, `status`, `list` (every run's full command) |
+| `build_pipeline_v4.py`, `build_pipeline_v4.sh` | pipeline_v4's sheets (section 5, item 2) |
+| `analysis.py` | each experiment's Results (section 5, item 5) |
+| `test_definitive.py` | tests of the three |
