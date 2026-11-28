@@ -13,8 +13,9 @@ depends_on: [README.md section 5, items 1–5 (including cameras in metres on th
 
 **Outcome:**
 
-Everything not stated here is `README.md` section 2 (this folder). Text in `<angle brackets>` is filled in once the
-code of `README.md` section 5 exists.
+Everything not stated here is `README.md` section 2 (this folder). `run_4_camera_path.sh` runs the checks and
+the runs below, through `definitive.py` (`README.md`, "Running on the cluster"). pipeline_v4's sheets come first
+(`build_pipeline_v4.sh`), unless they are built already.
 
 ## Question
 
@@ -110,17 +111,19 @@ As `README.md` 2.7. In addition:
 C=experiments/2026-11-18-scene-sheet-formats   # cluster_checks.py and the check ids
 OUT=results/zeroshot/vsibench/definitive
 S=results/_scratch/definitive_smoke
-ROOT=tasks/openvocab_adapter/out_v4         # the pipeline_v4 build (README.md section 5, item 2)
+ROOT=tasks/openvocab_adapter/out_v4         # the pipeline_v4 build (build_pipeline_v4.sh)
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
-PIPE="--sheet-source pipeline --sheets-root $ROOT --metric-scale <SHEET_SCALE>"
+PIPE="--sheet-source pipeline --sheets-root $ROOT --metric-scale sheet"   # in metres already: said so, not rescaled
 ```
 
 **Checks** (`README.md` 2.8):
 
 1. **Inputs.** `test.jsonl`'s SHA-256 (`README.md` 2.3); 288 `data/vggt/*/*/frame_indices.npy`; `$ROOT/index.csv` with
-   SHA-256 `<from the build>`.
-2. **Tests and render check.** `<README.md section 5, items 3–4>`. They must show camera positions and move lengths in
-   metres on the sheet's scale. All must pass, with none skipped.
+   the SHA-256 in `$ROOT/build_report.md` (`definitive.py inputs --experiment 4` checks it against `BUILD_DONE.json`,
+   and after the first run against `pipeline_v4_root.json`).
+2. **Tests and render check.** `definitive.py tests --experiment 4` (`test_scene_sheet.SheetInMetres`: camera
+   positions and move lengths in metres on the sheet's scale) and `definitive.py render-check --experiment 4`. All
+   must pass, with none skipped but `RealSheets`.
 3. **Prompt check** for C, E and F:
 
    ```bash
@@ -128,12 +131,12 @@ PIPE="--sheet-source pipeline --sheets-root $ROOT --metric-scale <SHEET_SCALE>"
    python -m mvp.eval.vsibench $COMMON $PIPE --sheet-format csv --cameras  $P > prompts_C.txt
    python -m mvp.eval.vsibench $COMMON $PIPE --sheet-format text --cameras $P > prompts_E.txt
    python -m mvp.eval.vsibench $COMMON $PIPE --sheet-format narrative      $P > prompts_F.txt
-   python $C/cluster_checks.py prompts prompts_C.txt --sheets-root $ROOT --format csv
-   python $C/cluster_checks.py prompts prompts_E.txt --sheets-root $ROOT --format text
-   python $C/cluster_checks.py prompts prompts_F.txt --sheets-root $ROOT --format narrative
    ```
 
-4. **Smoke test** of A and C, then the model revision:
+   `definitive.py prompt-check --experiment 4` runs these and checks each prompt against
+   `scene_sheet.build_sheet_prompt` with `--metric-scale sheet` (`cluster_checks.py prompts` predates that option).
+
+4. **Smoke test** of A and C, then the model revision (`definitive.py smoke --experiment 4`):
 
    ```bash
    python -m mvp.eval.vsibench $COMMON --ids $C/smoke_ids.txt --out $S/qwen3_5_2B_R1.jsonl
@@ -142,7 +145,7 @@ PIPE="--sheet-source pipeline --sheets-root $ROOT --metric-scale <SHEET_SCALE>"
    python $C/cluster_checks.py revision Qwen/Qwen3.5-2B $OUT/model_revision_qwen3_5_2B.txt
    ```
 
-**Runs**, each reporting 5,130 questions:
+**Runs**, each reporting 5,130 questions (`definitive.py run --experiment 4`: each run made once):
 
 ```bash
 python -m mvp.eval.vsibench $COMMON --out $OUT/qwen3_5_2B_R1.jsonl
@@ -153,7 +156,8 @@ python -m mvp.eval.vsibench $COMMON $PIPE --sheet-format text --cameras     --ou
 python -m mvp.eval.vsibench $COMMON $PIPE --sheet-format narrative          --out $OUT/qwen3_5_2B_R16.jsonl
 ```
 
-**Analysis:** `<make_table_4.py>` (`README.md` section 5, item 5) writes the Results table and the letter table.
+**Analysis:** `analysis.py 4` writes the Results table and the letter table
+(`results/zeroshot/vsibench/definitive/analysis/4.md`; `--write-file` also puts it below).
 
 ## Results
 

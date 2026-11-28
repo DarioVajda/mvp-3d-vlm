@@ -224,14 +224,18 @@ S=results/_scratch/definitive_smoke
 BASE="--nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
 GOLD="--sheets-root tasks/openvocab_adapter/out_full --sheet-format csv --sheet-source gold"
 M4="--model Qwen/Qwen3.5-4B"
-M9="--model Qwen/Qwen3.5-9B --device-map auto <TODO C5: --batch-size>"
+M9="--model Qwen/Qwen3.5-9B --device-map auto --batch-size ${BATCH_9B:-8}"   # C5: 8, as the 2B and 4B, if it fits
 ```
+
+`run_6_model_size.sh` runs the checks and the runs below, through `definitive.py` (`README.md`, "Running on the
+cluster"), with the tests, render check and prompt check of the other experiments.
 
 **Checks** (`README.md` 2.8):
 
 1. **Inputs and gold sheets.** As experiment 2, check 1.
 2. **Smoke test** per model, then each model's revision. Report each model's peak GPU memory and seconds per
-   question.
+   question (`definitive.py smoke --experiment 6`: the 2B's R3 too, and each run's peak GPU memory in
+   `run_log.jsonl`).
 
    ```bash
    for m in 4 9; do
@@ -242,19 +246,22 @@ M9="--model Qwen/Qwen3.5-9B --device-map auto <TODO C5: --batch-size>"
    python $C/cluster_checks.py revision Qwen/Qwen3.5-9B $OUT/model_revision_qwen3_5_9B.txt
    ```
 
-**Runs:** R3 comes from experiment 5. The other two each report 5,130 questions:
+**Runs:** R3 is shared with experiments 1 and 5 (whichever script comes first makes it). The other two each report
+5,130 questions (`definitive.py run --experiment 6`):
 
 ```bash
 python -m mvp.eval.vsibench $M4 $BASE $GOLD --out $OUT/qwen3_5_4B_R20.jsonl
 python -m mvp.eval.vsibench $M9 $BASE $GOLD --out $OUT/qwen3_5_9B_R22.jsonl
 ```
 
-**Analysis:** `<make_table_7.py>` (`README.md` section 5, item 5) writes the Results table.
+**Analysis:** `analysis.py 6` writes the Results table, with each model's measured time and peak GPU memory
+(`results/zeroshot/vsibench/definitive/analysis/6.md`).
 
 ### Open questions
 
 - **C5:** the 9B's batch size. Either the 2B's and 4B's 8, if memory allows, or one smaller size, for the 9B alone or
-  for all three models, stated as a deviation.
+  for all three models, stated as a deviation. The scripts use 8 (`BATCH_9B`); if the 9B's smoke test runs out of
+  memory, the person running stops and reports it with the peak memory measured.
 
 ## Log
 
