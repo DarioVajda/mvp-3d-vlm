@@ -31,6 +31,13 @@ class ScenePoints:
 FLOOR = 1 + 1e-6  # cell confidence at or below this: every pixel of the cell at VGGT's confidence floor
 
 
+def pairwise_dist(xyz, block=16384):
+    """Exact Euclidean distances [N, N] (no matmul shortcut, so exact near 0), in blocks: one cdist over more than
+    65,535 points (32 frames of 2,048 cells, a 1080p video at the eval resolution) exceeds a CUDA launch limit."""
+    return torch.cat([torch.cat([torch.cdist(xyz[i:i + block], xyz[j:j + block], compute_mode="donot_use_mm_for_euclid_dist")
+                                 for j in range(0, len(xyz), block)], 1) for i in range(0, len(xyz), block)])
+
+
 def cell_points(points, conf, grid, d_max=10.0, patch=14, merge=2, low_q=0.1):
     """points [T, H, W, 3], conf [T, H, W] of one video (VGGT point head, pixel resolution); grid: image_grid_thw
     [T, 3] in patches. Returns ScenePoints over the N = sum_t (h_t / merge) (w_t / merge) merged cells in Qwen's token
@@ -57,7 +64,7 @@ def cell_points(points, conf, grid, d_max=10.0, patch=14, merge=2, low_q=0.1):
     gaps = torch.cat(gaps)
     scale = (gaps.median() if len(gaps) else (xyz[1:] - xyz[:-1]).norm(dim=-1).median()).clamp_min(1e-6)
     xyz = xyz / scale
-    dist = torch.cdist(xyz, xyz, compute_mode="donot_use_mm_for_euclid_dist").clamp_max(d_max)  # exact near 0
+    dist = pairwise_dist(xyz).clamp_max(d_max)
     dist[:, low] = d_max
     dist.fill_diagonal_(0.0)
     return ScenePoints(xyz=xyz, low=low, dist=dist, scale=scale.item())
