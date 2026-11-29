@@ -1,0 +1,17 @@
+{
+ "bench": "viewspatial",
+ "model": "Qwen/Qwen3.5-9B",
+ "fusion_ckpt": "results/train/9B_v10_xa3_nu_s0/branches/step5750/final.pt",
+ "arm": "xattn_aligned",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 5712,
+ "overall": 49.12512710224492,
+ "micro_overall": 50.92787114845938,
+ "person": 52.09863230971556,
+ "Camera perspective - Object View Orientation": 30.220883534136544,
+ "Camera perspective - Relative Direction": 59.10885504794135,
+ "Person perspective - Object View Orientation": 48.393574297188756,
+ "Person perspective - Relative Direction": 43.46793349168646,
+ "Person perspective - Scene Simulation Relative Direction": 64.43438914027149
+}

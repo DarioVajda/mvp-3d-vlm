@@ -1,0 +1,17 @@
+{
+ "bench": "cvbench",
+ "model": "Qwen/Qwen3.5-2B",
+ "fusion_ckpt": "results/train/2B_ext500_xa3_nu_s0/branches/step16451/final.pt",
+ "arm": "xattn_aligned",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 2638,
+ "overall": 78.6651019935095,
+ "2D": 77.74687065368568,
+ "3D": 79.58333333333333,
+ "cambrian_overall": 78.40234440159743,
+ "Count": 69.79695431472082,
+ "Depth": 83.5,
+ "Distance": 75.66666666666667,
+ "Relation": 87.38461538461539
+}

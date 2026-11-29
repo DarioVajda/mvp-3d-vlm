@@ -1,0 +1,13 @@
+{
+ "bench": "videomme",
+ "model": "Qwen/Qwen3.5-35B-A3B",
+ "fusion_ckpt": "results/train/35B-A3B_ext500_lora_s0/branches/step16451/final.pt",
+ "arm": "lora",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 2700,
+ "overall": 71.5925925925926,
+ "long": 61.88888888888889,
+ "medium": 71.44444444444444,
+ "short": 81.44444444444444
+}
