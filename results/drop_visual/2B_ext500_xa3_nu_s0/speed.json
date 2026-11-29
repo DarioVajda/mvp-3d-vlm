@@ -1,0 +1,103 @@
+{
+ "fusion_ckpt": "results/train/2B_ext500_xa3_nu_s0/branches/step16451/final.pt",
+ "gpu": "NVIDIA B300 SXM6 AC",
+ "videos": [
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41069025.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41069043.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41069048.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41125700.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41125731.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41125760.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41142280.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41159504.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41159525.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41159530.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41159541.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41159555.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41159572.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41254246.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41254386.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41254402.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/41254432.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/42444950.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/42444954.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/42444976.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/42445026.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/42445031.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/42445429.mp4",
+  "/shared/workspace/povejmo/math/projects/mvp/data/raw/VSI-Bench/arkitscenes/42445981.mp4"
+ ],
+ "batch_size": 8,
+ "per_question_seconds": {
+  "-1": {
+   "vision": 0.1016771258699686,
+   "geometry": 0.5757976251372764,
+   "prefill": 0.12821773631108363,
+   "decode": 0.09556810696024534
+  },
+  "7": {
+   "vision": 0.10162417564627736,
+   "geometry": 0.5756573364658412,
+   "prefill": 0.11972114001075888,
+   "decode": 0.09789118754222642
+  },
+  "9": {
+   "vision": 0.10228870923869139,
+   "geometry": 0.5761233997076404,
+   "prefill": 0.12613231789667245,
+   "decode": 0.09951830807380205
+  },
+  "11": {
+   "vision": 0.10181865209583627,
+   "geometry": 0.5758789202111751,
+   "prefill": 0.12148499798116295,
+   "decode": 0.09733589110072963
+  },
+  "15": {
+   "vision": 0.10184527455807425,
+   "geometry": 0.5757210760442324,
+   "prefill": 0.12252363602869039,
+   "decode": 0.09574380312114954
+  }
+ },
+ "per_question_seconds_batched": {
+  "-1": {
+   "vision": 0.01802429277016673,
+   "geometry": 0.10174150469951158,
+   "prefill": 0.11375323882283167,
+   "decode": 0.026827021159751472
+  },
+  "7": {
+   "vision": 0.018043938946238784,
+   "geometry": 0.10174335784083882,
+   "prefill": 0.06448373325428991,
+   "decode": 0.02728507795566043
+  },
+  "9": {
+   "vision": 0.0181174568485382,
+   "geometry": 0.10172834205766057,
+   "prefill": 0.07042689040563134,
+   "decode": 0.02720625561250504
+  },
+  "11": {
+   "vision": 0.01805992526716964,
+   "geometry": 0.10178354502937129,
+   "prefill": 0.07606899777730537,
+   "decode": 0.027254474765166292
+  },
+  "15": {
+   "vision": 0.018105186153809693,
+   "geometry": 0.10181617330066686,
+   "prefill": 0.0886196393389688,
+   "decode": 0.02737923357202563
+  }
+ },
+ "peak_gb": {
+  "-1": 18.303399085998535,
+  "7": 16.81493377685547,
+  "9": 16.99588918685913,
+  "11": 17.00895071029663,
+  "15": 17.202264308929443
+ },
+ "n_questions": 215
+}
