@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# MMSI-Bench, MindCube-Tiny, SPAR-Bench-Tiny, VSTI-Bench and Video-MME for several models in one job. The (model,
+# MMSI-Bench, MindCube-Tiny, SPAR-Bench-Tiny, VSTI-Bench and Video-MME (by default; BENCHES can also name revsi,
+# cvbench, viewspatial, sitebench and mvbench, see mvp.eval.bench) for several models in one job. The (model,
 # benchmark) tasks form one queue, longest benchmarks first; one worker per GPU takes the next task until none is left.
 # Tasks with a summary are skipped and unfinished ones resume, so a resubmission picks up where a job stopped.
 # A model is a trained arm's final.pt (results go to <its dir>/eval/) or a base model id (through mvp.fusion; results

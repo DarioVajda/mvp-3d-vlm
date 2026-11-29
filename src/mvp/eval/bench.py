@@ -51,6 +51,9 @@ def main():
     ap.add_argument("--token-budget", type=int, default=120000, help="max total input tokens per batch")
     ap.add_argument("--max-new-tokens", type=int, default=None, help="default: the benchmark's official limit (a base "
                     "model that reasons before answering needs more)")
+    ap.add_argument("--shard", type=int, default=0, help="process only visual-input groups with index %% num_shards "
+                    "== shard (groups in order of first appearance in the benchmark)")
+    ap.add_argument("--num-shards", type=int, default=1)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     assert args.model or args.fusion_ckpt, "--model or --fusion-ckpt"
@@ -61,6 +64,11 @@ def main():
     if args.limit:
         seen = collections.Counter()  # not through pandas, which turns None fields (MVBench's start/end) into NaN
         docs = [d for d in docs if (seen.update([d["task"]]) or seen[d["task"]] <= args.limit)]
+    key = getattr(bench, "group_key", lambda d: d.get("video", d["id"]))
+    if args.num_shards > 1:
+        order = list(dict.fromkeys(key(d) for d in docs))
+        mine = set(order[args.shard::args.num_shards])
+        docs = [d for d in docs if key(d) in mine]
     ids = {d["id"] for d in docs}
     done = set()
     if os.path.exists(args.out):
@@ -73,7 +81,6 @@ def main():
     from mvp.fusion.inputs import uniform_frames
     model = (FusionVL.load(args.fusion_ckpt) if args.fusion_ckpt else FusionVL(args.model, "base")).cuda().eval()
     args.model = model.config["model_id"]
-    key = getattr(bench, "group_key", lambda d: d.get("video", d["id"]))
     groups = {}  # in order of first appearance
     for d in todo:
         groups.setdefault(key(d), []).append(d)
