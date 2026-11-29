@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Experiment 5, structured and concise CoT (the planned full-benchmark rerun; F1 on the 2,497 computing questions).
+# Experiment 5, structured and concise CoT (the planned full-benchmark rerun; F1 on the 2,494 analysed computing questions, README.md 2.3).
 # File: experiments/definitive_experiments/5_structured_cot.md. Runs: R1, R2, R3, R4, R5, R17 (README.md section 4); a run another experiment has
 # made already is not made again.
 #

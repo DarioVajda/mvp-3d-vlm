@@ -370,6 +370,19 @@ class Adapter(unittest.TestCase):
         self.rewrite_cameras(extrinsic=inverted)
         self.assert_rejected("--frames", "all")
 
+    def test_patch_check_reads_the_selected_frames(self):
+        """Patch points off their patches stop the adapter in a selected frame, and not in a frame it doesn't write."""
+        with np.load(self.scene / "patch_points.npz") as z:
+            xyz, conf = z["xyz"].copy(), z["conf"]
+        xyz[5, :, :, 0] += 0.5  # frame 5's points 20 pixels to the side, more than a patch
+        np.savez(self.scene / "patch_points.npz", xyz=xyz, conf=conf)
+        self.assert_rejected("--frames", "list:0,5")
+        self.assertEqual(adapt(self.data, self.root / "out2", "--frames", "list:0,2"), 0)
+        report = json.loads((self.root / "out2" / "adapter_report.json").read_text())
+        check, = [c for c in report["checks"] if c["check"].startswith("alignment: patch points")]
+        self.assertTrue(check["ok"])
+        self.assertIn("selected frames", check["check"])
+
     def test_rejects_non_rotation(self):
         with np.load(self.scene / "cameras.npz") as z:
             scaled = z["extrinsic"].copy()

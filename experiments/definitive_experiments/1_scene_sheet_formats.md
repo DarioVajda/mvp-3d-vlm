@@ -110,7 +110,7 @@ GOLD="--sheet-source gold --sheets-root tasks/openvocab_adapter/out_full"
 1. **Inputs and gold sheets.** Build and check as `experiments/2026-11-19-gold-sheet-relations/README.md`, Runs step
    1. The build must end with `sheets failed: 0` and its two SHA-256, and `check_sheets.py` with `OK`.
 2. **Tests and render check.** `definitive.py tests --experiment 1` (each suite in its own process) and
-   `definitive.py render-check --experiment 1` (every run's prompt text for all 5,130 questions, without a model): all
+   `definitive.py render-check --experiment 1` (every run's prompt text for the 5,125 analysed questions, without a model): all
    must pass, with none skipped but `RealSheets`, which reads the 75-scene sheets these runs don't use.
 3. **Prompt check**, every format: `definitive.py prompt-check --experiment 1`, `--print-prompt 4` on
    `prompt_check_ids.txt` for B–E, each prompt checked against the eval's text and the video's frames and labels
@@ -124,7 +124,7 @@ GOLD="--sheet-source gold --sheets-root tasks/openvocab_adapter/out_full"
    python $C/cluster_checks.py revision Qwen/Qwen3.5-2B $OUT/model_revision_qwen3_5_2B.txt
    ```
 
-**Runs**, each reporting 5,130 questions (`definitive.py run --experiment 1`: each run made once, `README.md`
+**Runs**, each reporting the 5,125 analysed questions (`README.md` 2.3; `definitive.py run --experiment 1`: each run made once, `README.md`
 section 4):
 
 ```bash

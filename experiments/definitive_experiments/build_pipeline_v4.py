@@ -42,8 +42,9 @@ are run unchanged, as subprocesses or imported; nothing here edits them. Stages,
   PYTHONPATH=src .venv/bin/python experiments/definitive_experiments/build_pipeline_v4.py sheets
   ... status                                                                                 # what is done
 
-Every stage takes --scenes (default: all 288 VSI-Bench scenes), --work and --out (README.md, "Running"). --axes camera0
-leaves the cameras as they are and the two substitutions out: the registered pipeline_v4 itself, for checks.
+Every stage takes --scenes (default: the 287 VSI-Bench scenes the experiments analyse, every scene but the one in
+excluded_scenes.json, README.md 2.3), --work and --out (README.md, "Running"). --axes camera0 leaves the cameras as they
+are and the two substitutions out: the registered pipeline_v4 itself, for checks.
 """
 import argparse
 import csv
@@ -82,7 +83,8 @@ REGISTERED = {
     "experiments/2026-11-18-scene-sheet-formats/dedup_sheets.py": "10356327c29aa7ce2d04338a3d0a4dfc6846be483f8b8a34ca965048afc9a7a2",
     "experiments/2026-11-18-scene-sheet-formats/rerun_detection.py": "9dbce506d6265ab5cd27b707c0b1fdfd3bedae94b990ff0a8fdbcc2e538093fb",
     "experiments/2026-11-18-scene-sheet-formats/track_many.py": "aa57e0e906df8b16cd4b7e61dea661a160ad380121ab6ee1a43c083b899f738c",
-    "src/mvp/openvocab_adapter/adapt_vggt.py": "7342060cce42755e7b75effc9b576a8299ae724b0ff99370e5b1d8689f5b63ba",
+    # registered as 7342060c…; since 2026-11-29 its patch check reads the selected frames only (README.md 2.5)
+    "src/mvp/openvocab_adapter/adapt_vggt.py": "f6159f0ff41ae5ad4a90a2a892a055cc02f541cc63b1165b812ce915c15a3393",
 }
 QUESTIONS = REPO / "data/raw/VSI-Bench/test.jsonl"
 PROMPTS = REPO / "experiments/2026-11-19-gold-sheet-relations/prompts_full.jsonl"
@@ -128,14 +130,19 @@ def all_questions(questions=QUESTIONS):
         return [json.loads(line) for line in f if line.strip()]
 
 
+def excluded_scenes():
+    """The scenes left out of every definitive experiment (excluded_scenes.json, README.md 2.3)."""
+    return set(json.loads((HERE / "excluded_scenes.json").read_text())["scenes"])
+
+
 def read_scenes(path, questions=QUESTIONS):
-    """The scene list (<dataset>/<scene> per line), or every VSI-Bench scene, sorted."""
+    """The scene list (<dataset>/<scene> per line), or every VSI-Bench scene but the excluded ones, sorted."""
     if path:
         scenes = [s for s in Path(path).read_text().split() if s]
         if len(set(scenes)) != len(scenes):
             raise SystemExit(f"{path} lists a scene twice")
         return scenes
-    return sorted({f"{q['dataset']}/{q['scene_name']}" for q in all_questions(questions)})
+    return sorted({f"{q['dataset']}/{q['scene_name']}" for q in all_questions(questions)} - excluded_scenes())
 
 
 def index_rows(scenes, questions=QUESTIONS, prompts=PROMPTS):
@@ -758,7 +765,8 @@ def status(scenes, work, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stage", choices=["trees", "inputs", "gpu", "sheets", "all", "status"])
-    ap.add_argument("--scenes", help="a file with one <dataset>/<scene> per line (default: all VSI-Bench scenes)")
+    ap.add_argument("--scenes", help="a file with one <dataset>/<scene> per line (default: every VSI-Bench scene but "
+                                     "those of excluded_scenes.json)")
     ap.add_argument("--work", default=str(DEFAULTS["work"]), help="inputs, SAM 3 runs, tracks, intermediate sheets")
     ap.add_argument("--out", default=str(DEFAULTS["out"]), help="the sheets root the eval reads")
     ap.add_argument("--adapted", default=str(DEFAULTS["adapted"]),

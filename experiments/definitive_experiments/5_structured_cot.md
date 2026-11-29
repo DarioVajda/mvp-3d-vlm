@@ -459,7 +459,7 @@ as written there on 2026-11-28. Nothing in this section has been run; the result
 | E | Video + gold sheet + relations, direct | direct | gold_relations | upper reference | R5 |
 | F1 | Video + gold sheet, concise CoT | `cot_f1` | gold | treatment | R17 |
 
-F1 runs on the 2,497 computing questions only (`computing_ids.txt`); its comparisons read A, C, D and E on the same
+F1 runs on the 2,494 analysed computing questions only (`computing_ids.txt`, `README.md` 2.3); its comparisons read A, C, D and E on the same
 questions.
 
 ### Runs
@@ -479,7 +479,7 @@ COT="--reasoning cot"                          # as the code stands (cot_prompt.
 **Checks** (`README.md` 2.8):
 
 1. **Inputs and gold sheets.** As experiment 2, check 1. `computing_ids.txt` must have SHA-256
-   `ed4b146f98e064965e2783fedcae120637e96c4bfc1afbfa2503d0e6050a0a5c`.
+   `61954b6f742548e410672d0596109aa63cb90849652a35e169262ef282fd6cb4`.
 2. **Tests.** All must pass (`definitive.py tests --experiment 5`, which also runs the definitive scripts' own tests,
    and `definitive.py render-check --experiment 5`):
 
@@ -512,7 +512,7 @@ COT="--reasoning cot"                          # as the code stands (cot_prompt.
        --out $S/qwen3_5_2B_R17.jsonl
    ```
 
-**Runs:** R1 to R5 each report 5,130 questions, F1 (R17) 2,497 (`definitive.py run --experiment 5`: each run made
+**Runs:** R1 to R5 each report the 5,125 analysed questions, F1 (R17) 2,494 (`README.md` 2.3; `definitive.py run --experiment 5`: each run made
 once; R1 and R3 are shared with other experiments):
 
 ```bash

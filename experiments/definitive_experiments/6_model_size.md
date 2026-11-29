@@ -247,7 +247,7 @@ cluster"), with the tests, render check and prompt check of the other experiment
    ```
 
 **Runs:** R3 is shared with experiments 1 and 5 (whichever script comes first makes it). The other two each report
-5,130 questions (`definitive.py run --experiment 6`):
+the 5,125 analysed questions (`README.md` 2.3; `definitive.py run --experiment 6`):
 
 ```bash
 python -m mvp.eval.vsibench $M4 $BASE $GOLD --out $OUT/qwen3_5_4B_R20.jsonl

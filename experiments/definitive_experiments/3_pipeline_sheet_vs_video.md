@@ -114,9 +114,9 @@ PIPE="--sheets-root $ROOT --sheet-format csv --metric-scale sheet"   # in metres
 
 **Checks** (`README.md` 2.8):
 
-1. **Inputs.** `test.jsonl`'s SHA-256 (`README.md` 2.3); 288 `data/vggt/*/*/frame_indices.npy`; `$ROOT/index.csv` and
+1. **Inputs.** `test.jsonl`'s SHA-256 and the analysed questions (`README.md` 2.3); 287 `data/vggt/*/*/frame_indices.npy`; `$ROOT/index.csv` and
    the relations file with the SHA-256 in `$ROOT/build_report.md` (`definitive.py inputs --experiment 3` checks them
-   against `BUILD_DONE.json`, and after the first run against `pipeline_v4_root.json`); experiment 2's five runs.
+   against `BUILD_DONE.json`, and after the first run against `pipeline_v4_root.json`); experiment 2's five runs, on the analysed questions.
 2. **Tests and render check.** `definitive.py tests --experiment 3`, including a `--no-video` test of
    `pipeline_relations` (`test_scene_sheet.SheetInMetres`), and `definitive.py render-check --experiment 3`: all must
    pass, with none skipped but `RealSheets`.
@@ -140,7 +140,7 @@ PIPE="--sheets-root $ROOT --sheet-format csv --metric-scale sheet"   # in metres
    python $C/cluster_checks.py revision Qwen/Qwen3.5-2B $OUT/model_revision_qwen3_5_2B.txt
    ```
 
-**Runs**, each reporting 5,130 questions (`definitive.py run --experiment 3`: each run made once):
+**Runs**, each reporting the 5,125 analysed questions (`README.md` 2.3; `definitive.py run --experiment 3`: each run made once):
 
 ```bash
 python -m mvp.eval.vsibench $COMMON --out $OUT/qwen3_5_2B_R1.jsonl

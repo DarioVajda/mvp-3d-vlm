@@ -210,7 +210,7 @@ When a scene says `DIFFERS`, look here:
   frames are rotated relative to each other, so the same side can be filed under a different axis.
 - **The adapter checks the saved VGGT outputs before writing anything:**
   - the camera convention (rotations are proper rotations, and the world is frame 0's camera);
-  - that every patch point projects into its own 14×14 patch;
+  - that every patch point of the selected frames projects into its own 14×14 patch (99% of them in each);
   - that the point-cloud colours match the JPEGs (the right frames, in the right order);
   - that the dense depth reproduces the exported patch points (the right scene and the right frames).
 

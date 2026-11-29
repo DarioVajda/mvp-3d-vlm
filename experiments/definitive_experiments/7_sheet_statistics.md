@@ -19,7 +19,7 @@ it reads pipeline_v4's sheets (2.5), each beside its gold counterpart (2.4), and
 
 ## Question
 
-How close are pipeline_v4's sheets to the gold sheets, on all 288 scenes: how many of the named objects they find, how
+How close are pipeline_v4's sheets to the gold sheets, on the 287 analysed scenes (`README.md` 2.3): how many of the named objects they find, how
 well they count them, how large they make them, where they put them, and how good the relations and the simple answers
 they support are? The answers say what the pipeline's errors are behind experiments 3 and 4's results, and what each
 task could gain from a better sheet.
@@ -27,7 +27,7 @@ task could gain from a better sheet.
 ## Hypothesis and what would change our mind
 
 Descriptive; no condition is compared. The expectations are the earlier measurements of the same pipeline (Background),
-which this replaces with all 288 scenes and upright axes.
+which this replaces with the 287 analysed scenes and upright axes.
 
 - **Expected:** about three quarters of the named objects found; about half of the scene's class counts equal to gold's;
   boxes too large, the more so the smaller the object; a held-out position error of a few tenths of a metre; the
@@ -107,7 +107,7 @@ pipeline sheets are in upright axes, in metres by v4's scale.
 ```yaml
 # README.md section 2, except:
 data:
-  questions: all 5,130
+  questions: the 5,125 analysed questions (README.md 2.3)
 visual: n/a                    # no model
 scene_sheet:
   source: [pipeline, gold]     # pipeline_v4 (2.5) against its gold counterparts (2.4), in one root

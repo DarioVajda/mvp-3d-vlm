@@ -1,15 +1,21 @@
 #!/usr/bin/env bash
-# pipeline_v4's sheets for experiments 3 and 4 (README.md 2.5) on all 288 scenes, in $PIPE_ROOT
+# pipeline_v4's sheets for experiments 3, 4 and 7 (README.md 2.5) on the 287 analysed scenes (README.md 2.3), in $PIPE_ROOT
 # (build_pipeline_v4.py has the details). One GPU for the gpu stage; the others run on its CPU.
 #
 #   bash experiments/definitive_experiments/build_pipeline_v4.sh trees     # once, on the login node (needs git)
 #   bash experiments/definitive_experiments/build_pipeline_v4.sh           # as a one-GPU job: inputs, gpu, sheets
 #   bash experiments/definitive_experiments/build_pipeline_v4.sh status
+#   bash experiments/definitive_experiments/build_pipeline_v4.sh sheets --force   # replace a root built from other scenes
 #
 # Stages can also be named one by one (inputs, gpu, sheets). Every stage skips what is done, so after a stop the same
-# command continues. Only one build runs at a time ($PIPE_WORK/build.lock); a second one waits for it.
+# command continues. Only one build runs at a time ($PIPE_WORK/build.lock); a second one waits for it. --force lets the
+# sheets stage replace a finished root built from another run (another scene list): only if no experiment's runs have
+# used it (README.md 6.9).
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
-stages=("$@")
+stages=(); FORCE=()
+for a in "$@"; do
+    if [[ $a == --force ]]; then FORCE=(--force); else stages+=("$a"); fi
+done
 (( ${#stages[@]} )) || stages=(trees inputs gpu sheets)
 B="$DEF/build_pipeline_v4.py"
 ARGS=(--work "$PIPE_WORK" --out "$PIPE_ROOT" --adapted "$ADAPTED" --export "$EXPORT" --dense-root "$VGGT_ROOT")
@@ -38,7 +44,7 @@ EOF
             "$OV_PY" "$B" gpu "${ARGS[@]}" ;;
         sheets)
             step "the sheets: upright frames, the registered post-processing, relations, metres (CPU)"
-            need_python "$PY" PY; "$PY" "$B" sheets "${ARGS[@]}"
+            need_python "$PY" PY; "$PY" "$B" sheets "${ARGS[@]}" ${FORCE[@]+"${FORCE[@]}"}
             cat "$PIPE_ROOT/build_report.md" | head -12 ;;
         *) echo "unknown stage $s: one of trees inputs gpu sheets status" >&2; exit 1 ;;
     esac

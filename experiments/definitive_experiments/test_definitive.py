@@ -1,7 +1,9 @@
 """Tests of the definitive experiments' code (CPU, no model, no data beyond the repository):
 
-  definitive.py           the runs table against README.md section 4 and the eval's own option checks; locks; a run
+  definitive.py           the runs table against README.md section 4 and the eval's own option checks; the excluded
+                          scenes and the analysed questions (README.md 2.3) and the checks that use them; locks; a run
                           made once, resumed, and skipped when done; a cut-off last line
+  drop_excluded.py        the excluded questions taken out of a run made before, byte for byte, and its summary
   build_pipeline_v4.py    the upright cameras (the same pixels for the same points), the upright direction rule (the
                           registered rule in camera 0's axes, turned), and heights along z (the registered room height
                           when the cameras' down is -z)
@@ -56,7 +58,10 @@ class RunsTable(unittest.TestCase):
             self.assertEqual("--no-video" in args, run.name in ("R12", "R13"), run.name)
             self.assertEqual("--cameras" in args, run.name in ("R14", "R15"), run.name)
             self.assertEqual("--metric-scale" in args, run.pipeline, run.name)
-            self.assertEqual("--ids" in args, run.name == "R17", run.name)
+            # every run answers the analysed questions (README.md 2.3), or R17's analysed computing questions
+            self.assertEqual(args[args.index("--ids") + 1],
+                             str(d.COMPUTING_IDS if run.name == "R17" else d.ANALYSED_IDS), run.name)
+            self.assertEqual(run.expected_ids(), d.read_ids(run.id_file()), run.name)
         self.assertIn("--device-map auto", " ".join(d.RUNS["R22"].eval_args()))
         self.assertEqual(d.RUNS["R4"].eval_args()[d.RUNS["R4"].eval_args().index("--reasoning") + 1], "cot")
         self.assertEqual(d.RUNS["R16"].fmt, "narrative")
@@ -73,6 +78,154 @@ class RunsTable(unittest.TestCase):
                         contextlib.redirect_stderr(io.StringIO()) as err:
                     with self.assertRaises(Stop, msg=(run.name, err.getvalue())):
                         ev.main()
+
+
+class Exclusion(unittest.TestCase):
+    """README.md 2.3: the excluded scenes, the analysed questions, and the checks and runs that use them."""
+
+    def test_lists(self):
+        """The committed lists agree: 5,125 analysed questions, 5 excluded ones, no list a run reads names one."""
+        analysed, excluded = set(d.analysed_ids()), set(d.excluded_ids())
+        self.assertEqual((len(analysed), len(excluded)), (d.N_ANALYSED, 5))
+        self.assertEqual(len(d.analysed_ids()), len(analysed))
+        self.assertFalse(analysed & excluded)
+        self.assertEqual(list(d.excluded_scenes()), ["arkitscenes/42897550"])  # scannetpp/7831862f02 is analysed
+        self.assertEqual(len(d.read_ids(d.COMPUTING_IDS)), 2494)
+        for path in (d.COMPUTING_IDS, d.COMPUTING_SMOKE_IDS, d.SMOKE_IDS, d.PROMPT_IDS):
+            self.assertTrue(set(d.read_ids(path)) <= analysed, path)
+        for path, digest in d.ID_FILES.items():
+            self.assertEqual(d.sha256(path), digest, path)
+        for run in d.RUNS.values():
+            self.assertTrue(set(run.expected_ids()) <= analysed, run.name)
+            self.assertTrue(set(run.expected_ids(smoke=True)) <= analysed, run.name)
+
+    def fake_lists(self, tmp, analysed, excluded_questions):
+        """Patches pointing every list at made-up files in tmp; returns the questions test.jsonl would have."""
+        tmp = Path(tmp)
+        questions = [{"id": 1, "dataset": "a", "scene_name": "s1", "question_type": "object_counting"},
+                     {"id": 2, "dataset": "a", "scene_name": "s1", "question_type": "object_size_estimation"},
+                     {"id": 3, "dataset": "b", "scene_name": "s2", "question_type": "object_abs_distance"}]
+        (tmp / "excluded.json").write_text(json.dumps({"scenes": {"b/s2": "test"}, "questions": excluded_questions}))
+        (tmp / "analysed.txt").write_text("".join(f"{i}\n" for i in analysed))
+        (tmp / "computing.txt").write_text("2\n")
+        (tmp / "smoke.txt").write_text("1\n")
+        patches = [mock.patch.object(d, "EXCLUDED_SCENES", tmp / "excluded.json"),
+                   mock.patch.object(d, "ANALYSED_IDS", tmp / "analysed.txt"),
+                   mock.patch.object(d, "COMPUTING_IDS", tmp / "computing.txt"),
+                   mock.patch.object(d, "N_ANALYSED", 2)] + \
+                  [mock.patch.object(d, name, tmp / "smoke.txt")
+                   for name in ("COMPUTING_SMOKE_IDS", "SMOKE_IDS", "PROMPT_IDS")]
+        return questions, patches
+
+    def test_check_exclusion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for analysed, excluded, n_problems in (([1, 2], [3], 0),  # consistent
+                                                   ([1, 2, 3], [3], 1),  # an excluded question is analysed
+                                                   ([1, 2], [2], 1)):  # the json names another scene's question
+                questions, patches = self.fake_lists(tmp, analysed, excluded)
+                with contextlib.ExitStack() as stack:
+                    for p in patches:
+                        stack.enter_context(p)
+                    self.assertEqual(len(d.check_exclusion(questions)), n_problems, (analysed, excluded))
+
+    def test_pipeline_root_has_exactly_the_analysed_questions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            questions, patches = self.fake_lists(tmp, [1, 2], [3])
+            root = tmp / "root"
+            root.mkdir()
+            for ids, ok in (([1, 2], True), ([1, 2, 3], False), ([1], False)):
+                (root / "index.csv").write_text("id,scene\n" + "".join(f"{i},x\n" for i in ids))
+                for f in ("relations_v4.json", "scales_v4.json"):
+                    (root / f).write_text("{}")
+                (root / "BUILD_DONE.json").write_text(json.dumps(
+                    {"axes": "upright", "index_sha256": d.sha256(root / "index.csv"),
+                     "relations_sha256": d.sha256(root / "relations_v4.json"),
+                     "scales_sha256": d.sha256(root / "scales_v4.json")}))
+                out = tmp / f"out{len(ids)}"
+                with contextlib.ExitStack() as stack:
+                    for p in patches + [mock.patch.object(d, "PIPE_ROOT", root), mock.patch.object(d, "OUT", out)]:
+                        stack.enter_context(p)
+                    stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+                    self.assertEqual(not d.check_pipeline_root(), ok, ids)
+
+    def test_a_run_made_before_says_what_to_do(self):
+        """A run that still answers the excluded questions is not resumed: it names drop_excluded.py."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            questions, patches = self.fake_lists(tmp, [1, 2], [3])
+            run = d.Run("R99", what="test")
+            with contextlib.ExitStack() as stack:
+                for p in patches + [mock.patch.object(d, "OUT", tmp), mock.patch.object(d, "LOCKS", tmp / "locks")]:
+                    stack.enter_context(p)
+                run.out().write_text("".join(json.dumps({"id": q}) + "\n" for q in (1, 2, 3)))
+                with self.assertRaises(SystemExit) as stop:
+                    d.make_run(run)
+                self.assertIn("drop_excluded.py", str(stop.exception))
+                self.assertFalse(d.lock_path(run).exists())
+
+    def test_build_leaves_the_excluded_scenes_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            questions = Path(tmp) / "test.jsonl"
+            scenes = ["arkitscenes/42897550", "arkitscenes/41069025", "scannetpp/7831862f02", "scannet/scene0000_00"]
+            questions.write_text("".join(json.dumps({"id": i, "dataset": s.split("/")[0], "scene_name": s.split("/")[1]})
+                                         + "\n" for i, s in enumerate(scenes)))
+            self.assertEqual(build.read_scenes(None, questions),
+                             ["arkitscenes/41069025", "scannet/scene0000_00", "scannetpp/7831862f02"])
+            listed = Path(tmp) / "scenes.txt"
+            listed.write_text("arkitscenes/42897550\n")  # a list given by hand is taken as it is
+            self.assertEqual(build.read_scenes(listed, questions), ["arkitscenes/42897550"])
+
+
+class DropExcluded(unittest.TestCase):
+    """drop_excluded.drop: the excluded questions' lines move to excluded/, the rest stay byte for byte, the summary
+    is the eval's on what is left, and a second pass changes nothing."""
+
+    def write_run(self, folder):
+        types = ["object_counting", "object_size_estimation", "route_planning"]
+        lines = [json.dumps({"id": i, "question_type": types[i % 3], "score": (i % 4) / 4, "x": "é"}).encode()
+                 for i in range(1, 9)]
+        path = Path(folder) / "qwen3_5_2B_R99.jsonl"
+        path.write_bytes(b"\n".join(lines) + b"\n")
+        (Path(folder) / "qwen3_5_2B_R99_summary.json").write_text(json.dumps({"model": "m", "n": 8, "overall": 1.0}))
+        return path, lines
+
+    def test_drop(self):
+        import drop_excluded as de
+        import pandas as pd
+        from mvp.benchmarks.vsibench import summarize
+        with tempfile.TemporaryDirectory() as tmp:
+            path, lines = self.write_run(tmp)
+            report = de.drop(path, {2, 7}, ["b/s2"])
+            self.assertEqual((report["before"], report["removed"], report["after"]), (8, 2, 6))
+            kept = [l for l in lines if json.loads(l)["id"] not in (2, 7)]
+            self.assertEqual(path.read_bytes(), b"".join(l + b"\n" for l in kept))
+            self.assertEqual((Path(tmp) / "excluded" / path.name).read_bytes(), lines[1] + b"\n" + lines[6] + b"\n")
+            summary = json.loads(de.summary_path(path).read_text())
+            expected = summarize(pd.DataFrame([json.loads(l) for l in kept]))
+            self.assertEqual(summary["n"], 6)
+            self.assertAlmostEqual(summary["overall"], expected["overall"])
+            self.assertEqual(summary["model"], "m")
+            self.assertEqual((summary["excluded"]["questions"], summary["excluded"]["before"]["n"]), ([2, 7], 8))
+            files = {p: p.read_bytes() for p in Path(tmp).rglob("*") if p.is_file()}
+            self.assertEqual(de.drop(path, {2, 7}, ["b/s2"])["removed"], 0)  # again: nothing changes
+            self.assertEqual({p: p.read_bytes() for p in Path(tmp).rglob("*") if p.is_file()}, files)
+
+    def test_refuses_what_it_cannot_tell(self):
+        import drop_excluded as de
+        with tempfile.TemporaryDirectory() as tmp:
+            path, lines = self.write_run(tmp)
+            path.write_bytes(path.read_bytes() + b'{"id": 9, "sco')  # a run being written: nothing is changed
+            before = path.read_bytes()
+            with self.assertRaises(SystemExit):
+                de.drop(path, {2}, ["b/s2"])
+            self.assertEqual(path.read_bytes(), before)
+            self.assertFalse((Path(tmp) / "excluded").exists())
+            path.write_bytes(b"\n".join(lines) + b"\n")
+            (Path(tmp) / "excluded").mkdir()
+            (Path(tmp) / "excluded" / path.name).write_text(json.dumps({"id": 2, "other": 1}) + "\n")
+            with self.assertRaises(SystemExit):  # another answer to question 2 was moved before: stop
+                de.drop(path, {2}, ["b/s2"])
 
 
 class Locks(unittest.TestCase):

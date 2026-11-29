@@ -50,9 +50,8 @@ TASK_NAMES = {"object_counting": "Count", "object_abs_distance": "Abs. dist.", "
               "object_rel_direction": "Rel. dir.", "route_planning": "Route", "obj_appearance_order": "Order"}
 FRAME_TIME = re.compile(r"(?<![\d:])\d{1,2}:\d{2}(?![\d:])")  # mm:ss (the structured-cot pilot's loop rule)
 NARRATES, REPEATS = 10, 0.25
-GOLD_TWINS = d.REPO / "results/zeroshot/vsibench/gold_sheet_relations_full"  # experiment 2's runs, at 0f7c5f2
-GOLD_TWIN_FILES = {"A": "qwen3_5_2B_A_video", "B": "qwen3_5_2B_B_gold_csv", "C": "qwen3_5_2B_C_gold_relations_csv",
-                   "D": "qwen3_5_2B_D_gold_csv_no_video", "E": "qwen3_5_2B_E_gold_relations_csv_no_video"}
+GOLD_TWINS = d.GOLD_TWINS  # experiment 2's runs, at 0f7c5f2
+GOLD_TWIN_FILES = d.GOLD_TWIN_FILES
 START, END = "<!-- make_table:start -->", "<!-- make_table:end -->"
 
 
@@ -82,7 +81,7 @@ def load_run(path, ids, what):
     missing, extra = set(ids) - set(run["id"]), set(run["id"]) - set(ids)
     if twice or missing or extra:
         raise SystemExit(f"{what}: {len(missing)} questions missing, {len(extra)} not its own, {twice} answered twice "
-                         f"({path})")
+                         f"({path})" + (f": {d.extra_ids_note(extra)}" if extra else ""))
     return run.set_index("id").sort_index()
 
 
@@ -424,7 +423,7 @@ def experiment_3(debiased):
     for c, stem in GOLD_TWIN_FILES.items():
         path = GOLD_TWINS / f"{stem}.jsonl"
         if path.is_file():
-            twins[c] = load_run(path, d.all_ids(), f"gold twin {c}")
+            twins[c] = load_run(path, d.analysed_ids(), f"gold twin {c}")
     if len(twins) == 5:
         both = {**{c: r for c, r in runs.items()}, **{f"gold {c}": r for c, r in twins.items()}}
         boot_twins = Bootstrap(both)
@@ -556,7 +555,7 @@ def experiment_5(debiased, out_dir):
              comparison_table(family + descriptive + [interaction] + nc + comp),
              "", "CoT runs: cut-off replies, those that loop, the overall with cut-off replies counted wrong, and the "
              "reasoning check (gold-sheet runs):", "", cot_section({**runs, "F1": f1}, ["B", "D", "F1"], {"D", "F1"})]
-    # F1 on the 2,497 computing questions, with A, C, D and E on the same questions
+    # F1 on the analysed computing questions (computing_ids.txt), with A, C, D and E on the same questions
     ids = list(f1.index)
     sub = {c: runs[c].loc[ids] for c in "ACDE"}
     sub["F1"] = f1
@@ -623,6 +622,12 @@ def experiment_6(debiased):
 EXPERIMENTS = {"1": experiment_1, "3": experiment_3, "4": experiment_4, "5": experiment_5, "6": experiment_6}
 
 
+def excluded_sentence():
+    """The Results blocks' note on the questions left out (README.md 2.3)."""
+    return (f"on the {len(d.analysed_ids()):,} analysed questions: the {len(d.excluded_ids())} questions of "
+            f"{', '.join(d.excluded_scenes())} are left out (no pipeline_v4 sheets; README.md 2.3).")
+
+
 def write_experiment_file(experiment, block):
     path = HERE / d.EXPERIMENTS[experiment]["file"]
     text = path.read_text()
@@ -646,7 +651,7 @@ def main():
     text, rows, comps = fn(debiased, out_dir) if args.experiment == "5" else fn(debiased)
     e = d.EXPERIMENTS[args.experiment]
     block = "\n".join([f"Written by `analysis.py {args.experiment}` from {rel(d.OUT)} "
-                       f"(runs {', '.join(e['runs'])}).", ""] + text)
+                       f"(runs {', '.join(e['runs'])}), {excluded_sentence()}", ""] + text)
     (out_dir / f"{args.experiment}.md").write_text(f"# Experiment {args.experiment}: {e['name']}\n\n" + block + "\n")
     pd.DataFrame(rows).to_csv(out_dir / f"{args.experiment}_conditions.csv", index=False)
     pd.DataFrame(comps).to_csv(out_dir / f"{args.experiment}_comparisons.csv", index=False)
