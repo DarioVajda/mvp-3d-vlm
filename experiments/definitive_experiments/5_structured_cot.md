@@ -453,14 +453,16 @@ as written there on 2026-11-28. Nothing in this section has been run; the result
 | ID | Condition | `prompt.reasoning` | `scene_sheet.source` | Role | Run |
 |---|---|---|---|---|---|
 | A | Video only, direct | direct | none | baseline | R1 |
-| B | Video only, CoT | CoT | none | treatment | R2 |
 | C | Video + gold sheet, direct | direct | gold | control | R3 |
-| D | Video + gold sheet, CoT | CoT | gold | treatment | R4 |
 | E | Video + gold sheet + relations, direct | direct | gold_relations | upper reference | R5 |
 | F1 | Video + gold sheet, concise CoT | `cot_f1` | gold | treatment | R17 |
 
-F1 runs on the 2,494 analysed computing questions only (`computing_ids.txt`, `README.md` 2.3); its comparisons read A, C, D and E on the same
-questions.
+Structured CoT (B and D, runs R2 and R4) is not rerun: in the pilot above it did not help with the gold sheet (D − C
+−3.3, Holm p 0.27), hurt without it (B − A −13.3, Holm p 0.004), and many of its replies looped to the token limit
+(`README.md` 3.5).
+
+F1 runs on the 2,494 analysed computing questions only (`computing_ids.txt`, `README.md` 2.3); its comparisons read A,
+C and E on the same questions.
 
 ### Runs
 
@@ -471,7 +473,6 @@ OUT=results/zeroshot/vsibench/definitive
 S=results/_scratch/definitive_smoke
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
 GOLD="--sheets-root tasks/openvocab_adapter/out_full --sheet-format csv"
-COT="--reasoning cot"                          # as the code stands (cot_prompt.md)
 ```
 
 `run_5_cot.sh` runs the checks and the runs below, through `definitive.py` (`README.md`, "Running on the cluster").
@@ -489,17 +490,14 @@ COT="--reasoning cot"                          # as the code stands (cot_prompt.
    PYTHONPATH=src python -m unittest discover -s experiments/2026-11-25-concise-math-cot -p "test_*.py"
    ```
 
-3. **Prompt check** for D and B (`definitive.py prompt-check --experiment 5`): `--print-prompt 4` on
-   `prompt_check_ids.txt`, checked against the eval's text and the video's frames; the CoT text must be
-   `cot_prompt.md`'s.
-4. **Smoke test** of A and D, then B, then the model revision (`definitive.py smoke --experiment 5`, which also runs
-   check 5). For B and D, also report reply length, the share cut off and the parse rate.
+3. **Prompt check** for E (`definitive.py prompt-check --experiment 5`): `--print-prompt 4` on
+   `prompt_check_ids.txt`, checked against the eval's text and the video's frames. F1's prompts are printed by its
+   smoke test (check 5).
+4. **Smoke test** of A and E, then the model revision (`definitive.py smoke --experiment 5`, which also runs check 5).
 
    ```bash
    python -m mvp.eval.vsibench $COMMON --ids $C/smoke_ids.txt --out $S/qwen3_5_2B_R1.jsonl
-   python -m mvp.eval.vsibench $COMMON $GOLD --sheet-source gold $COT --ids $C/smoke_ids.txt --out $S/qwen3_5_2B_R4.jsonl
-   python $C/cluster_checks.py smoke $S/qwen3_5_2B_R1.jsonl $S/qwen3_5_2B_R4.jsonl --n 20
-   python -m mvp.eval.vsibench $COMMON $COT --ids $C/smoke_ids.txt --out $S/qwen3_5_2B_R2.jsonl
+   python -m mvp.eval.vsibench $COMMON $GOLD --sheet-source gold_relations --ids $C/smoke_ids.txt --out $S/qwen3_5_2B_R5.jsonl
    python $C/cluster_checks.py revision Qwen/Qwen3.5-2B $OUT/model_revision_qwen3_5_2B.txt
    ```
 
@@ -512,23 +510,20 @@ COT="--reasoning cot"                          # as the code stands (cot_prompt.
        --out $S/qwen3_5_2B_R17.jsonl
    ```
 
-**Runs:** R1 to R5 each report the 5,125 analysed questions, F1 (R17) 2,494 (`README.md` 2.3; `definitive.py run --experiment 5`: each run made
-once; R1 and R3 are shared with other experiments):
+**Runs:** R1, R3 and R5 each report the 5,125 analysed questions, F1 (R17) 2,494 (`README.md` 2.3; `definitive.py run
+--experiment 5`: each run made once; R1 and R3 are shared with other experiments):
 
 ```bash
 python -m mvp.eval.vsibench $COMMON                                   --out $OUT/qwen3_5_2B_R1.jsonl
-python -m mvp.eval.vsibench $COMMON $COT                              --out $OUT/qwen3_5_2B_R2.jsonl
 python -m mvp.eval.vsibench $COMMON $GOLD --sheet-source gold         --out $OUT/qwen3_5_2B_R3.jsonl
-python -m mvp.eval.vsibench $COMMON $GOLD --sheet-source gold $COT    --out $OUT/qwen3_5_2B_R4.jsonl
 python -m mvp.eval.vsibench $COMMON $GOLD --sheet-source gold_relations --out $OUT/qwen3_5_2B_R5.jsonl
 python -m mvp.eval.vsibench $COMMON $GOLD --sheet-source gold --reasoning cot_f1 --ids $DEF/computing_ids.txt \
     --out $OUT/qwen3_5_2B_R17.jsonl
 ```
 
-**Analysis:** `analysis.py 5` writes the Results table and the CoT measures
+**Analysis:** `analysis.py 5` writes the Results table and F1's CoT measures
 (`results/zeroshot/vsibench/definitive/analysis/5.md`). For F1 it uses `experiments/2026-11-25-concise-math-cot/analysis.py`'s
-flags and writes `5_errors.csv`; the 20 wrong D answers to label by hand go to `5_reasoning_sample.md` and
-`5_reasoning_labels.csv`.
+flags and writes `5_errors.csv`.
 
 ## Log
 
