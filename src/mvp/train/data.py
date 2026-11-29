@@ -13,12 +13,9 @@
 """
 import json
 import math
-import os
 import random
 import time
 from collections import defaultdict
-
-os.environ.setdefault("DECORD_EOF_RETRY_MAX", "40960")  # 4x decord's default: retries when seeking to the last frames
 
 import torch
 from torch.utils.data import Dataset

@@ -49,9 +49,11 @@ from mvp.fusion.points import cell_points
 ARMS = ("base", "lora", "additive", "xattn", "xattn_aligned", "hybrid")
 ALIGNED = ("xattn_aligned", "hybrid")  # the arms with AlignedXAttn
 # All linear layers of the language model except Gated DeltaNet's in_proj_a / in_proj_b, which output one scalar per
-# head (16-32 wide), narrower than the rank
+# head (16-32 wide), narrower than the rank. In the MoE models (Qwen3.5-35B-A3B) the MLP is the shared expert (the
+# router, mlp.gate, stays frozen); the routed experts are stacked 3D parameters, adapted separately (EXPERT_TARGETS).
 LORA_TARGETS = (r".*layers\.\d+\.(self_attn\.(q|k|v|o)_proj|linear_attn\.(in_proj_qkv|in_proj_z|out_proj)"
-                r"|mlp\.(gate|up|down)_proj)")
+                r"|mlp\.(gate|up|down)_proj|mlp\.shared_expert\.(gate|up|down)_proj)")
+EXPERT_TARGETS = ["mlp.experts.gate_up_proj", "mlp.experts.down_proj"]
 VGGT_ID = "facebook/VGGT-1B"
 
 
@@ -60,7 +62,7 @@ class FusionVL(nn.Module):
                  fusion_after=(0, 1, 2), gate="none", resampler_dim=1024, resampler_layers=8, resampler_heads=8,
                  num_latents=256, special_tokens=False, rope3=True, local_bias=True, bias_lam=1.5, bias_mu=3.0,
                  train_frames=8, pe="grid", bias_nu=1.5, pe_dmax=10.0, text_queries=False, pixels=None,
-                 grad_ckpt=False):
+                 grad_ckpt=False, expert_r=8):
         super().__init__()
         assert arm in ARMS, arm
         assert not text_queries or arm in ALIGNED, "text_queries needs an AlignedXAttn arm"
@@ -78,6 +80,9 @@ class FusionVL(nn.Module):
                            vggt_layers=vggt_layers, fusion_after=fusion_after, gate=gate, resampler_dim=resampler_dim,
                            resampler_layers=resampler_layers, resampler_heads=resampler_heads, num_latents=num_latents,
                            special_tokens=special_tokens)
+        moe = getattr(tc, "num_experts", 0) > 1
+        if moe and arm != "base":  # dense configs stay as they were
+            self.config.update(expert_r=expert_r)
         if arm in ALIGNED:
             self.config.update(rope3=rope3, local_bias=local_bias, bias_lam=bias_lam, bias_mu=bias_mu,
                                train_frames=train_frames)
@@ -97,6 +102,13 @@ class FusionVL(nn.Module):
             from peft import LoraConfig, inject_adapter_in_model
             inject_adapter_in_model(LoraConfig(r=lora_r, lora_alpha=lora_alpha, lora_dropout=lora_dropout,
                                                target_modules=LORA_TARGETS), self.qwen.model.language_model)
+            if moe:
+                # A separate LoRA per routed expert, rank expert_r (total rank / active experts, Schulman et al. 2025,
+                # "LoRA Without Regret"), same scaling alpha / r as above. PEFT folds it into the expert weights
+                # (W + BA), so it cannot have dropout. Same adapter name: PEFT only runs the active adapter, "default".
+                inject_adapter_in_model(LoraConfig(r=expert_r, lora_alpha=expert_r * lora_alpha / lora_r, lora_dropout=0.0,
+                                                   target_modules=[], target_parameters=EXPERT_TARGETS),
+                                        self.qwen.model.language_model)
             for n, p in self.qwen.named_parameters():
                 if "lora_" in n:
                     p.data = p.data.float()  # fp32 trainable weights; matmuls run under bf16 autocast

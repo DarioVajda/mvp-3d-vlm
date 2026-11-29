@@ -6,6 +6,7 @@ Run build, check, build, ... until check finds no new failures; build skips samp
 
   python -m mvp.train.mix ext     # Slurm CPU job: the 450K extended mix (ext_450k.jsonl, see build_ext), with its
                                   # own build / check rounds and the token estimates that data.pack_plan reads
+  python -m mvp.train.mix ext500  # Slurm CPU job, after ext: the 500K extended mix (ext_500k.jsonl, see build_ext500)
 
 Budgets (questions): VSI-590K the rest (~188K), DK-VLM route (RC) data 50K, SPAR 50K, VLM-3R VSI-Bench-style all on ScanNet
 videos (~12K; its ScanNet++/ARKitScenes videos are gated), VLM-3R VSTI-Bench 50K, MindCube 6K, LLaVA-Hound 48K, PhysGame PhysInstruct 48K, Cambrian-S (short-clip sources) 48K.
@@ -246,6 +247,10 @@ EXT_VSI = 250_000
 EXT_VSI_EXTRA = ("relative_size_object", "absolute_direction_object", "relative_count")
 EXT_BUDGET = {"rc": 24_783, "spar": 38_661, "vlm3r_vsti": 21_809, "mindcube": 10_000, "llava_hound": 10_574,
               "physgame": 23_130, "cambrian": 71_043}
+# The 500K extended mix (2026-11-21): ext_450k unchanged, plus a second copy of each of its video RC questions (DK-VLM
+# repeats its video RC data twice) and SPAR RC tuples that ext_450k does not use, up to 500K. A copy has a group key of
+# its own ("<media>@rep"), so data.pack_plan puts it in another micro-batch, at another step, than the first copy.
+EXT500 = 500_000
 
 
 def take(cands, n, bad, seed):
@@ -412,6 +417,40 @@ def build_ext(annotated=False):
     return unchecked
 
 
+def build_ext500(annotated=False):
+    """data/mix/ext_500k.jsonl and ext_500k_stats.json (see EXT500), from ext_450k.jsonl (build_ext first).
+    annotated: every new media must have been checked; adds their token estimates (ext_450k's rows have them)."""
+    from mvp.train.prep_vsi590k import MANIFEST
+    checked = json.loads(CHECK.read_text()) if CHECK.exists() else {}
+    for k, r in json.loads(MANIFEST.read_text()).items():
+        checked.setdefault(k, {"ok": r["ok"], "n": min(32, r.get("frames", 0)), "hw": r.get("hw")})
+    bad = {k for k, r in checked.items() if not r["ok"]}
+    excl = excluded_rooms()
+    base = [json.loads(l) for l in open(OUT / "ext_450k.jsonl")]
+    rep = [{**s, "id": f"{s['id']}-rep", "video": f"{s['video']}@rep"} for s in base
+           if s["source"] == "rc" and isinstance(s["media"], str)]
+    used = {s["video"] for s in base if s["source"] == "rc"}
+    _, rc_spar = rc()
+    pool = [s for s in rc_spar if s["room"] not in excl and s["video"] not in used]
+    new = take(pool, EXT500 - len(base) - len(rep), bad, "ext500-rc-spar")
+    sft = base + rep + new
+    assert len(sft) == EXT500 and len({s["id"] for s in sft}) == len(sft), len(sft)
+    assert not {s["room"] for s in sft} & set(excl)
+    unchecked = {s["video"].split("@")[0] for s in new} - set(checked)
+    stats = {"base": "ext_450k.jsonl", "base_questions": len(base), "video_rc_repeats": len(rep),
+             "new_spar_rc": {"pool": len(pool), "sft": len(new), "sft_tasks": dict(Counter(s["task"] for s in new))},
+             "rc_total": sum(s["source"] == "rc" for s in sft), "sft": len(sft), "media_unchecked": len(unchecked)}
+    if annotated:
+        assert not unchecked, f"{len(unchecked)} media not checked"
+        assert annotate(new, checked) == 0
+    random.Random("ext500-order").shuffle(sft)
+    with open(OUT / "ext_500k.jsonl", "w") as f:
+        f.writelines(json.dumps(s) + "\n" for s in sft)
+    (OUT / "ext_500k_stats.json").write_text(json.dumps(stats, indent=1))
+    print(json.dumps(stats), flush=True)
+    return unchecked
+
+
 def check_one(key):
     """Decode a media item as the trainer does, at 32 frames (the largest count it uses)."""
     from mvp.fusion.inputs import media_frames
@@ -445,13 +484,13 @@ def check(workers, exclude=(), keys=None):
     return len(fails)
 
 
-def ext(workers):
-    """build_ext, then check its new media (the check also gives each media's frame size and count), rebuilding until
-    every media of the mix is checked and none fails; then the annotated build."""
+def ext(workers, build=build_ext):
+    """build (build_ext or build_ext500), then check its new media (the check also gives each media's frame size and
+    count), rebuilding until every media of the mix is checked and none fails; then the annotated build."""
     for _ in range(5):
-        unchecked = build_ext()
+        unchecked = build()
         if not unchecked:
-            build_ext(annotated=True)
+            build(annotated=True)
             return
         check(workers, keys=unchecked)
     sys.exit("media still unchecked after 5 rounds")
@@ -459,12 +498,12 @@ def ext(workers):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build", "check", "ext"])
+    ap.add_argument("cmd", choices=["build", "check", "ext", "ext500"])
     ap.add_argument("--workers", type=int, default=32)
     ap.add_argument("--exclude", nargs="*", default=[], help="check: skip media under these prefixes (e.g. vlm3r/)")
     a = ap.parse_args()
-    if a.cmd == "ext":
-        return ext(a.workers)
+    if a.cmd in ("ext", "ext500"):
+        return ext(a.workers, build_ext if a.cmd == "ext" else build_ext500)
     build() if a.cmd == "build" else check(a.workers, a.exclude)
 
 
