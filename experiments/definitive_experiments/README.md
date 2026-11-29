@@ -14,7 +14,7 @@ Where an experiment's own README (`experiments/<id>/README.md`) disagrees with t
 stays the record of what was run before. Experiment 2 is the exception: it is done, and `2_gold_sheet_relations.md`
 describes it as registered and run.
 
-## What to run now (for Dario)
+## What to run now (for the cluster)
 
 - **Done, don't rerun:** experiment 2 (gold sheet and relations), experiment 7 (sheet statistics, apart from the
   287-scene rerun below), and experiment 1 (formats), whose runs already exist.
