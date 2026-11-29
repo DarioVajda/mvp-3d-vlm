@@ -38,7 +38,7 @@ describes it as registered and run.
 | 2 | Gold sheet and relations (done) | `2026-11-19-gold-sheet-relations` | sheet source, video | whether a correct sheet helps, whether precomputed relations help beyond it, and how much is left without the video |
 | 3 | Pipeline sheet vs video | `scene_sheet_vs_video.md`, as redesigned on 2026-11-25 | sheet source, video | the same as 2 with the sheet we can build, and what the pipeline's errors cost against gold |
 | 4 | Camera path | `2026-11-20-camera`, as redesigned on 2026-11-25 | cameras, format | whether the camera's path adds anything to the pipeline's objects, and in which form |
-| 5 | Structured and concise CoT | `2026-11-19-structured-cot`, `2026-11-25-concise-math-cot` | reasoning, sheet source | whether step-by-step reasoning lets the model use a correct sheet, whether it recovers what the relations give, and whether a shorter CoT does better on the computing tasks |
+| 5 | Structured and concise CoT | `2026-11-19-structured-cot`, `2026-11-25-concise-math-cot` | reasoning, sheet source | whether a concise CoT (F1) answers the computing tasks better from the gold sheet than answering directly, and how far it stays from the given relations |
 | 6 | Model size (new) | none | model | whether a larger model uses the gold sheet better, answering directly |
 | 7 | Sheet statistics (new, no model) | none | – | how far pipeline_v4's sheets are from gold's: what they find, count, size and place, and what their relations and simple rules give |
 
@@ -71,10 +71,10 @@ How each one works:
 4. **Camera path.** Video only, then the pipeline's objects with and without the camera's path. The path comes in three
    forms: a camera table, a compass path in text, and one narrative of the walk. Each camera form has an objects-only
    control in the same format.
-5. **Structured and concise CoT.** Direct and structured-CoT answers, both without a sheet and with the gold sheet.
-   The gold sheet with relations, answered directly, is the upper reference. A concise CoT, F1, runs on the three
-   computing tasks (absolute distance, relative distance, object size) and is compared with these conditions on the
-   same questions.
+5. **Structured and concise CoT.** A concise CoT, F1, with the gold sheet on the three computing tasks (absolute
+   distance, relative distance, object size), against direct answers with the video alone and with the gold sheet,
+   and the gold sheet with relations answered directly (the upper reference), all on the same questions. Structured
+   CoT is not rerun: its pilot did not help (3.5).
 6. **Model size.** Qwen3.5-2B, 4B and 9B, each with the video and the gold sheet, answering directly.
 7. **Sheet statistics.** No model: pipeline_v4's sheets measured against their gold counterparts on every question
    (counts, misses and duplicates, box sizes, positions after a per-scene alignment, the scale, the relations, fixed
@@ -539,7 +539,7 @@ first; they all live in this folder and share their code (`definitive.py`, `comm
 | `run_1_formats.sh` | 1, scene-sheet formats | R1, R3, R6, R7, R8 | the gold sheets |
 | `run_3_pipeline_vs_video.sh` | 3, pipeline sheet vs video | R1, R9, R11, R12, R13 | pipeline_v4's sheets; experiment 2's runs (in git) |
 | `run_4_camera_path.sh` | 4, camera path | R1, R9, R14, R10, R15, R16 | pipeline_v4's sheets |
-| `run_5_cot.sh` | 5, structured and concise CoT | R1, R2, R3, R4, R5, R17 | the gold sheets |
+| `run_5_cot.sh` | 5, structured and concise CoT | R1, R3, R5, R17 | the gold sheets |
 | `run_6_model_size.sh` | 6, model size | R3, R20, R22 | the gold sheets; the 4B and 9B |
 | `run_7_sheet_statistics.sh` | 7, sheet statistics | none: no model, CPU only | pipeline_v4's sheets (with their gold sheets) |
 
