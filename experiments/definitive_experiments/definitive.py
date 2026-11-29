@@ -12,6 +12,10 @@ running each run once. The per-experiment scripts (run_<n>_*.sh) call it; it can
 
 --runs R1 R3 ... in place of --experiment picks runs directly.
 
+**The analysed questions** (README.md 2.3): every run answers the questions of analysed_ids.txt (or a subset of them:
+computing_ids.txt, the smoke and prompt-check lists), which is test.jsonl without the scenes of excluded_scenes.json.
+The inputs step checks that; drop_excluded.py takes the excluded questions out of runs made before.
+
 **Runs made once.** Each run of RUNS writes results/zeroshot/vsibench/definitive/<model>_<run>.jsonl, the same file for
 every experiment that uses it. Before a run starts, its file is checked: a run with every question answered is skipped
 without loading the model, and one stopped half-way resumes (the eval answers only the questions its file lacks; a
@@ -29,7 +33,8 @@ questions answered before and after, wall seconds and peak GPU memory.
 Paths come from the environment, with these defaults (relative to the repository): DEF_OUT
 (results/zeroshot/vsibench/definitive), DEF_SMOKE (results/_scratch/definitive_smoke), GOLD_ROOT
 (tasks/openvocab_adapter/out_full), PIPE_ROOT (tasks/openvocab_adapter/out_v4), VGGT_ROOT (data/vggt), BATCH_9B (the
-9B's --batch-size, default 8: README.md, TODO C5).
+9B's --batch-size, default 8: README.md, TODO C5), DEF_GOLD_TWINS (experiment 2's runs,
+results/zeroshot/vsibench/gold_sheet_relations_full).
 """
 import argparse
 import dataclasses
@@ -68,13 +73,18 @@ BATCH_9B = os.environ.get("BATCH_9B", "8")
 TEST_JSONL_SHA = "aa3ff8cc2010e555f4f865ff96483812ec0b275005b68562f53bb114ad4db9db"
 GOLD_INDEX_SHA = "22e0ee1ed3400a5ca59bc49c3791f433265115b4301c183b9772e4e014f5573c"
 GOLD_OBJECTS_SHA = "bc0214c926be913606031474df123b2d6ee749fba39f799d56f4e8b1b21f41a5"
-COMPUTING_IDS = HERE / "computing_ids.txt"
+EXCLUDED_SCENES = HERE / "excluded_scenes.json"  # README.md 2.3: scenes left out of every experiment, and why
+ANALYSED_IDS = HERE / "analysed_ids.txt"  # test.jsonl's questions without those scenes: what every run answers
+COMPUTING_IDS = HERE / "computing_ids.txt"  # the analysed questions of the three computing tasks
 COMPUTING_SMOKE_IDS = HERE / "computing_smoke_ids.txt"
-ID_FILES = {COMPUTING_IDS: "ed4b146f98e064965e2783fedcae120637e96c4bfc1afbfa2503d0e6050a0a5c",
+ID_FILES = {ANALYSED_IDS: "cc3792bc44f7b8737ddf09c0133fba5758b21371c90b5c5d7f0ff60f1f1a3493",
+            COMPUTING_IDS: "61954b6f742548e410672d0596109aa63cb90849652a35e169262ef282fd6cb4",
             COMPUTING_SMOKE_IDS: "7f0e27eb891134bba048a7255fe01487ae21ee2482390626c223aa727da98e49"}
 SMOKE_IDS = FORMATS_DIR / "smoke_ids.txt"  # 20 questions, 2 per question type
 PROMPT_IDS = FORMATS_DIR / "prompt_check_ids.txt"
-N_QUESTIONS, N_DEBIASED, N_SCENES = 5130, 2362, 288
+COMPUTING_TYPES = ("object_abs_distance", "object_rel_distance", "object_size_estimation")
+N_QUESTIONS, N_DEBIASED, N_SCENES = 5130, 2362, 288  # VSI-Bench's own files (test.jsonl, test_debiased.parquet)
+N_ANALYSED, N_ANALYSED_SCENES = 5125, 287  # without the excluded scene
 MODELS = {"2B": "Qwen/Qwen3.5-2B", "4B": "Qwen/Qwen3.5-4B", "9B": "Qwen/Qwen3.5-9B"}
 COMMON = ["--nframes", "16", "--sampling", "uniform128", "--max-new-tokens", "2048", "--final-answer"]
 CODE_DIRS = ["src", "experiments", "openvocab-4D-main"]  # "one commit": their git tree ids
@@ -91,7 +101,7 @@ class Run:
     cameras: bool = False
     no_video: bool = False
     reasoning: str = "direct"
-    ids: Path = None  # --ids; None: all 5,130 questions
+    ids: Path = None  # --ids; None: the 5,125 analysed questions (ANALYSED_IDS)
     what: str = ""
 
     @property
@@ -136,20 +146,19 @@ class Run:
         args = self.model_args() + COMMON + self.sheet_args()
         if self.reasoning != "direct":
             args += ["--reasoning", self.reasoning]
-        ids = ids or (self.smoke_ids if smoke else self.ids)
-        if ids:
-            args += ["--ids", str(ids)]
+        args += ["--ids", str(ids or self.id_file(smoke))]
         return args + ["--vggt-root", str(VGGT_ROOT)]
 
     @property
     def smoke_ids(self):
         return COMPUTING_SMOKE_IDS if self.ids == COMPUTING_IDS else SMOKE_IDS
 
+    def id_file(self, smoke=False):
+        """The list of the questions this run answers: its own, or the analysed questions (README.md 2.3)."""
+        return self.smoke_ids if smoke else self.ids or ANALYSED_IDS
+
     def expected_ids(self, smoke=False):
-        path = self.smoke_ids if smoke else self.ids
-        if path is None:
-            return all_ids()
-        return sorted({int(x) for x in Path(path).read_text().split()})
+        return read_ids(self.id_file(smoke))
 
 
 RUNS = {r.name: r for r in [
@@ -205,9 +214,30 @@ _ALL_IDS = []
 
 
 def all_ids():
+    """Every question of VSI-Bench's test.jsonl (5,130), the excluded scenes' included."""
     if not _ALL_IDS:
         _ALL_IDS.extend(sorted(int(q["id"]) for q in read_jsonl(VSI / "test.jsonl")))
     return _ALL_IDS
+
+
+def read_ids(path):
+    """A question-id list (one id per line), sorted."""
+    return sorted({int(x) for x in Path(path).read_text().split()})
+
+
+def excluded_scenes():
+    """{<dataset>/<scene>: why} of the scenes left out of every experiment (excluded_scenes.json, README.md 2.3)."""
+    return json.loads(EXCLUDED_SCENES.read_text())["scenes"]
+
+
+def excluded_ids():
+    """The excluded scenes' questions, as excluded_scenes.json lists them (check_exclusion checks them on test.jsonl)."""
+    return sorted(json.loads(EXCLUDED_SCENES.read_text())["questions"])
+
+
+def analysed_ids():
+    """The questions every experiment analyses (analysed_ids.txt): test.jsonl without the excluded scenes."""
+    return read_ids(ANALYSED_IDS)
 
 
 def runs_of(args):
@@ -292,7 +322,62 @@ def check_environment(require_gpu=True):
 
 # ---------------------------------------------------------------------------- inputs
 
-GOLD_TWINS = REPO / "results/zeroshot/vsibench/gold_sheet_relations_full"  # experiment 2's runs (in git)
+GOLD_TWINS = env_path("DEF_GOLD_TWINS", "results/zeroshot/vsibench/gold_sheet_relations_full")  # experiment 2's runs
+GOLD_TWIN_FILES = {"A": "qwen3_5_2B_A_video", "B": "qwen3_5_2B_B_gold_csv", "C": "qwen3_5_2B_C_gold_relations_csv",
+                   "D": "qwen3_5_2B_D_gold_csv_no_video", "E": "qwen3_5_2B_E_gold_relations_csv_no_video"}
+
+
+def extra_ids_note(extra):
+    """What to do about predictions of questions a run should not have: drop_excluded.py if they are the excluded
+    scenes' (runs made before the exclusion), else stop and report."""
+    if extra and set(extra) <= set(excluded_ids()):
+        return ("they are the excluded scenes' questions (README.md 2.3): run "
+                "experiments/definitive_experiments/drop_excluded.py first")
+    return "stop and report"
+
+
+def check_exclusion(questions):
+    """README.md 2.3, on test.jsonl's questions: the excluded scenes are VSI-Bench's and their questions are
+    excluded_scenes.json's; analysed_ids.txt is every other question; computing_ids.txt is the analysed questions of
+    the three computing tasks; no id list a run reads names an excluded question."""
+    problems = []
+    key = lambda q: f"{q['dataset']}/{q['scene_name']}"  # noqa: E731
+    excluded = excluded_scenes()
+    unknown = sorted(set(excluded) - {key(q) for q in questions})
+    if unknown:
+        problems.append(f"{EXCLUDED_SCENES.name} names scenes that are not in test.jsonl: {unknown}")
+    theirs = sorted(int(q["id"]) for q in questions if key(q) in excluded)
+    if theirs != excluded_ids():
+        problems.append(f"{EXCLUDED_SCENES.name}: its questions {excluded_ids()} are not its scenes' {theirs}")
+    analysed = sorted(int(q["id"]) for q in questions if key(q) not in excluded)
+    if analysed_ids() != analysed or len(analysed) != N_ANALYSED:
+        problems.append(f"{ANALYSED_IDS.name} ({len(analysed_ids())} ids) is not test.jsonl without the excluded scenes "
+                        f"({len(analysed)} questions; {N_ANALYSED} expected)")
+    computing = sorted(int(q["id"]) for q in questions if key(q) not in excluded
+                       and q["question_type"] in COMPUTING_TYPES)
+    if read_ids(COMPUTING_IDS) != computing:
+        problems.append(f"{COMPUTING_IDS.name} is not the analysed questions of the computing tasks "
+                        f"({len(computing)})")
+    for path in (COMPUTING_SMOKE_IDS, SMOKE_IDS, PROMPT_IDS):
+        named = sorted(set(read_ids(path)) & set(theirs))
+        if named:
+            problems.append(f"{path} names excluded questions {named}")
+    return problems
+
+
+def twin_problems():
+    """Experiment 2's five runs (experiment 3's gold twins), each answering exactly the analysed questions once."""
+    problems, expected = [], set(analysed_ids())
+    for c, stem in GOLD_TWIN_FILES.items():
+        path = GOLD_TWINS / f"{stem}.jsonl"
+        if not path.is_file():
+            problems.append(f"experiment 2's run {c} is not in {GOLD_TWINS} ({path.name})")
+            continue
+        have, twice = answered(path)
+        if twice or have != expected:
+            problems.append(f"{path}: {len(expected - have)} analysed questions missing, {len(have - expected)} not "
+                            f"analysed, {twice} answered twice; {extra_ids_note(have - expected)}")
+    return problems
 
 
 def check_inputs(runs, experiment=None):
@@ -300,15 +385,17 @@ def check_inputs(runs, experiment=None):
     also reads the gold sheets and experiment 2's five runs, its gold twins)."""
     problems = []
     if experiment == "3":
-        twins = sorted(GOLD_TWINS.glob("qwen3_5_2B_[A-E]_*.jsonl"))
-        if len(twins) != 5 or any(len(read_jsonl(f)) != N_QUESTIONS for f in twins):
-            problems.append(f"experiment 2's five runs are not all in {GOLD_TWINS} with {N_QUESTIONS} answers each")
+        problems += twin_problems()
     if sha256(VSI / "test.jsonl") != TEST_JSONL_SHA:
         problems.append(f"{VSI / 'test.jsonl'}: SHA-256 {sha256(VSI / 'test.jsonl')}, not {TEST_JSONL_SHA}")
     questions = read_jsonl(VSI / "test.jsonl")
     scenes = sorted({(q["dataset"], q["scene_name"]) for q in questions})
     if len(questions) != N_QUESTIONS or len(scenes) != N_SCENES:
         problems.append(f"test.jsonl has {len(questions)} questions on {len(scenes)} scenes")
+    problems += check_exclusion(questions)
+    scenes = [(d, s) for d, s in scenes if f"{d}/{s}" not in excluded_scenes()]  # the analysed scenes' files
+    if len(scenes) != N_ANALYSED_SCENES:
+        problems.append(f"{len(scenes)} analysed scenes, not {N_ANALYSED_SCENES}")
     videos = [f"{d}/{s}.mp4" for d, s in scenes if not (VSI / d / f"{s}.mp4").is_file()]
     if videos:
         problems.append(f"{len(videos)} videos missing in {VSI}, e.g. {videos[:3]}")
@@ -329,9 +416,9 @@ def check_inputs(runs, experiment=None):
         n = len(pd.read_parquet(debiased, columns=["id"]))
         if n != N_DEBIASED:
             problems.append(f"{debiased} has {n} questions, not {N_DEBIASED}")
+    used = {r.id_file() for r in runs} | {r.id_file(smoke=True) for r in runs}
     for path, digest in ID_FILES.items():
-        if any(r.ids == path or (r.ids == COMPUTING_IDS and path == COMPUTING_SMOKE_IDS) for r in runs) \
-                and sha256(path) != digest:
+        if path in used and sha256(path) != digest:
             problems.append(f"{path}: SHA-256 {sha256(path)}, not {digest}")
     if any(r.gold for r in runs) or experiment == "3":
         problems += check_gold_root()
@@ -344,8 +431,9 @@ def check_inputs(runs, experiment=None):
         except Exception as error:  # noqa: BLE001
             problems.append(f"{MODELS[model]} is not in the Hugging Face cache ({type(error).__name__}): "
                             f"`hf download {MODELS[model]}` with network access first")
-    log(f"test.jsonl {len(questions)} questions, {len(scenes)} scenes; videos and VGGT frames: "
-        f"{len(scenes) - len(set(videos) | set(vggt))} scenes complete")
+    log(f"test.jsonl {len(questions)} questions; analysed: {len(analysed_ids())} questions on {len(scenes)} scenes "
+        f"({len(excluded_scenes())} excluded, README.md 2.3); videos and VGGT frames: "
+        f"{len(scenes) - len({v[:-4] for v in videos} | set(vggt))} analysed scenes complete")
     fail(problems, "inputs")
 
 
@@ -373,8 +461,8 @@ def check_gold_root():
 
 
 def check_pipeline_root():
-    """pipeline_v4's root (build_pipeline_v4.py): finished, with all 5,130 questions, and unchanged since the first run
-    that used it (pipeline_v4_root.json records its hashes)."""
+    """pipeline_v4's root (build_pipeline_v4.py): finished, with exactly the 5,125 analysed questions (README.md 2.3),
+    and unchanged since the first run that used it (pipeline_v4_root.json records its hashes)."""
     done = PIPE_ROOT / "BUILD_DONE.json"
     if not done.is_file():
         return [f"pipeline_v4 is not built in {PIPE_ROOT} (no BUILD_DONE.json): run build_pipeline_v4.sh first"]
@@ -389,9 +477,12 @@ def check_pipeline_root():
             problems.append(f"{PIPE_ROOT}: {key} {value}, BUILD_DONE.json says {build.get(key)}")
     import csv
     with open(PIPE_ROOT / "index.csv", newline="") as f:
-        n = sum(1 for _ in csv.DictReader(f))  # rows, not lines: route-planning questions span several lines
-    if n != N_QUESTIONS:
-        problems.append(f"{PIPE_ROOT}/index.csv has {n} questions, not {N_QUESTIONS}")
+        ids = [int(r["id"]) for r in csv.DictReader(f)]  # rows, not lines: route-planning questions span several lines
+    expected = set(analysed_ids())
+    if len(ids) != len(set(ids)) or set(ids) != expected:
+        problems.append(f"{PIPE_ROOT}/index.csv has {len(ids)} rows: {len(expected - set(ids))} analysed questions "
+                        f"missing, {len(set(ids) - expected)} not analysed (README.md 2.3), "
+                        f"{len(ids) - len(set(ids))} twice")
     record = OUT / "pipeline_v4_root.json"
     if record.is_file():
         first = json.loads(record.read_text())
@@ -826,7 +917,8 @@ def make_run(run, smoke=False):
         if twice:
             raise SystemExit(f"{out} answers {twice} questions twice: two jobs wrote it; stop and report")
         if have - expected:
-            raise SystemExit(f"{out} answers {len(have - expected)} questions that are not this run's")
+            raise SystemExit(f"{out} answers {len(have - expected)} questions that are not this run's: "
+                             f"{extra_ids_note(have - expected)}")
         if have == expected:
             log(f"{run.name}: finished by another job meanwhile")
             return "done"
@@ -958,14 +1050,17 @@ def status():
     print(f"{'run':5} {'answered':>15}  {'measured (wall, GPU, peak memory)':40} what")
     for run in RUNS.values():
         have, twice = answered(run.out())
-        n = len(run.expected_ids())
+        expected = set(run.expected_ids())
         mine = [e for e in events if e.get("tag") == run.tag and not e.get("smoke") and e.get("event") == "done"]
         times = "; ".join(f"{e['seconds'] / 60:.0f} min for {e['answered_after'] - e['answered_before']} on "
                           f"{e.get('gpu')}" + (f", {e['peak_gpu_gb']:.1f} GB" if e.get("peak_gpu_gb") else "")
                           for e in mine)
         held = lock_path(run).is_dir()
-        state = f"{len(have)}/{n}" + (" DONE" if len(have) == n and not twice else " RUNNING" if held else "")
-        print(f"{run.name:5} {state:>15}  {times[:40]:40} {run.what}" + (f" ({twice} twice!)" if twice else ""))
+        state = f"{len(have & expected)}/{len(expected)}" + (" DONE" if have == expected and not twice
+                                                              else " RUNNING" if held else "")
+        extra = have - expected
+        print(f"{run.name:5} {state:>15}  {times[:40]:40} {run.what}" + (f" ({twice} twice!)" if twice else "")
+              + (f" (+{len(extra)} questions not analysed: drop_excluded.py)" if extra else ""))
     for e in EXPERIMENTS.values():
         left = [r for r in e["runs"] if answered(RUNS[r].out())[0] != set(RUNS[r].expected_ids())]
         print(f"experiment {e['file'][0]} ({e['name']}): " + (f"runs left {left}" if left else "all runs done"))

@@ -30,7 +30,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
 
-PATCH_INSIDE_MIN = 0.99  # share of patch points that must project into their own patch, every frame
+PATCH_INSIDE_MIN = 0.99  # share of patch points that must project into their own patch, every selected frame
 CLOUD_RGB_MAX = 10.0     # mean colour error /255 (tasks/vggt_data/check.py measured at most 1.5)
 DENSE_PATCH_TOL = 1e-3   # p99 difference to the exported patch points, as a fraction of the scene's size
 
@@ -134,8 +134,13 @@ def check_frames(checks, scene_dir, cams, meta):
     return frames
 
 
-def check_patch_reprojection(checks, cams, patches, meta):
-    """The convention test: with x_cam = R x_world + t and K, each patch point must land in its own patch."""
+def check_patch_reprojection(checks, cams, patches, meta, selected):
+    """The convention test: with x_cam = R x_world + t and K, each patch point must land in its own patch, in every
+    selected frame. Only the selected frames are tested, since only they are written: a convention error (inverted
+    poses, intrinsics for another image size, another frame's camera) moves the points of every frame, while a patch
+    point on a depth edge (the median of points on both sides of it) can land just outside its patch in any one frame.
+    scannetpp/7831862f02 fails at 98.9% on frame 125 alone, which its 16 frames don't include (2026-11-29; the
+    definitive experiments' README.md 2.5)."""
     T = meta["num_frames"]
     gh, gw = meta["patch_grid_hw"]
     P = meta["patch_size"]
@@ -144,13 +149,14 @@ def check_patch_reprojection(checks, cams, patches, meta):
         checks.add("patch points: shape", False, None if xyz is None else xyz.shape)
         return
     column, row = np.meshgrid(np.arange(gw), np.arange(gh))
-    worst = 1.0
-    for t in range(T):
+    share = {}
+    for t in selected:
         uv, z = common.project(xyz[t].reshape(-1, 3), cams["extrinsic"][t], cams["intrinsic"][t])
         inside = (np.floor(uv[:, 0] / P) == column.ravel()) & (np.floor(uv[:, 1] / P) == row.ravel()) & (z > 0)
-        worst = min(worst, float(inside.mean()))
-    checks.add("alignment: patch points project into their own patch", worst >= PATCH_INSIDE_MIN,
-               f"worst frame {worst:.1%}")
+        share[t] = float(inside.mean())
+    worst = min(share, key=share.get)
+    checks.add("alignment: patch points project into their own patch, in the selected frames",
+               share[worst] >= PATCH_INSIDE_MIN, f"worst selected frame {share[worst]:.1%} (frame {worst})")
 
 
 def check_cloud_colours(checks, frames, cams, cloud, selected):
@@ -339,7 +345,7 @@ def main(argv=None):
     depth_maps = None
     depth_source = "dense" if args.dense_dir else "patch_points" if args.patch_depth else None
     if usable:
-        check_patch_reprojection(checks, cams, patches, meta)
+        check_patch_reprojection(checks, cams, patches, meta, selected)
         if frames is not None:
             check_cloud_colours(checks, frames, cams, cloud, selected)
         if depth_source == "dense":

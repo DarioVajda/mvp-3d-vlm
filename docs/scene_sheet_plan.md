@@ -61,7 +61,7 @@ flowchart LR
    dropped. If nothing is kept, every noun phrase is used instead (the *syntactic fallback*).
 2. **Get the geometry.** `adapt_vggt.py` takes the saved VGGT pass of the scene and writes the selected frames,
    their cameras and their per-pixel depth in OpenVocab-4D's format. It first checks the saved outputs: the rotations
-   are proper rotations and frame 0 is the world frame, every patch point projects into its own 14×14 patch, the
+   are proper rotations and frame 0 is the world frame, the selected frames' patch points project into their own 14×14 patches, the
    point-cloud colours match the frames, and the dense depth reproduces the exported patch points. If any check
    fails, nothing is written.
 3. **Segment.** `sam3_infer.py` runs SAM 3 on every selected frame, once per prompt, and saves the masks with a

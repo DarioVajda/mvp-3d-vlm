@@ -96,17 +96,33 @@ tokens, the first-word answer.
 
 ### 2.3 Questions
 
-- **Questions:** all 5,130 questions of VSI-Bench, on all 288 scenes, all 10 question types (8 tasks).
+- **Questions:** VSI-Bench's questions on 287 of its 288 scenes: 5,125 of its 5,130 questions, all 10 question types
+  (8 tasks), the same questions in every experiment and condition (`analysed_ids.txt`, which every run passes to the
+  eval as `--ids`).
   - `data/raw/VSI-Bench/test.jsonl` must have SHA-256 `aa3ff8cc2010e555f4f865ff96483812ec0b275005b68562f53bb114ad4db9db`.
   - Questions with an empty sheet stay in.
-  - Experiment 5's concise CoT (F1) keeps the three computing tasks: 2,497 questions, on all scenes.
-- **Datasets**, the only split of the scenes that the analyses report:
+  - Experiment 5's concise CoT (F1) keeps the three computing tasks: 2,494 questions (`computing_ids.txt`).
+- **One scene left out** (`excluded_scenes.json`):
+
+  > We exclude 1 of the 288 scenes (5 of 5,130 questions) from every condition, gold included, so all comparisons
+  > share the same 5,125 questions. VGGT misreconstructs the first frame of arkitscenes/42897550, so it fails the
+  > pipeline's input checks.
+
+  - The check is `adapt_vggt.py`'s "world frame is frame 0's camera": the scene's first camera is 24° from where VGGT
+    puts the first frame, and its depth disagrees with the other 127 frames.
+  - The questions left out: 253, 254, 568, 746 and 5132 (object size 2, room size, absolute distance, route planning).
+  - scannetpp/7831862f02 stays in. It had failed the adapter's patch check on frame 125 alone, which no sheet uses; the
+    check now reads only the frames a scene uses (2.5).
+  - `definitive.py inputs` checks the lists against `test.jsonl`. Runs made before the exclusion (experiment 1's, and
+    experiment 2's five) answered all 5,130 questions: `drop_excluded.py` (6.9) moves the 5 out of them and
+    recalculates the analyses.
+- **Datasets**, the only split of the scenes that the analyses report (the analysed scenes):
 
   | Dataset | Scenes | Questions |
   |---|---:|---:|
   | ScanNet | 88 | 2,071 |
   | ScanNet++ | 50 | 1,458 |
-  | ARKitScenes | 150 | 1,601 |
+  | ARKitScenes | 149 | 1,596 |
 
 ### 2.4 Gold sheets
 
@@ -154,8 +170,8 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
 | Preamble | in metres, said to be estimated from the scene (object sizes, the room's height and doors), with the upright sentence (`scene_sheet.UPRIGHT_AXES`) | "estimated from typical object sizes", the first camera's axes |
 | Empty sheet | `scene_sheet.EMPTY` ("The detector did not find the objects named in the question. …") | |
 
-- **One build, one sheets root:** all 288 scenes and 5,130 questions. Experiments 3 and 4 read the same files. The
-  build reports:
+- **One build, one sheets root:** the 287 analysed scenes and their 5,125 questions (2.3). Experiments 3, 4 and 7 read
+  the same files. The build reports:
   - index.csv's SHA-256;
   - the number of empty sheets;
   - the scenes without a floor plane;
@@ -164,6 +180,18 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
   axes, the `visible` field and the new preamble go in new files. To run v4's registered code at HEAD, pass a `--code`
   tree made from `git archive b4135e7 src` plus `50fe543`'s `scene_sheet_creator.py`. `pipeline_v3.py`'s default tree
   crashes since the revamp (`72b9a2d`).
+- **One registered file changed: the adapter's patch check** (2026-11-29, `src/mvp/openvocab_adapter/adapt_vggt.py`,
+  `7342060c…` as registered, `f6159f0f…` now; `build_pipeline_v4.REGISTERED` has the new hash). The check that each
+  patch point projects into its own patch now reads the frames the adapter writes (a scene's 16) instead of all 128.
+  - It is a convention test. On the 77 exports measured, the errors it catches (inverted poses, intrinsics for another
+    image size, another frame's camera) leave at most 0.4% of the patch points in their patch in a scene's worst frame,
+    and at most 14% on average over its frames; correct cameras leave at least 98.9% in every frame. A patch point on a
+    depth edge, the median of points on both sides of it, can land just outside its patch in any one frame.
+  - scannetpp/7831862f02 failed at 98.9% (minimum 99%) on frame 125 alone, which none of its 16 frames is; its worst
+    used frame is at 99.7%, and the scene is analysed (2.3).
+  - The check only decides whether the adapter writes a scene; what it writes is unchanged. Every scene that passed
+    before passes now, with the same outputs. Like the frame-0 tolerance of `prereg_batch2_A.md`'s Addendum 1, this
+    changes no other scene's inputs.
 
 ### 2.6 Prompt layout
 
@@ -194,7 +222,7 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
 - **Always reported:**
   - scores per task and question type, and per dataset (ScanNet, ScanNet++, ARKitScenes);
   - with counting left out, wherever a gold sheet is in the prompt, since it contains the counting answer;
-  - the debiased overall, on the questions in `test_debiased.parquet` (2,362);
+  - the debiased overall, on the analysed questions among those in `test_debiased.parquet` (2,362 there);
   - the parse rate under the final-answer rule (`compare_runs.parse_rate`);
   - input tokens per condition (mean, median) from `n_prompt_tokens`, not `n_input_tokens`, which is the batch's
     padded length;
@@ -263,8 +291,10 @@ hypothesis.
 
 Registered in `experiments/2026-11-19-gold-sheet-relations/README.md` and run with Qwen3.5-2B at `0f7c5f2`, on all
 5,130 questions. `2_gold_sheet_relations.md` holds its design, results and conclusion, and wins over this file where
-they differ. Its five conditions (A video only, B + gold sheet, C + gold sheet + relations, D and E the two sheets
-without the video) are the gold twins of experiment 3.
+they differ. Like every experiment, it is analysed on the 5,125 analysed questions (2.3): `drop_excluded.py` writes
+that analysis to `results/zeroshot/vsibench/definitive/analysis/2.md`; the one on all 5,130 stays in its README. Its
+five conditions (A video only, B + gold sheet, C + gold sheet + relations, D and E the two sheets without the video)
+are the gold twins of experiment 3, on the same 5,125 questions.
 
 ### 3.3 Pipeline sheet vs video
 
@@ -340,7 +370,7 @@ without the video) are the gold twins of experiment 3.
   - One family: D − C (the primary comparison), B − A and E − D.
   - Descriptive: E − C, and (D − C) − (B − A).
   - Each comparison is also read without counting, and on the computing tasks alone.
-  - Concise CoT, on the 2,497 computing questions, with A, C, D and E read on the same questions: F1 − D (primary),
+  - Concise CoT, on the 2,494 computing questions, with A, C, D and E read on the same questions: F1 − D (primary),
     and one family F1 − C, F1 − E and F1 − A. All on the computing score (the mean of the three tasks' scores) and
     per task. Each F1 reply also gets the concise-math-cot README's automatic error flags in `errors.csv`.
 - **Reasoning check:** in D, the share of replies that name a sheet row or copy one of its numbers. In addition, 20 wrong
@@ -368,7 +398,7 @@ without the video) are the gold twins of experiment 3.
 | S4D | Qwen3.5-4B | direct | R20 |
 | S9D | Qwen3.5-9B | direct | R22 |
 
-All three have the video and the gold sheet (csv), answered directly, on all 5,130 questions.
+All three have the video and the gold sheet (csv), answered directly, on the 5,125 analysed questions.
 
 - **Question:** does a larger Qwen3.5 use the gold sheet better, answering directly?
 - **Comparisons:**
@@ -384,7 +414,7 @@ All three have the video and the gold sheet (csv), answered directly, on all 5,1
 `7_sheet_statistics.md` holds the design; `sheet_statistics.py` computes it from the same pipeline_v4 root as
 experiments 3 and 4 (checked by its hashes) and the gold sheets beside each pipeline sheet in it.
 
-- **Question:** how close are pipeline_v4's sheets to gold's on all 288 scenes: what they find, how they count, size
+- **Question:** how close are pipeline_v4's sheets to gold's on the 287 analysed scenes: what they find, how they count, size
   and place objects, and how good the relations and the simplest answers they support are?
 - **Measures** (each with n, mean, std, median, 10th and 90th percentile): rows per sheet against gold; named objects
   found; counts against gold; gold objects missed and split, false rows, merges; box sizes against gold (height,
@@ -399,8 +429,8 @@ experiments 3 and 4 (checked by its hashes) and the gold sheets beside each pipe
 
 ## 4. Shared runs
 
-A run with the same flags serves every condition it matches, so it is made once. All on all 5,130 questions with
-Qwen3.5-2B unless the row says otherwise. Every row also has the common flags: `--nframes 16 --sampling uniform128
+A run with the same flags serves every condition it matches, so it is made once. All on the 5,125 analysed questions
+(2.3) with Qwen3.5-2B unless the row says otherwise. Every row also has the common flags: `--nframes 16 --sampling uniform128
 --max-new-tokens 2048 --final-answer`. Experiment 2 is not here: it has its own runs (2.7).
 
 | Run | Sheet source and format | Video | Reasoning | Used by |
@@ -421,7 +451,7 @@ Qwen3.5-2B unless the row says otherwise. Every row also has the common flags: `
 | R14 | pipeline, csv, `--cameras` | yes | direct | 4C |
 | R15 | pipeline, text, `--cameras` | yes | direct | 4E |
 | R16 | pipeline, narrative | yes | direct | 4F |
-| R17 | gold, csv; the 2,497 computing questions | yes | `cot_f1` | 5F1 |
+| R17 | gold, csv; the 2,494 computing questions | yes | `cot_f1` | 5F1 |
 | R20 | gold, csv; Qwen3.5-4B | yes | direct | S4D |
 | R22 | gold, csv; Qwen3.5-9B | yes | direct | S9D |
 
@@ -437,11 +467,11 @@ reads the build alone.
 
 ### Needed (done)
 
-1. **Exports for all 288 scenes:** not needed here: the cluster has the scenes (each scene's 16 adapted frames, or the
+1. **Exports for the 287 analysed scenes:** not needed here: the cluster has the scenes (each scene's 16 adapted frames, or the
    128-frame export they are adapted from, and VGGT's outputs with the dense depth). `build_pipeline_v4.py inputs`
    checks every scene before anything runs (section 6.1).
-2. **The pipeline_v4 build:** `build_pipeline_v4.py` (run by `build_pipeline_v4.sh`), on any scene list, all 288 by
-   default:
+2. **The pipeline_v4 build:** `build_pipeline_v4.py` (run by `build_pipeline_v4.sh`), on any scene list, the 287
+   analysed scenes by default (2.3):
    - SAM 3 and the registered tracking on one GPU: `rerun_detection.py`'s frozen run `pipeline_v3` through
      `track_many.py`, with the tracker as registered (`git archive b4135e7`: `milestone4_video.py` has changed since),
      as `rerun_detection_batch2_A.ipynb` ran them on Colab;
@@ -454,7 +484,7 @@ reads the build alone.
    - the sheet folders no question points to (each of their questions got a deduplicated copy) scaled to metres with
      `write_sheets`' own operation, which only scales the folders index.csv names; no question reads them, and
      experiment 7 reads them as the undeduplicated sheets;
-   - one sheets root, `tasks/openvocab_adapter/out_v4`: index.csv of the 5,130 questions, `relations_v4.json`,
+   - one sheets root, `tasks/openvocab_adapter/out_v4`: index.csv of the 5,125 analysed questions, `relations_v4.json`,
      `scales_v4.json`, every sheet's question.json with `"axes": "upright"` and `"units": "metres"`, and
      `build_report.md` with index.csv's SHA-256, the empty sheets, the scenes without a floor plane and each scene's
      three scale estimates and their median;
@@ -561,7 +591,7 @@ these steps in order; `run_1_formats.sh runs analysis` runs only the steps named
 | Step | What it does | It stops if |
 |---|---|---|
 | `env` | the code, the packages, the kernels and the GPU, against `environment.json` | anything differs, the code has uncommitted changes, the kernels or the GPU are missing |
-| `inputs` | `test.jsonl`'s SHA-256, 5,130 questions on 288 scenes, the videos, `data/vggt`, `test_debiased.parquet`, the id lists' SHA-256, the gold sheets (built if missing) and pipeline_v4's root by their hashes, the model snapshots | a hash, a count or a file is wrong or missing |
+| `inputs` | `test.jsonl`'s SHA-256, 5,130 questions on 288 scenes, the excluded scenes and the analysed questions (2.3), the analysed scenes' videos and `data/vggt`, `test_debiased.parquet`, the id lists' SHA-256, the gold sheets (built if missing) and pipeline_v4's root by their hashes, the model snapshots | a hash, a count or a file is wrong or missing |
 | `tests` | the unit tests of the code its runs use, each suite in a process of its own | a test fails or is skipped (only `RealSheets` may skip: it reads the 75-scene sheets, which these runs don't use) |
 | `render` | every run's prompt text for all its questions, without a model (section 5, item 4) | a question does not render, or a pipeline sheet's frames, times or units are wrong |
 | `prompts` | `--print-prompt 4` on `prompt_check_ids.txt` (no weights loaded), checked against the renderer and the video's frames and labels | a prompt differs |
@@ -605,7 +635,8 @@ bash experiments/definitive_experiments/build_pipeline_v4.sh status
   sheets, the scenes without a floor plane and every scene's scales. The first experiment job that reads the sheets
   records these hashes (its inputs step: `pipeline_v4_root.json`, and a copy of the report next to the runs) and every
   later job checks them, so the sheets cannot change between runs. A finished build is never replaced unless `--force`
-  is passed.
+  is passed (`build_pipeline_v4.sh sheets --force`).
+- A root built before 2026-11-29 (286 scenes, without scannetpp/7831862f02) has to be built again: 6.9.
 - `tasks/openvocab_adapter/out_v4_work/` keeps the SAM 3 masks and tracks: keep it until the experiments are done.
 
 ### 6.5 Experiment 6's 9B
@@ -639,6 +670,7 @@ The scripts read these environment variables (`common.sh`). Set them the same wa
 | `PIPE_ROOT` | `tasks/openvocab_adapter/out_v4` | pipeline_v4's sheets |
 | `PIPE_WORK` | `tasks/openvocab_adapter/out_v4_work` | the build's work folder |
 | `DEF_OUT` | `results/zeroshot/vsibench/definitive` | the runs and everything recorded with them |
+| `DEF_GOLD_TWINS` | `results/zeroshot/vsibench/gold_sheet_relations_full` | experiment 2's five runs (experiment 3's gold twins) |
 | `BATCH_9B` | `8` | the 9B's `--batch-size` |
 | `HF_HUB_OFFLINE` | `1` | models from the cache only |
 
@@ -652,4 +684,42 @@ The scripts read these environment variables (`common.sh`). Set them the same wa
 | `build_pipeline_v4.py`, `build_pipeline_v4.sh` | pipeline_v4's sheets (section 5, item 2) |
 | `analysis.py` | each experiment's Results (section 5, item 5) |
 | `sheet_statistics.py` | experiment 7: the sheet statistics, and its Results |
+| `excluded_scenes.json`, `analysed_ids.txt` | the scene left out and why, and the 5,125 questions every run answers (2.3) |
+| `computing_ids.txt`, `computing_smoke_ids.txt` | R17's analysed computing questions, and its 6 smoke questions |
+| `drop_excluded.py` | takes the excluded questions out of runs made before the exclusion, then recalculates the analyses (6.9) |
 | `test_definitive.py`, `test_sheet_statistics.py` | tests of the above |
+
+### 6.9 Runs and the build made before the question set of 2.3
+
+**The runs.** Experiment 1's runs (R1, R3, R6, R7, R8) and experiment 2's five were made on all 5,130 questions, before
+arkitscenes/42897550 was left out. Until its 5 questions are taken out of them, `definitive.py run` will not resume or
+reuse them, `status` marks them, and the analyses stop on them; each says to run, once, from the repository root:
+
+```bash
+PYTHONPATH=src .venv/bin/python experiments/definitive_experiments/drop_excluded.py --dry-run   # what would change
+PYTHONPATH=src .venv/bin/python experiments/definitive_experiments/drop_excluded.py --write-file
+```
+
+- Each run's file keeps its other answers byte for byte; the 5 move to `excluded/<file>` next to it (kept, not
+  deleted), and its `_summary.json` is the eval's on the 5,125, with the scores before under `"excluded"`.
+- Then every analysis whose runs are complete is made again: `analysis.py` for experiments 1, 3, 4, 5 and 6, and
+  experiment 2's `make_table.py` into `analysis/2.md`. It also checks that experiment 7's statistics cover exactly the
+  analysed questions. `--write-file` also puts each Results block into its experiment file.
+- Running it again changes nothing. A run whose lock is held is left alone.
+- Commit `results/zeroshot/vsibench/definitive/` and `results/zeroshot/vsibench/gold_sheet_relations_full/` (both get
+  an `excluded/` folder), and the experiment files if `--write-file` changed them.
+
+**The build.** The pipeline_v4 root built before 2026-11-29 has 286 scenes: scannetpp/7831862f02, now analysed, failed
+the adapter's patch check then (2.5). Experiments 3, 4 and 7 refuse that root (its index is not the 5,125 analysed
+questions). No experiment's runs have used it yet, so build it again with the scene, as a one-GPU job:
+
+```bash
+bash experiments/definitive_experiments/build_pipeline_v4.sh inputs gpu    # the new scene: adapter, SAM 3, tracking
+bash experiments/definitive_experiments/build_pipeline_v4.sh sheets --force
+bash experiments/definitive_experiments/run_7_sheet_statistics.sh          # experiment 7 again, on the 287 scenes
+```
+
+- `inputs` and `gpu` skip the 286 scenes they have done; `sheets --force` makes the sheets of all 287 again (the
+  post-processing, the scales and the relations are per scene, so the other 286 come out as before: compare the
+  per-scene scales of the new `build_report.md` with the committed `pipeline_v4_build_report.md`).
+- Experiment 7 was first run on the 286-scene root; its statistics are replaced by the new run's. Commit them.

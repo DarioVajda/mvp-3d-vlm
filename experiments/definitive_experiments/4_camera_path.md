@@ -118,7 +118,7 @@ PIPE="--sheet-source pipeline --sheets-root $ROOT --metric-scale sheet"   # in m
 
 **Checks** (`README.md` 2.8):
 
-1. **Inputs.** `test.jsonl`'s SHA-256 (`README.md` 2.3); 288 `data/vggt/*/*/frame_indices.npy`; `$ROOT/index.csv` with
+1. **Inputs.** `test.jsonl`'s SHA-256 and the analysed questions (`README.md` 2.3); 287 `data/vggt/*/*/frame_indices.npy`; `$ROOT/index.csv` with
    the SHA-256 in `$ROOT/build_report.md` (`definitive.py inputs --experiment 4` checks it against `BUILD_DONE.json`,
    and after the first run against `pipeline_v4_root.json`).
 2. **Tests and render check.** `definitive.py tests --experiment 4` (`test_scene_sheet.SheetInMetres`: camera
@@ -145,7 +145,7 @@ PIPE="--sheet-source pipeline --sheets-root $ROOT --metric-scale sheet"   # in m
    python $C/cluster_checks.py revision Qwen/Qwen3.5-2B $OUT/model_revision_qwen3_5_2B.txt
    ```
 
-**Runs**, each reporting 5,130 questions (`definitive.py run --experiment 4`: each run made once):
+**Runs**, each reporting the 5,125 analysed questions (`README.md` 2.3; `definitive.py run --experiment 4`: each run made once):
 
 ```bash
 python -m mvp.eval.vsibench $COMMON --out $OUT/qwen3_5_2B_R1.jsonl
