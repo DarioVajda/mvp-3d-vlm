@@ -1,0 +1,20 @@
+{
+ "bench": "sitebench",
+ "model": "Qwen/Qwen3.5-4B",
+ "fusion_ckpt": "results/train/4B_ext500_lora_s0/branches/step16451/final.pt",
+ "arm": "lora",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 8068,
+ "overall": 44.73941986098079,
+ "category_mean": 61.52759241892267,
+ "accuracy": 61.192364898363905,
+ "image_caa": 33.44301608990268,
+ "video_caa": 57.34774164633234,
+ "3d information understanding": 70.15873015873015,
+ "counting & existence": 66.98002350176263,
+ "movement prediction & navigation": 52.58386219401632,
+ "multi-view & cross-image reasoning": 39.52205882352941,
+ "object localization & positioning": 66.01036269430051,
+ "spatial relationship reasoning": 73.91051714119698
+}

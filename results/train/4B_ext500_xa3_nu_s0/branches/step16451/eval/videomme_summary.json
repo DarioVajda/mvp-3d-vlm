@@ -1,0 +1,13 @@
+{
+ "bench": "videomme",
+ "model": "Qwen/Qwen3.5-4B",
+ "fusion_ckpt": "results/train/4B_ext500_xa3_nu_s0/branches/step16451/final.pt",
+ "arm": "xattn_aligned",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 2700,
+ "overall": 64.25925925925927,
+ "long": 52.11111111111111,
+ "medium": 62.0,
+ "short": 78.66666666666666
+}

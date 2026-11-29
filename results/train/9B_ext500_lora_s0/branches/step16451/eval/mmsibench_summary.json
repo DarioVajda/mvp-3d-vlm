@@ -1,0 +1,20 @@
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "protocol": "images",
+ "fusion_ckpt": "results/train/9B_ext500_lora_s0/branches/step16451/final.pt",
+ "arm": "lora",
+ "n": 1000,
+ "Attribute (Appr.)": 30.3,
+ "Attribute (Meas.)": 34.4,
+ "MSR": 27.8,
+ "Motion (Cam.)": 23.0,
+ "Motion (Obj.)": 23.7,
+ "Positional Relationship (Cam.\u2013Cam.)": 26.9,
+ "Positional Relationship (Cam.\u2013Obj.)": 53.5,
+ "Positional Relationship (Cam.\u2013Reg.)": 53.0,
+ "Positional Relationship (Obj.\u2013Obj.)": 28.7,
+ "Positional Relationship (Obj.\u2013Reg.)": 32.9,
+ "Positional Relationship (Reg.\u2013Reg.)": 38.3,
+ "overall": 33.3,
+ "parse_rate": 100.0
+}

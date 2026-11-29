@@ -1,0 +1,17 @@
+{
+ "bench": "cvbench",
+ "model": "Qwen/Qwen3.5-4B",
+ "fusion_ckpt": null,
+ "arm": "base",
+ "limit": null,
+ "max_new_tokens": 2048,
+ "n": 164,
+ "overall": 63.812734082397,
+ "2D": 66.29213483146067,
+ "3D": 61.33333333333333,
+ "cambrian_overall": 63.4102564102564,
+ "Count": 65.3061224489796,
+ "Depth": 97.36842105263158,
+ "Distance": 24.324324324324326,
+ "Relation": 67.5
+}

@@ -1,0 +1,13 @@
+{
+ "bench": "mindcube",
+ "model": "Qwen/Qwen3.5-35B-A3B",
+ "fusion_ckpt": null,
+ "arm": "base",
+ "limit": null,
+ "max_new_tokens": 2048,
+ "n": 132,
+ "overall": 40.15151515151515,
+ "among": 34.66666666666667,
+ "around": 46.875,
+ "rotation": 48.0
+}

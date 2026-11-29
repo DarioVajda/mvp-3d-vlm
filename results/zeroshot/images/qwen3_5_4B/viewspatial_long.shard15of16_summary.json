@@ -1,0 +1,17 @@
+{
+ "bench": "viewspatial",
+ "model": "Qwen/Qwen3.5-4B",
+ "fusion_ckpt": null,
+ "arm": "base",
+ "limit": null,
+ "max_new_tokens": 2048,
+ "n": 357,
+ "overall": 30.37746840972647,
+ "micro_overall": 32.49299719887955,
+ "person": 27.23325062034739,
+ "Camera perspective - Object View Orientation": 17.46031746031746,
+ "Camera perspective - Relative Direction": 52.72727272727272,
+ "Person perspective - Object View Orientation": 45.16129032258064,
+ "Person perspective - Relative Direction": 36.53846153846153,
+ "Person perspective - Scene Simulation Relative Direction": 0.0
+}

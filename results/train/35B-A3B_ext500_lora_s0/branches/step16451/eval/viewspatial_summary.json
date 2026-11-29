@@ -1,0 +1,17 @@
+{
+ "bench": "viewspatial",
+ "model": "Qwen/Qwen3.5-35B-A3B",
+ "fusion_ckpt": "results/train/35B-A3B_ext500_lora_s0/branches/step16451/final.pt",
+ "arm": "lora",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 5712,
+ "overall": 53.48016758442581,
+ "micro_overall": 55.86484593837535,
+ "person": 54.120916622570576,
+ "Camera perspective - Object View Orientation": 37.75100401606426,
+ "Camera perspective - Relative Direction": 67.28708403835307,
+ "Person perspective - Object View Orientation": 57.028112449799195,
+ "Person perspective - Relative Direction": 41.80522565320665,
+ "Person perspective - Scene Simulation Relative Direction": 63.52941176470588
+}

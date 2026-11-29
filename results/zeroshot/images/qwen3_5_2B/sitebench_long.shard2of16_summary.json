@@ -1,0 +1,20 @@
+{
+ "bench": "sitebench",
+ "model": "Qwen/Qwen3.5-2B",
+ "fusion_ckpt": null,
+ "arm": "base",
+ "limit": null,
+ "max_new_tokens": 2048,
+ "n": 505,
+ "overall": 6.010411736867015,
+ "category_mean": 33.59912653697965,
+ "accuracy": 34.45544554455445,
+ "image_caa": 7.097467108207287,
+ "video_caa": 4.790599578186201,
+ "3d information understanding": 30.357142857142854,
+ "counting & existence": 44.230769230769226,
+ "movement prediction & navigation": 22.972972972972975,
+ "multi-view & cross-image reasoning": 7.4074074074074066,
+ "object localization & positioning": 32.20338983050847,
+ "spatial relationship reasoning": 64.42307692307693
+}

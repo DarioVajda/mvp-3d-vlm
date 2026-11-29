@@ -1,0 +1,13 @@
+{
+ "model": "Qwen/Qwen3.5-35B-A3B",
+ "n": 5130,
+ "object_counting": 66.95575221238938,
+ "object_abs_distance": 43.225419664268586,
+ "object_size_estimation": 74.17628541448057,
+ "room_size_estimation": 61.56250000000001,
+ "object_rel_distance": 68.30985915492957,
+ "object_rel_direction": 72.96867356972867,
+ "route_planning": 47.42268041237113,
+ "obj_appearance_order": 75.72815533980582,
+ "overall": 63.793665720996714
+}

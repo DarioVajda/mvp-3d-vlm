@@ -1,0 +1,20 @@
+{
+ "model": "Qwen/Qwen3.5-35B-A3B",
+ "protocol": "images",
+ "fusion_ckpt": null,
+ "arm": "base",
+ "n": 125,
+ "Attribute (Appr.)": 10.0,
+ "Attribute (Meas.)": 28.6,
+ "MSR": 54.5,
+ "Motion (Cam.)": 0.0,
+ "Motion (Obj.)": 8.3,
+ "Positional Relationship (Cam.\u2013Cam.)": 50.0,
+ "Positional Relationship (Cam.\u2013Obj.)": 36.4,
+ "Positional Relationship (Cam.\u2013Reg.)": 75.0,
+ "Positional Relationship (Obj.\u2013Obj.)": 50.0,
+ "Positional Relationship (Obj.\u2013Reg.)": 33.3,
+ "Positional Relationship (Reg.\u2013Reg.)": 25.0,
+ "overall": 36.0,
+ "parse_rate": 99.2
+}

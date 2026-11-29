@@ -1,0 +1,13 @@
+{
+ "bench": "videomme",
+ "model": "Qwen/Qwen3.5-2B",
+ "fusion_ckpt": "results/train/2B_ext_lora_s0/branches/step14791/final.pt",
+ "arm": "lora",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 2700,
+ "overall": 57.48148148148148,
+ "long": 43.44444444444445,
+ "medium": 56.44444444444444,
+ "short": 72.55555555555556
+}
