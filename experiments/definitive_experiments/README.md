@@ -218,9 +218,9 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
 - **Direct answers:** lmms-eval's last line, "Answer with the option's letter from the given choices directly." or
   "Please answer the question using a single word or phrase.".
 - **CoT:** the CoT instructions replace that line. They keep the same 2,048-token limit and the same answer rule, with
-  thinking off: the reasoning comes from the prompt only (structured-cot Log, 2026-11-20). The CoT prompt is
-  `--reasoning cot` as it stands (`experiments/2026-11-19-structured-cot/cot_prompt.md`, `6642c48`), with its step
-  "check that the result agrees with what the video shows".
+  thinking off: the reasoning comes from the prompt only (structured-cot Log, 2026-11-20). The CoT prompt is F1's,
+  `--reasoning cot_f1` (`mvp.benchmarks.cot_variants`, `PROMPT_VERSION` 2026-11-25.1), on the computing tasks only.
+  Structured CoT (`--reasoning cot`) is not rerun (3.5).
 
 ### 2.7 Analysis and statistics
 
