@@ -163,9 +163,7 @@ class Run:
 
 RUNS = {r.name: r for r in [
     Run("R1", what="video only"),
-    Run("R2", reasoning="cot", what="video only, CoT"),
     Run("R3", source="gold", what="video + gold sheet (csv)"),
-    Run("R4", source="gold", reasoning="cot", what="video + gold sheet, CoT"),
     Run("R5", source="gold_relations", what="video + gold sheet + relations"),
     Run("R6", source="gold", fmt="markdown_table", what="video + gold sheet (markdown table)"),
     Run("R7", source="gold", fmt="json", what="video + gold sheet (json)"),
@@ -190,8 +188,8 @@ EXPERIMENTS = {
               runs=["R1", "R9", "R11", "R12", "R13"], smoke=["R1", "R11", "R13"], prompts=["R11", "R13"]),
     "4": dict(name="camera path", file="4_camera_path.md", runs=["R1", "R9", "R14", "R10", "R15", "R16"],
               smoke=["R1", "R14"], prompts=["R14", "R15", "R16"]),
-    "5": dict(name="structured and concise CoT", file="5_structured_cot.md",
-              runs=["R1", "R2", "R3", "R4", "R5", "R17"], smoke=["R1", "R4", "R2", "R17"], prompts=["R4", "R2"]),
+    "5": dict(name="concise CoT", file="5_structured_cot.md",
+              runs=["R1", "R3", "R5", "R17"], smoke=["R1", "R5", "R17"], prompts=["R5"]),
     "6": dict(name="model size", file="6_model_size.md", runs=["R3", "R20", "R22"], smoke=["R3", "R20", "R22"],
               prompts=["R3"]),
 }

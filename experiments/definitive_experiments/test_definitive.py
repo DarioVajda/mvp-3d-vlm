@@ -37,8 +37,8 @@ class Stop(Exception):
 
 class RunsTable(unittest.TestCase):
     def test_section_4(self):
-        """The 19 runs of README.md section 4, their file names, and each experiment's runs (section 3)."""
-        self.assertEqual(list(d.RUNS), [f"R{i}" for i in range(1, 18)] + ["R20", "R22"])
+        """The 17 runs of README.md section 4, their file names, and each experiment's runs (section 3)."""
+        self.assertEqual(list(d.RUNS), ["R1", "R3"] + [f"R{i}" for i in range(5, 18)] + ["R20", "R22"])
         self.assertEqual(d.RUNS["R1"].out().name, "qwen3_5_2B_R1.jsonl")
         self.assertEqual(d.RUNS["R20"].out().name, "qwen3_5_4B_R20.jsonl")
         self.assertEqual(d.RUNS["R22"].out().name, "qwen3_5_9B_R22.jsonl")
@@ -63,7 +63,7 @@ class RunsTable(unittest.TestCase):
                              str(d.COMPUTING_IDS if run.name == "R17" else d.ANALYSED_IDS), run.name)
             self.assertEqual(run.expected_ids(), d.read_ids(run.id_file()), run.name)
         self.assertIn("--device-map auto", " ".join(d.RUNS["R22"].eval_args()))
-        self.assertEqual(d.RUNS["R4"].eval_args()[d.RUNS["R4"].eval_args().index("--reasoning") + 1], "cot")
+        self.assertEqual(d.RUNS["R17"].eval_args()[d.RUNS["R17"].eval_args().index("--reasoning") + 1], "cot_f1")
         self.assertEqual(d.RUNS["R16"].fmt, "narrative")
         self.assertEqual(d.RUNS["R17"].smoke_ids, d.COMPUTING_SMOKE_IDS)
         self.assertEqual(d.RUNS["R1"].smoke_ids, d.SMOKE_IDS)

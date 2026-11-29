@@ -14,6 +14,22 @@ Where an experiment's own README (`experiments/<id>/README.md`) disagrees with t
 stays the record of what was run before. Experiment 2 is the exception: it is done, and `2_gold_sheet_relations.md`
 describes it as registered and run.
 
+## What to run now (for Dario)
+
+- **Done, don't rerun:** experiment 2 (gold sheet and relations), experiment 7 (sheet statistics, apart from the
+  287-scene rerun below), and experiment 1 (formats), whose runs already exist.
+- **First:** the 287-scene pipeline_v4 rebuild and `drop_excluded.py`, as in 6.9, then experiment 7 again on the new
+  build.
+- **Then, in this order:**
+  1. experiment 3, pipeline vs video (`run_3_pipeline_vs_video.sh`, 3.3);
+  2. experiment 4, camera path (`run_4_camera_path.sh`, 3.4);
+  3. experiment 5, concise CoT (F1, R17) only. The full-scale structured CoT runs are dropped: `run_5_cot.sh` runs
+     only R1, R3, R5 and R17 (3.5).
+- **If compute allows:** experiment 6, model size: the 4B and 9B with the gold sheet (R20, R22; `run_6_model_size.sh`,
+  3.6, 6.5). Appreciated, but optional.
+- **If `definitive.py env` stops** because the code changed since experiment 1's runs, stop and tell us; don't edit
+  anything.
+
 ## 1. The experiments
 
 | # | Experiment | Source | Varies | What it seeks to show |
@@ -356,39 +372,32 @@ are the gold twins of experiment 3, on the same 5,125 questions.
 | ID | Condition | Reasoning | Sheet | Run |
 |---|---|---|---|---|
 | A | Video only, direct | direct | none | R1 |
-| B | Video only, CoT | CoT | none | R2 |
 | C | Video + gold sheet, direct | direct | gold | R3 |
-| D | Video + gold sheet, CoT | CoT | gold | R4 |
 | E | Video + gold sheet + relations, direct | direct | gold_relations | R5 |
 | F1 | Video + gold sheet, concise CoT | `cot_f1` | gold | R17, computing questions |
 
-- **Question:** does step-by-step reasoning help Qwen3.5-2B use the gold sheet, and does it recover what precomputed
-  relations give? Can a more concise CoT (F1) make it answer the computing tasks better from the gold sheet than
-  structured CoT (D), than direct answering (C) and than the video alone (A), and how far does it stay from the given
-  relations (E)?
-- **Comparisons:**
-  - One family: D − C (the primary comparison), B − A and E − D.
-  - Descriptive: E − C, and (D − C) − (B − A).
-  - Each comparison is also read without counting, and on the computing tasks alone.
-  - Concise CoT, on the 2,494 computing questions, with A, C, D and E read on the same questions: F1 − D (primary),
-    and one family F1 − C, F1 − E and F1 − A. All on the computing score (the mean of the three tasks' scores) and
-    per task. Each F1 reply also gets the concise-math-cot README's automatic error flags in `errors.csv`.
-- **Reasoning check:** in D, the share of replies that name a sheet row or copy one of its numbers. In addition, 20 wrong
-  D answers from the computing tasks, drawn with seed 0, are labelled by hand: wrong row, coordinates misread,
-  arithmetic wrong, sheet ignored, or no answer line.
-- **Expected** (the README's 2026-11-19 hypothesis, unchanged since):
-  - D − C > 0;
-  - C < D < E: CoT recovers part of the gap to the relations, not all;
-  - B − A ≈ 0 or below;
-  - F1 − D ≥ 0 on the computing tasks, with shorter replies and fewer cut off (the concise-math-cot README's
-    2026-11-25 hypothesis).
+All four are read on the 2,494 analysed computing questions (`computing_ids.txt`, 2.3), the questions F1 answers.
 
-  The 200-question pilot gave D − C −3.3, B − A −13.3 and E − D +13.9.
-- **Would prove it wrong:**
-  - D − C ≤ 0, overall and on the computing tasks;
-  - D ≥ E;
-  - B − A clearly positive;
-  - F1 below D, or more answers that can't be read.
+- **Structured CoT (B, D) is not rerun.** Its pilot (`5_structured_cot.md`; explore200, 200 questions) gave D − C
+  −3.3 overall (Holm p 0.27), +9.5 on the computing tasks (p 0.30), and B − A −13.3 (Holm p 0.004); 11.5% of D's
+  replies and 28% of B's ran to the token limit, 51 of B's 56 narrating frames or repeating. F1 is the variant made
+  from that pilot's failures, so the full-benchmark runs go to it, on the tasks it is for.
+- **Question:** does a concise CoT (F1) make Qwen3.5-2B answer the computing tasks better from the gold sheet than
+  answering directly (C)? How far does it stay from the given relations (E), and does it beat the video alone (A)?
+- **Comparisons**, on the computing score (the mean of the three tasks' scores) and per task:
+  - Primary, one test: F1 − C.
+  - One family (Holm): E − F1 and F1 − A.
+  - Per task: the same three comparisons, descriptive.
+  - Each F1 reply also gets the concise-math-cot README's automatic error flags in `errors.csv`, and the reasoning
+    check: the share of replies that name a sheet row or copy one of its numbers.
+- **Expected:**
+  - F1 − C > 0 on the computing score: the reasoning uses the sheet's coordinates and sizes, which direct answers
+    mostly do not (the pilot's computing score: D 58.0, C 48.5);
+  - E − F1 > 0: computing from the sheet does not reach being given the distances;
+  - F1 − A > 0.
+
+  The exploratory runs (30 computing questions) gave F1 − C +12.7 (Holm p 0.85), F1 − E −20.7 and F1 − A +7.7.
+- **Would prove it wrong:** F1 − C ≤ 0 on the computing score, or F1 ≥ E.
 
 ### 3.6 Model size (new)
 
@@ -436,9 +445,7 @@ A run with the same flags serves every condition it matches, so it is made once.
 | Run | Sheet source and format | Video | Reasoning | Used by |
 |---|---|---|---|---|
 | R1 | none | yes | direct | 1A, 3A, 4A, 5A |
-| R2 | none | yes | CoT | 5B |
 | R3 | gold, csv | yes | direct | 1B, 5C, S2D |
-| R4 | gold, csv | yes | CoT | 5D |
 | R5 | gold_relations, csv | yes | direct | 5E |
 | R6 | gold, markdown_table | yes | direct | 1C |
 | R7 | gold, json | yes | direct | 1D |
@@ -455,9 +462,9 @@ A run with the same flags serves every condition it matches, so it is made once.
 | R20 | gold, csv; Qwen3.5-4B | yes | direct | S4D |
 | R22 | gold, csv; Qwen3.5-9B | yes | direct | S9D |
 
-That is 19 runs. Each writes `results/zeroshot/vsibench/definitive/<model>_<run>.jsonl`: `qwen3_5_2B_R1.jsonl` to
-`qwen3_5_2B_R17.jsonl`, then `qwen3_5_4B_R20.jsonl` and `qwen3_5_9B_R22.jsonl`. A run another experiment has already
-made is skipped (`definitive.py`, section 6). The pipeline rows (R9–R16) all read pipeline_v4's sheets with
+That is 17 runs; R2 and R4 (structured CoT, 3.5) were dropped on 2026-11-29. Each writes
+`results/zeroshot/vsibench/definitive/<model>_<run>.jsonl`: `qwen3_5_2B_R1.jsonl` to `qwen3_5_2B_R17.jsonl`, then
+`qwen3_5_4B_R20.jsonl` and `qwen3_5_9B_R22.jsonl`. A run another experiment has already made is skipped (`definitive.py`, section 6). The pipeline rows (R9–R16) all read pipeline_v4's sheets with
 `--metric-scale sheet` (`--sheets-root tasks/openvocab_adapter/out_v4`); `python
 experiments/definitive_experiments/definitive.py list` prints every run's full command.
 Experiments 3 and 4 also wait on the pipeline_v4 build; experiments 1, 5 and 6 do not. Experiment 7 has no runs: it
