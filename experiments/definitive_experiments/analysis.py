@@ -531,70 +531,40 @@ def experiment_4(debiased):
 
 
 def experiment_5(debiased, out_dir):
-    names = {"A": "video only, direct", "B": "video only, CoT", "C": "+ gold sheet, direct", "D": "+ gold sheet, CoT",
-             "E": "+ gold sheet + relations, direct", "F1": "+ gold sheet, concise CoT (computing questions)"}
-    runs = load({"A": "R1", "B": "R2", "C": "R3", "D": "R4", "E": "R5"})
+    names = {"A": "video only, direct", "C": "+ gold sheet, direct", "E": "+ gold sheet + relations, direct",
+             "F1": "+ gold sheet, concise CoT"}
     f1 = load({"F1": "R17"})["F1"]
-    boot = Bootstrap(runs)
-    rows, text = common_sections(runs, {c: names[c] for c in runs}, debiased)
-    family = compare(runs, boot, [("D", "C"), ("B", "A"), ("E", "D")])
-    descriptive = compare(runs, boot, [("E", "C")], family=False)
-    # (D - C) - (B - A): the per-question contrast, its sign test and bootstrap interval
-    contrast = (runs["D"]["score"] - runs["C"]["score"]) - (runs["B"]["score"] - runs["A"]["score"])
-    lo, hi, _ = boot.interval(None, None, weights={"D": 1, "C": -1, "B": -1, "A": 1})
-    diff = (macro(runs["D"]) - macro(runs["C"])) - (macro(runs["B"]) - macro(runs["A"]))
-    interaction = {"Comparison": "(D − C) − (B − A)", "Scope": "overall", "Difference": diff, "95% interval": (lo, hi),
-                   "Better": int((contrast > 0).sum()), "Worse": int((contrast < 0).sum()),
-                   "Same": int((contrast == 0).sum()), "p": sign_test(int((contrast > 0).sum()),
-                                                                     int((contrast < 0).sum()))}
-    nc = compare(runs, boot, [("D", "C"), ("B", "A"), ("E", "D"), ("E", "C")], "without counting",
-                 no_counting(runs["A"]), family=False)
-    comp = compare(runs, boot, [("D", "C"), ("B", "A"), ("E", "D"), ("E", "C")], "computing", COMPUTING, family=False)
-    text += ["", "One family (Holm over D − C, the primary comparison, B − A and E − D); descriptive: E − C and "
-             "(D − C) − (B − A); each also without counting and on the computing tasks (descriptive).", "",
-             comparison_table(family + descriptive + [interaction] + nc + comp),
-             "", "CoT runs: cut-off replies, those that loop, the overall with cut-off replies counted wrong, and the "
-             "reasoning check (gold-sheet runs):", "", cot_section({**runs, "F1": f1}, ["B", "D", "F1"], {"D", "F1"})]
-    # F1 on the analysed computing questions (computing_ids.txt), with A, C, D and E on the same questions
+    # every condition on the analysed computing questions (computing_ids.txt), the questions F1 answers
     ids = list(f1.index)
-    sub = {c: runs[c].loc[ids] for c in "ACDE"}
-    sub["F1"] = f1
-    boot_f1 = Bootstrap(sub)
-    f1_primary = compare(sub, boot_f1, [("F1", "D")], "computing", COMPUTING, family=False)
-    f1_primary[0]["Holm p"] = f1_primary[0]["p"]
-    f1_primary[0]["Verdict"] = verdict(f1_primary[0]["Difference"], f1_primary[0]["p"], "computing")
-    f1_family = compare(sub, boot_f1, [("F1", "C"), ("F1", "E"), ("F1", "A")], "computing", COMPUTING)
+    runs = {c: r.loc[ids] for c, r in load({"A": "R1", "C": "R3", "E": "R5"}).items()}
+    runs["F1"] = f1
+    boot = Bootstrap(runs)
+    rows, text = common_sections(runs, names, debiased)
+    primary = compare(runs, boot, [("F1", "C")], "computing", COMPUTING, family=False)
+    primary[0]["Holm p"] = primary[0]["p"]
+    primary[0]["Verdict"] = verdict(primary[0]["Difference"], primary[0]["p"], "computing")
+    family = compare(runs, boot, [("E", "F1"), ("F1", "A")], "computing", COMPUTING)
     per_task = []
     for t in COMPUTING:
-        per_task += compare(sub, boot_f1, [("F1", "D"), ("F1", "C"), ("F1", "E"), ("F1", "A")], TASK_NAMES[t], [t],
-                            family=False)
+        per_task += compare(runs, boot, [("F1", "C"), ("E", "F1"), ("F1", "A")], TASK_NAMES[t], [t], family=False)
     f1_rows = [{"ID": c, "Computing": macro(r, COMPUTING), **{TASK_NAMES[t]: v for t, v in task_scores(r).items()},
                 "Parsed %": 100 * parse_rate(r.reset_index()), "Reply tokens, median": float(r["n_new_tokens"].median()),
                 "Reply tokens, p90": float(r["n_new_tokens"].quantile(0.9)),
-                "At the limit %": 100 * float((r["n_new_tokens"] >= LIMIT).mean())} for c, r in sub.items()]
-    text += ["", f"Concise CoT (F1) on the {len(ids)} computing questions, with A, C, D and E on the same questions "
-             "(the computing score: the mean of the three tasks):", "",
+                "At the limit %": 100 * float((r["n_new_tokens"] >= LIMIT).mean())} for c, r in runs.items()]
+    text += ["", f"On the {len(ids)} computing questions (the computing score: the mean of the three tasks):", "",
              md_table(f1_rows, ["ID", "Computing", "Abs. dist.", "Rel. dist.", "Obj. size", "Parsed %",
                                 "Reply tokens, median", "Reply tokens, p90", "At the limit %"],
                       {k: (lambda v: fmt(v, ".0f")) for k in ("Reply tokens, median", "Reply tokens, p90")}),
-             "", "F1 − D (primary, one test) and one family (Holm over F1 − C, F1 − E, F1 − A), on the computing "
-             "score; then per task (descriptive).", "", comparison_table(f1_primary + f1_family + per_task)]
-    # errors.csv (the concise-math-cot flags) and the 20 wrong D answers to label by hand
+             "", "F1 − C (primary, one test) and one family (Holm over E − F1 and F1 − A), on the computing score; "
+             "then each per task (descriptive).", "", comparison_table(primary + family + per_task),
+             "", "F1's replies: cut-off replies, those that loop, the score with cut-off replies counted wrong, and the "
+             "reasoning check:", "", cot_section(runs, ["F1"], {"F1"})]
+    # errors.csv: the concise-math-cot flags on each F1 reply
     cm = load_module("concise_math_cot_analysis", d.REPO / "experiments/2026-11-25-concise-math-cot/analysis.py")
-    errors = cm.error_rows({"D": sub["D"], "F1": f1}, d.GOLD_ROOT, ("D", "F1"))
+    errors = cm.error_rows({"F1": f1}, d.GOLD_ROOT, ("F1",))
     errors.to_csv(out_dir / "5_errors.csv", index=False)
-    mt = load_module("structured_cot_make_table", d.REPO / "experiments/2026-11-19-structured-cot/make_table.py")
-    sample, n_wrong = mt.wrong_sample(runs["D"])
-    mt.write_sample(sample, n_wrong, Path(d.GOLD_ROOT), out_dir / "5_reasoning_sample.md",
-                    out_dir / "5_reasoning_labels.csv")
-    labels = out_dir / "5_reasoning_labels.csv"
-    if not labels.exists():
-        pd.DataFrame({"id": sample.index, "label": "", "notes": ""}).to_csv(labels, index=False)
-    text += ["", f"errors.csv: {rel(out_dir / '5_errors.csv')} (one row per D and F1 reply on the "
-             f"computing questions). Reasoning check by hand: {len(sample)} of the {n_wrong} wrong D answers on the "
-             f"computing tasks (seed 0) in 5_reasoning_sample.md, to label in 5_reasoning_labels.csv with one of: "
-             + "; ".join(mt.LABELS) + "."]
-    return text, rows + f1_rows, family + descriptive + [interaction] + nc + comp + f1_primary + f1_family + per_task
+    text += ["", f"errors.csv: {rel(out_dir / '5_errors.csv')} (one row per F1 reply)."]
+    return text, rows + f1_rows, primary + family + per_task
 
 
 def experiment_6(debiased):
