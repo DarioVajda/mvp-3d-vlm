@@ -557,6 +557,11 @@ def fmt(v, digits=3):
     return f"{v:.{digits}f}"
 
 
+def md_cell(text):
+    """text for a markdown table cell: its bars escaped, so a measure like |rows − gold| does not split the row."""
+    return str(text).replace("|", "\\|")
+
+
 def stats_table(df, columns, scale=None):
     """Measure | n | mean | std | median | p10 | p90 for each column of df present; scale: {column: factor} (e.g. 100
     for shares, written in %)."""
@@ -566,7 +571,7 @@ def stats_table(df, columns, scale=None):
             continue
         s = summary(df[c].tolist())
         k = (scale or {}).get(c, 1)
-        name = c + (" (%)" if k == 100 else "")
+        name = md_cell(c) + (" (%)" if k == 100 else "")
         if not s["n"]:
             lines.append(f"| {name} | 0 | – | – | – | – | – |")
             continue
@@ -588,7 +593,7 @@ def by_group_table(df, columns, group, groups, scale=None):
             s = summary(part[c].tolist()) if c in part else {"n": 0}
             cells.append("–" if not s["n"] else f"{s['mean'] * k:.{1 if k == 100 else 3}f} ± "
                          f"{s['std'] * k:.{1 if k == 100 else 3}f} ({s['n']})")
-        lines.append(f"| {c}{' (%)' if k == 100 else ''} | " + " | ".join(cells) + " |")
+        lines.append(f"| {md_cell(c)}{' (%)' if k == 100 else ''} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
 
