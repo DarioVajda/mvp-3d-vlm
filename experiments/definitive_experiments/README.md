@@ -691,10 +691,11 @@ The scripts read these environment variables (`common.sh`). Set them the same wa
 | `build_pipeline_v4.py`, `build_pipeline_v4.sh` | pipeline_v4's sheets (section 5, item 2) |
 | `analysis.py` | each experiment's Results (section 5, item 5) |
 | `sheet_statistics.py` | experiment 7: the sheet statistics, and its Results |
+| `latex_table.py` | the report's LaTeX table of experiments 1–6's conditions, from `analysis/<n>_conditions.csv` (`latex_table.py 1 2 3 4 5 6`) |
 | `excluded_scenes.json`, `analysed_ids.txt` | the scene left out and why, and the 5,125 questions every run answers (2.3) |
 | `computing_ids.txt`, `computing_smoke_ids.txt` | R17's analysed computing questions, and its 6 smoke questions |
 | `drop_excluded.py` | takes the excluded questions out of runs made before the exclusion, then recalculates the analyses (6.9) |
-| `test_definitive.py`, `test_sheet_statistics.py` | tests of the above |
+| `test_definitive.py`, `test_sheet_statistics.py`, `test_latex_table.py` | tests of the above |
 
 ### 6.9 Runs and the build made before the question set of 2.3
 

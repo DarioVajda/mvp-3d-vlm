@@ -65,8 +65,8 @@ class Table(unittest.TestCase):
         return [x for x in text.splitlines() if x.endswith(r"\\") and not x.startswith(r"\multicolumn")]
 
     def test_table(self):
-        """The default: one bold and one underline per column over the whole table."""
-        text = lt.table(["1", "2", "5", "6"], self.dir)
+        """--rank table: one bold and one underline per column over the whole table."""
+        text = lt.table(["1", "2", "5", "6"], self.dir, rank="table")
         body = self.body(text)
         self.assertEqual(len(body), 1 + 2 + 2 + 2 + 3)  # the header and each experiment's conditions
         self.assertTrue(all(x.count(" & ") == 9 for x in body))
@@ -84,26 +84,25 @@ class Table(unittest.TestCase):
         # experiment 5: merged; its Overall not ranked, its tasks ranked
         self.assertIn(r"+ sheet, concise CoT & 80.90 & -- & \textbf{91.20} & --", text)
         self.assertIn(r"\label{tab:scene_sheets}", text)
-        self.assertIn("is not ranked with the others", text)
+        self.assertIn("(2,494 for Experiment~5).", text)
         self.assertIn("results in each column.}", text)
 
     def test_experiment(self):
-        """--rank experiment: each experiment its own marks, ties shared."""
-        text = lt.table(["1", "2", "5", "6"], self.dir, rank="experiment")
+        """The default (--rank experiment): each experiment its own marks, ties shared."""
+        text = lt.table(["1", "2", "5", "6"], self.dir)
         self.assertIn(r"+ sheet, CSV & \textbf{60.00} & \textbf{60.00}", text)
         self.assertIn(r"Video only & \underline{40.00} &", text)
         self.assertIn(r"Qwen3.5-9B + sheet & \textbf{60.00} & \textbf{60.00}", text)
         self.assertIn(r"+ sheet, concise CoT & \textbf{80.90} & -- & \textbf{91.20} & --", text)
         self.assertIn(r"Video only & \underline{46.80} & -- & \underline{34.60}", text)
         self.assertIn("within each experiment.}", text)
-        self.assertNotIn("not ranked", text)
 
     def test_options(self):
         text = lt.table(["1", "6"], self.dir, extra=["without-counting", "debiased"], decimals=1, label="tab:x",
                         caption_text="C.", tabcolsep=4)
         self.assertIn(r"\setlength{\tabcolsep}{4pt}", text)
         self.assertIn(r"\multicolumn{12}{l}", text)
-        self.assertIn(r"Video only & 40.0 & 40.0 & 40.0", text)
+        self.assertIn(r"Video only & \underline{40.0} & \underline{40.0} & \underline{40.0}", text)
         self.assertIn(r"Qwen3.5-2B + sheet & 48.9", text)
         self.assertIn(r"\caption{C.}", text)
         self.assertNotIn(r"\textbf{", lt.table(["1"], self.dir, rank="none").split(r"\midrule")[1])
