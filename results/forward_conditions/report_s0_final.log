@@ -1,0 +1,58 @@
+211 questions on 92 videos; models: ['SpaceTime-VLM', 'additive', 'LoRA-only']
+
+Test 1. Accuracy on the sampled questions, clean
+  SpaceTime-VLM  192/211 = 0.910  [0.853, 0.957]
+  additive       182/211 = 0.863  [0.792, 0.925]
+  LoRA-only      171/211 = 0.810  [0.750, 0.869]
+  SpaceTime-VLM minus additive: +0.047 [-0.019, +0.117]; correct only in the first 18, only in the second 8, both 174, neither 11
+  SpaceTime-VLM minus LoRA-only: +0.100 [+0.040, +0.161]; correct only in the first 29, only in the second 8, both 163, neither 11
+  additive minus LoRA-only: +0.052 [-0.018, +0.120]; correct only in the first 27, only in the second 16, both 155, neither 13
+
+Test 2. SpaceTime-VLM: margin change against clean (m_condition - m_clean); clean mean margin +4.15, accuracy 0.910
+  donors (mean of three) minus off: margin -0.94 [-1.39, -0.50], accuracy -0.161 [-0.237, -0.082]
+  off          mean -3.07 [-3.61, -2.52]  median -2.92  sd 3.00  lower/higher 190/21  accuracy 0.692 (-0.218 [-0.294, -0.142])  correct->wrong 53  wrong->correct 7  pick changed 62
+  mirror       mean -0.17 [-0.41, +0.08]  median -0.20  sd 1.48  lower/higher 125/86  accuracy 0.953 (+0.043 [+0.005, +0.084])  correct->wrong 2  wrong->correct 11  pick changed 13
+  donor1       mean -4.15 [-5.07, -3.29]  median -3.13  sd 4.37  lower/higher 177/34  accuracy 0.550 (-0.360 [-0.462, -0.263])  correct->wrong 82  wrong->correct 6  pick changed 91
+  donor2       mean -3.96 [-4.81, -3.18]  median -3.05  sd 4.20  lower/higher 182/29  accuracy 0.540 (-0.370 [-0.475, -0.271])  correct->wrong 85  wrong->correct 7  pick changed 96
+  donor3       mean -3.92 [-4.76, -3.09]  median -3.14  sd 4.08  lower/higher 184/27  accuracy 0.502 (-0.408 [-0.507, -0.307])  correct->wrong 90  wrong->correct 4  pick changed 98
+  donors_mean  mean -4.01 [-4.65, -3.40]  median -4.02  sd 3.06  lower/higher 197/14  accuracy 0.531 (-0.379 [-0.449, -0.314])  correct->wrong 257  wrong->correct 17  pick changed 285
+
+Test 2. additive: margin change against clean (m_condition - m_clean); clean mean margin +3.85, accuracy 0.863
+  donors (mean of three) minus off: margin -0.69 [-1.14, -0.25], accuracy -0.142 [-0.221, -0.059]
+  off          mean -3.08 [-3.66, -2.48]  median -3.17  sd 3.20  lower/higher 186/25  accuracy 0.678 (-0.185 [-0.270, -0.100])  correct->wrong 52  wrong->correct 13  pick changed 67
+  mirror       mean -0.23 [-0.65, +0.28]  median -0.34  sd 2.33  lower/higher 143/68  accuracy 0.886 (+0.024 [-0.027, +0.082])  correct->wrong 7  wrong->correct 12  pick changed 19
+  donor1       mean -4.06 [-5.00, -3.16]  median -3.61  sd 4.64  lower/higher 179/32  accuracy 0.555 (-0.308 [-0.421, -0.198])  correct->wrong 81  wrong->correct 16  pick changed 100
+  donor2       mean -3.73 [-4.67, -2.80]  median -3.50  sd 4.83  lower/higher 172/39  accuracy 0.493 (-0.370 [-0.489, -0.245])  correct->wrong 94  wrong->correct 16  pick changed 115
+  donor3       mean -3.51 [-4.39, -2.63]  median -3.13  sd 4.45  lower/higher 176/35  accuracy 0.559 (-0.303 [-0.416, -0.184])  correct->wrong 81  wrong->correct 17  pick changed 102
+  donors_mean  mean -3.77 [-4.47, -3.06]  median -4.08  sd 3.68  lower/higher 186/25  accuracy 0.536 (-0.327 [-0.411, -0.234])  correct->wrong 256  wrong->correct 49  pick changed 317
+
+Test 3. Swap pairs: 105, marked in pairs_sheet_reviewed.csv 80, excluded 80, kept 25
+  SpaceTime-VLM  both correct 22/25 = 0.880 [0.739, 1.000]; one 2, none 1; accuracy over the 50 questions 0.920
+  additive       both correct 21/25 = 0.840 [0.655, 1.000]; one 1, none 3; accuracy over the 50 questions 0.860
+  LoRA-only      both correct 18/25 = 0.720 [0.542, 0.880]; one 6, none 1; accuracy over the 50 questions 0.840
+  SpaceTime-VLM minus additive: +0.040 [-0.160, +0.240]; pairs with both correct only in the first 3, only in the second 2
+  SpaceTime-VLM minus LoRA-only: +0.160 [+0.000, +0.333]; pairs with both correct only in the first 5, only in the second 1
+  additive minus LoRA-only: +0.120 [-0.077, +0.333]; pairs with both correct only in the first 5, only in the second 2
+
+Test 3 with a common option order. 105 pairs: 25 as printed, 80 with question 2 rerun
+  SpaceTime-VLM  validation of 80/80 rerun records: all checks pass
+  additive       validation of 80/80 rerun records: all checks pass
+  LoRA-only      validation of 80/80 rerun records: all checks pass
+  SpaceTime-VLM  both correct 93/105 = 0.886 [0.820, 0.945]; one 6, none 6; same letter in both 0; easy 35/37, medium 32/38, hard 26/30
+                 as printed 94/105, aligned minus printed -0.010 [-0.031, +0.000] (pairs gained 0, lost 1); question 2 of the 80 reruns: correct 73 printed, 72 aligned, correct->wrong 1, wrong->correct 0, same direction picked 79
+  additive       both correct 89/105 = 0.848 [0.768, 0.917]; one 4, none 12; same letter in both 0; easy 30/37, medium 33/38, hard 26/30
+                 as printed 89/105, aligned minus printed +0.000 [+0.000, +0.000] (pairs gained 0, lost 0); question 2 of the 80 reruns: correct 69 printed, 68 aligned, correct->wrong 1, wrong->correct 0, same direction picked 79
+  LoRA-only      both correct 76/105 = 0.724 [0.619, 0.825]; one 21, none 8; same letter in both 14; easy 29/37, medium 29/38, hard 18/30
+                 as printed 75/105, aligned minus printed +0.010 [-0.021, +0.042] (pairs gained 2, lost 1); question 2 of the 80 reruns: correct 61 printed, 62 aligned, correct->wrong 1, wrong->correct 2, same direction picked 77
+  SpaceTime-VLM minus additive: +0.038 [-0.040, +0.121]; pairs with both correct only in the first 9, only in the second 5
+  SpaceTime-VLM minus LoRA-only: +0.162 [+0.055, +0.275]; pairs with both correct only in the first 22, only in the second 5
+  additive minus LoRA-only: +0.124 [+0.010, +0.239]; pairs with both correct only in the first 19, only in the second 6
+
+Checks
+  same video, frame indices and number of input tokens as the first model: {'SpaceTime-VLM': '308/308', 'additive': '308/308', 'LoRA-only': '308/308'}
+  same donor videos as the first model: {'SpaceTime-VLM': '211/211', 'additive': '211/211'}
+  SpaceTime-VLM against phase 1 (211 questions): both margins identical to the last bit in 145; largest |margin difference| clean 0.746, off 0.333; questions with a different pick [1289]
+  SpaceTime-VLM against the benchmark predictions (generated in batches): same answer 306/308 (largest |margin| where it differs 0.47), same frames 308/308; benchmark accuracy on the sampled questions 0.905
+  additive against the benchmark predictions (generated in batches): same answer 305/308 (largest |margin| where it differs 0.38), same frames 308/308; benchmark accuracy on the sampled questions 0.872
+  LoRA-only against the benchmark predictions (generated in batches): same answer 302/308 (largest |margin| where it differs 0.36), same frames 308/308; benchmark accuracy on the sampled questions 0.810
+written: /shared/workspace/povejmo/math/projects/mvp/.worktrees/interpretability/results/forward_conditions/report_s0_final.json

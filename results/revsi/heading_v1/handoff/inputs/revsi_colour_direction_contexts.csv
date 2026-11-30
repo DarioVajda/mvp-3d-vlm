@@ -1,0 +1,431 @@
+context_id,room_id,dataset,scene_id,anchor_id,anchor,facing_id,facing,target_id,target,direction_label,colour_label,colour_label_status,source_pair_ids,direction_prompt,colour_prompt
+bc6553cc7bdbb7b1670aa81ebebfb5c98d4aa124978cd9b42f9e61f8c1be3a24,arkit_visit_422381,ARKitScenes,42446540,28,printer,27,microwave,14,refrigerator,front-right,,unverified,7656b2671220ce2147d4a7308684bc1fc0eb1554ebff6a5524f18d3ea63a6913,"If I am standing by the printer and facing the microwave, consider the refrigerator.
+What is its direction?
+Answer:","If I am standing by the printer and facing the microwave, consider the refrigerator.
+What is its colour?
+Answer:"
+6cdc0e8df7ddd705a794a0edfd9775df7fb3892244de262171637d0ef0a3902b,arkit_visit_422381,ARKitScenes,42446540,28,printer,8,tv,14,refrigerator,front-left,,unverified,7656b2671220ce2147d4a7308684bc1fc0eb1554ebff6a5524f18d3ea63a6913,"If I am standing by the printer and facing the tv, consider the refrigerator.
+What is its direction?
+Answer:","If I am standing by the printer and facing the tv, consider the refrigerator.
+What is its colour?
+Answer:"
+06d5d2401c40dcee75df378b49a5957986674c459c58c296609db8bd5bda9729,arkit_visit_422381,ARKitScenes,42446540,30,wall clock,27,microwave,20,drainboard kitchen sink,front-right,,unverified,0c473f70b4c47a1d5af0804674bd7584d841a80ede3c19f95d911c618cf57614,"If I am standing by the wall clock and facing the microwave, consider the drainboard kitchen sink.
+What is its direction?
+Answer:","If I am standing by the wall clock and facing the microwave, consider the drainboard kitchen sink.
+What is its colour?
+Answer:"
+26036614790dd54bec50a871945c1cae2373d1331bf99f5f7845b0f7b551ca4f,arkit_visit_422381,ARKitScenes,42446540,30,wall clock,8,tv,20,drainboard kitchen sink,back-right,,unverified,0c473f70b4c47a1d5af0804674bd7584d841a80ede3c19f95d911c618cf57614,"If I am standing by the wall clock and facing the tv, consider the drainboard kitchen sink.
+What is its direction?
+Answer:","If I am standing by the wall clock and facing the tv, consider the drainboard kitchen sink.
+What is its colour?
+Answer:"
+7bbcc95e08460b247e3e839a1f091583ce00d41873259fb88e1606f550a629e1,arkit_visit_422381,ARKitScenes,42446540,8,tv,17,oven,30,wall clock,front-right,,unverified,03722994adc46c2a2f09a99d43e543a5fa894a8d715439e6f96155a6a26e8b38,"If I am standing by the tv and facing the oven, consider the wall clock.
+What is its direction?
+Answer:","If I am standing by the tv and facing the oven, consider the wall clock.
+What is its colour?
+Answer:"
+732824c8883548f12560ffa2fcfaeca3f8e4bf6e3f09c52d5722a27765f9c326,arkit_visit_422381,ARKitScenes,42446540,8,tv,27,microwave,30,wall clock,front-right,,unverified,2d26d824eb1dac44992a0c6055474ac8f2c492f91262d14df76bd7f2e9cb54c4,"If I am standing by the tv and facing the microwave, consider the wall clock.
+What is its direction?
+Answer:","If I am standing by the tv and facing the microwave, consider the wall clock.
+What is its colour?
+Answer:"
+55759f9982be14333f1d66201ef49dcf822ef07da2d8fbd7a2576ab7aa516019,arkit_visit_422381,ARKitScenes,42446540,8,tv,28,printer,30,wall clock,back-right,,unverified,03722994adc46c2a2f09a99d43e543a5fa894a8d715439e6f96155a6a26e8b38|2d26d824eb1dac44992a0c6055474ac8f2c492f91262d14df76bd7f2e9cb54c4,"If I am standing by the tv and facing the printer, consider the wall clock.
+What is its direction?
+Answer:","If I am standing by the tv and facing the printer, consider the wall clock.
+What is its colour?
+Answer:"
+8528dc55d92272941f4ee55d69364448ddf70966d81de8ba3775483eae65a211,arkit_visit_434659,ARKitScenes,42898849,34,piano,35,floor lamp,31,stove,back-left,,unverified,5f13316bc85b1f4b1285bde7a4d0d252a98cd21f8a056c86b55c39f6d24e6272,"If I am standing by the piano and facing the floor lamp, consider the stove.
+What is its direction?
+Answer:","If I am standing by the piano and facing the floor lamp, consider the stove.
+What is its colour?
+Answer:"
+137243f80f65eac12759658f384bae340f960712cc212efb5135b5b16bd4489c,arkit_visit_434659,ARKitScenes,42898849,34,piano,35,floor lamp,40,wall clock,back-left,,unverified,39e28620708b49e459b21bad828e05aadd2dfcda066e48c798ed7c6d03ea5fe1,"If I am standing by the piano and facing the floor lamp, consider the wall clock.
+What is its direction?
+Answer:","If I am standing by the piano and facing the floor lamp, consider the wall clock.
+What is its colour?
+Answer:"
+b3654e915b5618c14959082e111e5bef1c99787e80dcdf999ae3a77391a0fe29,arkit_visit_434659,ARKitScenes,42898849,34,piano,39,christmas tree,31,stove,front-left,,unverified,5f13316bc85b1f4b1285bde7a4d0d252a98cd21f8a056c86b55c39f6d24e6272,"If I am standing by the piano and facing the christmas tree, consider the stove.
+What is its direction?
+Answer:","If I am standing by the piano and facing the christmas tree, consider the stove.
+What is its colour?
+Answer:"
+6d070326760686145bfb06d1e3e4d14619cbef1d9c5a52a6dca355800c08ade1,arkit_visit_434659,ARKitScenes,42898849,34,piano,39,christmas tree,40,wall clock,front-left,,unverified,39e28620708b49e459b21bad828e05aadd2dfcda066e48c798ed7c6d03ea5fe1,"If I am standing by the piano and facing the christmas tree, consider the wall clock.
+What is its direction?
+Answer:","If I am standing by the piano and facing the christmas tree, consider the wall clock.
+What is its colour?
+Answer:"
+fda89be5f835ef6074113c12bc69c25d169829b5e5595ba82d001c1479574010,arkit_visit_434659,ARKitScenes,42898849,39,christmas tree,1,tv,34,piano,front-right,,unverified,8e4cab91308ebf3aa57ee5c31da35023436f54581c1b7c7158e31b859b041b8d,"If I am standing by the christmas tree and facing the tv, consider the piano.
+What is its direction?
+Answer:","If I am standing by the christmas tree and facing the tv, consider the piano.
+What is its colour?
+Answer:"
+cc7fe3f6b3dec3b41b925fca72dc40fff3f051d8476df53534556a8c8d29bb92,arkit_visit_434659,ARKitScenes,42898849,39,christmas tree,31,stove,34,piano,front-left,,unverified,8e4cab91308ebf3aa57ee5c31da35023436f54581c1b7c7158e31b859b041b8d,"If I am standing by the christmas tree and facing the stove, consider the piano.
+What is its direction?
+Answer:","If I am standing by the christmas tree and facing the stove, consider the piano.
+What is its colour?
+Answer:"
+2575339fde7ddf282630bdd654c94fdd6e100c0f6f664e508df3838bbb17707c,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,12,tv stand,23,toaster,back-right,,unverified,717a99567124080906cc00039bd1f89d1769ad3bb879d606b236435d29211df4,"If I am standing by the ottoman and facing the tv stand, consider the toaster.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the tv stand, consider the toaster.
+What is its colour?
+Answer:"
+7c7e3ebed2d45d013e07a081422628d01a002cae3edc505a99fe4afd95417a8d,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,13,tv,23,toaster,back-right,,unverified,107352273d904d704bbc451c492ec58de6bef09547da52c1a9ad0df45e5a1d5a,"If I am standing by the ottoman and facing the tv, consider the toaster.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the tv, consider the toaster.
+What is its colour?
+Answer:"
+61aa53cf2963e935cfd4c93f39906ed2ee4f6d492d5c1709547d2a1c2de5d1b0,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,13,tv,5,washing machine,back-right,,unverified,b327de4485e1b9c7f3d1dc6e4512f5a217020911797dfb848ae2f8d5fb9f8e2e,"If I am standing by the ottoman and facing the tv, consider the washing machine.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the tv, consider the washing machine.
+What is its colour?
+Answer:"
+c7a673326ba0f1861569dcff7df1c2952f3e96bed0edecec633bbf738a3ef090,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,16,monitor,23,toaster,back-left,,unverified,107352273d904d704bbc451c492ec58de6bef09547da52c1a9ad0df45e5a1d5a,"If I am standing by the ottoman and facing the monitor, consider the toaster.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the monitor, consider the toaster.
+What is its colour?
+Answer:"
+471297969ed639f1399ab05d1a08c392aa766440c90109d8bdf88b7c495d6abb,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,16,monitor,5,washing machine,back-left,,unverified,b327de4485e1b9c7f3d1dc6e4512f5a217020911797dfb848ae2f8d5fb9f8e2e,"If I am standing by the ottoman and facing the monitor, consider the washing machine.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the monitor, consider the washing machine.
+What is its colour?
+Answer:"
+34bcb6ef41d900229282ec9ab7dde8b9d18a2728df5c334b3d51e7106e3c8785,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,21,kitchen sink,13,tv,back-left,,unverified,97118613ff771c472818a42358cd1e645394fd27d0d8dd74d624cf0b18ee9223,"If I am standing by the ottoman and facing the kitchen sink, consider the tv.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the kitchen sink, consider the tv.
+What is its colour?
+Answer:"
+02b1b2c53950938589567b3e9035fb06b26bce6e2abb281559a7748e11262a0f,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,24,floor lamp,23,toaster,front-right,,unverified,717a99567124080906cc00039bd1f89d1769ad3bb879d606b236435d29211df4,"If I am standing by the ottoman and facing the floor lamp, consider the toaster.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the floor lamp, consider the toaster.
+What is its colour?
+Answer:"
+8e754ef146918406bb523ab35ad59b8832e5f8b978d8ce6807da667917e62caf,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,26,air conditioner,13,tv,back-right,,unverified,27386ba6dfeadc54dde4cf3c96d474df53c528d3454becc921d80934d5474ac9|97118613ff771c472818a42358cd1e645394fd27d0d8dd74d624cf0b18ee9223,"If I am standing by the ottoman and facing the air conditioner, consider the tv.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the air conditioner, consider the tv.
+What is its colour?
+Answer:"
+f2022ea124d8f2c647654cac829129a9c99d8e64990f132e1993bc0ebc292e38,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,26,air conditioner,24,floor lamp,back-left,,unverified,32da721e7c606f32e31443fb33fdcee2084a35611e618f55bb153693d225b389,"If I am standing by the ottoman and facing the air conditioner, consider the floor lamp.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the air conditioner, consider the floor lamp.
+What is its colour?
+Answer:"
+0f0a26d4beff08196586b69a3e8668f70acbe546069c195791d32eebb5960177,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,5,washing machine,13,tv,back-left,,unverified,27386ba6dfeadc54dde4cf3c96d474df53c528d3454becc921d80934d5474ac9,"If I am standing by the ottoman and facing the washing machine, consider the tv.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the washing machine, consider the tv.
+What is its colour?
+Answer:"
+8a24f6f00c42ba8660f73cd8f6764cf91e380828fe262950626d51ce83278245,arkit_visit_435377,ARKitScenes,42899685,11,ottoman,5,washing machine,24,floor lamp,front-left,,unverified,32da721e7c606f32e31443fb33fdcee2084a35611e618f55bb153693d225b389,"If I am standing by the ottoman and facing the washing machine, consider the floor lamp.
+What is its direction?
+Answer:","If I am standing by the ottoman and facing the washing machine, consider the floor lamp.
+What is its colour?
+Answer:"
+dcab15c99356e1f7a5056020e59d031890418d4923626591b8203e658626e094,arkit_visit_435377,ARKitScenes,42899685,24,floor lamp,11,ottoman,12,tv stand,front-right,,unverified,e32b90f88d9a52c7c99e0709dfa6183a4da0bd4c7d35b2287db569768b88068f,"If I am standing by the floor lamp and facing the ottoman, consider the tv stand.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the ottoman, consider the tv stand.
+What is its colour?
+Answer:"
+780a69897e0d4c22cdafb190e445b9e7e6b49510adce197d42b99cb8fd01bfea,arkit_visit_435377,ARKitScenes,42899685,24,floor lamp,11,ottoman,13,tv,front-right,,unverified,27f7908e6b2d405f75d35409ebaec1fa9e54505319f8d079de0c84f6c4554694,"If I am standing by the floor lamp and facing the ottoman, consider the tv.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the ottoman, consider the tv.
+What is its colour?
+Answer:"
+e4475a4a3c9130c9b2a038294ec2887eed6020bcddec236686231c0e5a865316,arkit_visit_435377,ARKitScenes,42899685,24,floor lamp,16,monitor,12,tv stand,front-right,,unverified,0c814e06d6c77e0c581cd83fef65d4a7c14b4accf3c13133ebe29078bae2363b,"If I am standing by the floor lamp and facing the monitor, consider the tv stand.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the monitor, consider the tv stand.
+What is its colour?
+Answer:"
+12f3a93b20d752940f49b19884328c09c82bd6f60c6a0cc05726e4c5d5927435,arkit_visit_435377,ARKitScenes,42899685,24,floor lamp,16,monitor,13,tv,front-right,,unverified,68d0b5848516620a71d108db87c0ba9fc6f572a1fc1fdb28c2b360013f11aecb,"If I am standing by the floor lamp and facing the monitor, consider the tv.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the monitor, consider the tv.
+What is its colour?
+Answer:"
+78f53575d58c1e29c89d6d23e9abcd87c5bfa40cef200c0d0af974f1c789f72b,arkit_visit_435377,ARKitScenes,42899685,24,floor lamp,5,washing machine,12,tv stand,back-right,,unverified,e32b90f88d9a52c7c99e0709dfa6183a4da0bd4c7d35b2287db569768b88068f,"If I am standing by the floor lamp and facing the washing machine, consider the tv stand.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the washing machine, consider the tv stand.
+What is its colour?
+Answer:"
+0f934b26b7895e46b3d98cf12fb3d818a1d8f87c6f03246bf0d867ecf282e19c,arkit_visit_435377,ARKitScenes,42899685,24,floor lamp,5,washing machine,13,tv,back-right,,unverified,27f7908e6b2d405f75d35409ebaec1fa9e54505319f8d079de0c84f6c4554694,"If I am standing by the floor lamp and facing the washing machine, consider the tv.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the washing machine, consider the tv.
+What is its colour?
+Answer:"
+002bf8c6ab133c62217c12b9ed1e186e7bee939f3eec74b26a2f30fe8067e3ce,arkit_visit_435377,ARKitScenes,42899685,24,floor lamp,6,dishwasher,12,tv stand,back-right,,unverified,0c814e06d6c77e0c581cd83fef65d4a7c14b4accf3c13133ebe29078bae2363b,"If I am standing by the floor lamp and facing the dishwasher, consider the tv stand.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the dishwasher, consider the tv stand.
+What is its colour?
+Answer:"
+ba0ab304d3aee0158419c5bdcc3c622407fd56a7750dcf4631c5c5906ef2deb3,arkit_visit_435377,ARKitScenes,42899685,24,floor lamp,6,dishwasher,13,tv,back-right,,unverified,68d0b5848516620a71d108db87c0ba9fc6f572a1fc1fdb28c2b360013f11aecb,"If I am standing by the floor lamp and facing the dishwasher, consider the tv.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the dishwasher, consider the tv.
+What is its colour?
+Answer:"
+cab7e38a00ef1e3dd7e6fffe347930df43a45ce2a0029b5014b48763eb1792f0,arkit_visit_435377,ARKitScenes,42899685,25,trash can,26,air conditioner,11,ottoman,front-right,,unverified,6e82190b4fc9b8641fa7206bfa53dd8d1de5f4ff53e074f2ed393bb61bb48c51,"If I am standing by the trash can and facing the air conditioner, consider the ottoman.
+What is its direction?
+Answer:","If I am standing by the trash can and facing the air conditioner, consider the ottoman.
+What is its colour?
+Answer:"
+7bce9ac8d88579243727f94b2cb45ac3c3c568b8612a227e2c0f6184eec6e2f8,arkit_visit_435377,ARKitScenes,42899685,25,trash can,5,washing machine,11,ottoman,back-right,,unverified,6e82190b4fc9b8641fa7206bfa53dd8d1de5f4ff53e074f2ed393bb61bb48c51,"If I am standing by the trash can and facing the washing machine, consider the ottoman.
+What is its direction?
+Answer:","If I am standing by the trash can and facing the washing machine, consider the ottoman.
+What is its colour?
+Answer:"
+504cc8e67c428ef9ea08ab0d0ddddce01330c39f5c3d2533cca5c5e64b317fae,arkit_visit_435377,ARKitScenes,42899685,26,air conditioner,12,tv stand,24,floor lamp,front-right,,unverified,1cb8c5e8d5220e1d83efab10ef0c62584b27f2020ede07bf922add2c33b48cc3,"If I am standing by the air conditioner and facing the tv stand, consider the floor lamp.
+What is its direction?
+Answer:","If I am standing by the air conditioner and facing the tv stand, consider the floor lamp.
+What is its colour?
+Answer:"
+a36a10798966cd37c4ab2a0a4a7a53293aee86b99d1386cb4bcbf03c564d5c62,arkit_visit_435377,ARKitScenes,42899685,26,air conditioner,5,washing machine,24,floor lamp,front-left,,unverified,1cb8c5e8d5220e1d83efab10ef0c62584b27f2020ede07bf922add2c33b48cc3,"If I am standing by the air conditioner and facing the washing machine, consider the floor lamp.
+What is its direction?
+Answer:","If I am standing by the air conditioner and facing the washing machine, consider the floor lamp.
+What is its colour?
+Answer:"
+41dc7de7e00dddafefe865d0e4e76e1761c90b02375e18851e6215e46d90286a,arkit_visit_435377,ARKitScenes,42899685,5,washing machine,22,range hood,13,tv,front-left,,unverified,9ccc679b08896981ee7ca93fe68e486cb17ab52dea1d43058b756ede28156ed1,"If I am standing by the washing machine and facing the range hood, consider the tv.
+What is its direction?
+Answer:","If I am standing by the washing machine and facing the range hood, consider the tv.
+What is its colour?
+Answer:"
+15626e2a4485ca18bea0898ca0c63bc1e02b23b25e32fe8717de4c9d800e0e2d,arkit_visit_435377,ARKitScenes,42899685,5,washing machine,26,air conditioner,13,tv,front-right,,unverified,9ccc679b08896981ee7ca93fe68e486cb17ab52dea1d43058b756ede28156ed1,"If I am standing by the washing machine and facing the air conditioner, consider the tv.
+What is its direction?
+Answer:","If I am standing by the washing machine and facing the air conditioner, consider the tv.
+What is its colour?
+Answer:"
+543480cfa91f3243ad4eae18630c9232d82a253de3271e1db79899670b454917,arkit_visit_435377,ARKitScenes,42899685,6,dishwasher,22,range hood,12,tv stand,front-left,,unverified,3f1cfd79a2ae0d6704b92395cba8355d7393a3ecef30f2c1a440724f142af4b5,"If I am standing by the dishwasher and facing the range hood, consider the tv stand.
+What is its direction?
+Answer:","If I am standing by the dishwasher and facing the range hood, consider the tv stand.
+What is its colour?
+Answer:"
+e3772fc6e6b6046ad04f008fcc184c5f80d63d8e5d4421551633035c52850b2f,arkit_visit_435377,ARKitScenes,42899685,6,dishwasher,22,range hood,13,tv,front-left,,unverified,27f7c0f0cbcdbf1d2e8421ea70303c2110c848eba34d0045ba4600e8cf819d5f,"If I am standing by the dishwasher and facing the range hood, consider the tv.
+What is its direction?
+Answer:","If I am standing by the dishwasher and facing the range hood, consider the tv.
+What is its colour?
+Answer:"
+263187201d52c2891f1f74211fe063653955dcb13d0cc1f76e7f47f95d95c2a1,arkit_visit_435377,ARKitScenes,42899685,6,dishwasher,26,air conditioner,12,tv stand,front-right,,unverified,3f1cfd79a2ae0d6704b92395cba8355d7393a3ecef30f2c1a440724f142af4b5,"If I am standing by the dishwasher and facing the air conditioner, consider the tv stand.
+What is its direction?
+Answer:","If I am standing by the dishwasher and facing the air conditioner, consider the tv stand.
+What is its colour?
+Answer:"
+162c4c3a55fd3ac4ba2acd86fd1071edd6684408b401bbe80c828391f2e724e7,arkit_visit_435377,ARKitScenes,42899685,6,dishwasher,26,air conditioner,13,tv,front-right,,unverified,27f7c0f0cbcdbf1d2e8421ea70303c2110c848eba34d0045ba4600e8cf819d5f,"If I am standing by the dishwasher and facing the air conditioner, consider the tv.
+What is its direction?
+Answer:","If I am standing by the dishwasher and facing the air conditioner, consider the tv.
+What is its colour?
+Answer:"
+c0f2b839bcb4d0120efa8dcf1d6f73fba02f51ea953757d31ee232abf057376d,arkit_visit_435343,ARKitScenes,42899712,30,trash can,26,electric kettle,24,coffee maker,front-left,,unverified,594c761208359d1715bbec5388acde8d25c93aa016bddd0f64f00dea3e674cfb,"If I am standing by the trash can and facing the electric kettle, consider the coffee maker.
+What is its direction?
+Answer:","If I am standing by the trash can and facing the electric kettle, consider the coffee maker.
+What is its colour?
+Answer:"
+1a032da6adae9c86aaf2783f5b27b28d9dc4c045f4513961d0aff43b197fad47,arkit_visit_435343,ARKitScenes,42899712,30,trash can,28,toaster,24,coffee maker,front-left,,unverified,9f204460d808324888f63283d93bad740801da1c25c7af70fdd595f0451f2114,"If I am standing by the trash can and facing the toaster, consider the coffee maker.
+What is its direction?
+Answer:","If I am standing by the trash can and facing the toaster, consider the coffee maker.
+What is its colour?
+Answer:"
+159bd137f62ac27c364d5dad07c3deb6bd9b170feaf5a13ec35aa0511ad85533,arkit_visit_435343,ARKitScenes,42899712,30,trash can,3,tv stand,24,coffee maker,back-left,,unverified,594c761208359d1715bbec5388acde8d25c93aa016bddd0f64f00dea3e674cfb,"If I am standing by the trash can and facing the tv stand, consider the coffee maker.
+What is its direction?
+Answer:","If I am standing by the trash can and facing the tv stand, consider the coffee maker.
+What is its colour?
+Answer:"
+8fcb7037587325dc2e3ce7d797fb7f421a0f775ea0c2dc06b68ab14edd4e9f4a,arkit_visit_435343,ARKitScenes,42899712,30,trash can,4,tv,24,coffee maker,back-left,,unverified,9f204460d808324888f63283d93bad740801da1c25c7af70fdd595f0451f2114,"If I am standing by the trash can and facing the tv, consider the coffee maker.
+What is its direction?
+Answer:","If I am standing by the trash can and facing the tv, consider the coffee maker.
+What is its colour?
+Answer:"
+e083f94391f96ee88c8f8a9e1b556d7a14747b96f444cc38acb7c1b176cb6e8f,arkit_visit_483966,ARKitScenes,48018956,11,refrigerator,30,cutting board,32,table lamp,back-left,,unverified,41f5539e710f2285289c279874df0fba3d9469611849a6fdd88ba3adbc103a04,"If I am standing by the refrigerator and facing the cutting board, consider the table lamp.
+What is its direction?
+Answer:","If I am standing by the refrigerator and facing the cutting board, consider the table lamp.
+What is its colour?
+Answer:"
+131d2fe85522287376ec30554536b2b34f298e4b555f0d2a18f4c95033752445,arkit_visit_483966,ARKitScenes,48018956,11,refrigerator,30,cutting board,44,cat tree,back-left,,unverified,bc2a1384807c0bcc26c11493dfa2fb33cfe1e9e2d7a23d10fff8fdfed7d94645,"If I am standing by the refrigerator and facing the cutting board, consider the cat tree.
+What is its direction?
+Answer:","If I am standing by the refrigerator and facing the cutting board, consider the cat tree.
+What is its colour?
+Answer:"
+cd4d5e2b61577da869fde07415d630856460d187d5d8fd3e2cec3719a4f923a5,arkit_visit_483966,ARKitScenes,48018956,11,refrigerator,41,exercise bike,32,table lamp,front-left,,unverified,41f5539e710f2285289c279874df0fba3d9469611849a6fdd88ba3adbc103a04,"If I am standing by the refrigerator and facing the exercise bike, consider the table lamp.
+What is its direction?
+Answer:","If I am standing by the refrigerator and facing the exercise bike, consider the table lamp.
+What is its colour?
+Answer:"
+7f8474db53416d8da8c195562c4b540454d1d81b236088a6a075bc2b54806027,arkit_visit_483966,ARKitScenes,48018956,11,refrigerator,41,exercise bike,44,cat tree,front-left,,unverified,bc2a1384807c0bcc26c11493dfa2fb33cfe1e9e2d7a23d10fff8fdfed7d94645,"If I am standing by the refrigerator and facing the exercise bike, consider the cat tree.
+What is its direction?
+Answer:","If I am standing by the refrigerator and facing the exercise bike, consider the cat tree.
+What is its colour?
+Answer:"
+f4c495dbebb7c3714a1c4629963538fa2e916816a2628d69f52c84fc5297e5a0,arkit_visit_483966,ARKitScenes,48018956,29,double-bowl kitchen sink,37,electric kettle,27,weighing scale,front-right,,unverified,49e2ce01beae2f2b79a368d8d7cf9204f519c124982194fc3e5d0e289472166e,"If I am standing by the double-bowl kitchen sink and facing the electric kettle, consider the weighing scale.
+What is its direction?
+Answer:","If I am standing by the double-bowl kitchen sink and facing the electric kettle, consider the weighing scale.
+What is its colour?
+Answer:"
+a8ffd75639f728610ccf172d09ef466e55c1b377d69730904f1e968faeefda69,arkit_visit_483966,ARKitScenes,48018956,29,double-bowl kitchen sink,41,exercise bike,27,weighing scale,front-left,,unverified,49e2ce01beae2f2b79a368d8d7cf9204f519c124982194fc3e5d0e289472166e,"If I am standing by the double-bowl kitchen sink and facing the exercise bike, consider the weighing scale.
+What is its direction?
+Answer:","If I am standing by the double-bowl kitchen sink and facing the exercise bike, consider the weighing scale.
+What is its colour?
+Answer:"
+5b52a1a62a84a2552ed5dd7f2cc4d11d7afdc0adf8166065cc893286ea9e501f,arkit_visit_483966,ARKitScenes,48018956,41,exercise bike,27,weighing scale,37,electric kettle,front-left,,unverified,a62d587c7580b510469064372d2f74a8b516dbdf646a0829edb4e310f4f2f32f,"If I am standing by the exercise bike and facing the weighing scale, consider the electric kettle.
+What is its direction?
+Answer:","If I am standing by the exercise bike and facing the weighing scale, consider the electric kettle.
+What is its colour?
+Answer:"
+68a3ddf4340d5383761acae016a82732e3e2ca90db4f392435550fa524371a4f,arkit_visit_483966,ARKitScenes,48018956,41,exercise bike,27,weighing scale,38,toaster,front-left,,unverified,01a91a056aaf4a9ca5ec49a795427c5a3cf2b72b019e9965411400fe48b4d9d2,"If I am standing by the exercise bike and facing the weighing scale, consider the toaster.
+What is its direction?
+Answer:","If I am standing by the exercise bike and facing the weighing scale, consider the toaster.
+What is its colour?
+Answer:"
+3f530ed6d3986049b8709529465e2cd5b659dc633d15a176daf67bac561f41b2,arkit_visit_483966,ARKitScenes,48018956,41,exercise bike,32,table lamp,37,electric kettle,back-left,,unverified,a62d587c7580b510469064372d2f74a8b516dbdf646a0829edb4e310f4f2f32f,"If I am standing by the exercise bike and facing the table lamp, consider the electric kettle.
+What is its direction?
+Answer:","If I am standing by the exercise bike and facing the table lamp, consider the electric kettle.
+What is its colour?
+Answer:"
+c100837eb492254c1b730a1b54a19bca4dfbf641f08dfae83cc214ca2e483aab,arkit_visit_483966,ARKitScenes,48018956,41,exercise bike,32,table lamp,38,toaster,back-left,,unverified,01a91a056aaf4a9ca5ec49a795427c5a3cf2b72b019e9965411400fe48b4d9d2,"If I am standing by the exercise bike and facing the table lamp, consider the toaster.
+What is its direction?
+Answer:","If I am standing by the exercise bike and facing the table lamp, consider the toaster.
+What is its colour?
+Answer:"
+370e847a1443fb4b5c4b268ce8140201f9a0986e9db4db947343249d621138e4,scene_00091,MultiScan,scene_00091_01,22,desk,26,iron,28,wall picture,front-left,,unverified,48d7112e8abeb315063522d1a7de165eff8b72d2c9c165eb49747b6b97f6f12d,"If I am standing by the desk and facing the iron, consider the wall picture.
+What is its direction?
+Answer:","If I am standing by the desk and facing the iron, consider the wall picture.
+What is its colour?
+Answer:"
+d53bf69f9b4f3eea5658f54fdd474339a4488225a57a62890bb3aca0dcbe73d2,scene_00091,MultiScan,scene_00091_01,22,desk,26,iron,71,tv remote control,back-left,,unverified,c99280e55ec588fb57c292684b9168ef6c90ff3e0227b5cc6315541b0a895ab9,"If I am standing by the desk and facing the iron, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the desk and facing the iron, consider the tv remote control.
+What is its colour?
+Answer:"
+eef3493d004770132982ea3064ab59b0d1893ba85255021880c2425f1db27c32,scene_00091,MultiScan,scene_00091_01,22,desk,35,tv,28,wall picture,front-right,,unverified,48d7112e8abeb315063522d1a7de165eff8b72d2c9c165eb49747b6b97f6f12d,"If I am standing by the desk and facing the tv, consider the wall picture.
+What is its direction?
+Answer:","If I am standing by the desk and facing the tv, consider the wall picture.
+What is its colour?
+Answer:"
+6bb48e8ec183a18920e267f332d355ffd1ed9b5d5e9b803b054232c4e895a385,scene_00091,MultiScan,scene_00091_01,22,desk,35,tv,71,tv remote control,front-left,,unverified,c99280e55ec588fb57c292684b9168ef6c90ff3e0227b5cc6315541b0a895ab9,"If I am standing by the desk and facing the tv, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the desk and facing the tv, consider the tv remote control.
+What is its colour?
+Answer:"
+a0fa13e54bd210e47df44c06a5140e76c465832f9917932bc4f9bbcf29329f69,scene_00091,MultiScan,scene_00091_01,24,telephone,26,iron,40,coffee table,front-left,,unverified,3ce872695a7ca376565b7cb9b4b36e6fb8f8c5e438b5a6823e8fd1f755c46fef,"If I am standing by the telephone and facing the iron, consider the coffee table.
+What is its direction?
+Answer:","If I am standing by the telephone and facing the iron, consider the coffee table.
+What is its colour?
+Answer:"
+7654700d7f1b2850acd13bb549801b0aadc81e03e7ea2f87e310ffb4ac115714,scene_00091,MultiScan,scene_00091_01,24,telephone,35,tv,40,coffee table,front-right,,unverified,3ce872695a7ca376565b7cb9b4b36e6fb8f8c5e438b5a6823e8fd1f755c46fef,"If I am standing by the telephone and facing the tv, consider the coffee table.
+What is its direction?
+Answer:","If I am standing by the telephone and facing the tv, consider the coffee table.
+What is its colour?
+Answer:"
+7df61229517a5d4e8e7ee26fdffe5cf5bbbf5939d8cdac533a5f0e99abb3358e,scene_00091,MultiScan,scene_00091_01,34,wooden chair,35,tv,71,tv remote control,front-left,,unverified,a87fdddd8dda7cf340ed30d661f24c728945e4be253226b4e655c0d2860dddd0|dbbd5cdf0751bdcc1c61a0669b12b3bf0e6e046bb74107ae1ed2d902df51ef4c,"If I am standing by the wooden chair and facing the tv, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the wooden chair and facing the tv, consider the tv remote control.
+What is its colour?
+Answer:"
+9ea6fa840cd863faa51ceee63d64cff687e22e2f0561cc7b4d8f6317f82841e1,scene_00091,MultiScan,scene_00091_01,34,wooden chair,42,microwave,71,tv remote control,back-left,,unverified,dbbd5cdf0751bdcc1c61a0669b12b3bf0e6e046bb74107ae1ed2d902df51ef4c,"If I am standing by the wooden chair and facing the microwave, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the wooden chair and facing the microwave, consider the tv remote control.
+What is its colour?
+Answer:"
+f84f2f93cdd8332a34a5232f78f11e635c150a0db482895f8b34a015903d1d39,scene_00091,MultiScan,scene_00091_01,34,wooden chair,46,refrigerator,71,tv remote control,back-left,,unverified,a87fdddd8dda7cf340ed30d661f24c728945e4be253226b4e655c0d2860dddd0,"If I am standing by the wooden chair and facing the refrigerator, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the wooden chair and facing the refrigerator, consider the tv remote control.
+What is its colour?
+Answer:"
+cf968dd5a6e30c9170b7d510b1dec4cee36d3e5343495d008423dc637e2d0abb,scene_00091,MultiScan,scene_00091_01,35,tv,48,ironing board,22,desk,front-right,,unverified,29b129a598d10085ad62309294098c6c9e5ab759f4c3574a31e96359479f0998,"If I am standing by the tv and facing the ironing board, consider the desk.
+What is its direction?
+Answer:","If I am standing by the tv and facing the ironing board, consider the desk.
+What is its colour?
+Answer:"
+7f84462df04e67b6f20770a226dc13c0099eaa6bda9c4b949bc60ea60b3bad77,scene_00091,MultiScan,scene_00091_01,35,tv,71,tv remote control,22,desk,front-left,,unverified,29b129a598d10085ad62309294098c6c9e5ab759f4c3574a31e96359479f0998,"If I am standing by the tv and facing the tv remote control, consider the desk.
+What is its direction?
+Answer:","If I am standing by the tv and facing the tv remote control, consider the desk.
+What is its colour?
+Answer:"
+057e5312b0a4d470159996c419842edf3b383057db72a5e6211e8f2b97c9131f,scene_00091,MultiScan,scene_00091_01,36,tv box,48,ironing board,22,desk,front-right,,unverified,52bacd6636ea8d380305882b0e39db2b41074de141ce556c1b6cc328db3b7bf4,"If I am standing by the tv box and facing the ironing board, consider the desk.
+What is its direction?
+Answer:","If I am standing by the tv box and facing the ironing board, consider the desk.
+What is its colour?
+Answer:"
+ceeca758de61c47a36817caf59cadb66413cd34e0b7e0122aabba23f47638ab9,scene_00091,MultiScan,scene_00091_01,36,tv box,48,ironing board,24,telephone,front-right,,unverified,5bff6b1eb34b5fecdd83f27384caa3e26859795e31c52f3008c28cdc3a232426,"If I am standing by the tv box and facing the ironing board, consider the telephone.
+What is its direction?
+Answer:","If I am standing by the tv box and facing the ironing board, consider the telephone.
+What is its colour?
+Answer:"
+0953b48484a70ef660d607c931dac4bdd3b48c660b77b9e4bbdbb1821e4fa328,scene_00091,MultiScan,scene_00091_01,36,tv box,48,ironing board,34,wooden chair,front-right,,unverified,9d0a41db7f17eb5b1293c2af6a1eefc86af88dba3f292eafe15a604c01c61441,"If I am standing by the tv box and facing the ironing board, consider the wooden chair.
+What is its direction?
+Answer:","If I am standing by the tv box and facing the ironing board, consider the wooden chair.
+What is its colour?
+Answer:"
+204a2f321d057783866914fd477ae9b99109471a8fa3efc04fb54f04596f906f,scene_00091,MultiScan,scene_00091_01,36,tv box,71,tv remote control,22,desk,front-left,,unverified,52bacd6636ea8d380305882b0e39db2b41074de141ce556c1b6cc328db3b7bf4,"If I am standing by the tv box and facing the tv remote control, consider the desk.
+What is its direction?
+Answer:","If I am standing by the tv box and facing the tv remote control, consider the desk.
+What is its colour?
+Answer:"
+bfc8d4172eef5167d03734f34ed5fbd6e06e5ee0103bc3e89a10331de08c28aa,scene_00091,MultiScan,scene_00091_01,36,tv box,71,tv remote control,24,telephone,front-left,,unverified,5bff6b1eb34b5fecdd83f27384caa3e26859795e31c52f3008c28cdc3a232426,"If I am standing by the tv box and facing the tv remote control, consider the telephone.
+What is its direction?
+Answer:","If I am standing by the tv box and facing the tv remote control, consider the telephone.
+What is its colour?
+Answer:"
+42bba80d00117cc00c0ce2978c6032fd20151a57c70148d6466593132ca29355,scene_00091,MultiScan,scene_00091_01,36,tv box,71,tv remote control,34,wooden chair,front-left,,unverified,9d0a41db7f17eb5b1293c2af6a1eefc86af88dba3f292eafe15a604c01c61441,"If I am standing by the tv box and facing the tv remote control, consider the wooden chair.
+What is its direction?
+Answer:","If I am standing by the tv box and facing the tv remote control, consider the wooden chair.
+What is its colour?
+Answer:"
+720f3df241bf26ab671fe9f08ee701d14e1b17b038871e5cadfee2176584163a,scene_00091,MultiScan,scene_00091_01,40,coffee table,24,telephone,71,tv remote control,front-right,,unverified,08889d10e15d3dfde3b5d46f1650e733c4edecb5937449661aadbc819c24e8f7|5871213d167550e9bfab4c37b049df63b8e48d61e1f31515b38c019c7f4d6657|97dc176abb5e6a78aa66393e298782d38d70432c0275427ac6e5c46bfe4be8a9,"If I am standing by the coffee table and facing the telephone, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the coffee table and facing the telephone, consider the tv remote control.
+What is its colour?
+Answer:"
+e68850242ea36d516bba2944c2285a29bddd15faa9a4817a3d1f19a8a29631a1,scene_00091,MultiScan,scene_00091_01,40,coffee table,26,iron,71,tv remote control,back-right,,unverified,08889d10e15d3dfde3b5d46f1650e733c4edecb5937449661aadbc819c24e8f7,"If I am standing by the coffee table and facing the iron, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the coffee table and facing the iron, consider the tv remote control.
+What is its colour?
+Answer:"
+d93c468f170c4b024d0b252ed904bf7b45aa7273927b2db65e1a2e6975686de4,scene_00091,MultiScan,scene_00091_01,40,coffee table,42,microwave,71,tv remote control,back-right,,unverified,97dc176abb5e6a78aa66393e298782d38d70432c0275427ac6e5c46bfe4be8a9,"If I am standing by the coffee table and facing the microwave, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the coffee table and facing the microwave, consider the tv remote control.
+What is its colour?
+Answer:"
+609002766f950725711fa3ecc4c8efc4515e5a9df2e2c3b587467cfcf6103c6f,scene_00091,MultiScan,scene_00091_01,40,coffee table,46,refrigerator,71,tv remote control,back-right,,unverified,5871213d167550e9bfab4c37b049df63b8e48d61e1f31515b38c019c7f4d6657,"If I am standing by the coffee table and facing the refrigerator, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the coffee table and facing the refrigerator, consider the tv remote control.
+What is its colour?
+Answer:"
+7a1c13d5813713815d78b72c5bf4b44d33a78bacc189ea782431453c882b17d8,scene_00091,MultiScan,scene_00091_01,52,floor lamp,24,telephone,71,tv remote control,front-right,,unverified,1f2cbaf80d244e62ddb2006d0e61d23fbee77c9a6d9a78e724129525a4737508|3015dc8e86558f8a87a6fb95fae0a60924ba9d3db58b21e6dc260c656369f304,"If I am standing by the floor lamp and facing the telephone, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the telephone, consider the tv remote control.
+What is its colour?
+Answer:"
+ec0547f65e6ecfeb33479e77d692b8294ff6aa9852b2842f27db5ae6a8f5da35,scene_00091,MultiScan,scene_00091_01,52,floor lamp,45,sink,71,tv remote control,back-right,,unverified,1f2cbaf80d244e62ddb2006d0e61d23fbee77c9a6d9a78e724129525a4737508,"If I am standing by the floor lamp and facing the sink, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the sink, consider the tv remote control.
+What is its colour?
+Answer:"
+d5041d87a336cc16444d976d64825dd11bf10cc6cebe85b44633e52fc256b149,scene_00091,MultiScan,scene_00091_01,52,floor lamp,46,refrigerator,71,tv remote control,back-right,,unverified,3015dc8e86558f8a87a6fb95fae0a60924ba9d3db58b21e6dc260c656369f304,"If I am standing by the floor lamp and facing the refrigerator, consider the tv remote control.
+What is its direction?
+Answer:","If I am standing by the floor lamp and facing the refrigerator, consider the tv remote control.
+What is its colour?
+Answer:"
+5e3cd71b9bf89b943e9644a6f93faf8df77959d0f3380eab8c89952177ac399e,scene_00091,MultiScan,scene_00091_01,71,tv remote control,34,wooden chair,28,wall picture,front-left,,unverified,40d927def797359f46f093bd9bb33456411670b96e4f6ddee0e540dd408211fc,"If I am standing by the tv remote control and facing the wooden chair, consider the wall picture.
+What is its direction?
+Answer:","If I am standing by the tv remote control and facing the wooden chair, consider the wall picture.
+What is its colour?
+Answer:"
+5868380e06a69bfe0a02917b338cc08eeef2000fce95655ffe65d4d07e2d7667,scene_00091,MultiScan,scene_00091_01,71,tv remote control,34,wooden chair,52,floor lamp,front-left,,unverified,83abaf6bdc8eb0774c9887200c9471a61b74fc5d4a94eafff59d9c23a885495f,"If I am standing by the tv remote control and facing the wooden chair, consider the floor lamp.
+What is its direction?
+Answer:","If I am standing by the tv remote control and facing the wooden chair, consider the floor lamp.
+What is its colour?
+Answer:"
+204a8c38083ca765a7cb17bb76ccee0b33cc567f0a325e336c63ca8a964d0e76,scene_00091,MultiScan,scene_00091_01,71,tv remote control,36,tv box,28,wall picture,front-right,,unverified,40d927def797359f46f093bd9bb33456411670b96e4f6ddee0e540dd408211fc,"If I am standing by the tv remote control and facing the tv box, consider the wall picture.
+What is its direction?
+Answer:","If I am standing by the tv remote control and facing the tv box, consider the wall picture.
+What is its colour?
+Answer:"
+4b24c8fe2fa804313381957da4c4725ef8a5243293b1ab1dc81f88bc0e82dca4,scene_00091,MultiScan,scene_00091_01,71,tv remote control,36,tv box,52,floor lamp,front-right,,unverified,83abaf6bdc8eb0774c9887200c9471a61b74fc5d4a94eafff59d9c23a885495f,"If I am standing by the tv remote control and facing the tv box, consider the floor lamp.
+What is its direction?
+Answer:","If I am standing by the tv remote control and facing the tv box, consider the floor lamp.
+What is its colour?
+Answer:"
+98a21f33aed2a838fbef9acbfebbb35d78ad5027fc6294fb4504dc8d93339fb9,scene0474,ScanNetv2,scene0474_01,40,cart,13,door,14,laptop,front-left,,unverified,3f010c5e3332994af978bceea1f1cb77c629d0c0f72c4ec339a5877c92dde8f2,"If I am standing by the cart and facing the door, consider the laptop.
+What is its direction?
+Answer:","If I am standing by the cart and facing the door, consider the laptop.
+What is its colour?
+Answer:"
+5b076b8f0e65e8fbfff92eaa4e7e9e0574b67bd11f99fb294bcebff3015a98f9,scene0474,ScanNetv2,scene0474_01,40,cart,16,telephone,14,laptop,front-right,,unverified,3f010c5e3332994af978bceea1f1cb77c629d0c0f72c4ec339a5877c92dde8f2,"If I am standing by the cart and facing the telephone, consider the laptop.
+What is its direction?
+Answer:","If I am standing by the cart and facing the telephone, consider the laptop.
+What is its colour?
+Answer:"

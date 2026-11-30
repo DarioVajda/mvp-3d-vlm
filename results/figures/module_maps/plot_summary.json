@@ -1,0 +1,128 @@
+{
+ "fine_C_2B_v10_xa3_qknu_s0": {
+  "n_cases": 55,
+  "vlim": 2.5,
+  "rows": [
+   "V",
+   "M",
+   "video_boundary",
+   "anchor",
+   "facing",
+   "target",
+   "question_rest",
+   "options_header",
+   "option_ref",
+   "option_other",
+   "tail_wo_last",
+   "last",
+   "question",
+   "options"
+  ]
+ },
+ "fine_C_2B_v9_fmix_additive_s0": {
+  "n_cases": 55,
+  "vlim": 2.5,
+  "rows": [
+   "V",
+   "M",
+   "video_boundary",
+   "anchor",
+   "facing",
+   "target",
+   "question_rest",
+   "options_header",
+   "option_ref",
+   "option_other",
+   "tail_wo_last",
+   "last",
+   "question",
+   "options"
+  ]
+ },
+ "fine_A_2B_v10_xa3_qknu_s0": {
+  "n_cases": 42,
+  "vlim": 8.0,
+  "rows": [
+   "V",
+   "M",
+   "video_boundary",
+   "anchor",
+   "facing",
+   "target",
+   "question_rest",
+   "options_header",
+   "option_a",
+   "option_b",
+   "option_other",
+   "tail_wo_last",
+   "last",
+   "question",
+   "options"
+  ]
+ },
+ "fine_A_2B_v9_fmix_additive_s0": {
+  "n_cases": 42,
+  "vlim": 8.0,
+  "rows": [
+   "V",
+   "M",
+   "video_boundary",
+   "anchor",
+   "facing",
+   "target",
+   "question_rest",
+   "options_header",
+   "option_a",
+   "option_b",
+   "option_other",
+   "tail_wo_last",
+   "last",
+   "question",
+   "options"
+  ]
+ },
+ "fine_B_reflection_2B_v10_xa3_qknu_s0": {
+  "n_cases": 54,
+  "vlim": 4.0,
+  "rows": [
+   "V",
+   "V_mirror",
+   "M",
+   "video_boundary",
+   "anchor",
+   "facing",
+   "target",
+   "question_rest",
+   "options_header",
+   "option_a",
+   "option_b",
+   "option_other",
+   "tail_wo_last",
+   "last",
+   "question",
+   "options"
+  ]
+ },
+ "fine_B_reflection_2B_v9_fmix_additive_s0": {
+  "n_cases": 54,
+  "vlim": 4.0,
+  "rows": [
+   "V",
+   "V_mirror",
+   "M",
+   "video_boundary",
+   "anchor",
+   "facing",
+   "target",
+   "question_rest",
+   "options_header",
+   "option_a",
+   "option_b",
+   "option_other",
+   "tail_wo_last",
+   "last",
+   "question",
+   "options"
+  ]
+ }
+}

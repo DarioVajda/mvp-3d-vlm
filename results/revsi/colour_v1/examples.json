@@ -1,0 +1,85 @@
+{
+ "rule": "One example context per room, from the masks alone: the scene-target with the largest mask (sum of coverage)\n    among the targets with a mask in at least MIN_FRAMES frames, its first context by id, and its EX_FRAMES frames with\n    the most coverage.",
+ "examples": [
+  {
+   "context_id": "06d5d2401c40dcee75df378b49a5957986674c459c58c296609db8bd5bda9729",
+   "room": "arkit_visit_422381",
+   "scene": "42446540",
+   "names": {
+    "anchor": "wall clock",
+    "facing": "microwave",
+    "target": "drainboard kitchen sink"
+   },
+   "coverage_sum": 26.5771484375,
+   "frames": [
+    21,
+    22,
+    29
+   ]
+  },
+  {
+   "context_id": "8528dc55d92272941f4ee55d69364448ddf70966d81de8ba3775483eae65a211",
+   "room": "arkit_visit_434659",
+   "scene": "42898849",
+   "names": {
+    "anchor": "piano",
+    "facing": "floor lamp",
+    "target": "stove"
+   },
+   "coverage_sum": 45.54296875,
+   "frames": [
+    26,
+    27,
+    30
+   ]
+  },
+  {
+   "context_id": "0f0a26d4beff08196586b69a3e8668f70acbe546069c195791d32eebb5960177",
+   "room": "arkit_visit_435377",
+   "scene": "42899685",
+   "names": {
+    "anchor": "ottoman",
+    "facing": "washing machine",
+    "target": "tv"
+   },
+   "coverage_sum": 154.123046875,
+   "frames": [
+    20,
+    27,
+    28
+   ]
+  },
+  {
+   "context_id": "5b076b8f0e65e8fbfff92eaa4e7e9e0574b67bd11f99fb294bcebff3015a98f9",
+   "room": "scene0474",
+   "scene": "scene0474_01",
+   "names": {
+    "anchor": "cart",
+    "facing": "telephone",
+    "target": "laptop"
+   },
+   "coverage_sum": 151.5625,
+   "frames": [
+    2,
+    19,
+    22
+   ]
+  },
+  {
+   "context_id": "057e5312b0a4d470159996c419842edf3b383057db72a5e6211e8f2b97c9131f",
+   "room": "scene_00091",
+   "scene": "scene_00091_01",
+   "names": {
+    "anchor": "tv box",
+    "facing": "ironing board",
+    "target": "desk"
+   },
+   "coverage_sum": 792.126953125,
+   "frames": [
+    14,
+    16,
+    27
+   ]
+  }
+ ]
+}

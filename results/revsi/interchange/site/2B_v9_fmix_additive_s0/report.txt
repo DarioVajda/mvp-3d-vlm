@@ -1,0 +1,238 @@
+Interchange map and learned subspaces at the final site: follow-up to the two-site test (see the module docstring for terms)
+runs: 2B_v9_fmix_additive_s0
+
+1. Checks (max abs difference of letter logits unless stated) and unedited performance
+  additive_s0 cached base vs stored (median/max) 0.048/0.182, same pick 1.000; q base vs base 0.047/0.217; t base vs base 0.045/0.167; joint text vs visual of source 0.122/0.248; final-site state rel. 0.009/0.054; final/mirror/full vs steering job --; edited full vs cached 0.085/0.093; full base vs stored 0.000/0.000; grad vs no-grad pass 0.033; 51 min
+  unedited, disc:
+    additive_s0 quadrant acc  0.91 [0.86,0.95]  side acc  0.97 [0.95,0.99]  front/back acc  0.93 [0.89,0.97]  side-only pairs  0.93 [0.89,0.97]  n 390
+  unedited, conf:
+    additive_s0 quadrant acc  0.93 [0.88,0.97]  side acc  0.96 [0.92,1.00]  front/back acc  0.94 [0.89,0.98]  side-only pairs  0.96 [0.93,0.99]  n 246
+  unedited, conf/joint:
+    additive_s0 quadrant acc  0.99 [0.98,1.00]  side acc  1.00 [1.00,1.00]  front/back acc  0.99 [0.98,1.00]  side-only pairs  0.99 [0.98,1.00]  n 147
+
+2. Choice of k on discovery rooms (out-of-fold share of examples whose pick becomes the target; score = mean of mirror and natural)
+  additive_s0 k* {'LR': 16, 'FB': 4, 'Q': 4}; examples {'mirror': 390, 'natural': 585}; final-fit training loss by k, first -> last epoch: 4.16->3.33 3.71->2.33 3.22->1.39 2.84->1.36 2.53->1.32 2.31->1.28
+      LR k: 1: 0.17 (m 0.21, n 0.13)  2: 0.36 (m 0.53, n 0.18)  4: 0.60 (m 0.92, n 0.27)  8: 0.60 (m 0.90, n 0.30)  16: 0.62 (m 0.93, n 0.31)  32: 0.63 (m 0.93, n 0.33)
+      FB k: 1: 0.53 (m 0.95, n 0.11)  2: 0.55 (m 0.94, n 0.16)  4: 0.66 (m 0.94, n 0.38)  8: 0.63 (m 0.92, n 0.35)  16: 0.65 (m 0.95, n 0.35)  32: 0.64 (m 0.93, n 0.36)
+      Q  k: 1: 0.11 (m 0.16, n 0.05)  2: 0.32 (m 0.52, n 0.12)  4: 0.62 (m 0.97, n 0.28)  8: 0.62 (m 0.97, n 0.27)  16: 0.63 (m 0.97, n 0.28)  32: 0.62 (m 0.96, n 0.29)
+
+3. Final site, conf: mirror sources (to_src on side-only pairs, keep_fb) | natural sources (shares of the four outcomes, to_letter, eligible pairs). Second block of a run: the subspace of each axis and the control subspaces at its k*, natural columns with the first source only
+  additive_s0  k* {'LR': 16, 'FB': 4, 'Q': 4}
+    whole state              to_src  0.98 [0.96,1.00] keep_fb  0.97 [0.94,1.00] n 236 | unchanged  0.25 [0.20,0.30] lr  0.28 [0.23,0.32] fb  0.25 [0.20,0.30] diag  0.22 [0.18,0.27] to_letter  0.99 [0.98,1.00] pairs 298
+    das LR k*                to_src  0.96 [0.93,0.99] keep_fb  0.96 [0.94,0.99] n 236 | unchanged  0.26 [0.21,0.31] lr  0.37 [0.31,0.42] fb  0.27 [0.23,0.32] diag  0.11 [0.08,0.15] to_letter  0.80 [0.74,0.86] pairs 298
+    das FB k*                to_src  0.03 [0.01,0.05] keep_fb  0.98 [0.96,1.00] n 236 | unchanged  0.51 [0.43,0.58] lr  0.12 [0.07,0.16] fb  0.38 [0.30,0.46] diag  0.00 [0.00,0.00] to_letter  0.54 [0.49,0.58] pairs 298
+    das Q k*                 to_src  0.97 [0.95,1.00] keep_fb  0.97 [0.95,1.00] n 236 | unchanged  0.24 [0.19,0.30] lr  0.27 [0.22,0.33] fb  0.25 [0.20,0.30] diag  0.23 [0.19,0.29] to_letter  0.95 [0.92,0.97] pairs 298
+    das LR k*                to_src  0.96 [0.93,0.99]                              | unchanged  0.27 [0.19,0.36] lr  0.37 [0.30,0.44] fb  0.25 [0.19,0.32] diag  0.10 [0.06,0.15] n 115
+    rand at k*_LR            to_src  0.00 [0.00,0.00]                              | unchanged  1.00 [1.00,1.00] lr  0.00 [0.00,0.00] fb  0.00 [0.00,0.00] diag  0.00 [0.00,0.00] n 345
+    pca at k*_LR             to_src  0.98 [0.96,1.00]                              | unchanged  0.27 [0.19,0.36] lr  0.31 [0.24,0.38] fb  0.24 [0.18,0.31] diag  0.17 [0.12,0.23] n 115
+    union at k*_LR           to_src  0.96 [0.93,0.99]                              | unchanged  0.28 [0.20,0.37] lr  0.33 [0.25,0.40] fb  0.26 [0.19,0.33] diag  0.13 [0.08,0.18] n 115
+    das FB k*                to_src  0.03 [0.01,0.05]                              | unchanged  0.47 [0.38,0.56] lr  0.17 [0.10,0.23] fb  0.37 [0.26,0.48] diag  0.00 [0.00,0.00] n 115
+    rand at k*_FB            to_src  0.00 [0.00,0.00]                              | unchanged  1.00 [1.00,1.00] lr  0.00 [0.00,0.00] fb  0.00 [0.00,0.00] diag  0.00 [0.00,0.00] n 345
+    pca at k*_FB             to_src  0.99 [0.97,1.00]                              | unchanged  0.27 [0.19,0.36] lr  0.31 [0.24,0.38] fb  0.24 [0.18,0.31] diag  0.17 [0.12,0.23] n 115
+    union at k*_FB           to_src  0.93 [0.90,0.96]                              | unchanged  0.29 [0.21,0.37] lr  0.32 [0.24,0.40] fb  0.28 [0.20,0.36] diag  0.11 [0.06,0.17] n 115
+    das Q k*                 to_src  0.97 [0.95,1.00]                              | unchanged  0.27 [0.19,0.36] lr  0.31 [0.24,0.38] fb  0.23 [0.17,0.30] diag  0.18 [0.12,0.25] n 115
+    rand at k*_Q             to_src  0.00 [0.00,0.00]                              | unchanged  1.00 [1.00,1.00] lr  0.00 [0.00,0.00] fb  0.00 [0.00,0.00] diag  0.00 [0.00,0.00] n 345
+    pca at k*_Q              to_src  0.99 [0.97,1.00]                              | unchanged  0.27 [0.19,0.36] lr  0.31 [0.24,0.38] fb  0.24 [0.18,0.31] diag  0.17 [0.12,0.23] n 115
+    union at k*_Q            to_src  0.93 [0.90,0.96]                              | unchanged  0.29 [0.21,0.37] lr  0.32 [0.24,0.40] fb  0.28 [0.20,0.36] diag  0.11 [0.06,0.17] n 115
+
+3. Final site, conf/joint: mirror sources (to_src on side-only pairs, keep_fb) | natural sources (shares of the four outcomes, to_letter, eligible pairs). Second block of a run: the subspace of each axis and the control subspaces at its k*, natural columns with the first source only
+  additive_s0  k* {'LR': 16, 'FB': 4, 'Q': 4}
+    whole state              to_src  1.00 [1.00,1.00] keep_fb  1.00 [1.00,1.00] n 146 | unchanged  0.26 [0.19,0.32] lr  0.23 [0.18,0.29] fb  0.26 [0.20,0.33] diag  0.25 [0.19,0.31] to_letter  0.98 [0.96,1.00] pairs 184
+    das LR k*                to_src  0.99 [0.98,1.00] keep_fb  0.99 [0.98,1.00] n 146 | unchanged  0.26 [0.19,0.32] lr  0.35 [0.28,0.42] fb  0.27 [0.21,0.34] diag  0.12 [0.08,0.17] to_letter  0.78 [0.70,0.86] pairs 184
+    das FB k*                to_src  0.01 [0.00,0.03] keep_fb  0.99 [0.96,1.00] n 146 | unchanged  0.45 [0.35,0.55] lr  0.12 [0.07,0.18] fb  0.43 [0.32,0.54] diag  0.00 [0.00,0.00] to_letter  0.57 [0.50,0.62] pairs 184
+    das Q k*                 to_src  1.00 [1.00,1.00] keep_fb  1.00 [1.00,1.00] n 146 | unchanged  0.24 [0.18,0.30] lr  0.24 [0.18,0.32] fb  0.26 [0.19,0.33] diag  0.26 [0.19,0.32] to_letter  0.94 [0.90,0.98] pairs 184
+    das LR k*                to_src  0.99 [0.98,1.00]                              | unchanged  0.25 [0.15,0.34] lr  0.37 [0.28,0.46] fb  0.29 [0.21,0.38] diag  0.10 [0.04,0.15] n 73
+    rand at k*_LR            to_src  0.00 [0.00,0.00]                              | unchanged  1.00 [1.00,1.00] lr  0.00 [0.00,0.00] fb  0.00 [0.00,0.00] diag  0.00 [0.00,0.00] n 219
+    pca at k*_LR             to_src  1.00 [1.00,1.00]                              | unchanged  0.25 [0.15,0.34] lr  0.30 [0.21,0.40] fb  0.26 [0.17,0.36] diag  0.19 [0.12,0.27] n 73
+    union at k*_LR           to_src  0.98 [0.95,1.00]                              | unchanged  0.26 [0.16,0.36] lr  0.33 [0.24,0.43] fb  0.29 [0.20,0.39] diag  0.12 [0.06,0.19] n 73
+    das FB k*                to_src  0.01 [0.00,0.03]                              | unchanged  0.37 [0.25,0.49] lr  0.18 [0.10,0.27] fb  0.45 [0.32,0.59] diag  0.00 [0.00,0.00] n 73
+    rand at k*_FB            to_src  0.00 [0.00,0.00]                              | unchanged  1.00 [1.00,1.00] lr  0.00 [0.00,0.00] fb  0.00 [0.00,0.00] diag  0.00 [0.00,0.00] n 219
+    pca at k*_FB             to_src  1.00 [1.00,1.00]                              | unchanged  0.25 [0.15,0.34] lr  0.30 [0.21,0.40] fb  0.26 [0.17,0.36] diag  0.19 [0.12,0.27] n 73
+    union at k*_FB           to_src  0.95 [0.92,0.98]                              | unchanged  0.26 [0.16,0.36] lr  0.32 [0.21,0.42] fb  0.30 [0.19,0.43] diag  0.12 [0.05,0.20] n 73
+    das Q k*                 to_src  1.00 [1.00,1.00]                              | unchanged  0.25 [0.15,0.34] lr  0.30 [0.21,0.40] fb  0.26 [0.17,0.36] diag  0.19 [0.12,0.27] n 73
+    rand at k*_Q             to_src  0.00 [0.00,0.00]                              | unchanged  1.00 [1.00,1.00] lr  0.00 [0.00,0.00] fb  0.00 [0.00,0.00] diag  0.00 [0.00,0.00] n 219
+    pca at k*_Q              to_src  1.00 [1.00,1.00]                              | unchanged  0.25 [0.15,0.34] lr  0.30 [0.21,0.40] fb  0.26 [0.17,0.36] diag  0.19 [0.12,0.27] n 73
+    union at k*_Q            to_src  0.95 [0.92,0.98]                              | unchanged  0.26 [0.16,0.36] lr  0.32 [0.21,0.42] fb  0.30 [0.19,0.43] diag  0.12 [0.05,0.20] n 73
+
+3. Final site, disc: mirror sources (to_src on side-only pairs, keep_fb) | natural sources (shares of the four outcomes, to_letter, eligible pairs). Second block of a run: the subspace of each axis and the control subspaces at its k*, natural columns with the first source only
+  additive_s0  k* {'LR': 16, 'FB': 4, 'Q': 4}
+    whole state              to_src  0.99 [0.97,1.00] keep_fb  0.96 [0.93,0.99] n 364 | unchanged  0.26 [0.23,0.30] lr  0.23 [0.20,0.26] fb  0.26 [0.22,0.29] diag  0.25 [0.21,0.28] to_letter  1.00 [0.99,1.00] pairs 540
+    das LR k*                to_src  0.97 [0.95,0.98] keep_fb  0.97 [0.95,0.99] n 364 | unchanged  0.27 [0.24,0.31] lr  0.36 [0.33,0.40] fb  0.25 [0.21,0.29] diag  0.12 [0.09,0.14] to_letter  0.77 [0.74,0.81] pairs 540
+    das FB k*                to_src  0.01 [0.00,0.03] keep_fb  0.97 [0.95,0.99] n 364 | unchanged  0.50 [0.45,0.55] lr  0.06 [0.04,0.08] fb  0.44 [0.38,0.49] diag  0.00 [0.00,0.01] to_letter  0.51 [0.47,0.55] pairs 540
+    das Q k*                 to_src  0.98 [0.97,1.00] keep_fb  0.96 [0.93,0.98] n 364 | unchanged  0.26 [0.23,0.29] lr  0.19 [0.17,0.22] fb  0.23 [0.20,0.26] diag  0.31 [0.28,0.35] to_letter  0.90 [0.87,0.93] pairs 540
+    das LR k* out-of-fold    to_src  0.96 [0.94,0.98] keep_fb  0.97 [0.94,0.99] n 364 | unchanged  0.29 [0.25,0.33] lr  0.31 [0.28,0.35] fb  0.28 [0.25,0.32] diag  0.12 [0.09,0.14] to_letter  0.80 [0.76,0.84] pairs 540
+    das FB k* out-of-fold    to_src  0.02 [0.01,0.03] keep_fb  0.98 [0.96,1.00] n 364 | unchanged  0.58 [0.53,0.63] lr  0.07 [0.04,0.09] fb  0.35 [0.30,0.40] diag  0.00 [0.00,0.00] to_letter  0.48 [0.44,0.52] pairs 540
+    das Q k* out-of-fold     to_src  0.98 [0.96,0.99] keep_fb  0.96 [0.93,0.98] n 364 | unchanged  0.26 [0.23,0.30] lr  0.20 [0.17,0.23] fb  0.26 [0.23,0.29] diag  0.28 [0.24,0.31] to_letter  0.92 [0.90,0.94] pairs 540
+    das LR k*                to_src  0.97 [0.95,0.98]                              | unchanged  0.32 [0.26,0.38] lr  0.32 [0.26,0.37] fb  0.21 [0.15,0.27] diag  0.16 [0.10,0.21] n 180
+    rand at k*_LR            to_src  0.00 [0.00,0.00]                              | unchanged  1.00 [1.00,1.00] lr  0.00 [0.00,0.00] fb  0.00 [0.00,0.00] diag  0.00 [0.00,0.00] n 540
+    pca at k*_LR             to_src  0.99 [0.97,1.00]                              | unchanged  0.29 [0.23,0.36] lr  0.22 [0.17,0.27] fb  0.22 [0.16,0.29] diag  0.27 [0.20,0.34] n 180
+    union at k*_LR           to_src  0.96 [0.94,0.98]                              | unchanged  0.32 [0.26,0.38] lr  0.24 [0.19,0.30] fb  0.24 [0.18,0.31] diag  0.19 [0.13,0.25] n 180
+    das FB k*                to_src  0.01 [0.00,0.03]                              | unchanged  0.53 [0.47,0.60] lr  0.05 [0.02,0.08] fb  0.42 [0.35,0.48] diag  0.00 [0.00,0.00] n 180
+    rand at k*_FB            to_src  0.00 [0.00,0.00]                              | unchanged  1.00 [1.00,1.00] lr  0.00 [0.00,0.00] fb  0.00 [0.00,0.00] diag  0.00 [0.00,0.00] n 540
+    pca at k*_FB             to_src  0.99 [0.97,1.00]                              | unchanged  0.31 [0.24,0.37] lr  0.22 [0.17,0.27] fb  0.22 [0.16,0.29] diag  0.26 [0.19,0.32] n 180
+    union at k*_FB           to_src  0.93 [0.90,0.95]                              | unchanged  0.38 [0.31,0.45] lr  0.23 [0.17,0.28] fb  0.25 [0.18,0.32] diag  0.14 [0.10,0.19] n 180
+    das Q k*                 to_src  0.98 [0.97,1.00]                              | unchanged  0.30 [0.24,0.37] lr  0.20 [0.15,0.25] fb  0.18 [0.13,0.23] diag  0.32 [0.26,0.39] n 180
+    rand at k*_Q             to_src  0.00 [0.00,0.00]                              | unchanged  1.00 [1.00,1.00] lr  0.00 [0.00,0.00] fb  0.00 [0.00,0.00] diag  0.00 [0.00,0.00] n 540
+    pca at k*_Q              to_src  0.99 [0.97,1.00]                              | unchanged  0.31 [0.24,0.37] lr  0.22 [0.17,0.27] fb  0.22 [0.16,0.29] diag  0.26 [0.19,0.32] n 180
+    union at k*_Q            to_src  0.93 [0.90,0.95]                              | unchanged  0.38 [0.31,0.45] lr  0.23 [0.17,0.28] fb  0.25 [0.18,0.32] diag  0.14 [0.10,0.19] n 180
+
+3b. Final site, confirmation, natural sources by what the recipient's prompt prints next to the source's letter (rows): unchanged / lr / fb / diag (percent), (eligible pairs). A letter code predicts the row's own outcome, a direction code predicts diag
+  additive_s0
+    whole state    unchanged: 100/  0/  0/  0 (71)   lr:   1/ 99/  0/  0 (83)   fb:   0/  0/100/  0 (75)   diag:   3/  0/  0/ 97 (69)   to_letter  0.99 [0.98,1.00]
+    das LR k*      unchanged: 100/  0/  0/  0 (71)   lr:   0/ 93/  6/  1 (83)   fb:   0/ 19/ 80/  1 (75)   diag:   7/ 26/ 22/ 45 (69)   to_letter  0.80 [0.74,0.86]
+    das FB k*      unchanged: 100/  0/  0/  0 (71)   lr:  39/ 40/ 22/  0 (83)   fb:  24/  1/ 75/  0 (75)   diag:  43/  1/ 55/  0 (69)   to_letter  0.54 [0.49,0.58]
+    das Q k*       unchanged: 100/  0/  0/  0 (71)   lr:   1/ 94/  5/  0 (83)   fb:   0/  3/ 91/  7 (75)   diag:   0/  1/  4/ 94 (69)   to_letter  0.95 [0.92,0.97]
+    pca at k*_LR   unchanged: 100/  0/  0/  0 (31)   lr:   0/100/  0/  0 (36)   fb:   0/  0/100/  0 (28)   diag:   0/  0/  0/100 (20)   to_letter  1.00 [1.00,1.00]
+
+4. By k, confirmation: mirror to_src | natural0 lr / fb / diag (percent)
+  additive_s0
+    das/LR   k1:  17 |   9/  7/  0   k2:  47 |  26/ 19/  3   k4:  91 |  35/ 29/  7   k8:  90 |  38/ 23/ 10   k16:  96 |  37/ 25/ 10   k32:  93 |  39/ 25/  7
+    das/FB   k1:   0 |   0/  0/  0   k2:   2 |   9/ 10/  0   k4:   3 |  17/ 37/  0   k8:   2 |  19/ 40/  0   k16:   4 |  12/ 35/  0   k32:   5 |  13/ 33/  0
+    das/Q    k1:  17 |  11/  7/  3   k2:  48 |  19/ 13/ 11   k4:  97 |  31/ 23/ 18   k8:  97 |  31/ 24/ 17   k16:  97 |  26/ 23/ 24   k32:  97 |  27/ 24/ 22
+    rand     k1:   0 |   0/  0/  0   k2:   0 |   0/  0/  0   k4:   0 |   0/  0/  0   k8:   0 |   0/  0/  0   k16:   0 |   0/  0/  0   k32:   0 |   0/  0/  0
+    pca      k1:  13 |   1/  1/  0   k2:  46 |  11/ 10/  6   k4:  99 |  31/ 24/ 17   k8:  98 |  31/ 24/ 17   k16:  98 |  31/ 24/ 17   k32:  98 |  31/ 24/ 17
+    union    k1:  19 |  11/  8/  0   k2:  64 |  23/ 22/  5   k4:  93 |  32/ 28/ 11   k8:  90 |  32/ 28/ 10   k16:  96 |  33/ 26/ 13   k32:  94 |  35/ 24/ 12
+
+5. Discovery, by k: final fit (in sample) vs out-of-fold: mirror to_src | natural lr / fb / diag (percent)
+  additive_s0
+    das/LR    k1:  16 |  10/ 16/  0   k2:  54 |  17/ 18/  7   k4:  89 |  32/ 24/ 12   k8:  88 |  38/ 20/ 10   k16:  97 |  36/ 25/ 12   k32:  92 |  38/ 21/  7
+    dascv/LR  k1:  19 |  11/  8/  1   k2:  54 |  17/ 19/  8   k4:  96 |  26/ 28/ 15   k8:  93 |  29/ 25/ 14   k16:  96 |  31/ 28/ 12   k32:  96 |  33/ 27/ 11
+    das/FB    k1:   0 |   0/  0/  0   k2:   0 |   2/ 13/  0   k4:   1 |   6/ 44/  0   k8:   1 |   6/ 48/  0   k16:   2 |   4/ 43/  0   k32:   2 |   4/ 47/  0
+    dascv/FB  k1:   0 |   1/  5/  0   k2:   1 |   3/ 12/  0   k4:   2 |   7/ 35/  0   k8:   2 |   6/ 32/  0   k16:   1 |   5/ 32/  0   k32:   2 |   5/ 34/  0
+    das/Q     k1:  17 |   8/ 14/  2   k2:  43 |  13/ 18/ 13   k4:  98 |  19/ 23/ 31   k8:  98 |  20/ 22/ 32   k16:  98 |  15/ 21/ 38   k32:  98 |  17/ 19/ 39
+    dascv/Q   k1:  15 |   8/ 10/  4   k2:  52 |  15/ 20/ 10   k4:  98 |  20/ 26/ 28   k8:  98 |  21/ 26/ 26   k16:  98 |  21/ 25/ 28   k32:  97 |  20/ 26/ 29
+
+6. Option orders, confirmation, mirror sources (states of order-0 passes): to_src | to_letter
+  additive_s0
+    whole state  order 0:  0.98 [0.96,1.00]   order 1:  0.00 [0.00,0.00] |  0.99 [0.97,1.00]   order 2:  0.00 [0.00,0.00] |  0.99 [0.97,1.00]   order 3:  0.00 [0.00,0.00] |  0.97 [0.94,0.99]
+    das LR k*    order 0:  0.96 [0.93,0.99]   order 1:  0.03 [0.01,0.05] |  0.91 [0.87,0.95]   order 2:  0.11 [0.07,0.15] |  0.84 [0.78,0.89]   order 3:  0.03 [0.00,0.05] |  0.87 [0.82,0.92]
+    das FB k*    order 0:  0.03 [0.01,0.05]   order 1:  0.00 [0.00,0.00] |  0.42 [0.38,0.47]   order 2:  0.01 [0.00,0.02] |  0.35 [0.27,0.44]   order 3:  0.00 [0.00,0.01] |  0.39 [0.34,0.44]
+    das Q k*     order 0:  0.97 [0.95,1.00]   order 1:  0.02 [0.01,0.04] |  0.94 [0.90,0.98]   order 2:  0.00 [0.00,0.00] |  0.98 [0.97,1.00]   order 3:  0.00 [0.00,0.00] |  0.97 [0.94,0.99]
+6b. Letter against direction where the two disagree, confirmation: mirror sources with the recipient's options re-ordered (orders 1-3 pooled; to_src | to_letter, pairs) and natural sources (apart/to_dir | apart/to_letter, pairs; order 0, then orders 1-3 pooled)
+  additive_s0
+    whole state  mirror  0.00 [0.00,0.00] |  0.98 [0.97,0.99] (704)   natural  0.00 [0.00,0.00] |  1.00 [0.99,1.00] (229)    0.00 [0.00,0.00] |  1.00 [0.99,1.00] (671)
+    das LR k*    mirror  0.05 [0.04,0.07] |  0.87 [0.85,0.90] (704)   natural  0.01 [0.00,0.02] |  0.91 [0.86,0.95] (229)    0.00 [0.00,0.01] |  0.96 [0.94,0.98] (252)
+    das FB k*    mirror  0.00 [0.00,0.01] |  0.39 [0.37,0.41] (704)   natural  0.00 [0.00,0.00] |  0.70 [0.64,0.76] (229)    0.00 [0.00,0.00] |  0.73 [0.67,0.78] (252)
+    das Q k*     mirror  0.01 [0.00,0.01] |  0.97 [0.95,0.98] (704)   natural  0.02 [0.00,0.05] |  0.95 [0.92,0.98] (229)    0.02 [0.00,0.04] |  0.98 [0.96,1.00] (252)
+
+7. The map, confirmation, to_src on side-only pairs (percent), by layer of the replaced state
+  additive_s0   layer  -1   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23   (-1: the embeddings)
+    visual            100 100 100 100 100 100 100 100   6   7   3   4   0   0   0   0   0   0   0   0   0   0   0   0    
+    vread                   0   0   0   0   0   0   0  79   0   0   0   4   0   0   0   0   0   0   0   0   0   0   0   0
+    seg/lead                0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    seg/anchor              0   0   0   0   0   0   0  15  10  10   3   4   1   0   0   0   0   0   0   0   0   0   0   0
+    seg/facing              0   0   0   0   0   0   0  24  15  16   1   1   0   0   0   0   0   0   0   0   0   0   0   0
+    seg/target              0   0   0   0   0   0   0  19  19  19   6   7   0   0   0   0   0   0   0   0   0   0   0   0
+    seg/qtail               0   0   0   0   0   0   0   0   0   0   3   6   0   0   0   0   0   0   0   0   0   0   0   0
+    joint/question          0   0   0   0   0   0   0  79  78  81  31  44  10   0   0   0   0   0   0   0   0   0   0   0
+    joint/text_not_t        0   0   0   0   0   0   0  78  78  81  79 100 100 100  96   1   1   1   0   0   0   0   0   0
+    joint/text              0   0   0   0   0   0   0  78  78  81  81 100 100 100 100 100 100 100 100 100 100 100 100 100
+    pos/0                   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    seg/opthead             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    seg/options             0   0   0   0   0   0   0   0   0   0  46  52  86  91  61   0   0   0   0   0   0   0   0   0
+    seg/instr               0   0   0   0   0   0   0   0   0   0   0   0   0   0   6   0   0   0   0   0   0   0   0   0
+    joint/tail_not_t        0   0   0   0   0   0   0   0   0   0  44  50  87  99  96   1   1   1   0   0   0   0   0   0
+    joint/tail              0   0   0   0   0   0   0   0   0   0  42  51  92 100 100 100 100 100 100 100 100 100 100 100
+    pos/45                  0   0   0   0   0   0   0   0   0   0   0   0   0   0   4  99  99  99 100 100 100 100 100 100
+
+7. The map, confirmation, frac_LR (percent), by layer of the replaced state
+  additive_s0   layer  -1   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23   (-1: the embeddings)
+    visual            100 100 100 100  99  99  99 100  19  18  17  17   0   0   0   0  -0  -0  -0  -0  -0  -0  -0   0    
+    vread                  -0  -0   0   1  -0  -0  -0  81   0   1  -0  17   0  -0  -0   0  -0  -0  -0  -0  -0  -0  -0   0
+    seg/lead               -0   0  -0  -0  -0  -0  -0  -0  -0  -0  -0  -0  -0  -0  -0  -0  -0  -0  -0  -0   0  -0  -0   0
+    seg/anchor             -0  -0  -0   0   0   0   0  26  21  21   8   8   2   0   0   0  -0  -0  -0  -0  -0  -0   0   0
+    seg/facing             -0  -0  -0   0   0   0   0  30  25  26  10   7   0   0   0   0   0  -0  -0  -0  -0  -0   0   0
+    seg/target             -0  -0  -0   0   0   0   0  22  23  23  15  14   4   2   0   0  -0  -0  -0  -0  -0  -0  -0   0
+    seg/qtail              -0  -0  -0  -0  -0   0   0  -0   0   0   9  10   4   1   0   0   0   0   0  -0  -0   0   0   0
+    joint/question         -0  -0   0   1   1   1   0  81  82  83  44  45  17   5   0   0   0   0   0   0   0   0   0   0
+    joint/text_not_t       -0   0  -0   1   1   1   0  81  82  83  81  96  98  97  86  31  30  30  26  19  19  19   7   0
+    joint/text             -0  -0   0   1   1   1   0  81  82  83  83 100 100 100 100 100 100 100 100 100 100 100 100 100
+    pos/0                  -0   0  -0   0   0  -0  -0  -0  -0   0   1   1   0   0  -0   0   0  -0   0   0   0   0   0   0
+    seg/opthead             0  -0  -0   0   0   0   0  -0  -0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    seg/options             0   0  -0  -0  -0  -0  -0  -0  -0  -0  50  58  81  82  64  21  21  21  15   7   7   7   5   0
+    seg/instr              -0  -0  -0  -0  -0  -0  -0  -0  -0   0   1   2   0   5  16  17  16  16  16  15  15  15   1   0
+    joint/tail_not_t       -0  -0  -0  -0  -0  -0  -0  -0  -0  -0  50  57  82  90  86  31  30  30  26  19  19  19   7   0
+    joint/tail             -0  -0  -0  -0   0  -0  -0  -0  -0  -0  48  55  85  96 100 100 100 100 100 100 100 100 100 100
+    pos/45                  0   0  -0  -0  -0  -0  -0  -0  -0  -0   2   4   2   3  14  69  70  70  74  81  81  81  93 100
+
+8. The 46 positions from qend to t, confirmation, to_src (percent); option lines occupy positions 5-24, five tokens each
+  additive_s0   layer   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23
+    pos  0             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos  1             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos  2             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos  3             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos  4             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos  5             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos  6             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos  7             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos  8             0   0   0   0   0   0   0   0   0   0   4   5   6   0   0   0   0   0   0   0   0   0   0   0
+    pos  9             0   0   0   0   0   0   0   0   0   0   0   0   0   1   5   0   0   0   0   0   0   0   0   0
+    pos 10             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 11             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 12             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 13             0   0   0   0   0   0   0   0   0   0   6   7   8   2   0   0   0   0   0   0   0   0   0   0
+    pos 14             0   0   0   0   0   0   0   0   0   0   0   0   0   0   6   0   0   0   0   0   0   0   0   0
+    pos 15             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 16             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 17             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 18             0   0   0   0   0   0   0   0   0   0   5   5   6   0   0   0   0   0   0   0   0   0   0   0
+    pos 19             0   0   0   0   0   0   0   0   0   0   0   0   0   0   4   0   0   0   0   0   0   0   0   0
+    pos 20             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 21             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 22             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 23             0   0   0   0   0   0   0   0   0   0   7   8   7   0   0   0   0   0   0   0   0   0   0   0
+    pos 24             0   0   0   0   0   0   0   0   0   0   0   0   0   0   5   0   0   0   0   0   0   0   0   0
+    pos 25             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 26             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 27             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 28             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 29             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 30             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 31             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 32             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 33             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 34             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 35             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 36             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 37             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 38             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 39             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 40             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 41             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 42             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 43             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 44             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    pos 45             0   0   0   0   0   0   0   0   0   0   0   0   0   0   4  99  99  99 100 100 100 100 100 100
+    opt/own   letter      0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/own   .           0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/own   front/bac   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/own   left/righ   0   0   0   0   0   0   0   0   0   0   6   6   8   3   0   0   0   0   0   0   0   0   0   0
+    opt/own   newline     0   0   0   0   0   0   0   0   0   0   0   0   0   1  14   0   0   0   0   0   0   0   0   0
+    opt/src   letter      0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/src   .           0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/src   front/bac   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/src   left/righ   0   0   0   0   0   0   0   0   0   0  16  18  19   1   0   0   0   0   0   0   0   0   0   0
+    opt/src   newline     0   0   0   0   0   0   0   0   0   0   0   0   0   1   6   0   0   0   0   0   0   0   0   0
+    opt/other letter      0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/other .           0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/other front/bac   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/other left/righ   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    opt/other newline     0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+
+9. Subsets of the confirmation rooms: whole state and das at k*
+  additive_s0
+    conf                   acc  0.93 [0.88,0.97] | whole to_src  0.98 [0.96,1.00] | LR to_src  0.96 [0.93,0.99] keep_fb  0.96 [0.94,0.99] | nat: LR lr  0.37 [0.31,0.42] FB fb  0.38 [0.30,0.46] Q diag  0.23 [0.19,0.29] n 236/298
+    conf/joint             acc  0.99 [0.98,1.00] | whole to_src  1.00 [1.00,1.00] | LR to_src  0.99 [0.98,1.00] keep_fb  0.99 [0.98,1.00] | nat: LR lr  0.35 [0.28,0.42] FB fb  0.43 [0.32,0.54] Q diag  0.26 [0.19,0.32] n 146/184
+    conf/front             acc  0.97 [0.93,0.99] | whole to_src  0.99 [0.96,1.00] | LR to_src  0.98 [0.96,1.00] keep_fb  0.99 [0.98,1.00] | nat: LR lr  0.37 [0.31,0.43] FB fb  0.42 [0.34,0.51] Q diag  0.24 [0.19,0.29] n 204/262
+    conf/back              acc  0.69 [0.43,0.88] | whole to_src  0.97 [0.92,1.00] | LR to_src  0.84 [0.68,0.97] keep_fb  0.81 [0.65,0.92] | nat: LR lr  0.33 [0.22,0.45] FB fb  0.03 [0.00,0.08] Q diag  0.22 [0.10,0.36] n 32/36
+    conf/original          acc  0.93 [0.88,0.98] | whole to_src  0.98 [0.96,1.00] | LR to_src  0.95 [0.90,0.99] keep_fb  0.96 [0.93,0.99] | nat: LR lr  0.37 [0.31,0.42] FB fb  0.38 [0.30,0.46] Q diag  0.23 [0.19,0.29] n 118/298
+    conf/mirrored          acc  0.92 [0.87,0.96] | whole to_src  0.98 [0.94,1.00] | LR to_src  0.97 [0.93,1.00] keep_fb  0.97 [0.94,0.99] | nat: LR lr     --     FB fb     --     Q diag     --     n 118/-
+    conf/joint/front       acc  1.00 [1.00,1.00] | whole to_src  1.00 [1.00,1.00] | LR to_src  1.00 [1.00,1.00] keep_fb  1.00 [1.00,1.00] | nat: LR lr  0.34 [0.27,0.42] FB fb  0.44 [0.34,0.55] Q diag  0.25 [0.19,0.32] n 142/178
+    conf/joint/back        acc  0.75 [0.00,1.00] | whole to_src  1.00 [1.00,1.00] | LR to_src  0.75 [0.00,1.00] keep_fb  0.75 [0.00,1.00] | nat: LR lr  0.50 [0.33,0.67] FB fb  0.00 [0.00,0.00] Q diag  0.33 [0.33,0.33] n 4/6
+    conf/3RScan            acc  0.89 [0.75,1.00] | whole to_src  0.97 [0.89,1.00] | LR to_src  0.97 [0.89,1.00] keep_fb  1.00 [1.00,1.00] | nat: LR lr  0.33 [0.14,0.51] FB fb  0.47 [0.20,0.80] Q diag  0.19 [0.07,0.35] n 36/43
+    conf/ARKitScenes       acc  0.94 [0.89,0.98] | whole to_src  0.97 [0.94,1.00] | LR to_src  0.96 [0.90,1.00] keep_fb  0.94 [0.90,0.98] | nat: LR lr  0.37 [0.30,0.43] FB fb  0.33 [0.22,0.44] Q diag  0.27 [0.20,0.34] n 114/147
+    conf/MultiScan         acc  0.98 [0.94,1.00] | whole to_src  1.00 [1.00,1.00] | LR to_src  1.00 [1.00,1.00] keep_fb  1.00 [1.00,1.00] | nat: LR lr  0.40 [0.26,0.56] FB fb  0.40 [0.25,0.52] Q diag  0.22 [0.13,0.30] n 42/55
+    conf/ScanNetPPv2       acc  0.73 [0.40,1.00] | whole to_src  1.00 [1.00,1.00] | LR to_src  0.86 [0.72,1.00] keep_fb  0.91 [0.78,1.00] | nat: LR lr  0.39 [0.09,0.60] FB fb  0.39 [0.09,0.59] Q diag  0.09 [0.00,0.15] n 22/23
+    conf/ScanNetv2         acc  1.00 [1.00,1.00] | whole to_src  1.00 [1.00,1.00] | LR to_src  1.00 [1.00,1.00] keep_fb  1.00 [1.00,1.00] | nat: LR lr  0.33 [0.19,0.50] FB fb  0.43 [0.22,0.71] Q diag  0.30 [0.14,0.41] n 22/30
+
+10. SpaceTime-VLM minus LoRA only, same seed, confirmation (k as given: k* may differ between the runs)

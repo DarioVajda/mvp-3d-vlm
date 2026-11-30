@@ -1,0 +1,931 @@
+{
+ "rule": "see forward_prep.py",
+ "seed": 42,
+ "pool": "120 videos with a relative-direction question",
+ "sources": 92,
+ "flagged": {},
+ "shape": {
+  "data/raw/VSI-Bench/arkitscenes/41069025.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/41159504.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/41159525.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42444976.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42445026.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42445031.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42445429.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42446049.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42446103.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42446167.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42897528.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42897538.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42897688.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42898527.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42899461.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42899696.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/44358499.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45260928.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45261121.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45662924.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45662943.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45663164.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47204552.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47204578.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47331668.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47331970.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47333457.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47333899.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47334096.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47334107.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47334117.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47334380.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47429922.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47429977.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47430007.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47430038.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47430048.mp4": [
+   32,
+   640,
+   480
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47430468.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0025_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0050_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0146_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0149_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0164_02.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0193_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0221_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0222_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0246_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0307_02.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0353_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0354_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0356_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0357_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0378_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0426_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0435_02.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0458_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0553_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0568_02.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0575_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0591_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0593_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0608_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0629_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0643_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0645_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0648_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0651_02.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0664_02.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0693_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0697_01.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannet/scene0699_00.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/09c1414f1b.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/0d2ee665be.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/25f3b7a318.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/286b55a2bf.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/3864514494.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/3db0a1c8f3.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/3e8bba0176.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/3f15a9266d.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/40aec5fffa.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/45b0dac5e3.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/5942004064.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/5eb31827b7.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/6115eddb86.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/7b6477cb95.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/acd95847c5.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/bcd2436daf.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/c49a8c6cff.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/c50d2d1d42.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/d755b3d9d8.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/f3d64c30f8.mp4": [
+   32,
+   480,
+   640
+  ],
+  "data/raw/VSI-Bench/scannetpp/fb5a96b1a2.mp4": [
+   32,
+   480,
+   640
+  ]
+ },
+ "donors": {
+  "data/raw/VSI-Bench/arkitscenes/41069025.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47331970.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445429.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47333457.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/41159504.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42445026.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334103.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334107.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/41159525.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/45663164.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47430007.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47333457.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42444976.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/45663164.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47332899.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446049.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42445026.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/45662924.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42899461.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446103.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42445031.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47334380.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47331654.mp4",
+   "data/raw/VSI-Bench/arkitscenes/45261121.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42445429.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/44358499.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42444976.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446529.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42446049.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47430468.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334117.mp4",
+   "data/raw/VSI-Bench/arkitscenes/41159525.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42446103.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47334103.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445026.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334107.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42446167.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47429922.mp4",
+   "data/raw/VSI-Bench/arkitscenes/45260928.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47430468.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42897528.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42899696.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47332899.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446049.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42897538.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/41159525.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47204552.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446049.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42897688.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47332899.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334239.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42899696.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42898527.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47429977.mp4",
+   "data/raw/VSI-Bench/arkitscenes/45261121.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446103.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42899461.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/45662924.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445031.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334103.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/42899696.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/45260928.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446167.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42897538.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/44358499.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47334239.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42899696.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446049.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45260928.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47331668.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42444976.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42897538.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45261121.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42899461.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47429977.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334107.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45662924.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47334103.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446103.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445031.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45662943.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47334380.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445031.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334107.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/45663164.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47332899.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47331970.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47333457.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47204552.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42446529.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47204578.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47333457.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47204578.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/41069025.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445429.mp4",
+   "data/raw/VSI-Bench/arkitscenes/45663164.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47331668.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42899696.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47331970.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47331316.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47331970.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/45663164.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47333457.mp4",
+   "data/raw/VSI-Bench/arkitscenes/41159525.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47333457.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/45663164.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42444976.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47430007.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47333899.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/41069025.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42897528.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47204578.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47334096.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/47429977.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42446103.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445031.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47334107.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/41159504.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334103.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445031.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47334117.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42897528.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47429922.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47333457.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47334380.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/45662943.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47430048.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445026.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47429922.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42899696.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334239.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47331316.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47429977.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42445026.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334103.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42898527.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47430007.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42444976.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47429922.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47333457.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47430038.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42899461.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334096.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42445026.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47430048.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42445026.mp4",
+   "data/raw/VSI-Bench/arkitscenes/47334380.mp4",
+   "data/raw/VSI-Bench/arkitscenes/45662924.mp4"
+  ],
+  "data/raw/VSI-Bench/arkitscenes/47430468.mp4": [
+   "data/raw/VSI-Bench/arkitscenes/42446049.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42897688.mp4",
+   "data/raw/VSI-Bench/arkitscenes/42899696.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0025_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0580_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0568_02.mp4",
+   "data/raw/VSI-Bench/scannet/scene0575_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0050_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0144_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0149_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0307_02.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0146_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0693_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0328_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0426_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0149_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0699_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0629_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0231_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0164_02.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0222_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0645_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0593_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0193_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0231_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0144_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0100_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0221_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0593_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0357_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0146_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0222_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0553_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0246_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0645_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0246_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0651_02.mp4",
+   "data/raw/VSI-Bench/scannet/scene0357_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0025_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0307_02.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0357_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0580_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0593_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0353_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0146_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0144_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0553_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0354_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0629_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0100_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0356_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0356_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0193_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0426_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0164_02.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0357_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0144_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0591_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0149_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0378_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0643_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0164_02.mp4",
+   "data/raw/VSI-Bench/scannet/scene0246_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0426_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0550_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0307_02.mp4",
+   "data/raw/VSI-Bench/scannet/scene0356_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0435_02.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0025_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0231_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0149_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0458_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0699_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0645_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0357_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0553_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0591_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0222_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0357_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0568_02.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0550_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0693_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0149_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0575_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0697_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0222_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0643_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0591_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0651_02.mp4",
+   "data/raw/VSI-Bench/scannet/scene0356_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0378_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0593_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0307_02.mp4",
+   "data/raw/VSI-Bench/scannet/scene0648_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0025_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0608_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0231_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0458_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0146_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0629_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0575_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0146_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0568_02.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0643_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0568_02.mp4",
+   "data/raw/VSI-Bench/scannet/scene0593_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0700_02.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0645_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0246_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0144_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0568_02.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0648_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0046_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0221_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0207_02.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0651_02.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0307_02.mp4",
+   "data/raw/VSI-Bench/scannet/scene0426_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0246_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0664_02.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0246_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0697_01.mp4",
+   "data/raw/VSI-Bench/scannet/scene0629_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0693_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0553_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0568_02.mp4",
+   "data/raw/VSI-Bench/scannet/scene0231_00.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0697_01.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0699_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0695_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0221_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannet/scene0699_00.mp4": [
+   "data/raw/VSI-Bench/scannet/scene0426_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0246_00.mp4",
+   "data/raw/VSI-Bench/scannet/scene0046_01.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/09c1414f1b.mp4": [
+   "data/raw/VSI-Bench/scannetpp/f2dc06b1d2.mp4",
+   "data/raw/VSI-Bench/scannetpp/31a2c91c43.mp4",
+   "data/raw/VSI-Bench/scannetpp/f3d64c30f8.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/0d2ee665be.mp4": [
+   "data/raw/VSI-Bench/scannetpp/e398684d27.mp4",
+   "data/raw/VSI-Bench/scannetpp/cc5237fd77.mp4",
+   "data/raw/VSI-Bench/scannetpp/3db0a1c8f3.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/25f3b7a318.mp4": [
+   "data/raw/VSI-Bench/scannetpp/40aec5fffa.mp4",
+   "data/raw/VSI-Bench/scannetpp/5ee7c22ba0.mp4",
+   "data/raw/VSI-Bench/scannetpp/6115eddb86.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/286b55a2bf.mp4": [
+   "data/raw/VSI-Bench/scannetpp/40aec5fffa.mp4",
+   "data/raw/VSI-Bench/scannetpp/5942004064.mp4",
+   "data/raw/VSI-Bench/scannetpp/acd95847c5.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/3864514494.mp4": [
+   "data/raw/VSI-Bench/scannetpp/c50d2d1d42.mp4",
+   "data/raw/VSI-Bench/scannetpp/1ada7a0617.mp4",
+   "data/raw/VSI-Bench/scannetpp/c49a8c6cff.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/3db0a1c8f3.mp4": [
+   "data/raw/VSI-Bench/scannetpp/f3d64c30f8.mp4",
+   "data/raw/VSI-Bench/scannetpp/f9f95681fd.mp4",
+   "data/raw/VSI-Bench/scannetpp/09c1414f1b.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/3e8bba0176.mp4": [
+   "data/raw/VSI-Bench/scannetpp/0d2ee665be.mp4",
+   "data/raw/VSI-Bench/scannetpp/25f3b7a318.mp4",
+   "data/raw/VSI-Bench/scannetpp/e398684d27.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/3f15a9266d.mp4": [
+   "data/raw/VSI-Bench/scannetpp/c49a8c6cff.mp4",
+   "data/raw/VSI-Bench/scannetpp/45b0dac5e3.mp4",
+   "data/raw/VSI-Bench/scannetpp/31a2c91c43.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/40aec5fffa.mp4": [
+   "data/raw/VSI-Bench/scannetpp/0d2ee665be.mp4",
+   "data/raw/VSI-Bench/scannetpp/31a2c91c43.mp4",
+   "data/raw/VSI-Bench/scannetpp/d755b3d9d8.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/45b0dac5e3.mp4": [
+   "data/raw/VSI-Bench/scannetpp/c50d2d1d42.mp4",
+   "data/raw/VSI-Bench/scannetpp/f3d64c30f8.mp4",
+   "data/raw/VSI-Bench/scannetpp/3f15a9266d.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/5942004064.mp4": [
+   "data/raw/VSI-Bench/scannetpp/5eb31827b7.mp4",
+   "data/raw/VSI-Bench/scannetpp/5ee7c22ba0.mp4",
+   "data/raw/VSI-Bench/scannetpp/286b55a2bf.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/5eb31827b7.mp4": [
+   "data/raw/VSI-Bench/scannetpp/3864514494.mp4",
+   "data/raw/VSI-Bench/scannetpp/3e8bba0176.mp4",
+   "data/raw/VSI-Bench/scannetpp/286b55a2bf.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/6115eddb86.mp4": [
+   "data/raw/VSI-Bench/scannetpp/25f3b7a318.mp4",
+   "data/raw/VSI-Bench/scannetpp/f9f95681fd.mp4",
+   "data/raw/VSI-Bench/scannetpp/acd95847c5.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/7b6477cb95.mp4": [
+   "data/raw/VSI-Bench/scannetpp/cc5237fd77.mp4",
+   "data/raw/VSI-Bench/scannetpp/f2dc06b1d2.mp4",
+   "data/raw/VSI-Bench/scannetpp/bcd2436daf.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/acd95847c5.mp4": [
+   "data/raw/VSI-Bench/scannetpp/d755b3d9d8.mp4",
+   "data/raw/VSI-Bench/scannetpp/e398684d27.mp4",
+   "data/raw/VSI-Bench/scannetpp/31a2c91c43.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/bcd2436daf.mp4": [
+   "data/raw/VSI-Bench/scannetpp/c49a8c6cff.mp4",
+   "data/raw/VSI-Bench/scannetpp/d755b3d9d8.mp4",
+   "data/raw/VSI-Bench/scannetpp/1ada7a0617.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/c49a8c6cff.mp4": [
+   "data/raw/VSI-Bench/scannetpp/6115eddb86.mp4",
+   "data/raw/VSI-Bench/scannetpp/f3d64c30f8.mp4",
+   "data/raw/VSI-Bench/scannetpp/25f3b7a318.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/c50d2d1d42.mp4": [
+   "data/raw/VSI-Bench/scannetpp/f3d64c30f8.mp4",
+   "data/raw/VSI-Bench/scannetpp/25f3b7a318.mp4",
+   "data/raw/VSI-Bench/scannetpp/3e8bba0176.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/d755b3d9d8.mp4": [
+   "data/raw/VSI-Bench/scannetpp/f9f95681fd.mp4",
+   "data/raw/VSI-Bench/scannetpp/a24f64f7fb.mp4",
+   "data/raw/VSI-Bench/scannetpp/3e8bba0176.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/f3d64c30f8.mp4": [
+   "data/raw/VSI-Bench/scannetpp/5ee7c22ba0.mp4",
+   "data/raw/VSI-Bench/scannetpp/f9f95681fd.mp4",
+   "data/raw/VSI-Bench/scannetpp/e398684d27.mp4"
+  ],
+  "data/raw/VSI-Bench/scannetpp/fb5a96b1a2.mp4": [
+   "data/raw/VSI-Bench/scannetpp/286b55a2bf.mp4",
+   "data/raw/VSI-Bench/scannetpp/5ee7c22ba0.mp4",
+   "data/raw/VSI-Bench/scannetpp/a980334473.mp4"
+  ]
+ }
+}

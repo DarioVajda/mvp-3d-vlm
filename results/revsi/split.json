@@ -1,0 +1,2046 @@
+{
+ "rule": "see src/mvp/explain/revsi_split.py",
+ "seed": 0,
+ "disc_share": 0.25,
+ "arkit_metadata": {
+  "path": "data/meta/arkitscenes/raw_train_val_splits.csv",
+  "url": "https://raw.githubusercontent.com/apple/ARKitScenes/main/raw/raw_train_val_splits.csv",
+  "sha256": "5a817c0ee8150cea1de4fa9d6399880eaa646c2b62326c3314e674d201536c57"
+ },
+ "arkit_prior_videos_without_visit": [],
+ "rescan_check_3rscan": {
+  "max_object_name_share": 0.222,
+  "pair": [
+   "0988ea72-eb32-2e61-8344-99e2283c2728",
+   "4fbad31e-465b-2a5d-84b7-c0ddea978db4"
+  ]
+ },
+ "drawn_into_discovery": {
+  "3RScan": [
+   "4fbad31e-465b-2a5d-84b7-c0ddea978db4",
+   "5630cfcf-12bf-2860-8784-83d28a611a83",
+   "38770ca1-86d7-27b8-8619-ab66f67d9adf"
+  ],
+  "MultiScan": [
+   "scene_00097",
+   "scene_00022",
+   "scene_00086"
+  ]
+ },
+ "summary": {
+  "discovery": {
+   "rooms": 70,
+   "rooms_with_toward": 56,
+   "videos": 70,
+   "toward": 195,
+   "by_quadrant": {
+    "back-left": 11,
+    "back-right": 13,
+    "front-left": 94,
+    "front-right": 77
+   },
+   "by_front_back": {
+    "back": 24,
+    "front": 171
+   },
+   "by_side": {
+    "left": 105,
+    "right": 90
+   },
+   "by_dataset": {
+    "3RScan": 10,
+    "ARKitScenes": 55,
+    "MultiScan": 11,
+    "ScanNetPPv2": 58,
+    "ScanNetv2": 61
+   },
+   "rooms_by_quadrant": {
+    "front-left": 45,
+    "front-right": 43,
+    "back-left": 10,
+    "back-right": 10
+   },
+   "prior_viewed_rooms": 64
+  },
+  "confirmation": {
+   "rooms": 64,
+   "rooms_with_toward": 46,
+   "videos": 65,
+   "toward": 123,
+   "by_quadrant": {
+    "back-left": 7,
+    "back-right": 8,
+    "front-left": 50,
+    "front-right": 58
+   },
+   "by_front_back": {
+    "back": 15,
+    "front": 108
+   },
+   "by_side": {
+    "left": 57,
+    "right": 66
+   },
+   "by_dataset": {
+    "3RScan": 18,
+    "ARKitScenes": 61,
+    "MultiScan": 22,
+    "ScanNetPPv2": 11,
+    "ScanNetv2": 11
+   },
+   "rooms_by_quadrant": {
+    "front-left": 34,
+    "front-right": 31,
+    "back-left": 6,
+    "back-right": 8
+   },
+   "prior_viewed_rooms": 0
+  }
+ },
+ "scenes": {
+  "00d42bed-778d-2ac6-86a7-0e0e5f5f5660": "confirmation",
+  "0988ea72-eb32-2e61-8344-99e2283c2728": "confirmation",
+  "09c1414f1b": "discovery",
+  "0d2ee665be": "discovery",
+  "21d970d8de": "confirmation",
+  "25f3b7a318": "discovery",
+  "27dd4da69e": "confirmation",
+  "31a2c91c43": "discovery",
+  "38770ca1-86d7-27b8-8619-ab66f67d9adf": "discovery",
+  "38770cb0-86d7-27b8-8466-1782505891fd": "confirmation",
+  "3db0a1c8f3": "discovery",
+  "3e8bba0176": "discovery",
+  "3f15a9266d": "discovery",
+  "41069021": "discovery",
+  "41069042": "confirmation",
+  "41159525": "discovery",
+  "41254432": "confirmation",
+  "42444950": "confirmation",
+  "42444976": "discovery",
+  "42445026": "discovery",
+  "42445031": "discovery",
+  "42446049": "discovery",
+  "42446151": "confirmation",
+  "42446167": "discovery",
+  "42446529": "discovery",
+  "42446540": "confirmation",
+  "42897528": "discovery",
+  "42897538": "discovery",
+  "42897564": "confirmation",
+  "42897688": "discovery",
+  "42897692": "confirmation",
+  "42898486": "confirmation",
+  "42898519": "discovery",
+  "42898581": "confirmation",
+  "42898826": "confirmation",
+  "42898849": "confirmation",
+  "42899461": "discovery",
+  "42899685": "confirmation",
+  "42899712": "confirmation",
+  "44358499": "discovery",
+  "44358518": "confirmation",
+  "45260905": "confirmation",
+  "45260928": "discovery",
+  "45261121": "discovery",
+  "45663154": "confirmation",
+  "45663164": "discovery",
+  "47115460": "confirmation",
+  "47115469": "confirmation",
+  "47115525": "confirmation",
+  "47331316": "discovery",
+  "47331651": "discovery",
+  "47331970": "discovery",
+  "47332918": "confirmation",
+  "47333436": "confirmation",
+  "47333441": "confirmation",
+  "47333452": "discovery",
+  "47333899": "discovery",
+  "47334091": "discovery",
+  "47334117": "discovery",
+  "47430036": "confirmation",
+  "47430422": "confirmation",
+  "47430468": "discovery",
+  "47895353": "confirmation",
+  "47895777": "confirmation",
+  "48018368": "confirmation",
+  "48018379": "confirmation",
+  "48018572": "confirmation",
+  "48018956": "confirmation",
+  "48458415": "confirmation",
+  "48458747": "confirmation",
+  "4fbad31e-465b-2a5d-84b7-c0ddea978db4": "discovery",
+  "5341b7e3-8a66-2cdd-8709-66a2159f0017": "confirmation",
+  "5630cfcf-12bf-2860-8784-83d28a611a83": "discovery",
+  "5748ce6f01": "confirmation",
+  "578511c8a9": "confirmation",
+  "5942004064": "discovery",
+  "5eb31827b7": "discovery",
+  "5f99900f09": "confirmation",
+  "6115eddb86": "discovery",
+  "7747a50c-9431-24e8-877d-e60c3a341cc2": "confirmation",
+  "7831862f02": "confirmation",
+  "7b6477cb95": "discovery",
+  "a8bf42d646": "confirmation",
+  "acd95847c5": "discovery",
+  "bcd2436daf": "discovery",
+  "bde1e479ad": "confirmation",
+  "bf9a3da4-45a5-2e80-8082-be634b241693": "confirmation",
+  "bf9a3de9-45a5-2e80-8022-277108d67404": "confirmation",
+  "c49a8c6cff": "discovery",
+  "c4c04e6d6c": "confirmation",
+  "c50d2d1d42": "discovery",
+  "cc5237fd77": "discovery",
+  "d755b3d9d8": "discovery",
+  "f3d64c30f8": "discovery",
+  "fb5a96b1a2": "discovery",
+  "scene0046_01": "discovery",
+  "scene0050_00": "discovery",
+  "scene0084_01": "confirmation",
+  "scene0144_00": "discovery",
+  "scene0149_00": "discovery",
+  "scene0164_02": "discovery",
+  "scene0169_00": "confirmation",
+  "scene0207_02": "discovery",
+  "scene0221_00": "discovery",
+  "scene0231_01": "discovery",
+  "scene0354_00": "discovery",
+  "scene0356_00": "discovery",
+  "scene0378_00": "discovery",
+  "scene0426_00": "discovery",
+  "scene0435_00": "discovery",
+  "scene0441_00": "confirmation",
+  "scene0474_01": "confirmation",
+  "scene0552_00": "confirmation",
+  "scene0578_00": "confirmation",
+  "scene0580_01": "discovery",
+  "scene0593_00": "discovery",
+  "scene0599_01": "confirmation",
+  "scene0608_02": "discovery",
+  "scene0629_01": "discovery",
+  "scene0645_00": "discovery",
+  "scene0663_00": "confirmation",
+  "scene0670_01": "confirmation",
+  "scene0695_00": "discovery",
+  "scene0699_00": "discovery",
+  "scene_00004_00": "confirmation",
+  "scene_00006_00": "confirmation",
+  "scene_00008_00": "confirmation",
+  "scene_00022_00": "discovery",
+  "scene_00074_00": "confirmation",
+  "scene_00084_00": "confirmation",
+  "scene_00086_00": "discovery",
+  "scene_00087_01": "confirmation",
+  "scene_00089_00": "confirmation",
+  "scene_00091_01": "confirmation",
+  "scene_00097_00": "discovery"
+ },
+ "rooms": {
+  "00d42bed-778d-2ac6-86a7-0e0e5f5f5660": {
+   "partition": "confirmation",
+   "dataset": "3RScan",
+   "scenes": [
+    "00d42bed-778d-2ac6-86a7-0e0e5f5f5660"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "0988ea72-eb32-2e61-8344-99e2283c2728": {
+   "partition": "confirmation",
+   "dataset": "3RScan",
+   "scenes": [
+    "0988ea72-eb32-2e61-8344-99e2283c2728"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-left": 1,
+    "front-right": 2
+   },
+   "prior_roles": []
+  },
+  "09c1414f1b": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "09c1414f1b"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "back-right": 1,
+    "back-left": 2,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "0d2ee665be": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "0d2ee665be"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "21d970d8de": {
+   "partition": "confirmation",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "21d970d8de",
+    "bde1e479ad"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-left": 2
+   },
+   "prior_roles": []
+  },
+  "25f3b7a318": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "25f3b7a318"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "back-right": 1,
+    "front-left": 2,
+    "front-right": 2
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "27dd4da69e": {
+   "partition": "confirmation",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "27dd4da69e"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-right": 1,
+    "back-right": 1
+   },
+   "prior_roles": []
+  },
+  "31a2c91c43": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "31a2c91c43"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-left": 2,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "38770ca1-86d7-27b8-8619-ab66f67d9adf": {
+   "partition": "discovery",
+   "dataset": "3RScan",
+   "scenes": [
+    "38770ca1-86d7-27b8-8619-ab66f67d9adf"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 4,
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "38770cb0-86d7-27b8-8466-1782505891fd": {
+   "partition": "confirmation",
+   "dataset": "3RScan",
+   "scenes": [
+    "38770cb0-86d7-27b8-8466-1782505891fd"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-left": 1,
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "3db0a1c8f3": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "3db0a1c8f3"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "back-right": 1,
+    "front-left": 4
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "3e8bba0176": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "3e8bba0176"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "3f15a9266d": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "3f15a9266d"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 4,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "4fbad31e-465b-2a5d-84b7-c0ddea978db4": {
+   "partition": "discovery",
+   "dataset": "3RScan",
+   "scenes": [
+    "4fbad31e-465b-2a5d-84b7-c0ddea978db4"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-left": 2
+   },
+   "prior_roles": []
+  },
+  "5341b7e3-8a66-2cdd-8709-66a2159f0017": {
+   "partition": "confirmation",
+   "dataset": "3RScan",
+   "scenes": [
+    "5341b7e3-8a66-2cdd-8709-66a2159f0017"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-right": 1,
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "5630cfcf-12bf-2860-8784-83d28a611a83": {
+   "partition": "discovery",
+   "dataset": "3RScan",
+   "scenes": [
+    "5630cfcf-12bf-2860-8784-83d28a611a83"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-right": 1,
+    "front-left": 2
+   },
+   "prior_roles": []
+  },
+  "5748ce6f01": {
+   "partition": "confirmation",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "5748ce6f01"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "578511c8a9": {
+   "partition": "confirmation",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "578511c8a9"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-right": 2,
+    "front-left": 2
+   },
+   "prior_roles": []
+  },
+  "5942004064": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "5942004064"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "back-right": 3,
+    "front-left": 1,
+    "back-left": 1
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "5eb31827b7": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "5eb31827b7"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "5f99900f09": {
+   "partition": "confirmation",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "5f99900f09"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "6115eddb86": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "6115eddb86"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 4,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "discovery",
+    "donor",
+    "pilot"
+   ]
+  },
+  "7747a50c-9431-24e8-877d-e60c3a341cc2": {
+   "partition": "confirmation",
+   "dataset": "3RScan",
+   "scenes": [
+    "7747a50c-9431-24e8-877d-e60c3a341cc2"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 4,
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "7831862f02": {
+   "partition": "confirmation",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "7831862f02"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "7b6477cb95": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "7b6477cb95"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 3,
+    "front-left": 2
+   },
+   "prior_roles": [
+    "discovery"
+   ]
+  },
+  "a8bf42d646": {
+   "partition": "confirmation",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "a8bf42d646"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "back-right": 1
+   },
+   "prior_roles": []
+  },
+  "acd95847c5": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "acd95847c5"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "back-right": 1,
+    "front-right": 3,
+    "front-left": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_381649": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "41069042"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-right": 2
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_381658": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "41069021"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 3,
+    "back-right": 1,
+    "front-left": 1
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_381879": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "41159525"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 1,
+    "front-right": 2,
+    "back-left": 1,
+    "back-right": 1
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_382851": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "41254432"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_421337": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42444950"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_421378": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42445031"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "discovery",
+    "donor",
+    "pilot"
+   ]
+  },
+  "arkit_visit_421380": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42445026"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 1,
+    "front-left": 4
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_421383": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42444976"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-right": 1,
+    "front-left": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_422014": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42446167"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_422015": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42446049"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-right": 1,
+    "front-left": 2
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_422018": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42446151"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_422381": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42446540"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 5
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_422386": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42446529"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "arkit_visit_422785": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42897564"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_422826": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42897538"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-right": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_422829": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42897528"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-right": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_423437": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42897692"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_423441": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42897688"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_426147": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42898581"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_426161": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42898519"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_426167": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42898486"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_434641": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42898826"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_434659": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42898849"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "back-right": 1,
+    "front-right": 1,
+    "back-left": 1,
+    "front-left": 2
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_435343": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42899712"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 4,
+    "back-left": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_435377": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42899685"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 1,
+    "back-left": 2,
+    "front-right": 1,
+    "back-right": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_435385": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "42899461"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 3,
+    "front-left": 2
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_460413": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "44358518"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_460414": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "44358499"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 2,
+    "front-right": 2,
+    "back-right": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_466183": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "45260928"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_466189": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "45260905"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "back-right": 1,
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_466628": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "45261121"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_466849": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47331651"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-right": 1
+   },
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "arkit_visit_467172": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47333452"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-left": 3
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_467176": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47333441"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_467182": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47333436"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_467314": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47333899"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "back-right": 2,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "discovery"
+   ]
+  },
+  "arkit_visit_468301": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47331316"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-right": 1
+   },
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "arkit_visit_469011": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "45663164"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 4,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_469021": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "45663154"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_469249": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47332918"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_469781": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47334117"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-left": 2
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_469786": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47334091"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "arkit_visit_470512": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47430036"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_470652": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47115469"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-left": 2,
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_470659": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47115525"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-right": 2
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_470661": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47115460"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-right": 3,
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_470831": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47331970"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "back-left": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_471190": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47430422"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_471210": {
+   "partition": "discovery",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47430468"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "back-right": 1,
+    "front-right": 2,
+    "front-left": 2
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "arkit_visit_472487": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47895353"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-right": 3,
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_482299": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "47895777"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-left": 2
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_483312": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "48018379"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_483313": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "48018368"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-left": 2,
+    "front-right": 2
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_483620": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "48018572"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "arkit_visit_483961": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "48458415"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-right": 2,
+    "front-left": 2
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_483966": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "48018956"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-left": 2,
+    "back-left": 1,
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "arkit_visit_484545": {
+   "partition": "confirmation",
+   "dataset": "ARKitScenes",
+   "scenes": [
+    "48458747"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-right": 3,
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "bcd2436daf": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "bcd2436daf"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-right": 1,
+    "front-left": 2
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "bf9a3da4-45a5-2e80-8082-be634b241693": {
+   "partition": "confirmation",
+   "dataset": "3RScan",
+   "scenes": [
+    "bf9a3da4-45a5-2e80-8082-be634b241693"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "bf9a3de9-45a5-2e80-8022-277108d67404": {
+   "partition": "confirmation",
+   "dataset": "3RScan",
+   "scenes": [
+    "bf9a3de9-45a5-2e80-8022-277108d67404"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 4,
+    "back-right": 1
+   },
+   "prior_roles": []
+  },
+  "c49a8c6cff": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "c49a8c6cff"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 2,
+    "front-left": 2,
+    "back-left": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "c4c04e6d6c": {
+   "partition": "confirmation",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "c4c04e6d6c"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-left": 1,
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "c50d2d1d42": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "c50d2d1d42"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "back-left": 1
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "cc5237fd77": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "cc5237fd77"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "d755b3d9d8": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "d755b3d9d8"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "f3d64c30f8": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "f3d64c30f8"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-right": 2
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "fb5a96b1a2": {
+   "partition": "discovery",
+   "dataset": "ScanNetPPv2",
+   "scenes": [
+    "fb5a96b1a2"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-right": 3,
+    "front-left": 1
+   },
+   "prior_roles": [
+    "discovery"
+   ]
+  },
+  "scene0046": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0046_01"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 2,
+    "front-right": 3
+   },
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "scene0050": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0050_00"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-left": 1,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "confirmation"
+   ]
+  },
+  "scene0084": {
+   "partition": "confirmation",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0084_01"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "back-left": 1,
+    "front-left": 1,
+    "back-right": 1
+   },
+   "prior_roles": []
+  },
+  "scene0144": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0144_00"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 1,
+    "front-right": 4
+   },
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "scene0149": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0149_00"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-left": 2,
+    "front-right": 2
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "scene0164": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0164_02"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 3,
+    "front-right": 2
+   },
+   "prior_roles": [
+    "discovery",
+    "donor",
+    "pilot"
+   ]
+  },
+  "scene0169": {
+   "partition": "confirmation",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0169_00"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "scene0207": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0207_02"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 2,
+    "front-left": 2,
+    "back-left": 1
+   },
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "scene0221": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0221_00"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "back-left": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "scene0231": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0231_01"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "back-left": 1,
+    "front-left": 1,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "scene0354": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0354_00"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "confirmation"
+   ]
+  },
+  "scene0356": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0356_00"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-right": 2
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "scene0378": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0378_00"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-left": 2,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "scene0426": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0426_00"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 4,
+    "front-left": 1
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "scene0435": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0435_00"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 4,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "discovery"
+   ]
+  },
+  "scene0441": {
+   "partition": "confirmation",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0441_00"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "back-left": 1
+   },
+   "prior_roles": []
+  },
+  "scene0474": {
+   "partition": "confirmation",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0474_01"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-right": 1,
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "scene0552": {
+   "partition": "confirmation",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0552_00"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "scene0578": {
+   "partition": "confirmation",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0578_00"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "scene0580": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0580_01"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 4,
+    "front-right": 1
+   },
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "scene0593": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0593_00"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "scene0599": {
+   "partition": "confirmation",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0599_01"
+   ],
+   "toward": 2,
+   "quadrants": {
+    "front-left": 1,
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "scene0608": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0608_02"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "discovery"
+   ]
+  },
+  "scene0629": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0629_01"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "scene0645": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0645_00"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 2,
+    "front-right": 3
+   },
+   "prior_roles": [
+    "confirmation",
+    "donor"
+   ]
+  },
+  "scene0663": {
+   "partition": "confirmation",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0663_00"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "scene0670": {
+   "partition": "confirmation",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0670_01"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "scene0695": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0695_00"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 3,
+    "front-left": 2
+   },
+   "prior_roles": [
+    "donor"
+   ]
+  },
+  "scene0699": {
+   "partition": "discovery",
+   "dataset": "ScanNetv2",
+   "scenes": [
+    "scene0699_00"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": [
+    "discovery",
+    "donor"
+   ]
+  },
+  "scene_00004": {
+   "partition": "confirmation",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00004_00"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-left": 2,
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "scene_00006": {
+   "partition": "confirmation",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00006_00"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 2,
+    "front-left": 3
+   },
+   "prior_roles": []
+  },
+  "scene_00008": {
+   "partition": "confirmation",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00008_00"
+   ],
+   "toward": 0,
+   "quadrants": {},
+   "prior_roles": []
+  },
+  "scene_00022": {
+   "partition": "discovery",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00022_00"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "scene_00074": {
+   "partition": "confirmation",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00074_00"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "scene_00084": {
+   "partition": "confirmation",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00084_00"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 1,
+    "front-right": 4
+   },
+   "prior_roles": []
+  },
+  "scene_00086": {
+   "partition": "discovery",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00086_00"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-left": 4,
+    "front-right": 1
+   },
+   "prior_roles": []
+  },
+  "scene_00087": {
+   "partition": "confirmation",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00087_01"
+   ],
+   "toward": 1,
+   "quadrants": {
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "scene_00089": {
+   "partition": "confirmation",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00089_00"
+   ],
+   "toward": 3,
+   "quadrants": {
+    "front-left": 2,
+    "back-right": 1
+   },
+   "prior_roles": []
+  },
+  "scene_00091": {
+   "partition": "confirmation",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00091_01"
+   ],
+   "toward": 4,
+   "quadrants": {
+    "front-right": 3,
+    "front-left": 1
+   },
+   "prior_roles": []
+  },
+  "scene_00097": {
+   "partition": "discovery",
+   "dataset": "MultiScan",
+   "scenes": [
+    "scene_00097_00"
+   ],
+   "toward": 5,
+   "quadrants": {
+    "front-right": 3,
+    "back-left": 1,
+    "front-left": 1
+   },
+   "prior_roles": []
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "run": "2B_v10_xa3_qknu_s0",
+ "step": 5750,
+ "checkpoint": "../../results/train/2B_v10_xa3_qknu_s0/branches/step5750/final.pt",
+ "checkpoint_sha256": "86101e16ce2bd3f189460f530d401378fa7957083ce870afdd6e5568cebb49d9",
+ "arm": "xattn_aligned",
+ "fusion_after": [
+  0,
+  1,
+  2
+ ],
+ "model_config": {
+  "model_id": "Qwen/Qwen3.5-2B",
+  "arm": "xattn_aligned",
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "lora_dropout": 0.05,
+  "vggt_layers": [
+   11,
+   17,
+   23
+  ],
+  "fusion_after": [
+   0,
+   1,
+   2
+  ],
+  "gate": "none",
+  "resampler_dim": 1024,
+  "resampler_layers": 8,
+  "resampler_heads": 8,
+  "num_latents": 256,
+  "special_tokens": false,
+  "rope3": true,
+  "local_bias": true,
+  "bias_lam": 1.5,
+  "bias_mu": 3.0,
+  "train_frames": 8,
+  "pe": "3d",
+  "bias_nu": [
+   0.1,
+   6.0
+  ],
+  "pe_dmax": 10.0
+ },
+ "frames": 32,
+ "batch": 8,
+ "precision": "bfloat16 autocast, option logits in float32",
+ "use_cache": false,
+ "attn_implementation": "sdpa",
+ "tokenizer": "Qwen/Qwen3.5-2B",
+ "gpu": "NVIDIA B200",
+ "host": "ixb1",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "transformers": "5.20.1",
+ "code_rev": "14fe61f34e38a987effb8b82515456b05234b588",
+ "code_sha256": {
+  "src/mvp/explain/patch_donor.py": "ac6eeedc4047cb517dbe6f539962a4f13b438abeb2860e3b6efb1e079f6ba223",
+  "src/mvp/explain/patch_modules.py": "ab2a8dc9dd090763f1ad8318959dc9ed929a1bc46abf4d4f5f1a4c964ff8f240",
+  "src/mvp/explain/patch_both.py": "05785ee01110ae718c8d2974c04fe300af30b1330d0477bc2901b176cafa4786",
+  "src/mvp/explain/split_prep.py": "c5753f7accec6da7bd581611e7f291eaad68bcbff77e05b068ff4ffb025461c5",
+  "src/mvp/fusion/model.py": "33ae23e0540d6a936013f4689d7dfe1fdd1bd94ea0e2de3dbf98539fbf6c5304",
+  "src/mvp/fusion/inputs.py": "3f0690dd87820bd5d7250b053006cac1fbaf59a1cbb1f9ddb62992fe48576538",
+  "src/mvp/benchmarks/vsibench.py": "92f4328afc6a380cc349c56157f356ec3b277410119467d69ade70bd9204e186",
+  "src/mvp/explain/patch_heads.py": "486252232ff20cf7c3b5a57cc57bd06b05f4050cf703b7c7b9ee13f715dfd33f",
+  "src/mvp/explain/head_screen_prep.py": "105340b6514820f9740355278c83293846b776a0f9615803cf6bc186a4327633"
+ },
+ "split_sha256": "31c2dc700b824fadc0d4b32074113c1032ed629f1d1392e49d2db72c96157bfe",
+ "head_screen_sha256": "ebd5cbd777147c97c8649ea63c2c084619a2c329865cdede64b7de88315ef481",
+ "donors_sha256": "ebfb000e15e000bbcc53dc3d93b295a57fa977d9b1e13be0eee6e748580ef7b2",
+ "stage": "screen",
+ "ids": "screen",
+ "tag": "smoke",
+ "full_checks": true,
+ "masks": [
+  "V",
+  "T_wo_last",
+  "last"
+ ],
+ "tolerance": {
+  "hard": 0.0,
+  "logit": 0.05,
+  "tensor": 0.02,
+  "parent": 0.001
+ },
+ "unit_counts": {
+  "deltanet": {
+   "heads": 288,
+   "heads_run": 272,
+   "heads_not_run": 16,
+   "layers": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22
+   ],
+   "layers_not_run": [
+    0
+   ],
+   "units_run": 816
+  },
+  "softmax": {
+   "heads": 48,
+   "heads_run": 48,
+   "heads_not_run": 0,
+   "layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23
+   ],
+   "layers_not_run": [],
+   "units_run": 144
+  },
+  "fusion": {
+   "heads": 48,
+   "heads_run": 48,
+   "heads_not_run": 0,
+   "layers": [
+    0,
+    1,
+    2
+   ],
+   "layers_not_run": [],
+   "units_run": 48
+  },
+  "all": {
+   "heads": 384,
+   "heads_run": 368,
+   "heads_not_run": 16,
+   "units_run": 1008
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "rule": "see src/mvp/explain/revsi_rgbgeo.py",
+ "run": "2B_v9_fmix_additive_s1",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "layer": 9,
+ "pairs": 318,
+ "seconds": 504.0214078426361,
+ "checks_max": {
+  "calib_Oo": null,
+  "calib_Mm": null,
+  "repeat": 0.2150135040283203,
+  "full_Oo": 0.07573318481445312,
+  "full_Mm": 0.08575248718261719,
+  "full_Om": 0.07853889465332031,
+  "full_Mo": 0.06764793395996094,
+  "full_Ooff": 0.07361602783203125,
+  "full_Moff": 0.05941200256347656
+ },
+ "tolerance": 0.35,
+ "gpu": "NVIDIA B300 SXM6 AC"
+}

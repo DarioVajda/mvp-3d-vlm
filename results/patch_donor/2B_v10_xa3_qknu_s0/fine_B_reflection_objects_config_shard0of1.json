@@ -1,0 +1,80 @@
+{
+ "run": "2B_v10_xa3_qknu_s0",
+ "step": 5750,
+ "checkpoint": "../../results/train/2B_v10_xa3_qknu_s0/branches/step5750/final.pt",
+ "checkpoint_sha256": "86101e16ce2bd3f189460f530d401378fa7957083ce870afdd6e5568cebb49d9",
+ "contrast": "B_reflection",
+ "arm": "xattn_aligned",
+ "fusion_after": [
+  0,
+  1,
+  2
+ ],
+ "model_config": {
+  "model_id": "Qwen/Qwen3.5-2B",
+  "arm": "xattn_aligned",
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "lora_dropout": 0.05,
+  "vggt_layers": [
+   11,
+   17,
+   23
+  ],
+  "fusion_after": [
+   0,
+   1,
+   2
+  ],
+  "gate": "none",
+  "resampler_dim": 1024,
+  "resampler_layers": 8,
+  "resampler_heads": 8,
+  "num_latents": 256,
+  "special_tokens": false,
+  "rope3": true,
+  "local_bias": true,
+  "bias_lam": 1.5,
+  "bias_mu": 3.0,
+  "train_frames": 8,
+  "pe": "3d",
+  "bias_nu": [
+   0.1,
+   6.0
+  ],
+  "pe_dmax": 10.0
+ },
+ "frames": 32,
+ "batch": 8,
+ "precision": "bfloat16 autocast, option logits in float32",
+ "use_cache": false,
+ "attn_implementation": "sdpa",
+ "tokenizer": "Qwen/Qwen3.5-2B",
+ "gpu": "NVIDIA B200",
+ "host": "ixb2",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "transformers": "5.20.1",
+ "code_rev": "8eb187ed7e1ccb32ab904b7c20b029b8557c29e2",
+ "code_sha256": {
+  "src/mvp/explain/patch_contrast.py": "48123e97f28eddf4887e25080160e7ce8ec7f7c8f9c9ca892323cab82766cdaf",
+  "src/mvp/explain/patch_donor.py": "ac6eeedc4047cb517dbe6f539962a4f13b438abeb2860e3b6efb1e079f6ba223",
+  "src/mvp/explain/patch_modules.py": "ab2a8dc9dd090763f1ad8318959dc9ed929a1bc46abf4d4f5f1a4c964ff8f240",
+  "src/mvp/explain/patch_both.py": "05785ee01110ae718c8d2974c04fe300af30b1330d0477bc2901b176cafa4786",
+  "src/mvp/explain/contrast_prep.py": "1c14923e5c5b7e560fbb089c6714c0cf2c274d495262db97fd62cf498f51f346",
+  "src/mvp/explain/split_prep.py": "c5753f7accec6da7bd581611e7f291eaad68bcbff77e05b068ff4ffb025461c5",
+  "src/mvp/fusion/model.py": "33ae23e0540d6a936013f4689d7dfe1fdd1bd94ea0e2de3dbf98539fbf6c5304",
+  "src/mvp/fusion/inputs.py": "3f0690dd87820bd5d7250b053006cac1fbaf59a1cbb1f9ddb62992fe48576538",
+  "src/mvp/benchmarks/vsibench.py": "92f4328afc6a380cc349c56157f356ec3b277410119467d69ade70bd9204e186"
+ },
+ "split_sha256": "31c2dc700b824fadc0d4b32074113c1032ed629f1d1392e49d2db72c96157bfe",
+ "donors_sha256": "ebfb000e15e000bbcc53dc3d93b295a57fa977d9b1e13be0eee6e748580ef7b2",
+ "contrasts_sha256": "3a3c524725f074f4393ee329c0a8ed3e6afecf8f8484fa8170e26dbda7965e76",
+ "tolerance": {
+  "logit": 0.05,
+  "tensor": 0.02
+ },
+ "whole_state_layer": 11,
+ "object_rows": true,
+ "masks": "results/detail_v10/2B_v10_xa3_qknu_s0"
+}

@@ -1,0 +1,201 @@
+{
+ "rule": "see src/mvp/explain/revsi_steer.py",
+ "run": "2B_v10_xa3_qknu_s1",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "batch": 64,
+ "recipients": 636,
+ "conditions": 426,
+ "sites": {
+  "site": {
+   "key": "res14",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 14,
+   "npz": "question_directions",
+   "prefix": "site"
+  },
+  "comparison": {
+   "key": "res15",
+   "pos": 4,
+   "file": "res_preopt",
+   "index": 15,
+   "npz": "question_directions",
+   "prefix": "comparison"
+  },
+  "final": {
+   "key": "mix15",
+   "pos": -1,
+   "file": "mix_last",
+   "index": 3,
+   "npz": "directions",
+   "prefix": "L15_attn_t"
+  },
+  "scan3": {
+   "key": "res3",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 3,
+   "npz": null
+  },
+  "scan7": {
+   "key": "res7",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 7,
+   "npz": null
+  },
+  "scan11": {
+   "key": "res11",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 11,
+   "npz": null
+  },
+  "scan15": {
+   "key": "res15",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 15,
+   "npz": null
+  },
+  "scan19": {
+   "key": "res19",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 19,
+   "npz": null
+  },
+  "scan22": {
+   "key": "res22",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 22,
+   "npz": null
+  }
+ },
+ "seconds": 1103.791076183319,
+ "checks": {
+  "cached_base_vs_stored_max_abs": {
+   "median": 0.04181385040283203,
+   "max": 0.18391990661621094
+  },
+  "cached_base_same_pick": 0.99842768907547,
+  "state_rel_diff_median": {
+   "site": 0.009569319896399975,
+   "comparison": 0.009333198890089989,
+   "final": 0.007843272760510445
+  },
+  "state_rel_diff_max": {
+   "site": 0.016567612066864967,
+   "comparison": 0.013909663073718548,
+   "final": 0.02169865369796753
+  },
+  "edited_full_vs_cached_max_abs": 0.07671356201171875,
+  "full_base_vs_stored_max_abs": 5.7220458984375e-06
+ },
+ "gap": {
+  "site": {
+   "LR/dom": 0.613580048084259,
+   "LR/logistic": 0.41602766513824463,
+   "FB/dom": 4.097693085670471,
+   "FB/logistic": 2.150960326194763
+  },
+  "comparison": {
+   "LR/dom": 0.24590321630239487,
+   "LR/logistic": 0.17598094046115875,
+   "FB/dom": 1.7887044250965118,
+   "FB/logistic": 0.9425311163067818
+  },
+  "final": {
+   "LR/dom": 1.1008187532424927,
+   "LR/logistic": 0.4907756596803665,
+   "FB/dom": 2.883307456970215,
+   "FB/logistic": 1.2764341682195663
+  },
+  "scan3": {
+   "LR/dom": 0.010697911493480206,
+   "FB/dom": 0.1649414822459221
+  },
+  "scan7": {
+   "LR/dom": 0.017142769880592823,
+   "FB/dom": 0.27673159167170525
+  },
+  "scan11": {
+   "LR/dom": 0.19199921935796738,
+   "FB/dom": 1.0864211469888687
+  },
+  "scan15": {
+   "LR/dom": 0.6180408298969269,
+   "FB/dom": 4.343065798282623
+  },
+  "scan19": {
+   "LR/dom": 0.7637589573860168,
+   "FB/dom": 6.251451015472412
+  },
+  "scan22": {
+   "LR/dom": 0.9408556520938873,
+   "FB/dom": 7.52862411737442
+  }
+ },
+ "cos_saved_dom": {
+  "site": {
+   "LR": 0.999999948342983,
+   "FB": 0.9999999453399244
+  },
+  "comparison": {
+   "LR": 1.0000000425780167,
+   "FB": 1.0000000153454707
+  },
+  "final": {
+   "LR": 1.0000000171378738,
+   "FB": 1.0000000111240603
+  },
+  "scan3": {},
+  "scan7": {},
+  "scan11": {},
+  "scan15": {},
+  "scan19": {},
+  "scan22": {}
+ },
+ "cos": {
+  "site LR.FB dom": 0.30162379145622253,
+  "site LR.FB logistic": -0.04434077441692352,
+  "site dom.logistic LR": 0.6780332326889038,
+  "site dom.logistic FB": 0.5249198079109192,
+  "perm vs dom LR": [
+   -0.4673112630844116,
+   -0.1238660216331482,
+   -0.18116244673728943,
+   -0.03408385068178177,
+   0.06563544273376465
+  ],
+  "perm vs dom FB": [
+   -0.16225498914718628,
+   0.3622171878814697,
+   -0.3008350729942322,
+   0.30121058225631714,
+   0.2775373160839081
+  ],
+  "cov vs dom LR": [
+   -0.15685760974884033,
+   0.26552051305770874,
+   -0.03233278542757034,
+   0.2751176059246063,
+   0.04923025891184807
+  ],
+  "cov vs dom FB": [
+   -0.39775726199150085,
+   0.5982697010040283,
+   -0.2688443660736084,
+   0.609216570854187,
+   -0.1021977961063385
+  ]
+ },
+ "natural_sources": {
+  "per_recipient": {
+   "3": 318
+  },
+  "all_correct_share": 0.7735849056603774
+ }
+}

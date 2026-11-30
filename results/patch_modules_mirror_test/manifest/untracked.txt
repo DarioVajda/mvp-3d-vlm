@@ -1,0 +1,6 @@
+src/mvp/explain/masks_sam3.py
+src/mvp/explain/patch_both.py
+src/mvp/explain/patch_modules.py
+src/mvp/explain/patch_text.py
+src/mvp/explain/vggt_similarity.py
+task-results/2026-11-15-lm-attention-weights-3584/patch_modules.sh

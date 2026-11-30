@@ -1,0 +1,242 @@
+{
+ "run": "2B_v10_xa3_qknu_s0",
+ "tag": "smoke",
+ "stage": "screen",
+ "questions": [
+  1101
+ ],
+ "questions_of_the_shard": 30,
+ "passed": true,
+ "failed": [],
+ "tolerance": {
+  "hard": 0.0,
+  "logit": 0.05,
+  "tensor": 0.02,
+  "parent": 0.001
+ },
+ "checks": {
+  "batch/rows_of_a_baseline_agree": {
+   "kind": "logit",
+   "tolerance": 0.05,
+   "n": 4,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: donor3"
+  },
+  "batch_size/baseline_against_one_row": {
+   "kind": "info",
+   "tolerance": null,
+   "n": 4,
+   "nonzero": 2,
+   "nan": 0,
+   "max": 3.814697265625e-06,
+   "worst": "1101: donor2"
+  },
+  "stored/baseline": {
+   "kind": "logit",
+   "tolerance": 0.05,
+   "n": 4,
+   "nonzero": 4,
+   "nan": 0,
+   "max": 5.7220458984375e-06,
+   "worst": "1101: donor3"
+  },
+  "noop/expected_units_identical": {
+   "kind": "hard",
+   "tolerance": 0.0,
+   "n": 144,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: donor3 mixh@0 head 15 last"
+  },
+  "batch/unpatched_rows_equal_baseline": {
+   "kind": "logit",
+   "tolerance": 0.05,
+   "n": 2,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: parent"
+  },
+  "parent/all_heads_against_module/deltanet": {
+   "kind": "parent",
+   "tolerance": 0.001,
+   "n": 324,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: donor3 C<-D mix@22 last"
+  },
+  "parent/module_against_stored_map": {
+   "kind": "logit",
+   "tolerance": 0.05,
+   "n": 450,
+   "nonzero": 448,
+   "nan": 0,
+   "max": 5.7220458984375e-06,
+   "worst": "1101: donor3 C<-D mix@22 last"
+  },
+  "parent/all_heads_against_module/softmax": {
+   "kind": "parent",
+   "tolerance": 0.001,
+   "n": 108,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: donor3 C<-D mix@23 last"
+  },
+  "parent/all_heads_against_module/fusion": {
+   "kind": "parent",
+   "tolerance": 0.001,
+   "n": 18,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: donor3 C<-D fuse@2 V"
+  },
+  "hook/selected_equal_source": {
+   "kind": "hard",
+   "tolerance": 0.0,
+   "n": 204,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: clean<-donor1 batch mixh@11 row 4"
+  },
+  "hook/other_heads_at_patched_positions": {
+   "kind": "hard",
+   "tolerance": 0.0,
+   "n": 28,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: clean<-donor1 batch mixh@11 row 4"
+  },
+  "hook/others_untouched": {
+   "kind": "hard",
+   "tolerance": 0.0,
+   "n": 34,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: clean<-donor1 batch mixh@11"
+  },
+  "hook/received_equals_stored_recipient": {
+   "kind": "tensor",
+   "tolerance": 0.02,
+   "n": 244,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: clean<-donor1 batch mixh@11 row 7"
+  },
+  "sources/unchanged": {
+   "kind": "hard",
+   "tolerance": 0.0,
+   "n": 216,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "1101: donor3 mix@23"
+  }
+ },
+ "unit_counts": {
+  "deltanet": {
+   "heads": 288,
+   "heads_run": 272,
+   "heads_not_run": 16,
+   "layers": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22
+   ],
+   "layers_not_run": [
+    0
+   ],
+   "units_run": 816
+  },
+  "softmax": {
+   "heads": 48,
+   "heads_run": 48,
+   "heads_not_run": 0,
+   "layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23
+   ],
+   "layers_not_run": [],
+   "units_run": 144
+  },
+  "fusion": {
+   "heads": 48,
+   "heads_run": 48,
+   "heads_not_run": 0,
+   "layers": [
+    0,
+    1,
+    2
+   ],
+   "layers_not_run": [],
+   "units_run": 48
+  },
+  "all": {
+   "heads": 384,
+   "heads_run": 368,
+   "heads_not_run": 16,
+   "units_run": 1008
+  }
+ },
+ "patched_passes_per_question": [
+  6048
+ ],
+ "seconds_per_patched_pass": {
+  "1101": 0.09452665309426646
+ },
+ "seconds_per_question": {
+  "1101": 716.8397800922394
+ },
+ "peak_gb": 28.65370273590088,
+ "timing": [
+  {
+   "head_patches_per_pass": 1,
+   "passes": 64,
+   "batch": 8,
+   "seconds_per_patched_pass": 0.0946035273373127
+  },
+  {
+   "head_patches_per_pass": 8,
+   "passes": 64,
+   "batch": 8,
+   "seconds_per_patched_pass": 0.09473899006843567
+  },
+  {
+   "head_patches_per_pass": 32,
+   "passes": 64,
+   "batch": 8,
+   "seconds_per_patched_pass": 0.0954599604010582
+  }
+ ],
+ "gpu": "NVIDIA B200",
+ "host": "ixb1",
+ "code_rev": "14fe61f34e38a987effb8b82515456b05234b588"
+}

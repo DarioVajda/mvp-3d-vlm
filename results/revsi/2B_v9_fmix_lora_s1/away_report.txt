@@ -1,0 +1,63 @@
+{
+ "run": "2B_v9_fmix_lora_s1",
+ "pairs": 39,
+ "scenes": 35,
+ "on": {
+  "categories": {
+   "keeps toward (toward correct)": 25,
+   "keeps toward (toward wrong)": 1,
+   "other wrong quadrant": 11,
+   "away correct, toward wrong": 2
+  },
+  "toward_correct": 34,
+  "away_correct": 2,
+  "away_aligned_correct": 2,
+  "d_toward": [
+   -4.956578523684771,
+   [
+    -5.725471952657379,
+    -4.129551558118119
+   ]
+  ],
+  "d_away_aligned": [
+   -2.95308964069073,
+   [
+    -3.769927943445915,
+    -2.0557105152098623
+   ]
+  ],
+  "shift_aligned": {
+   "mean_ci": [
+    2.0034888829940405,
+    [
+     1.4836253933790253,
+     2.5403987124159526
+    ]
+   ],
+   "median": 1.7139263153076172,
+   "share_positive": 0.9230769230769231
+  },
+  "shift_printed": {
+   "mean_ci": [
+    2.0211170881222458,
+    [
+     1.5030641290119717,
+     2.565119027097252
+    ]
+   ],
+   "median": 1.7604751586914062,
+   "share_positive": 0.8974358974358975
+  },
+  "shift_aligned_when_away_repeats_toward": {
+   "n": 26,
+   "mean_ci": [
+    1.7592664131751428,
+    [
+     1.3150306640478668,
+     2.2164352638968103
+    ]
+   ],
+   "share_positive": 0.9615384615384616
+  }
+ }
+}

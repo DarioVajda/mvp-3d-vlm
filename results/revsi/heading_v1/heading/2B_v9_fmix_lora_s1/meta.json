@@ -1,0 +1,64 @@
+{
+ "rule": "see src/mvp/explain/revsi_heading.py",
+ "stage": "heading",
+ "run": "2B_v9_fmix_lora_s1",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "pairs": 46,
+ "fusions": [
+  "on"
+ ],
+ "batch": 96,
+ "seconds": 56.68215823173523,
+ "checks": {
+  "repeat_states_q": {
+   "median": 0.433695524930954,
+   "max": 0.614582896232605,
+   "n": 46
+  },
+  "shared_states_q": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 46
+  },
+  "repeat_logits": {
+   "median": 0.07330799102783203,
+   "max": 0.16997718811035156,
+   "n": 46
+  },
+  "identity_q": {
+   "median": 0.07827377319335938,
+   "max": 0.18011093139648438,
+   "n": 46
+  },
+  "identity_o": {
+   "median": 0.058917999267578125,
+   "max": 0.15539169311523438,
+   "n": 46
+  },
+  "shared_whole": {
+   "median": 0.08168888092041016,
+   "max": 0.15378570556640625,
+   "n": 46
+  },
+  "shared_das": null,
+  "full_base": {
+   "median": 0.046863555908203125,
+   "max": 0.058940887451171875,
+   "n": 3
+  },
+  "full_q": {
+   "median": 0.039531707763671875,
+   "max": 0.13410568237304688,
+   "n": 3
+  },
+  "full_o": {
+   "median": 0.060680389404296875,
+   "max": 0.17605972290039062,
+   "n": 3
+  }
+ },
+ "tolerance": 0.35,
+ "tolerance_states": "repeat_states_q (one batch against single rows) and shared_states_q (member 0 against member 1 at the shared tokens, one batch): largest absolute difference of the unedited states after the question layer, over their root mean square",
+ "gpu": "NVIDIA B300 SXM6 AC"
+}

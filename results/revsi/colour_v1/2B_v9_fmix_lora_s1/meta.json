@@ -1,0 +1,108 @@
+{
+ "rule": "see src/mvp/explain/revsi_colour.py",
+ "run": "2B_v9_fmix_lora_s1",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "contexts": 86,
+ "fusions": [
+  "on"
+ ],
+ "layers": [
+  3,
+  7,
+  11,
+  15,
+  19,
+  23
+ ],
+ "backend": "sdpa",
+ "seconds": 41.226741790771484,
+ "checks": {
+  "row_sum_err": {
+   "median": 2.384185791015625e-07,
+   "max": 4.76837158203125e-07,
+   "n": 86
+  },
+  "recon": {
+   "median": 0.020449982956051826,
+   "max": 0.040909089148044586,
+   "n": 86
+  },
+  "full_attn_tv": {
+   "median": 0.0180438831448555,
+   "max": 0.02172141522169113,
+   "n": 7
+  },
+  "full_logits": {
+   "median": 0.07050704956054688,
+   "max": 0.17222976684570312,
+   "n": 7
+  },
+  "backend_logits": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 7
+  },
+  "prefix_task": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 7
+  },
+  "prefix_repeat": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 7
+  },
+  "embed_task": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 7
+  },
+  "embed_repeat": {
+   "median": 0.0,
+   "max": 0.0,
+   "n": 7
+  },
+  "positions_equal": {
+   "median": 1.0,
+   "max": 1.0,
+   "n": 7
+  }
+ },
+ "position_shifted": [],
+ "check_notes": {
+  "row_sum_err": "largest |sum over keys - 1|",
+  "recon": "rebuilt attention-weighted values against the kernel output, relative",
+  "full_attn_tv": "total variation distance between the attention row of a full-sequence pass and of the cached pass, largest over layers and heads",
+  "full_logits": "full-sequence against cached pass, 20 most likely next tokens",
+  "backend_logits": "usual attention backend against the tapped one, same tokens",
+  "prefix_task": "states after layers [0, 7, 23] before the first token that differs between the tasks, direction against colour (two full passes), largest difference over the root mean square",
+  "prefix_repeat": "the same for two full passes of the direction prompt",
+  "embed_task": "the same for the embeddings that enter the decoder",
+  "embed_repeat": "the same for two passes of the direction prompt",
+  "positions_equal": "1 when the position offsets of the passes are equal"
+ },
+ "tolerances": {
+  "row_sum_err": 0.001,
+  "recon": 0.05,
+  "full_attn_tv": 0.1,
+  "full_logits": 0.35,
+  "backend_logits": 0.35,
+  "prefix_task": "max(3 x prefix_repeat, 0.05)",
+  "embed_task": "max(3 x embed_repeat, 0.05)",
+  "positions_equal": "all 1"
+ },
+ "flags": [],
+ "fatal": [
+  "backend_logits",
+  "full_logits",
+  "positions_equal",
+  "recon",
+  "row_sum_err"
+ ],
+ "unavailable": [
+  "colour-behaviour endpoint (no verified colour labels)",
+  "attention blocking at the query (needs the labelled four-choice evaluation)"
+ ],
+ "gpu": "NVIDIA B300 SXM6 AC"
+}

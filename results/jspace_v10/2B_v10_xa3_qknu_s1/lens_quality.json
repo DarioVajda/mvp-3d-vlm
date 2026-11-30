@@ -1,0 +1,46 @@
+{
+ "text": {
+  "3": {
+   "jlens_median_rank": 352.0,
+   "logit_median_rank": 50276.0
+  },
+  "7": {
+   "jlens_median_rank": 373.5,
+   "logit_median_rank": 40557.5
+  },
+  "11": {
+   "jlens_median_rank": 238.5,
+   "logit_median_rank": 50927.5
+  },
+  "15": {
+   "jlens_median_rank": 42.0,
+   "logit_median_rank": 5518.5
+  },
+  "19": {
+   "jlens_median_rank": 4.0,
+   "logit_median_rank": 33.0
+  }
+ },
+ "visual": {
+  "3": {
+   "jlens_median_rank": 104.0,
+   "logit_median_rank": 50276.0
+  },
+  "7": {
+   "jlens_median_rank": 30.0,
+   "logit_median_rank": 40557.5
+  },
+  "11": {
+   "jlens_median_rank": 21.5,
+   "logit_median_rank": 50927.5
+  },
+  "15": {
+   "jlens_median_rank": 6.0,
+   "logit_median_rank": 5518.5
+  },
+  "19": {
+   "jlens_median_rank": 1.0,
+   "logit_median_rank": 33.0
+  }
+ }
+}

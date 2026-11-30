@@ -1,0 +1,66 @@
+== 2B_v10_xa3_qknu_s0: 318 mirror pairs, 102 rooms, 102 videos; Q after layer 9, k 16
+   checks (max abs logit difference, tolerance 0.35): {"rgbgeo_O": 0.565, "rgbgeo_M": 0.815, "repeat": 0.178, "own_forward": 0.08}
+   mode          quadrant acc         side acc             front/back acc       margin (logits)        mirror flip          q reflection
+   full          0.93 [0.90, 0.95]   0.96 [0.94, 0.98]   0.95 [0.93, 0.97]   +3.62 [+3.27, +3.97]   0.94 [0.91, 0.97]   +0.29
+   same_frame    0.91 [0.88, 0.94]   0.95 [0.93, 0.97]   0.95 [0.92, 0.97]   +3.52 [+3.15, +3.88]   0.94 [0.91, 0.97]   +0.28
+   diag          0.90 [0.86, 0.93]   0.94 [0.90, 0.96]   0.95 [0.92, 0.97]   +3.38 [+3.02, +3.74]   0.93 [0.89, 0.96]   +0.26
+   cross_frame   0.92 [0.89, 0.95]   0.96 [0.94, 0.98]   0.95 [0.92, 0.97]   +3.55 [+3.20, +3.91]   0.95 [0.93, 0.98]   +0.29
+   attention, original member, full mode, mean over 102 videos (per layer; heads pooled, then by nu)
+   fusion after layer 0
+     heads            n        diag   same_3x3   same_far   cross_d1   cross_d2  cross_far   n_eff  std content  std bias  top-10 share
+     all heads       16       0.141      0.040      0.082      0.062      0.052      0.623     1.6        17.31      1.86         0.324
+     nu < 0.5         5       0.000      0.001      0.058      0.001      0.004      0.936     1.6        22.77      0.33         0.509
+     0.5 <= nu < 2    6       0.062      0.044      0.098      0.059      0.065      0.671     1.7        16.74      1.16         0.324
+     nu >= 2          5       0.376      0.073      0.086      0.126      0.085      0.254     1.6        12.54      4.22         0.139
+     written update by key class: diag +0.233  same_3x3 +0.053  same_far +0.083  cross_d1 +0.083  cross_d2 +0.059  cross_far +0.490
+     top-10 keys per head: 1.5 low-confidence, from 6.8 distinct frames (means)
+   fusion after layer 1
+     heads            n        diag   same_3x3   same_far   cross_d1   cross_d2  cross_far   n_eff  std content  std bias  top-10 share
+     all heads       16       0.127      0.021      0.039      0.036      0.015      0.762     2.2        24.18      1.74         0.097
+     nu < 0.5         6       0.000      0.001      0.028      0.000      0.001      0.970     2.2        25.59      0.21         0.105
+     0.5 <= nu < 2    5       0.013      0.006      0.040      0.008      0.008      0.924     2.2        29.61      1.15         0.146
+     nu >= 2          5       0.392      0.059      0.051      0.108      0.040      0.350     2.2        17.06      4.17         0.038
+     written update by key class: diag +0.350  same_3x3 +0.051  same_far +0.038  cross_d1 +0.090  cross_d2 +0.032  cross_far +0.439
+     top-10 keys per head: 1.9 low-confidence, from 3.4 distinct frames (means)
+   fusion after layer 2
+     heads            n        diag   same_3x3   same_far   cross_d1   cross_d2  cross_far   n_eff  std content  std bias  top-10 share
+     all heads       16       0.083      0.020      0.062      0.026      0.027      0.782     2.0        26.92      1.70         0.098
+     nu < 0.5         6       0.000      0.001      0.037      0.000      0.002      0.960     1.8        28.56      0.24         0.147
+     0.5 <= nu < 2    5       0.010      0.021      0.095      0.015      0.025      0.835     2.2        26.37      1.15         0.104
+     nu >= 2          5       0.255      0.041      0.060      0.068      0.059      0.516     1.8        25.50      4.01         0.032
+     written update by key class: diag +0.349  same_3x3 +0.041  same_far +0.057  cross_d1 +0.066  cross_d2 +0.046  cross_far +0.442
+     top-10 keys per head: 2.2 low-confidence, from 3.8 distinct frames (means)
+
+== 2B_v10_xa3_qknu_s1: 318 mirror pairs, 102 rooms, 102 videos; Q after layer 9, k 1
+   checks (max abs logit difference, tolerance 0.35): {"rgbgeo_O": 0.306, "rgbgeo_M": 0.397, "repeat": 0.163, "own_forward": 0.139}
+   mode          quadrant acc         side acc             front/back acc       margin (logits)        mirror flip          q reflection
+   full          0.91 [0.87, 0.95]   0.96 [0.93, 0.98]   0.94 [0.91, 0.97]   +3.20 [+2.84, +3.53]   0.96 [0.93, 0.98]   -0.89
+   same_frame    0.91 [0.87, 0.94]   0.96 [0.94, 0.98]   0.93 [0.90, 0.96]   +3.13 [+2.78, +3.47]   0.96 [0.94, 0.98]   -0.88
+   diag          0.90 [0.86, 0.93]   0.95 [0.92, 0.97]   0.94 [0.90, 0.96]   +3.05 [+2.70, +3.39]   0.94 [0.91, 0.97]   -0.86
+   cross_frame   0.92 [0.88, 0.95]   0.96 [0.94, 0.98]   0.95 [0.91, 0.98]   +3.00 [+2.66, +3.34]   0.94 [0.91, 0.97]   -0.89
+   attention, original member, full mode, mean over 102 videos (per layer; heads pooled, then by nu)
+   fusion after layer 0
+     heads            n        diag   same_3x3   same_far   cross_d1   cross_d2  cross_far   n_eff  std content  std bias  top-10 share
+     all heads       16       0.156      0.053      0.079      0.065      0.062      0.585     1.6        17.45      1.83         0.224
+     nu < 0.5         5       0.001      0.003      0.045      0.002      0.005      0.945     1.6        19.61      0.20         0.346
+     0.5 <= nu < 2    6       0.235      0.057      0.100      0.073      0.050      0.485     1.5        18.94      1.23         0.235
+     nu >= 2          5       0.218      0.098      0.086      0.119      0.134      0.345     1.5        13.51      4.19         0.089
+     written update by key class: diag +0.219  same_3x3 +0.068  same_far +0.083  cross_d1 +0.080  cross_d2 +0.068  cross_far +0.482
+     top-10 keys per head: 1.1 low-confidence, from 6.6 distinct frames (means)
+   fusion after layer 1
+     heads            n        diag   same_3x3   same_far   cross_d1   cross_d2  cross_far   n_eff  std content  std bias  top-10 share
+     all heads       16       0.258      0.018      0.031      0.045      0.016      0.632     1.8        26.98      1.76         0.085
+     nu < 0.5         6       0.000      0.002      0.030      0.000      0.002      0.965     1.9        30.93      0.21         0.139
+     0.5 <= nu < 2    5       0.162      0.013      0.046      0.032      0.015      0.732     2.0        26.68      1.15         0.075
+     nu >= 2          5       0.665      0.043      0.017      0.113      0.032      0.131     1.4        22.55      4.22         0.031
+     written update by key class: diag +0.568  same_3x3 +0.031  same_far +0.025  cross_d1 +0.089  cross_d2 +0.027  cross_far +0.259
+     top-10 keys per head: 1.7 low-confidence, from 3.5 distinct frames (means)
+   fusion after layer 2
+     heads            n        diag   same_3x3   same_far   cross_d1   cross_d2  cross_far   n_eff  std content  std bias  top-10 share
+     all heads       16       0.050      0.011      0.038      0.022      0.018      0.860     2.2        27.92      1.66         0.103
+     nu < 0.5         6       0.000      0.001      0.022      0.001      0.002      0.975     2.0        26.67      0.23         0.067
+     0.5 <= nu < 2    5       0.038      0.010      0.029      0.016      0.018      0.889     2.6        26.86      1.07         0.151
+     nu >= 2          5       0.122      0.025      0.068      0.055      0.037      0.692     2.1        30.49      3.97         0.100
+     written update by key class: diag +0.173  same_3x3 +0.027  same_far +0.044  cross_d1 +0.075  cross_d2 +0.037  cross_far +0.643
+     top-10 keys per head: 2.3 low-confidence, from 3.2 distinct frames (means)
+
