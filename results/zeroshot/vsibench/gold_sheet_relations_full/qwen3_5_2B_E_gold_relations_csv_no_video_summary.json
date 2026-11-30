@@ -24,14 +24,40 @@
   "metric_scale": null,
   "root": "tasks/openvocab_adapter/out_full"
  },
- "n": 5130,
+ "n": 5125,
  "object_counting": 98.49557522123894,
- "object_abs_distance": 90.99520383693044,
- "object_size_estimation": 77.57607555089191,
- "room_size_estimation": 0.5555555555555556,
+ "object_abs_distance": 91.08043217286915,
+ "object_size_estimation": 77.57097791798108,
+ "room_size_estimation": 0.5574912891986062,
  "object_rel_distance": 93.38028169014085,
  "object_rel_direction": 37.06118204374136,
- "route_planning": 26.804123711340207,
+ "route_planning": 26.42487046632124,
  "obj_appearance_order": 15.372168284789645,
- "overall": 55.03002073682861
+ "overall": 54.99287238578511,
+ "excluded": {
+  "scenes": [
+   "arkitscenes/42897550"
+  ],
+  "questions": [
+   253,
+   254,
+   568,
+   746,
+   5132
+  ],
+  "moved_to": "excluded/qwen3_5_2B_E_gold_relations_csv_no_video.jsonl",
+  "note": "the questions of the scenes left out of every experiment (README.md 2.3), taken out by drop_excluded.py after the run; the scores above are on the questions left",
+  "before": {
+   "object_counting": 98.49557522123894,
+   "object_abs_distance": 90.99520383693044,
+   "object_size_estimation": 77.57607555089191,
+   "room_size_estimation": 0.5555555555555556,
+   "object_rel_distance": 93.38028169014085,
+   "object_rel_direction": 37.06118204374136,
+   "route_planning": 26.804123711340207,
+   "obj_appearance_order": 15.372168284789645,
+   "overall": 55.03002073682861,
+   "n": 5130
+  }
+ }
 }
