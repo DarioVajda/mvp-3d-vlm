@@ -1,0 +1,328 @@
+===== 2026-11-29T23:19:12 /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/.venv/bin/python /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/definitive_experiments/definitive.py _eval --peak-file /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R14.peak.json -- --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --sheet-source pipeline --sheet-format csv --sheets-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4 --metric-scale sheet --cameras --ids /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/definitive_experiments/analysed_ids.txt --vggt-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt --out /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R14.jsonl
+scene sheets (objects pipeline, csv; cameras True; seconds; visibility auto; steps move-turn; object directions floor; metric scale sheet): 5125 of 5125 questions have one; only those are evaluated
+5125 questions, 0 done, 5125 to go, 287 videos
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]
+Loading weights:  10%|█         | 64/617 [00:00<00:00, 636.01it/s]
+Loading weights:  21%|██        | 128/617 [00:00<00:00, 597.27it/s]
+Loading weights:  30%|███       | 188/617 [00:00<00:00, 576.42it/s]
+Loading weights:  40%|███▉      | 246/617 [00:00<00:00, 549.07it/s]
+Loading weights:  51%|█████     | 312/617 [00:00<00:00, 575.62it/s]
+Loading weights:  78%|███████▊  | 479/617 [00:00<00:00, 923.17it/s]
+Loading weights: 100%|██████████| 617/617 [00:00<00:00, 856.13it/s]
+qwen-vl-utils using decord to read video.
+The given max_pixels[2097152] exceeds limit[786432].
+[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+[1 videos, 18 qs, 6s] 41069025.mp4 frames=16x(480, 640) tokens=4124
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[21 videos, 248 qs, 62s] 42897688.mp4 frames=16x(480, 640) tokens=5616
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[41 videos, 531 qs, 122s] 45261121.mp4 frames=16x(640, 480) tokens=4574
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[61 videos, 726 qs, 168s] 47331668.mp4 frames=16x(480, 640) tokens=4765
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[81 videos, 1050 qs, 233s] 47429977.mp4 frames=16x(640, 480) tokens=4177
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[101 videos, 1252 qs, 280s] 42446049.mp4 frames=16x(480, 640) tokens=4473
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[121 videos, 1371 qs, 315s] 45261182.mp4 frames=16x(480, 640) tokens=4716
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[141 videos, 1547 qs, 356s] 47334239.mp4 frames=16x(480, 640) tokens=4670
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[161 videos, 2001 qs, 437s] f9f95681fd.mp4 frames=16x(480, 640) tokens=4291
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[181 videos, 2560 qs, 538s] b0a08200c9.mp4 frames=16x(480, 640) tokens=4153
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[201 videos, 3108 qs, 643s] scene0307_02.mp4 frames=16x(480, 640) tokens=5200
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[221 videos, 3794 qs, 758s] scene0696_01.mp4 frames=16x(480, 640) tokens=4620
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[241 videos, 4506 qs, 877s] scene0144_00.mp4 frames=16x(480, 640) tokens=4312
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[261 videos, 4893 qs, 946s] scene0702_02.mp4 frames=16x(480, 640) tokens=4186
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[281 videos, 5080 qs, 986s] scene0196_00.mp4 frames=16x(480, 640) tokens=4929
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+{
+ "object_counting": 37.4,
+ "object_abs_distance": 28.1,
+ "object_size_estimation": 37.1,
+ "room_size_estimation": 32.3,
+ "object_rel_distance": 39.3,
+ "object_rel_direction": 43.0,
+ "route_planning": 30.1,
+ "obj_appearance_order": 35.4,
+ "overall": 35.3
+}

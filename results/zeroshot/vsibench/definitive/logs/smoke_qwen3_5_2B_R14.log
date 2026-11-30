@@ -1,0 +1,37 @@
+===== 2026-11-29T23:18:11 /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/.venv/bin/python /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/definitive_experiments/definitive.py _eval --peak-file /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/_scratch/definitive_smoke/qwen3_5_2B_R14.peak.json -- --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --sheet-source pipeline --sheet-format csv --sheets-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4 --metric-scale sheet --cameras --ids /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/2026-11-18-scene-sheet-formats/smoke_ids.txt --vggt-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt --out /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/_scratch/definitive_smoke/qwen3_5_2B_R14.jsonl
+scene sheets (objects pipeline, csv; cameras True; seconds; visibility auto; steps move-turn; object directions floor; metric scale sheet): 20 of 20 questions have one; only those are evaluated
+20 questions, 0 done, 20 to go, 6 videos
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/617 [00:00<02:15,  4.56it/s]
+Loading weights:   5%|▌         | 33/617 [00:00<00:04, 125.77it/s]
+Loading weights:  13%|█▎        | 80/617 [00:00<00:02, 246.77it/s]
+Loading weights:  20%|██        | 124/617 [00:00<00:01, 308.06it/s]
+Loading weights:  27%|██▋       | 166/617 [00:00<00:01, 322.41it/s]
+Loading weights:  35%|███▌      | 219/617 [00:00<00:01, 367.03it/s]
+Loading weights:  42%|████▏     | 259/617 [00:00<00:01, 355.23it/s]
+Loading weights:  49%|████▉     | 304/617 [00:00<00:00, 378.84it/s]
+Loading weights:  62%|██████▏   | 385/617 [00:01<00:00, 492.26it/s]
+Loading weights:  84%|████████▍ | 520/617 [00:01<00:00, 725.18it/s]
+Loading weights: 100%|██████████| 617/617 [00:01<00:00, 484.51it/s]
+qwen-vl-utils using decord to read video.
+The given max_pixels[2097152] exceeds limit[786432].
+[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+[1 videos, 13 qs, 7s] 41069025.mp4 frames=16x(480, 640) tokens=4169
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+{
+ "object_counting": 35.0,
+ "object_abs_distance": 40.0,
+ "object_size_estimation": 90.0,
+ "room_size_estimation": 0.0,
+ "object_rel_distance": 50.0,
+ "object_rel_direction": 33.3,
+ "route_planning": 50.0,
+ "obj_appearance_order": 0.0,
+ "overall": 37.3
+}

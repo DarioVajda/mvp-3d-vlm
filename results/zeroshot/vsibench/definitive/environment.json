@@ -1,0 +1,19 @@
+{
+ "commit": "dcc25af7225ef641bf97c6d1466cd7f5d4be122d",
+ "code_trees": {
+  "src": "63f0336827a9c32d6e56089d093e494b7476d581",
+  "experiments": "129b4bcccf3fba57968afcce675783ce90965ce1",
+  "openvocab-4D-main": "decb8c0af73045ddb1ce2d37caaf586ea9f5e2d9"
+ },
+ "python": "3.10.12",
+ "packages_sha256": "f601949fcafff87d7fed0bc1e2a5414b1ab8b990b8faddaad69e11e7452b7178",
+ "torch": "2.14.1+cu130",
+ "transformers": "5.20.1",
+ "kernels": {
+  "causal_conv1d": true,
+  "flash_linear_attention": true
+ },
+ "gpu": "NVIDIA B300 SXM6 AC",
+ "recorded": "2026-11-29T21:52:28",
+ "host": "ixb7"
+}
