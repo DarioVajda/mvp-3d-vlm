@@ -1,10 +1,10 @@
 # pipeline_v4 build (upright axes)
 
-- scenes: 286; questions: 5120
-- index.csv SHA-256: `e40ac5fc8c1170edd9229a3a52ee2bb5a78a451155ec516187ab36cbda84a431`
+- scenes: 287; questions: 5125
+- index.csv SHA-256: `a48e7c49011854a67222ec0f7d57b7384945d22ec9769d260ef825583397d2c8`
 - relations_v4.json SHA-256: `49d18a74217456d5b2f141d907320c5d3451b2c9c1cd14ab6d9d24e5cac98f1f`
-- scales_v4.json SHA-256: `8fc7ed15da4280405e920bcce8e424245897404f47b23cc2acbc068c320f6475`
-- digest of every pipeline sheet: `bcb1b0f070103924d3e584e0993b77dec776b70c8fbed3a0c00f422e6055329a`
+- scales_v4.json SHA-256: `a465c43c4afe2f9d5dd858d8be9e9a2cdc6190a392f861eec2f0b58189b85814`
+- digest of every pipeline sheet: `add53d0d85243c53d86ea12b795a38069a5e1db2084e5988ed01e0121c2414b5`
 - empty sheets (questions whose sheet has no row): 298
 - questions with relations: 1196
 - sheet folders no question points to, scaled to metres here: 1711
@@ -14,13 +14,13 @@
 |---|---:|---:|
 | obj_appearance_order | 618 | 0 |
 | object_abs_distance | 833 | 507 |
-| object_counting | 562 | 0 |
+| object_counting | 565 | 0 |
 | object_rel_direction_easy | 217 | 110 |
 | object_rel_direction_hard | 373 | 184 |
 | object_rel_direction_medium | 378 | 197 |
 | object_rel_distance | 710 | 198 |
-| object_size_estimation | 950 | 0 |
-| room_size_estimation | 286 | 0 |
+| object_size_estimation | 951 | 0 |
+| room_size_estimation | 287 | 0 |
 | route_planning | 193 | 0 |
 
 Each scene's scale (metres per reconstruction unit): the median of the three estimates.
@@ -287,6 +287,7 @@ Each scene's scale (metres per reconstruction unit): the median of the three est
 | scannetpp/5ee7c22ba0 | 1.5510 | 2.0253 | 2.1308 | 2.0253 | floor |
 | scannetpp/5f99900f09 | 4.0855 | 3.9134 | 7.3638 | 4.0855 | floor |
 | scannetpp/6115eddb86 | 2.4861 | 2.6664 | 2.7881 | 2.6664 | floor |
+| scannetpp/7831862f02 | 3.1828 | 4.9839 | 3.7901 | 3.7901 | floor |
 | scannetpp/7b6477cb95 | 2.2589 | 2.2520 | 2.2871 | 2.2589 | floor |
 | scannetpp/7bc286c1b6 | 1.6881 | 1.6766 | 2.4622 | 1.6881 | floor |
 | scannetpp/825d228aec | 2.5541 | 2.0109 | 3.0467 | 2.5541 | floor |

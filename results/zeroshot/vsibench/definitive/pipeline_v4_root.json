@@ -1,0 +1,42 @@
+{
+ "index_sha256": "a48e7c49011854a67222ec0f7d57b7384945d22ec9769d260ef825583397d2c8",
+ "relations_sha256": "49d18a74217456d5b2f141d907320c5d3451b2c9c1cd14ab6d9d24e5cac98f1f",
+ "scales_sha256": "a465c43c4afe2f9d5dd858d8be9e9a2cdc6190a392f861eec2f0b58189b85814",
+ "root": "/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4",
+ "build": {
+  "axes": "upright",
+  "commit": "dcc25af7225ef641bf97c6d1466cd7f5d4be122d",
+  "empty_sheets": 298,
+  "index_sha256": "a48e7c49011854a67222ec0f7d57b7384945d22ec9769d260ef825583397d2c8",
+  "questions": 5125,
+  "relations_sha256": "49d18a74217456d5b2f141d907320c5d3451b2c9c1cd14ab6d9d24e5cac98f1f",
+  "run_digest": "98f2783186d9c647408d47af7008aa670a17bd0af5fcfdc5f2715f837ec5dff3",
+  "scales_sha256": "a465c43c4afe2f9d5dd858d8be9e9a2cdc6190a392f861eec2f0b58189b85814",
+  "scenes": 287,
+  "scenes_without_floor": [
+   "arkitscenes/42898817",
+   "arkitscenes/44358451",
+   "scannet/scene0077_01",
+   "scannet/scene0207_02",
+   "scannet/scene0488_01",
+   "scannetpp/e398684d27"
+  ],
+  "sheets_digest": "add53d0d85243c53d86ea12b795a38069a5e1db2084e5988ed01e0121c2414b5",
+  "trees": {
+   "files": {
+    "sizing": {
+     "src/mvp/openvocab_adapter/scene_sheet_creator.py": "bf04b38c92045f82d9413d312b95e7d8e0df09215e4c89e33cfb53fb71781076"
+    },
+    "track": {
+     "openvocab-4D-main/trackA/milestone4_video.py": "d0c756e81e45fe7d784228984cbddbbbe788dc27756c9ffa73807cde48d69fa8",
+     "src/mvp/openvocab_adapter/sam3_infer.py": "5e5e4e80f7bb8a3985e4a579c39a0cf5f2750388d4ebfd00920a7acc774e32a1"
+    }
+   },
+   "made_at": "ad2cdea89cee92fa3adc0dc165ee5956448310db",
+   "sizing": "/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4_work/code/sizing/src",
+   "sizing_commit": "50fe543",
+   "track": "/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4_work/code/track",
+   "track_commit": "b4135e7"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+log: /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/logs/build_pipeline_v4_20261128-210026_237773.log
+host apl, commit ad2cdea89cee92fa3adc0dc165ee5956448310db, job 237773
+
+=== 2026-11-28 21:00:26 inputs: the 16 frames, dense depth, question folders (CPU) ===
+[build_pipeline_v4 21:00:47] inputs 25/288 (arkitscenes/42445984: adapted from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/vggt_data/out/scenes/arkitscenes/42445984)
+[build_pipeline_v4 21:01:07] inputs 50/288 (arkitscenes/42898817: adapted from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/vggt_data/out/scenes/arkitscenes/42898817)
+[build_pipeline_v4 21:01:28] inputs 75/288 (arkitscenes/45260928: copied from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out/arkitscenes__45260928/subset-uniform16/scene)
+[build_pipeline_v4 21:01:50] inputs 100/288 (arkitscenes/47331063: adapted from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/vggt_data/out/scenes/arkitscenes/47331063)
+[build_pipeline_v4 21:02:11] inputs 125/288 (arkitscenes/47333932: adapted from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/vggt_data/out/scenes/arkitscenes/47333932)
+[build_pipeline_v4 21:02:32] inputs 150/288 (arkitscenes/47430475: adapted from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/vggt_data/out/scenes/arkitscenes/47430475)
+[build_pipeline_v4 21:02:52] inputs 175/288 (scannet/scene0246_00: adapted from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/vggt_data/out/scenes/scannet/scene0246_00)
+[build_pipeline_v4 21:03:12] inputs 200/288 (scannet/scene0518_00: adapted from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/vggt_data/out/scenes/scannet/scene0518_00)
+[build_pipeline_v4 21:03:32] inputs 225/288 (scannet/scene0665_00: adapted from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/vggt_data/out/scenes/scannet/scene0665_00)
+[build_pipeline_v4 21:03:51] inputs 250/288 (scannetpp/3db0a1c8f3: copied from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out/scannetpp__3db0a1c8f3/subset-uniform16/scene)
+[build_pipeline_v4 21:04:10] inputs 275/288 (scannetpp/bde1e479ad: adapted from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/vggt_data/out/scenes/scannetpp/bde1e479ad)
+[build_pipeline_v4 21:04:20] inputs 288/288 (scannetpp/fb5a96b1a2: copied from /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out/scannetpp__fb5a96b1a2/subset-uniform16/scene)
+[build_pipeline_v4 21:04:42] inputs: 286 of 288 scenes, 5120 questions -> /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4_work/inputs
+FAILED arkitscenes/42897550: adapt_vggt.py failed: 92, 518), expected (128, 392, 518)
+[adapter] ok   dense: stored as float16 (no precision lost): float16, float16
+[adapter] ok   dense: finite
+[adapter] ok   dense: depth has positive values in every selected frame
+[adapter] ok   dense: confidence is at least 1
+[adapter] ok   alignment: dense depth reproduces the exported patch points: p99 error 1.26e-07 of scene size, limit 1e-03
+[adapter] ok   alignment: dense confidence reproduces the exported patch confidence: p99 error 0.00e+00, limit 1.00e-02
+[adapter] ok   dense: extrinsic.npy equals the exported extrinsic
+[adapter] ok   dense: intrinsic.npy equals the exported intrinsic
+[adapter] ok   dense: frame_indices.npy equals the exported frame_indices
+[adapter] 1 check(s) failed, nothing written: ["cameras: world frame is frame 0's camera"]
+ 
+FAILED scannetpp/7831862f02: adapt_vggt.py failed: pected (128, 392, 518)
+[adapter] ok   dense: stored as float16 (no precision lost): float16, float16
+[adapter] ok   dense: finite
+[adapter] ok   dense: depth has positive values in every selected frame
+[adapter] ok   dense: confidence is at least 1
+[adapter] ok   alignment: dense depth reproduces the exported patch points: p99 error 1.18e-07 of scene size, limit 1e-03
+[adapter] ok   alignment: dense confidence reproduces the exported patch confidence: p99 error 0.00e+00, limit 2.02e-02
+[adapter] ok   dense: extrinsic.npy equals the exported extrinsic
+[adapter] ok   dense: intrinsic.npy equals the exported intrinsic
+[adapter] ok   dense: frame_indices.npy equals the exported frame_indices
+[adapter] 1 check(s) failed, nothing written: ['alignment: patch points project into their own patch']
+ 
+inputs: 2 scenes failed
