@@ -111,3 +111,6 @@ results/*_undecayed_trunk/
 
 # Scene sheet-related ignores
 tasks/vggt_data/scenes
+# HTML pages and reports are internal docs, kept locally only
+*.html
+*.htm
