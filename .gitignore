@@ -108,3 +108,7 @@ results/**/eval_bench.log
 results/explain_v7/sal/**/*.npz
 results/objwords_v7/**/*.npz
 results/*_undecayed_trunk/
+
+# HTML pages and reports are internal docs, kept locally only
+*.html
+*.htm
