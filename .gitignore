@@ -111,3 +111,7 @@ results/*_undecayed_trunk/
 
 # internal task pool and helper jobs that ran the slurm/ablation.sh runs (not part of the method)
 ablation_pool/
+
+# HTML pages and reports are internal docs, kept locally only
+*.html
+*.htm
