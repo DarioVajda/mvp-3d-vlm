@@ -1,0 +1,79 @@
+{
+ "by_dataset": {
+  "arkitscenes": 562,
+  "scannet": 1155,
+  "scannetpp": 395
+ },
+ "by_question_type": {
+  "obj_appearance_order": 216,
+  "object_abs_distance": 456,
+  "object_counting": 331,
+  "object_rel_direction_easy": 95,
+  "object_rel_direction_hard": 178,
+  "object_rel_direction_medium": 186,
+  "object_rel_distance": 8,
+  "object_size_estimation": 634,
+  "route_planning": 8
+ },
+ "commit": "b9ee1ee1f672614f2c80b8978ece7c08d8eed895",
+ "gold_meta": {
+  "arkitscenes_meta_info_val.json": "77b1f90a33b4aaa032280cdfd6e43986a3e3d818c750b2e1059b1c664ecdc21b",
+  "scannet_meta_info_val.json": "569d91e0fcae23a83bb35dc390cb0077c4b4ba03011c34d265df7a361e24c43a",
+  "scannetpp_meta_info_val.json": "ae414913186a477a79d8b753d2ab8039d8912088dda062ac80a2b71f487f5bb1"
+ },
+ "pipeline_root": {
+  "index_sha256": "a48e7c49011854a67222ec0f7d57b7384945d22ec9769d260ef825583397d2c8",
+  "relations_sha256": "49d18a74217456d5b2f141d907320c5d3451b2c9c1cd14ab6d9d24e5cac98f1f",
+  "scales_sha256": "a465c43c4afe2f9d5dd858d8be9e9a2cdc6190a392f861eec2f0b58189b85814"
+ },
+ "questions_with_repeats": 744,
+ "repeats_removed": 2745,
+ "roots": {
+  "gold_both": {
+   "index_sha256": "cc37e5a7241c85e84822eb7bb651740b37a124e04265e9aa98dd6e08dc39965b",
+   "sheets_digest": "641172a5f91c84eb102b428b961ca8d8ddb28c5315a5fa6cb37415ec7503fe28"
+  },
+  "gold_positions": {
+   "index_sha256": "cc37e5a7241c85e84822eb7bb651740b37a124e04265e9aa98dd6e08dc39965b",
+   "sheets_digest": "67ad285686238a095ea1bd3ca4ee109a5dafe6525d8d8427b6b831cac2c5c60b"
+  },
+  "gold_sizes": {
+   "index_sha256": "cc37e5a7241c85e84822eb7bb651740b37a124e04265e9aa98dd6e08dc39965b",
+   "sheets_digest": "ea838a88481aa8b33dbc0b7fe6a50b883455e797e23c4d2601eae5946c27086b"
+  },
+  "repeats_removed": {
+   "index_sha256": "cc37e5a7241c85e84822eb7bb651740b37a124e04265e9aa98dd6e08dc39965b",
+   "sheets_digest": "526069d18e164cf06a5fd141872571f7565b901f269d9feb88cd6a4a907a816d"
+  }
+ },
+ "scenes": 287,
+ "scenes_aligned": 211,
+ "scenes_far_off": [
+  "arkitscenes/42897647",
+  "arkitscenes/42897688",
+  "arkitscenes/42899696",
+  "scannet/scene0496_00",
+  "scannet/scene0696_01",
+  "scannetpp/27dd4da69e",
+  "scannetpp/3db0a1c8f3",
+  "scannetpp/7831862f02",
+  "scannetpp/f3d64c30f8"
+ ],
+ "smoke_sha256": "3af88116681fa949bab29184e6eeee229a126c324e1a38d577dbf80c63867b63",
+ "status": {
+  "in": 2112,
+  "out: a named class has fewer rows than gold objects": 2179,
+  "out: gold has no object of a named class": 126,
+  "out: names no object": 287,
+  "out: scene not aligned": 421
+ },
+ "subset": 2112,
+ "subset_sha256": "70902174ec8a40138b0a026596d8a52cde6b2824bcb1cf2ba3d01c0a6da5e2c2",
+ "tasks_30": [
+  "obj_appearance_order",
+  "object_abs_distance",
+  "object_counting",
+  "object_rel_direction",
+  "object_size_estimation"
+ ]
+}

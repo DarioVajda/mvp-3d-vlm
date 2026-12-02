@@ -1,0 +1,7 @@
+log: /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/logs/build_pipeline_v4_20261128-205505.log
+host login, commit ad2cdea89cee92fa3adc0dc165ee5956448310db, job none
+
+=== 2026-11-28 20:55:05 code trees (b4135e7's tracker, 50fe543's sizing) ===
+[build_pipeline_v4 20:55:07] code trees in /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4_work/code
+
+=== 2026-11-28 20:55:07 pipeline_v4 build: done (trees) ===

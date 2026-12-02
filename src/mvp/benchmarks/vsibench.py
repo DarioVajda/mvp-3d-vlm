@@ -12,6 +12,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from mvp.benchmarks import cot_variants  # the follow-up CoT variants (cot_f1, cot_f2, cot_f3)
 from mvp.paths import VSI_DIR
 
 MCA_QUESTION_TYPES = [
@@ -53,11 +54,34 @@ def task_of(question_type):
     return "object_rel_direction" if question_type.startswith("object_rel_direction") else question_type
 
 
-def build_prompt(doc):
+def build_prompt(doc, sheet=None, reasoning="direct", sheet_kind=None, video=True):
+    """sheet: a rendered scene sheet (mvp.benchmarks.scene_sheet), put between the video sentence and the question.
+    reasoning: "direct" (lmms-eval's prompt: answer at once), "cot" (reason step by step first, then end on
+    "Answer: X", which score_final reads; cot_prompt), or one of cot_variants.VARIANTS (the computing tasks with the
+    gold sheet only). sheet_kind: where the sheet comes from, its source ('pipeline'
+    or 'gold'), for cot's instructions. video=False: no video goes with the prompt (the eval's --no-video), so the
+    video sentence is left out and the prompt starts with the sheet; direct reasoning only."""
+    if reasoning not in REASONING and reasoning not in cot_variants.VARIANTS:
+        raise ValueError(f"reasoning must be one of {REASONING + list(cot_variants.VARIANTS)}, not {reasoning!r}")
+    if not video:
+        if reasoning != "direct":
+            raise ValueError("without the video: direct reasoning only (the CoT instructions refer to the video)")
+        head = [] if sheet is None else [sheet]
+        if doc["question_type"] in NA_QUESTION_TYPES:
+            return "\n".join(head + [doc["question"], NA_POST_PROMPT])
+        return "\n".join(head + [doc["question"], "Options:\n" + "\n".join(doc["options"]), MCA_POST_PROMPT])
+    pre = PRE_PROMPT if sheet is None else PRE_PROMPT + "\n" + sheet
+    if reasoning == "cot":
+        return "\n".join([pre, question_block(doc), cot_prompt(doc, sheet is not None, sheet_kind)])
+    if reasoning in cot_variants.VARIANTS:
+        task = task_of(doc["question_type"])
+        answer = COT_ANSWER["na" if doc["question_type"] in NA_QUESTION_TYPES else "mca"]
+        return "\n".join([pre, question_block(doc), cot_variants.instructions(
+            doc["question_type"], reasoning, COT_HINTS.get(task, ""), answer, sheet is not None, sheet_kind)])
     if doc["question_type"] in NA_QUESTION_TYPES:
-        return PRE_PROMPT + "\n" + doc["question"] + "\n" + NA_POST_PROMPT
+        return pre + "\n" + doc["question"] + "\n" + NA_POST_PROMPT
     options = "Options:\n" + "\n".join(doc["options"])
-    return "\n".join([PRE_PROMPT, doc["question"], options, MCA_POST_PROMPT])
+    return "\n".join([pre, doc["question"], options, MCA_POST_PROMPT])
 
 
 # ---- prompt layouts for the prompt-echoing experiment (Abhinandan et al., arXiv 2607.15565) ----
@@ -74,20 +98,79 @@ def question_block(doc):
     return doc["question"] + "\nOptions:\n" + "\n".join(doc["options"])
 
 
-def build_prompt_parts(doc, layout="sit"):
+def build_prompt_parts(doc, layout="sit", sheet=None, reasoning="direct", sheet_kind=None, video=True):
     """(text before the video, text after the video). The chat template joins parts with no separator, so text
     before the video ends in a newline to put the first frame timestamp on its own line.
       sit:  ("", baseline)                      question after the video (lmms-eval)
       sti:  (baseline + "\n", "")               the same text moved before the video
       stit: (question_block + "\n", baseline)   question echoed: before the video, and unchanged after it
+    A scene sheet goes between the video and the question, so only with sit. reasoning, sheet_kind and video:
+    build_prompt's; without the video the whole prompt is the second part, and only sit applies.
     """
+    if sheet is not None and layout != "sit":
+        raise ValueError("a scene sheet goes between the video and the question: layout sit only")
+    if not video and layout != "sit":
+        raise ValueError("the layouts place the question around the video: without the video, sit only")
     if layout == "sit":
-        return "", build_prompt(doc)
+        return "", build_prompt(doc, sheet, reasoning, sheet_kind, video)
     if layout == "sti":
-        return build_prompt(doc) + "\n", ""
+        return build_prompt(doc, reasoning=reasoning) + "\n", ""
     if layout == "stit":
-        return question_block(doc) + "\n", build_prompt(doc)
+        return question_block(doc) + "\n", build_prompt(doc, reasoning=reasoning)
     raise ValueError(layout)
+
+
+# ---- chain-of-thought instructions (reasoning="cot"; not part of lmms-eval) ----
+# They take the place of the "answer directly" line, so nothing in the prompt asks for a bare answer. The procedure is
+# the same for every question; each question type adds one hint on how to get its quantity, and the scene
+# information's origin adds what to watch for in it. The answer line is the one score_final reads.
+REASONING = ["direct", "cot"]  # for every question; cot_variants.VARIANTS are for some questions only
+COT_STEPS = (
+    "Think it through step by step before you answer. First, say which objects or places the question is about and "
+    "find them in the video{where}. Then write down the facts you need, such as positions, distances, sizes, counts or "
+    "the order in which things appear, and work out the answer from them one step at a time, showing any arithmetic. "
+    "Before answering, check that the result agrees with what the video shows.")
+COT_HINTS = {
+    "object_counting": ("Count each physical object once, even if it appears in many frames, and remember that some "
+                        "may be out of view in a given frame."),
+    "object_abs_distance": ("Find where each of the two objects is, then work out the straight-line distance between "
+                            "them in metres, measured as the question says."),
+    "object_size_estimation": ("Work out the object's length, width and height, and give the longest of the three in "
+                               "centimetres."),
+    "room_size_estimation": ("Work out the room's length and width from its walls, the furniture along them and how far "
+                             "the camera moves, and multiply them to get the floor area in square metres; for several "
+                             "rooms, add up their areas."),
+    "object_rel_distance": ("Estimate the distance from the reference object to each of the options, then pick the one "
+                            "the question asks for."),
+    "object_rel_direction": ("Picture yourself standing where the question puts you and facing the way it says. Work "
+                             "on the floor plan, ignoring height: decide whether the target is in front of you or "
+                             "behind you and whether it is on your left or your right, then pick the matching option."),
+    "route_planning": ("Walk the route one step at a time from the given start and facing: at each step say which way "
+                       "you face, and choose the turn that points you towards the next object."),
+    "obj_appearance_order": "Find the first frame in which each object appears, and order the objects by it.",
+}
+METRIC_TASKS = {"object_abs_distance", "object_size_estimation", "room_size_estimation"}
+COT_PIPELINE = ("The scene information was computed automatically from the video and can be wrong: an object can be "
+                "missed, counted twice or misplaced. Where it disagrees with what you see, weigh the two.")
+COT_SCALE = ("Its distances and sizes are in the 3D reconstruction's own units, not metres: to answer in metres or "
+             "centimetres, first work out its scale from an object whose real size you know, such as a door (about 2 "
+             "metres tall) or a chair seat (about 0.45 metres off the floor).")
+COT_ANSWER = {
+    "mca": 'End your reply with a last line of the form "Answer: X", where X is only the letter of the correct option.',
+    "na": ('End your reply with a last line of the form "Answer: X", where X is only a number, in the unit the question '
+           'asks for.'),
+}
+
+
+def cot_prompt(doc, has_sheet=False, sheet_kind=None):
+    """The chain-of-thought instructions that end the prompt. has_sheet: the prompt carries scene information;
+    sheet_kind: where it comes from ('pipeline': computed from the video, in relative units; 'pipeline_priors': the
+    same, approximately in metres; 'gold': labels, in metres; None: not said)."""
+    task = task_of(doc["question_type"])
+    text = COT_STEPS.format(where=" and in the scene information above" if has_sheet else "") + " " + COT_HINTS[task]
+    if has_sheet and sheet_kind in ("pipeline", "pipeline_priors"):
+        text += " " + COT_PIPELINE + (" " + COT_SCALE if task in METRIC_TASKS and sheet_kind == "pipeline" else "")
+    return text + "\n" + COT_ANSWER["na" if doc["question_type"] in NA_QUESTION_TYPES else "mca"]
 
 
 # ---- scoring (verbatim logic from lmms-eval) ----
@@ -159,6 +242,17 @@ def score(doc, prediction):
     if pred is None:
         return 0.0
     return float(mean_relative_accuracy(pred, float(doc["ground_truth"])))
+
+
+def parsed(doc, prediction, final=False):
+    """Whether the extraction rule of score() could read an answer: an option letter for multiple choice (the first
+    word, as fuzzy_matching reads it), a number for numeric questions. An unread answer scores 0. With final=True,
+    the rule of score_final() instead: the letter or number the reply ends on."""
+    if doc["question_type"] in MCA_QUESTION_TYPES:
+        letters = {o.split(".", 1)[0].strip().lower() for o in doc["options"]}
+        answer = final_letter(prediction) if final else fuzzy_matching(prediction)
+        return answer is not None and answer.lower() in letters
+    return (final_number(prediction) if final else extract_number(prediction)) is not None
 
 
 # ---- final-answer scoring, for replies that reason before answering (not part of lmms-eval) ----
