@@ -1,0 +1,555 @@
+log: /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/logs/experiment_4_20261129-230848_238410.log
+host ixb8, commit dcc25af7225ef641bf97c6d1466cd7f5d4be122d, job 238410
+
+=== 2026-11-29 23:08:48 pipeline_v4's sheets ===
+pipeline_v4's sheets are built: /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4
+
+=== 2026-11-29 23:08:48 1. one commit, one environment ===
+[definitive 23:09:04] environment: OK
+[definitive 23:09:04] commit dcc25af722, code trees {'src': '63f0336827a9c32d6e56089d093e494b7476d581', 'experiments': '129b4bcccf3fba57968afcce675783ce90965ce1', 'openvocab-4D-main': 'decb8c0af73045ddb1ce2d37caaf586ea9f5e2d9'}, torch 2.14.1+cu130, transformers 5.20.1, GPU NVIDIA B300 SXM6 AC
+
+=== 2026-11-29 23:09:04 2. inputs, hashes and counts ===
+[definitive 23:09:07] pipeline_v4 sheets /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4: index.csv a48e7c490118…, relations 49d18a742174…, 298 empty sheets, 6 scenes without a floor plane
+[definitive 23:09:08] test.jsonl 5130 questions; analysed: 5125 questions on 287 scenes (1 excluded, README.md 2.3); videos and VGGT frames: 287 analysed scenes complete
+[definitive 23:09:08] inputs: OK
+
+=== 2026-11-29 23:09:08 3. tests ===
+[definitive 23:10:54] scene sheets: 61 tests, 0 failed, 0 errors, 0 skipped
+[definitive 23:10:55] compare_runs: 7 tests, 0 failed, 0 errors, 0 skipped
+[definitive 23:10:56] definitive: 27 tests, 0 failed, 0 errors, 0 skipped
+[definitive 23:10:56] tests of experiment 4: OK
+
+=== 2026-11-29 23:10:57 4. render check (every run, every question, no model) ===
+[definitive 23:10:57] R1 (video only): 5125 of 5125 questions render (0 s)
+[definitive 23:11:58] R9 (video + pipeline sheet (csv)): 5125 of 5125 questions render; sheet text median 1078 characters, max 3366; 298 empty sheets (60 s)
+[definitive 23:13:09] R14 (video + pipeline sheet + cameras (csv)): 5125 of 5125 questions render; sheet text median 3016 characters, max 5323; 298 empty sheets (72 s)
+[definitive 23:13:57] R10 (video + pipeline sheet (text)): 5125 of 5125 questions render; sheet text median 1287 characters, max 6441; 298 empty sheets (48 s)
+[definitive 23:15:08] R15 (video + pipeline sheet + camera path (text)): 5125 of 5125 questions render; sheet text median 3020 characters, max 8163; 298 empty sheets (71 s)
+[definitive 23:16:37] R16 (video + pipeline narrative): 5125 of 5125 questions render; sheet text median 3203 characters, max 12461; 298 empty sheets (88 s)
+[definitive 23:16:37] render check: OK
+
+=== 2026-11-29 23:16:37 5. prompt check (--print-prompt) ===
+[definitive 23:16:37] $ /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/.venv/bin/python -m mvp.eval.vsibench --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --sheet-source pipeline --sheet-format csv --sheets-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4 --metric-scale sheet --cameras --ids /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/2026-11-18-scene-sheet-formats/prompt_check_ids.txt --vggt-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt --print-prompt 4
+[definitive 23:17:06] R14 question 680: labels ['5.3', '27.1', '49.6', '72.1', '94.7', '117.2', '139.6', '162.2']; fps 30.0
+[definitive 23:17:06] R14 question 706: labels ['3.0', '15.5', '28.4', '41.3', '54.2', '67.1', '80.0', '92.9']; fps 30.0
+[definitive 23:17:06] R14 question 1776: labels ['5.7', '29.3', '53.6', '77.9', '102.2', '126.6', '150.9', '175.2']; fps 30.0
+[definitive 23:17:06] R14 question 4853: labels ['2.3', '12.0', '21.9', '31.8', '41.8', '51.7', '61.6', '71.5']; fps 24.0
+[definitive 23:17:06] R14: OK (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/_scratch/definitive_smoke/prompts/qwen3_5_2B_R14.txt)
+[definitive 23:17:06] $ /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/.venv/bin/python -m mvp.eval.vsibench --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --sheet-source pipeline --sheet-format text --sheets-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4 --metric-scale sheet --cameras --ids /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/2026-11-18-scene-sheet-formats/prompt_check_ids.txt --vggt-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt --print-prompt 4
+[definitive 23:17:35] R15 question 680: labels ['5.3', '27.1', '49.6', '72.1', '94.7', '117.2', '139.6', '162.2']; fps 30.0
+[definitive 23:17:35] R15 question 706: labels ['3.0', '15.5', '28.4', '41.3', '54.2', '67.1', '80.0', '92.9']; fps 30.0
+[definitive 23:17:35] R15 question 1776: labels ['5.7', '29.3', '53.6', '77.9', '102.2', '126.6', '150.9', '175.2']; fps 30.0
+[definitive 23:17:35] R15 question 4853: labels ['2.3', '12.0', '21.9', '31.8', '41.8', '51.7', '61.6', '71.5']; fps 24.0
+[definitive 23:17:35] R15: OK (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/_scratch/definitive_smoke/prompts/qwen3_5_2B_R15.txt)
+[definitive 23:17:35] $ /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/.venv/bin/python -m mvp.eval.vsibench --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --sheet-source pipeline --sheet-format narrative --sheets-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4 --metric-scale sheet --ids /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/2026-11-18-scene-sheet-formats/prompt_check_ids.txt --vggt-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt --print-prompt 4
+[definitive 23:18:04] R16 question 680: labels ['5.3', '27.1', '49.6', '72.1', '94.7', '117.2', '139.6', '162.2']; fps 30.0
+[definitive 23:18:04] R16 question 706: labels ['3.0', '15.5', '28.4', '41.3', '54.2', '67.1', '80.0', '92.9']; fps 30.0
+[definitive 23:18:05] R16 question 1776: labels ['5.7', '29.3', '53.6', '77.9', '102.2', '126.6', '150.9', '175.2']; fps 30.0
+[definitive 23:18:05] R16 question 4853: labels ['2.3', '12.0', '21.9', '31.8', '41.8', '51.7', '61.6', '71.5']; fps 24.0
+[definitive 23:18:05] R16: OK (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/_scratch/definitive_smoke/prompts/qwen3_5_2B_R16.txt)
+[definitive 23:18:05] prompt check: OK
+
+=== 2026-11-29 23:18:05 6. smoke test and model revisions ===
+[definitive 23:18:16] environment: OK
+[definitive 23:18:16] commit dcc25af722, code trees {'src': '63f0336827a9c32d6e56089d093e494b7476d581', 'experiments': '129b4bcccf3fba57968afcce675783ce90965ce1', 'openvocab-4D-main': 'decb8c0af73045ddb1ce2d37caaf586ea9f5e2d9'}, torch 2.14.1+cu130, transformers 5.20.1, GPU NVIDIA B300 SXM6 AC
+[definitive 23:18:17] pipeline_v4 sheets /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4: index.csv a48e7c490118…, relations 49d18a742174…, 298 empty sheets, 6 scenes without a floor plane
+[definitive 23:18:17] sheet roots: OK
+[definitive 23:18:17] R1 smoke: all 20 questions answered already (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/_scratch/definitive_smoke/qwen3_5_2B_R1.jsonl); skipped
+[definitive 23:18:17] R14: another job is running it (ixb8, pid 193449, Slurm job 238411, since 2026-11-29T23:18:11); doing the others first
+[definitive 23:18:17] waiting for other jobs to finish ['R14']
+[definitive 23:19:17] R14 smoke: all 20 questions answered already (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/_scratch/definitive_smoke/qwen3_5_2B_R14.jsonl); skipped
+[definitive 23:19:17] R1 smoke: 20 answers, 20 parsed, mean prompt tokens 2571, reply tokens median 1 / p90 3, 0% cut off
+[definitive 23:19:17] R14 smoke: 20 answers, 20 parsed, mean prompt tokens 4264, reply tokens median 1 / p90 4, 0% cut off
+[definitive 23:19:17] R14: the sheet adds 1692 prompt tokens on average
+[definitive 23:19:17] Qwen/Qwen3.5-2B: revision 15852e8c16360a2fea060d615a32b45270f8a8fc, as recorded
+[definitive 23:19:17] smoke test of experiment 4: OK
+
+=== 2026-11-29 23:19:18 7. the runs (each made once, shared with other experiments) ===
+[definitive 23:19:30] environment: OK
+[definitive 23:19:30] commit dcc25af722, code trees {'src': '63f0336827a9c32d6e56089d093e494b7476d581', 'experiments': '129b4bcccf3fba57968afcce675783ce90965ce1', 'openvocab-4D-main': 'decb8c0af73045ddb1ce2d37caaf586ea9f5e2d9'}, torch 2.14.1+cu130, transformers 5.20.1, GPU NVIDIA B300 SXM6 AC
+[definitive 23:19:30] pipeline_v4 sheets /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4: index.csv a48e7c490118…, relations 49d18a742174…, 298 empty sheets, 6 scenes without a floor plane
+[definitive 23:19:30] sheet roots: OK
+[definitive 23:19:30] R1: all 5125 questions answered already (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R1.jsonl); skipped
+[definitive 23:19:30] R9: another job is running it (ixb5, pid 3145698, Slurm job 238369, since 2026-11-29T23:15:44); doing the others first
+[definitive 23:19:30] R14: another job is running it (ixb8, pid 205672, Slurm job 238411, since 2026-11-29T23:19:12); doing the others first
+[definitive 23:19:30] R10 (video + pipeline sheet (text)): 0 of 5125 answered, 5125 to go
+[definitive 23:19:30] $ python -m mvp.eval.vsibench --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --sheet-source pipeline --sheet-format text --sheets-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4 --metric-scale sheet --ids /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/definitive_experiments/analysed_ids.txt --vggt-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt --out /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R10.jsonl
+scene sheets (objects pipeline, text; cameras False; seconds; visibility auto; steps move-turn; object directions floor; metric scale sheet): 5125 of 5125 questions have one; only those are evaluated
+5125 questions, 0 done, 5125 to go, 287 videos
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]
+Loading weights:   8%|▊         | 49/617 [00:00<00:01, 473.13it/s]
+Loading weights:  17%|█▋        | 104/617 [00:00<00:00, 513.08it/s]
+Loading weights:  25%|██▌       | 156/617 [00:00<00:00, 495.62it/s]
+Loading weights:  33%|███▎      | 206/617 [00:00<00:00, 452.80it/s]
+Loading weights:  42%|████▏     | 259/617 [00:00<00:00, 475.30it/s]
+Loading weights:  51%|█████     | 312/617 [00:00<00:00, 489.99it/s]
+Loading weights:  78%|███████▊  | 482/617 [00:00<00:00, 863.42it/s]
+Loading weights: 100%|██████████| 617/617 [00:00<00:00, 743.65it/s]
+qwen-vl-utils using decord to read video.
+The given max_pixels[2097152] exceeds limit[786432].
+[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+[1 videos, 18 qs, 8s] 41069025.mp4 frames=16x(480, 640) tokens=2891
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[21 videos, 248 qs, 65s] 42897688.mp4 frames=16x(480, 640) tokens=4823
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[41 videos, 531 qs, 128s] 45261121.mp4 frames=16x(640, 480) tokens=3464
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[61 videos, 726 qs, 178s] 47331668.mp4 frames=16x(480, 640) tokens=3756
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[81 videos, 1050 qs, 244s] 47429977.mp4 frames=16x(640, 480) tokens=2973
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[101 videos, 1252 qs, 293s] 42446049.mp4 frames=16x(480, 640) tokens=3347
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[121 videos, 1371 qs, 329s] 45261182.mp4 frames=16x(480, 640) tokens=3688
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[141 videos, 1547 qs, 373s] 47334239.mp4 frames=16x(480, 640) tokens=3625
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[161 videos, 2001 qs, 457s] f9f95681fd.mp4 frames=16x(480, 640) tokens=3107
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[181 videos, 2560 qs, 561s] b0a08200c9.mp4 frames=16x(480, 640) tokens=2915
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[201 videos, 3108 qs, 668s] scene0307_02.mp4 frames=16x(480, 640) tokens=4294
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[221 videos, 3794 qs, 782s] scene0696_01.mp4 frames=16x(480, 640) tokens=3499
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[241 videos, 4506 qs, 900s] scene0144_00.mp4 frames=16x(480, 640) tokens=3114
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[261 videos, 4893 qs, 970s] scene0702_02.mp4 frames=16x(480, 640) tokens=2963
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+[281 videos, 5080 qs, 1011s] scene0196_00.mp4 frames=16x(480, 640) tokens=3948
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+The given max_pixels[2097152] exceeds limit[786432].
+{
+ "object_counting": 37.8,
+ "object_abs_distance": 33.5,
+ "object_size_estimation": 37.8,
+ "room_size_estimation": 29.4,
+ "object_rel_distance": 35.5,
+ "object_rel_direction": 40.2,
+ "route_planning": 30.1,
+ "obj_appearance_order": 33.3,
+ "overall": 34.7
+}
+[definitive 23:37:07] R10: 5125 of 5125 questions answered (5125 new) in 17.6 min, peak GPU memory 9.4 GB
+[definitive 23:37:07] R15: another job is running it (ixb8, pid 334506, Slurm job 238412, since 2026-11-29T23:31:15); doing the others first
+[definitive 23:37:07] R16: another job is running it (ixb8, pid 205672, Slurm job 238411, since 2026-11-29T23:36:23); doing the others first
+[definitive 23:37:07] R9: all 5125 questions answered already (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R9.jsonl); skipped
+[definitive 23:37:07] R14: all 5125 questions answered already (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R14.jsonl); skipped
+[definitive 23:37:07] waiting for other jobs to finish ['R15', 'R16']
+[definitive 23:47:08] waiting for other jobs to finish ['R15', 'R16']
+[definitive 23:50:08] R15: all 5125 questions answered already (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R15.jsonl); skipped
+[definitive 23:54:09] R16: all 5125 questions answered already (/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R16.jsonl); skipped
+run          answered  measured (wall, GPU, peak memory)        what
+R1     5125/5125 DONE                                           video only
+R3     5125/5125 DONE                                           video + gold sheet (csv)
+R5     5125/5125 DONE  17 min for 5125 on NVIDIA B300 SXM6 AC,  video + gold sheet + relations
+R6     5125/5125 DONE                                           video + gold sheet (markdown table)
+R7     5125/5125 DONE                                           video + gold sheet (json)
+R8     5125/5125 DONE                                           video + gold sheet (text)
+R9     5125/5125 DONE  19 min for 5125 on NVIDIA B300 SXM6 AC,  video + pipeline sheet (csv)
+R10    5125/5125 DONE  18 min for 5125 on NVIDIA B300 SXM6 AC,  video + pipeline sheet (text)
+R11    5125/5125 DONE  19 min for 5125 on NVIDIA B300 SXM6 AC,  video + pipeline sheet + relations
+R12    5125/5125 DONE  8 min for 5125 on NVIDIA B300 SXM6 AC, 6 pipeline sheet only
+R13    5125/5125 DONE  7 min for 5125 on NVIDIA B300 SXM6 AC, 6 pipeline sheet + relations only
+R14    5125/5125 DONE  17 min for 5125 on NVIDIA B300 SXM6 AC,  video + pipeline sheet + cameras (csv)
+R15    5125/5125 DONE  18 min for 5125 on NVIDIA B300 SXM6 AC,  video + pipeline sheet + camera path (text)
+R16    5125/5125 DONE  17 min for 5125 on NVIDIA B300 SXM6 AC,  video + pipeline narrative
+R17    2494/2494 DONE  95 min for 2494 on NVIDIA B300 SXM6 AC,  video + gold sheet, concise CoT (F1)
+R20            0/5125                                           Qwen3.5-4B, video + gold sheet
+R22            0/5125                                           Qwen3.5-9B, video + gold sheet
+experiment 1 (scene-sheet formats): all runs done
+experiment 3 (pipeline sheet vs video): all runs done
+experiment 4 (camera path): all runs done
+experiment 5 (concise CoT): all runs done
+experiment 6 (model size): runs left ['R20', 'R22']
+
+=== 2026-11-29 23:54:11 8. analysis ===
+Written by `analysis.py 4` from results/zeroshot/vsibench/definitive (runs R1, R9, R14, R10, R15, R16), on the 5,125 analysed questions: the 5 questions of arkitscenes/42897550 are left out (no pipeline_v4 sheets; README.md 2.3).
+
+Scores ×100 on each condition's 5125 questions; overall: the mean of the tasks present (relative direction's three types one task); debiased: test_debiased.parquet's questions.
+
+| ID | Condition | Overall | Without counting | Debiased | Count | Abs. dist. | Obj. size | Room size | Rel. dist. | Rel. dir. | Route | Order | Parsed % | Input tokens, mean | Input tokens, median | Reply tokens, median | Reply tokens, p90 | At the limit % |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | video only | 43.3 | 43.8 | 34.5 | 40.1 | 34.6 | 59.5 | 40.9 | 46.3 | 46.5 | 33.7 | 45.0 | 100.0 | 2562 | 2546 | 1 | 3 | 0.0 |
+| B | obj_csv | 37.5 | 37.6 | 31.0 | 37.3 | 32.1 | 36.0 | 27.6 | 41.4 | 47.8 | 36.3 | 41.6 | 100.0 | 2992 | 2924 | 1 | 5 | 0.0 |
+| C | cam_csv | 35.3 | 35.0 | 30.9 | 37.4 | 28.1 | 37.1 | 32.3 | 39.3 | 43.0 | 30.1 | 35.4 | 100.0 | 4243 | 4176 | 1 | 4 | 0.0 |
+| D | obj_text | 34.7 | 34.3 | 29.0 | 37.8 | 33.5 | 37.8 | 29.4 | 35.5 | 40.2 | 30.1 | 33.3 | 100.0 | 3051 | 2960 | 1 | 4 | 0.0 |
+| E | cam_text | 35.2 | 34.5 | 30.7 | 40.1 | 33.5 | 32.3 | 33.2 | 39.4 | 39.1 | 31.1 | 33.2 | 100.0 | 3652 | 3566 | 1 | 4 | 0.0 |
+| F | narrative | 34.3 | 33.8 | 30.0 | 38.2 | 31.3 | 33.9 | 29.7 | 35.9 | 40.5 | 32.1 | 32.8 | 100.0 | 3666 | 3576 | 1 | 5 | 0.0 |
+
+Per question type:
+
+| Question type | n | A | B | C | D | E | F |
+|---|---|---:|---:|---:|---:|---:|---:|
+| obj_appearance_order | 618 | 45.0 | 41.6 | 35.4 | 33.3 | 33.2 | 32.8 |
+| object_abs_distance | 833 | 34.6 | 32.1 | 28.1 | 33.5 | 33.5 | 31.3 |
+| object_counting | 565 | 40.1 | 37.3 | 37.4 | 37.8 | 40.1 | 38.2 |
+| object_rel_direction_easy | 217 | 53.0 | 53.0 | 53.0 | 49.3 | 48.8 | 49.8 |
+| object_rel_direction_hard | 373 | 39.9 | 40.2 | 35.7 | 37.0 | 38.1 | 37.0 |
+| object_rel_direction_medium | 378 | 46.6 | 50.3 | 40.2 | 34.4 | 30.4 | 34.7 |
+| object_rel_distance | 710 | 46.3 | 41.4 | 39.3 | 35.5 | 39.4 | 35.9 |
+| object_size_estimation | 951 | 59.5 | 36.0 | 37.1 | 37.8 | 32.3 | 33.9 |
+| room_size_estimation | 287 | 40.9 | 27.6 | 32.3 | 29.4 | 33.2 | 29.7 |
+| route_planning | 193 | 33.7 | 36.3 | 30.1 | 30.1 | 31.1 | 32.1 |
+
+Per dataset (the overall on each dataset's questions):
+
+| Dataset | n | A | B | C | D | E | F |
+|---|---|---:|---:|---:|---:|---:|---:|
+| arkitscenes | 1596 | 46.8 | 38.2 | 37.0 | 36.9 | 38.6 | 37.0 |
+| scannet | 2071 | 42.4 | 37.9 | 35.1 | 34.0 | 34.0 | 32.5 |
+| scannetpp | 1458 | 38.1 | 33.4 | 33.2 | 31.2 | 30.1 | 33.3 |
+
+Multiple choice: the share of each letter answered, and the accuracy by truth:
+
+| ID | A % | B % | C % | D % | right where truth B % | right where truth not B % |
+|---|---|---:|---:|---:|---:|---:|
+| A | 46.9 | 29.9 | 15.9 | 7.2 | 48.4 | 43.2 |
+| B | 30.5 | 44.2 | 20.1 | 5.3 | 65.2 | 34.3 |
+| C | 17.3 | 67.3 | 13.9 | 1.5 | 82.1 | 20.7 |
+| D | 12.0 | 69.8 | 16.6 | 1.5 | 83.3 | 16.5 |
+| E | 15.5 | 60.5 | 20.4 | 3.6 | 73.7 | 21.4 |
+| F | 12.4 | 71.8 | 13.6 | 2.2 | 85.3 | 16.0 |
+
+Groups: direction and route (the mean of relative direction and route planning) and the metric tasks (absolute distance, object size, room size):
+
+| ID | Condition | Overall | Direction and route | Metric tasks |
+|---|---|---:|---:|---:|
+| A | video only | 43.3 | 40.1 | 45.0 |
+| B | obj_csv | 37.5 | 42.0 | 31.9 |
+| C | cam_csv | 35.3 | 36.5 | 32.5 |
+| D | obj_text | 34.7 | 35.1 | 33.6 |
+| E | cam_text | 35.2 | 35.1 | 33.0 |
+| F | narrative | 34.3 | 36.3 | 31.6 |
+
+Primary family (C − B, E − D, F − D) and secondary family (F − E and every condition − A), Holm within each family and score; the primary's direction-and-route gains also where the truth is not B (descriptive).
+
+| Comparison | Scope | Difference | 95% interval | Better | Worse | Same | p | Holm p | Verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| C − B | overall | -2.2 | [-3.3, -1.0] | 559 | 712 | 3854 | 1.97e-05 | 5.91e-05 | hurts |
+| E − D | overall | +0.5 | [-0.5, +1.5] | 617 | 620 | 3888 | 0.955 | 0.955 | equal |
+| F − D | overall | -0.4 | [-1.5, +0.7] | 791 | 851 | 3483 | 0.145 | 0.291 | equal |
+| C − B | direction and route | -5.5 | [-8.8, -2.2] | 95 | 162 | 904 | 3.49e-05 | 0.000105 | hurts |
+| E − D | direction and route | -0.0 | [-2.4, +2.3] | 46 | 56 | 1059 | 0.373 | 0.746 | equal |
+| F − D | direction and route | +1.2 | [-1.5, +3.8] | 47 | 41 | 1073 | 0.594 | 0.746 | equal |
+| C − B | direction and route, truth not B | -17.6 | – | 10 | 158 | 608 | 2.14e-35 | – |  |
+| E − D | direction and route, truth not B | +0.4 | – | 35 | 29 | 712 | 0.532 | – |  |
+| F − D | direction and route, truth not B | +0.5 | – | 32 | 34 | 710 | 0.902 | – |  |
+| F − E | overall | -0.9 | [-2.1, +0.3] | 752 | 810 | 3563 | 0.149 | 0.149 | equal |
+| B − A | overall | -5.8 | [-7.3, -4.3] | 963 | 1501 | 2661 | 1.76e-27 | 3.52e-27 | hurts |
+| C − A | overall | -8.0 | [-9.6, -6.4] | 984 | 1679 | 2462 | 1.1e-41 | 5.48e-41 | hurts |
+| D − A | overall | -8.6 | [-10.2, -7.0] | 1010 | 1656 | 2459 | 3.79e-36 | 1.52e-35 | hurts |
+| E − A | overall | -8.1 | [-9.7, -6.5] | 994 | 1600 | 2531 | 7.94e-33 | 2.38e-32 | hurts |
+| F − A | overall | -9.0 | [-10.7, -7.4] | 1037 | 1760 | 2328 | 6.8e-43 | 4.08e-42 | hurts |
+| F − E | direction and route | +1.2 | [-1.4, +3.8] | 50 | 34 | 1077 | 0.101 | 0.202 | equal |
+| B − A | direction and route | +2.0 | [-1.8, +5.6] | 145 | 125 | 891 | 0.248 | 0.248 | equal |
+| C − A | direction and route | -3.6 | [-8.0, +0.8] | 182 | 229 | 750 | 0.0232 | 0.0695 | equal |
+| D − A | direction and route | -4.9 | [-9.0, -1.0] | 186 | 258 | 717 | 0.000735 | 0.00368 | equal |
+| E − A | direction and route | -5.0 | [-9.3, -0.6] | 188 | 270 | 703 | 0.000148 | 0.000889 | equal |
+| F − A | direction and route | -3.8 | [-8.0, +0.3] | 197 | 263 | 701 | 0.0024 | 0.00962 | equal |
+
+Multiple choice by letter (always answering one letter would score: A 28.8, B 28.9, C 24.2, D 18.2):
+
+| ID | A % | B % | C % | D % | right where truth B % | right where truth not B % |
+|---|---|---:|---:|---:|---:|---:|
+| A | 46.9 | 29.9 | 15.9 | 7.2 | 48.4 | 43.2 |
+| B | 30.5 | 44.2 | 20.1 | 5.3 | 65.2 | 34.3 |
+| C | 17.3 | 67.3 | 13.9 | 1.5 | 82.1 | 20.7 |
+| D | 12.0 | 69.8 | 16.6 | 1.5 | 83.3 | 16.5 |
+| E | 15.5 | 60.5 | 20.4 | 3.6 | 73.7 | 21.4 |
+| F | 12.4 | 71.8 | 13.6 | 2.2 | 85.3 | 16.0 |
+
+The median numeric answer per numeric task, against the true median:
+
+| Task | true median | A | B | C | D | E | F |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Count | 2.0 | 2.0 | 3.0 | 3.0 | 3.0 | 3.0 | 3.0 |
+| Abs. dist. | 1.8 | 2.1 | 1.5 | 1.3 | 1.4 | 2.0 | 1.8 |
+| Obj. size | 96.0 | 100.0 | 86.8 | 82.0 | 100.0 | 111.0 | 100.0 |
+| Room size | 17.5 | 20.0 | 10.5 | 12.5 | 13.1 | 16.1 | 12.5 |
+
+Numeric answers (2 or more decimals) equal to a number the sheet states:
+
+| ID | numeric answers | equal to a room row's number | equal to a camera-to-object distance |
+|---|---|---:|---:|
+| B | 2636 | 39 | – |
+| C | 2636 | 37 | – |
+| D | 2636 | 5 | – |
+| E | 2636 | 1 | – |
+| F | 2636 | 12 | 442 |
+
+wrote /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/analysis/4.md
+
+=== 2026-11-29 23:54:47 experiment 4: done (env inputs tests render prompts smoke runs analysis) ===

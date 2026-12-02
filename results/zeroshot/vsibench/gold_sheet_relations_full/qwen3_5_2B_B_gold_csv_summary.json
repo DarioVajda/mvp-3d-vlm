@@ -1,0 +1,63 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "protocol": "video",
+ "fusion_ckpt": null,
+ "arm": null,
+ "nframes": 16,
+ "sampling": "uniform128",
+ "vggt_root": "/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt",
+ "layout": "sit",
+ "system": "You are a helpful assistant.",
+ "fps": null,
+ "max_new_tokens": 2048,
+ "final_answer": true,
+ "reasoning": "direct",
+ "split": "full",
+ "scene_sheet": {
+  "source": "gold",
+  "format": "csv",
+  "cameras": false,
+  "time_unit": "seconds",
+  "visibility": "bridged",
+  "step_order": "move-turn",
+  "object_directions": "floor",
+  "metric_scale": null,
+  "root": "tasks/openvocab_adapter/out_full"
+ },
+ "n": 5125,
+ "object_counting": 98.67256637168141,
+ "object_abs_distance": 31.428571428571427,
+ "object_size_estimation": 55.37329127234491,
+ "room_size_estimation": 45.261324041811854,
+ "object_rel_distance": 45.2112676056338,
+ "object_rel_direction": 47.65955876106068,
+ "route_planning": 33.67875647668394,
+ "obj_appearance_order": 34.14239482200647,
+ "overall": 48.92846634747431,
+ "excluded": {
+  "scenes": [
+   "arkitscenes/42897550"
+  ],
+  "questions": [
+   253,
+   254,
+   568,
+   746,
+   5132
+  ],
+  "moved_to": "excluded/qwen3_5_2B_B_gold_csv.jsonl",
+  "note": "the questions of the scenes left out of every experiment (README.md 2.3), taken out by drop_excluded.py after the run; the scores above are on the questions left",
+  "before": {
+   "object_counting": 98.67256637168141,
+   "object_abs_distance": 31.402877697841724,
+   "object_size_estimation": 55.40398740818468,
+   "room_size_estimation": 45.104166666666664,
+   "object_rel_distance": 45.2112676056338,
+   "object_rel_direction": 47.65955876106068,
+   "route_planning": 33.50515463917525,
+   "obj_appearance_order": 34.14239482200647,
+   "overall": 48.887746746531334,
+   "n": 5130
+  }
+ }
+}

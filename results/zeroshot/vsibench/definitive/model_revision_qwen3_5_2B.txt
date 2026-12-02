@@ -1,0 +1,5 @@
+model: Qwen/Qwen3.5-2B
+revision: 15852e8c16360a2fea060d615a32b45270f8a8fc
+snapshot: /shared/workspace/povejmo/huggingface_cache/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc
+code commit: 3e8fe19406cca18bc28d59adef2cff6ae17e19f3
+recorded: 2026-11-28T17:11:45

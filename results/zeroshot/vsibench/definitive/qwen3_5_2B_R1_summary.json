@@ -1,0 +1,53 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "protocol": "video",
+ "fusion_ckpt": null,
+ "arm": null,
+ "nframes": 16,
+ "sampling": "uniform128",
+ "vggt_root": "/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt",
+ "layout": "sit",
+ "system": "You are a helpful assistant.",
+ "fps": null,
+ "max_new_tokens": 2048,
+ "final_answer": true,
+ "reasoning": "direct",
+ "split": "full",
+ "scene_sheet": null,
+ "n": 5125,
+ "object_counting": 40.07079646017699,
+ "object_abs_distance": 34.60984393757503,
+ "object_size_estimation": 59.516298633017875,
+ "room_size_estimation": 40.87108013937282,
+ "object_rel_distance": 46.33802816901408,
+ "object_rel_direction": 46.50087298765555,
+ "route_planning": 33.67875647668394,
+ "obj_appearance_order": 44.983818770226534,
+ "overall": 43.32118694671536,
+ "excluded": {
+  "scenes": [
+   "arkitscenes/42897550"
+  ],
+  "questions": [
+   253,
+   254,
+   568,
+   746,
+   5132
+  ],
+  "moved_to": "excluded/qwen3_5_2B_R1.jsonl",
+  "note": "the questions of the scenes left out of every experiment (README.md 2.3), taken out by drop_excluded.py after the run; the scores above are on the questions left",
+  "before": {
+   "object_counting": 40.07079646017699,
+   "object_abs_distance": 34.568345323741006,
+   "object_size_estimation": 59.59076600209864,
+   "room_size_estimation": 40.729166666666664,
+   "object_rel_distance": 46.33802816901408,
+   "object_rel_direction": 46.50087298765555,
+   "route_planning": 33.50515463917525,
+   "obj_appearance_order": 44.983818770226534,
+   "overall": 43.28586862734434,
+   "n": 5130
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "note": "Scenes left out of every definitive experiment, gold-sheet conditions included, so that all comparisons share one question set (README.md 2.3). pipeline_v4 has no sheets for them: their VGGT reconstructions fail adapt_vggt.py's input checks. analysed_ids.txt is every other question of test.jsonl.",
+ "scenes": {
+  "arkitscenes/42897550": "VGGT misreconstructs the first frame: its pose is 24 degrees from the identity and its depth disagrees with the other 127 frames (adapt_vggt.py: world frame is frame 0's camera, max deviation 0.393, limit 0.02)"
+ },
+ "questions": [253, 254, 568, 746, 5132]
+}

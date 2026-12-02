@@ -1,0 +1,40 @@
+===== 2026-11-29T23:16:38 /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/.venv/bin/python /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/definitive_experiments/definitive.py _eval --peak-file /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R12.peak.json -- --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --sheet-source pipeline --sheet-format csv --sheets-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4 --metric-scale sheet --no-video --ids /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/definitive_experiments/analysed_ids.txt --vggt-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt --out /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/qwen3_5_2B_R12.jsonl
+scene sheets (objects pipeline, csv; cameras False; seconds; visibility auto; steps move-turn; object directions floor; metric scale sheet): 5125 of 5125 questions have one; only those are evaluated
+5125 questions, 0 done, 5125 to go, 287 videos
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]
+Loading weights:   7%|▋         | 46/617 [00:00<00:01, 452.12it/s]
+Loading weights:  15%|█▌        | 95/617 [00:00<00:01, 462.92it/s]
+Loading weights:  24%|██▎       | 146/617 [00:00<00:01, 462.45it/s]
+Loading weights:  32%|███▏      | 198/617 [00:00<00:00, 467.36it/s]
+Loading weights:  41%|████      | 251/617 [00:00<00:00, 463.99it/s]
+Loading weights:  51%|█████     | 312/617 [00:00<00:00, 504.83it/s]
+Loading weights:  76%|███████▋  | 472/617 [00:00<00:00, 842.14it/s]
+Loading weights: 100%|██████████| 617/617 [00:00<00:00, 740.41it/s]
+[1 videos, 18 qs, 3s] 41069025.mp4 no video tokens=385
+[21 videos, 248 qs, 14s] 42897688.mp4 no video tokens=1874
+[41 videos, 531 qs, 24s] 45261121.mp4 no video tokens=844
+[61 videos, 726 qs, 33s] 47331668.mp4 no video tokens=1035
+[81 videos, 1050 qs, 51s] 47429977.mp4 no video tokens=450
+[101 videos, 1252 qs, 83s] 42446049.mp4 no video tokens=743
+[121 videos, 1371 qs, 89s] 45261182.mp4 no video tokens=986
+[141 videos, 1547 qs, 112s] 47334239.mp4 no video tokens=943
+[161 videos, 2001 qs, 129s] f9f95681fd.mp4 no video tokens=555
+[181 videos, 2560 qs, 149s] b0a08200c9.mp4 no video tokens=417
+[201 videos, 3108 qs, 169s] scene0307_02.mp4 no video tokens=1470
+[221 videos, 3794 qs, 243s] scene0696_01.mp4 no video tokens=890
+[241 videos, 4506 qs, 373s] scene0144_00.mp4 no video tokens=585
+[261 videos, 4893 qs, 419s] scene0702_02.mp4 no video tokens=462
+[281 videos, 5080 qs, 427s] scene0196_00.mp4 no video tokens=1199
+{
+ "object_counting": 33.3,
+ "object_abs_distance": 23.8,
+ "object_size_estimation": 31.9,
+ "room_size_estimation": 28.1,
+ "object_rel_distance": 30.8,
+ "object_rel_direction": 37.8,
+ "route_planning": 28.5,
+ "obj_appearance_order": 24.3,
+ "overall": 29.8
+}
