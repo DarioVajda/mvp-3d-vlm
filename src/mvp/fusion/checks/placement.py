@@ -10,7 +10,7 @@
      W_q / W_k / W_v, W_o and nu get one.
   5. Save/load round trip keeps the placement and the loss.
 
-  slurm/submit.sh -J check_placement -t 00:40:00 -- python -m mvp.fusion.check_placement
+  slurm/submit.sh -J check_placement -t 00:40:00 -- python -m mvp.fusion.checks.placement
 """
 import argparse
 import os
@@ -18,9 +18,9 @@ import tempfile
 
 import torch
 
-from mvp.fusion.check import micro_batch
-from mvp.fusion.check_aligned import ok
-from mvp.fusion.check_hybrid import XA3, grads, loss_of
+from mvp.fusion.checks.model import micro_batch
+from mvp.fusion.checks.aligned import ok
+from mvp.fusion.checks.hybrid import XA3, grads, loss_of
 from mvp.fusion.inputs import TRAIN_PIXELS
 from mvp.fusion.model import FusionVL, count_params
 

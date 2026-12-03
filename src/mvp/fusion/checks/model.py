@@ -7,7 +7,7 @@
   4. Generation runs (base arm), with the additive grid assertion exercised in the prefill.
   5. Trainable parameter counts, and time + peak memory of one micro-batch of 8 questions (fwd + bwd).
 
-  slurm/submit.sh -J fusion_check -t 00:40:00 -- python -m mvp.fusion.check --model Qwen/Qwen3.5-2B
+  slurm/submit.sh -J fusion_check -t 00:40:00 -- python -m mvp.fusion.checks.model --model Qwen/Qwen3.5-2B
 """
 import argparse
 import gc

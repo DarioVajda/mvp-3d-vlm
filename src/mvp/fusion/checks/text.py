@@ -14,7 +14,7 @@ training, on the v10 qknu recipe (pe="3d", spread nu). One GPU, about 15 minutes
      while a run whose decoding steps skip the text queries (negative control) does not.
   5. Save / load round trip; time and peak memory of 8 questions fwd + bwd and of generation, with and without.
 
-  slurm/submit.sh -J check_text -t 00:40:00 -- python -m mvp.fusion.check_text
+  slurm/submit.sh -J check_text -t 00:40:00 -- python -m mvp.fusion.checks.text
 """
 import argparse
 import math
@@ -26,9 +26,9 @@ import torch
 import torch.nn.functional as F
 from transformers import LogitsProcessor, LogitsProcessorList
 
-from mvp.fusion.check import micro_batch
-from mvp.fusion.check_aligned import ok
-from mvp.fusion.check_hybrid import grads, loss_of, updates
+from mvp.fusion.checks.model import micro_batch
+from mvp.fusion.checks.aligned import ok
+from mvp.fusion.checks.hybrid import grads, loss_of, updates
 from mvp.fusion.inputs import TRAIN_PIXELS
 from mvp.fusion.model import FusionVL, stop_tokens
 from mvp.fusion.modules import AlignedXAttn

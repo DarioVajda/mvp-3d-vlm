@@ -14,7 +14,7 @@ of the aligned arm (pe="3d", 3D RoPE, 3D-distance bias). One GPU, about 10 minut
      with both non-zero every new parameter (and nu) gets one.
   7. Generation, save/load round trip, time and peak memory of 8 questions fwd + bwd.
 
-  slurm/submit.sh -J check_hybrid -t 00:40:00 -- python -m mvp.fusion.check_hybrid
+  slurm/submit.sh -J check_hybrid -t 00:40:00 -- python -m mvp.fusion.checks.hybrid
 """
 import argparse
 import os
@@ -23,8 +23,8 @@ import time
 
 import torch
 
-from mvp.fusion.check import micro_batch
-from mvp.fusion.check_aligned import ok
+from mvp.fusion.checks.model import micro_batch
+from mvp.fusion.checks.aligned import ok
 from mvp.fusion.inputs import TRAIN_PIXELS
 from mvp.fusion.model import FusionVL, count_params
 from mvp.train.data import to_device

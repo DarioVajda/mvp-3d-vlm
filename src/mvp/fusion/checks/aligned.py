@@ -15,7 +15,7 @@
   8. Attention diagnostics, generation (left-padded prefill), and save/load round trip.
   9. Time and peak memory of one micro-batch of 8 questions (fwd + bwd).
 
-  slurm/submit.sh -J check_aligned -t 00:40:00 -- python -m mvp.fusion.check_aligned
+  slurm/submit.sh -J check_aligned -t 00:40:00 -- python -m mvp.fusion.checks.aligned
 """
 import argparse
 import math
@@ -26,7 +26,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-from mvp.fusion.check import micro_batch
+from mvp.fusion.checks.model import micro_batch
 from mvp.fusion.inputs import TRAIN_PIXELS
 from mvp.fusion.model import FusionVL, count_params
 from mvp.fusion.modules import AlignedXAttn
