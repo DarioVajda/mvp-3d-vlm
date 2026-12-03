@@ -1,0 +1,31 @@
+{
+ "branches": [
+  {
+   "trunk_step": 5750,
+   "decayed_to": 6500,
+   "dev_acc_before": 66.94444444444444,
+   "dev_acc": 72.07777777777778,
+   "dev_acc_all": 71.11428571428571,
+   "dev_loss": 0.5883673439563161,
+   "vsi_n": 5130,
+   "vsi_overall": 68.98945316665919,
+   "vsi_debiased": 61.679703206278,
+   "vsi/object_counting": 71.85840707964601,
+   "vsi/object_abs_distance": 56.12709832134293,
+   "vsi/object_size_estimation": 75.299055613851,
+   "vsi/room_size_estimation": 70.69444444444444,
+   "vsi/object_rel_distance": 70.28169014084507,
+   "vsi/object_rel_direction": 85.85364190743418,
+   "vsi/route_planning": 38.144329896907216,
+   "vsi/obj_appearance_order": 83.65695792880258,
+   "dev/abs_distance": 56.7,
+   "dev/appearance_order": 65.33333333333333,
+   "dev/counting": 72.20000000000002,
+   "dev/obj_size": 70.39999999999998,
+   "dev/rel_direction": 90.0,
+   "dev/rel_distance": 67.0,
+   "dev/room_size": 76.16666666666667
+  }
+ ],
+ "missing": []
+}
