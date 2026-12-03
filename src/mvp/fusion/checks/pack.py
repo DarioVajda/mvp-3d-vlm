@@ -11,7 +11,7 @@ a loss is printed for information. Gradients are summed in another order (one ba
 media, in batches of other shapes), so they are held to the rounding level of a change of shape alone: the references
 again, padded 64 tokens longer.
 
-  slurm/submit.sh -J check_pack -t 00:30:00 -- python -m mvp.fusion.check_pack
+  slurm/submit.sh -J check_pack -t 00:30:00 -- python -m mvp.fusion.checks.pack
 """
 import json
 

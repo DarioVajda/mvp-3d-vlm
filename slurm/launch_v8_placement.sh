@@ -7,7 +7,7 @@
 #   deep  after decoder layers 0, 1, 2 and 6, 10, 14 (the v7 points + one just before each of the softmax layers
 #         7, 11, 15); six merger + cross-attention pairs, twice v7's fusion parameters
 #   late  after decoder layers 6, 10, 14 only; three pairs, exactly v7's fusion parameters
-# Checked by mvp.fusion.check_placement.
+# Checked by mvp.fusion.checks.placement.
 # Trunks and branches on one B300 / B200 / H100 (slurm/submit.sh's default), 6 h for the branch as H100s are slower.
 #   slurm/launch_v8_placement.sh        -> results/train/jobs_2B_v8_placement.txt
 set -euo pipefail

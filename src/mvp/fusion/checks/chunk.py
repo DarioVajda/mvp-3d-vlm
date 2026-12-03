@@ -3,7 +3,7 @@ block in the backward pass: outputs and gradients (inputs, q/k/v/o weights, the 
 attention, in fp32 and in bf16 (to bf16 rounding), and the peak memory of a 9B-sized step (32 heads, D 4096, 27,648
 visual tokens, the size that ran out of memory) is printed for both.
 
-  slurm/submit.sh -J check_chunk -t 00:20:00 -- python -m mvp.fusion.check_chunk
+  slurm/submit.sh -J check_chunk -t 00:20:00 -- python -m mvp.fusion.checks.chunk
 """
 import torch
 

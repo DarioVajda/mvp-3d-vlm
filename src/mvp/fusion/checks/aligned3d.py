@@ -1,5 +1,5 @@
 """GPU checks of the 3D position signals of the xattn_aligned arm (pe="3d", mvp.fusion.points) before training.
-The grid path (v5) is covered by mvp.fusion.check_aligned; check 0 here shows it is unchanged.
+The grid path (v5) is covered by mvp.fusion.checks.aligned; check 0 here shows it is unchanged.
 
   Module (random weights, synthetic point maps, no Qwen):
   0. pe="grid" matches the committed (v5) AlignedXAttn: same init, bit-identical outputs, gradients within 1e-3
@@ -27,7 +27,7 @@ The grid path (v5) is covered by mvp.fusion.check_aligned; check 0 here shows it
   9. Perturbed W_o changes the loss; gradients reach LoRA, mergers, W_q/W_k/W_v/W_o and nu.
   10. Generation, save/load round trip (config carries pe), time and peak memory of 8 questions fwd + bwd.
 
-  slurm/submit.sh -J check_aligned3d -t 00:40:00 -- python -m mvp.fusion.check_aligned3d
+  slurm/submit.sh -J check_aligned3d -t 00:40:00 -- python -m mvp.fusion.checks.aligned3d
 """
 import argparse
 import importlib.util
@@ -40,8 +40,8 @@ import time
 import torch
 import torch.nn.functional as F
 
-from mvp.fusion.check import micro_batch
-from mvp.fusion.check_aligned import grid, ok
+from mvp.fusion.checks.model import micro_batch
+from mvp.fusion.checks.aligned import grid, ok
 
 
 def warn(cond, msg):  # a plan expectation on real data: reported, reviewed before training, does not stop the checks
