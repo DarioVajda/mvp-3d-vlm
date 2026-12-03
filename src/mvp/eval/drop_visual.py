@@ -374,6 +374,7 @@ def main():
     assert args.fusion_ckpt and args.out, "--fusion-ckpt and --out are needed"
     from mvp.fusion.model import FusionVL
     model = FusionVL.load(args.fusion_ckpt).cuda().eval()
+    model.geometry_cache = args.mode != "speed"  # VGGT once per video; speed times every stage of every call
     runner = Runner(model)
     {"eval": run_eval, "speed": run_speed, "check": run_check}[args.mode](args, model, runner)
 

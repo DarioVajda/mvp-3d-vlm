@@ -260,6 +260,7 @@ def main():
         from mvp.fusion.inputs import SYSTEM_PROMPT as FUSION_SYSTEM, uniform_frames
         assert system == FUSION_SYSTEM
         model = (FusionVL.load(args.fusion_ckpt) if args.fusion_ckpt else FusionVL(args.model, "base")).cuda().eval()
+        model.geometry_cache = True  # VGGT once per video, not once per batch of its questions
         args.model = model.config["model_id"]
     else:
         # the default call as before; the device map only when another is asked for

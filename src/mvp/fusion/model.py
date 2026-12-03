@@ -149,6 +149,10 @@ class FusionVL(nn.Module):
         self._valid = None        # [B, T] non-padding positions of the current forward (attention_mask), or None
         self._rows = None         # packed micro-batch: questions per video (rows in order), else None (one video)
         self._kv = None           # text_queries, in generate(): {(k, video): AlignedXAttn.keys of the video}, else None
+        # Evaluation: reuse the geometry of the last video when the next batch has the same VGGT input (the questions of a
+        # video come in several batches). Off by default; only in eval mode without gradients; exact (torch.equal).
+        self.geometry_cache = False
+        self._geo_cache = None    # (vggt_images, image_grid_thw on the CPU, (geo, pos, pts)) of the last video
         self.stats = {}           # {k: ||added||/||h|| of the last forward}, how far the injection point has opened
         if arm not in ("base", "lora"):
             layers = self.qwen.model.language_model.layers
@@ -190,7 +194,19 @@ class FusionVL(nn.Module):
         return res, scene
 
     def _geometry(self, images, grid):
-        """(geometry per injection point, positions, ScenePoints) of one video: see set_geometry."""
+        """(geometry per injection point, positions, ScenePoints) of one video: see set_geometry. With geometry_cache
+        (eval mode, no gradients), the result for the same images and grid as the previous call is reused."""
+        cache = self.geometry_cache and not self.training and not torch.is_grad_enabled()
+        if cache and self._geo_cache is not None:
+            im, g, res = self._geo_cache
+            if (im.shape == images.shape and im.dtype == images.dtype and im.device == images.device
+                    and torch.equal(im, images) and torch.equal(g, grid.cpu())):
+                return res
+        res = self._geometry_uncached(images, grid)
+        self._geo_cache = (images.clone(), grid.cpu().clone(), res) if cache else None
+        return res
+
+    def _geometry_uncached(self, images, grid):
         per_layer, pts = self.vggt_frames(images, grid)
         geo = {}
         with torch.autocast("cuda", dtype=torch.bfloat16):
