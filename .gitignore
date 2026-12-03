@@ -151,3 +151,14 @@ results/**/figs_smoke/
 results/*_smoke/
 results/patch_both_fasttest*/
 revsi_pool/
+# metric-scale predictions (about 17 GB), per-question drop-visual and zero-shot image-protocol predictions and their
+# logs, smoke tests and failed training runs
+results/metric_scale/pred/
+results/drop_visual/**/*.jsonl
+results/drop_visual/**/*.log
+results/drop_visual/smoke/
+results/zeroshot/images/*/*_long*.jsonl
+results/baselines/**/smoke_*
+results/train/*_crashed_*/
+results/train/*_aborted_*/
+results/train/*_oom_*/
