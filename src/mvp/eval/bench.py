@@ -80,6 +80,7 @@ def main():
     from mvp.fusion.model import FusionVL
     from mvp.fusion.inputs import uniform_frames
     model = (FusionVL.load(args.fusion_ckpt) if args.fusion_ckpt else FusionVL(args.model, "base")).cuda().eval()
+    model.geometry_cache = True  # VGGT once per frame set, not once per batch of its questions
     args.model = model.config["model_id"]
     groups = {}  # in order of first appearance
     for d in todo:
