@@ -6,8 +6,11 @@ For each question: run with geometry on and off, recording the hidden state afte
 geometry-on run. Then, for each layer l and position set S, run with geometry off, overwrite the hidden state after layer
 l at the positions in S with the geometry-on values, and read the logit difference at the last prompt position t:
     m = z_gt - logsumexp(z_alt)         (option letters; logits computed in float32 from the bf16 final hidden state)
-The share of the geometry's effect a set carries at layer l is (m_patched - m_off) / (m_on - m_off), aggregated over
-questions as mean(m_patched - m_off) / mean(m_on - m_off).
+The share of the geometry's effect a set carries at layer l is (m_patched - m_off) / (m_on - m_off). Aggregated over
+questions it is sum_i sign(g_i) (m_patched,i - m_off,i) / sum_i |g_i| with g_i = m_on,i - m_off,i, so a question
+whose geometry effect points the other way counts with its sign flipped (share() of
+task-results/2026-11-15-lm-attention-weights-3584/aggregate_patch.py). This script records the margins; the
+shares are computed by the aggregation.
 
 Position sets (the text after the video is the question, the options, the instruction and the chat template):
   all          every position (sanity check: must reproduce m_on exactly)
@@ -21,7 +24,7 @@ Position sets (the text after the video is the question, the options, the instru
   last         t only
   rand4        4 random positions from question + tail (size control for opt_end / letters), seeded by question id
 
-  python -m mvp.explain.patch_text --run 2B_v10_xa3_qknu_s0 --per-type 70 --layers 3 7 11 15 19 --out results/patch_text_v10
+  python -m mvp.mechanistic_interpretability.activation_patching.patch_text --run 2B_v10_xa3_qknu_s0 --per-type 70 --layers 3 7 11 15 19 --out results/patch_text_v10
 """
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
@@ -30,7 +33,7 @@ import torch
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.fusion.model import FusionVL
-from mvp.explain import ROOT
+from mvp.mechanistic_interpretability import ROOT
 from mvp.explain.objwords.objwords import Hooks, targets
 
 AC = lambda: torch.autocast("cuda", dtype=torch.bfloat16)

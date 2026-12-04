@@ -37,7 +37,7 @@ default, "off") gives it an input it never saw. The two others keep the fusion o
 The records keep the names of the default: "off", m_off, on2off and off2on then stand for this second run ("corrupt"
 names it, "donor" the other video).
 
-  python -m mvp.explain.patch_both --run 2B_v10_xa3_nu_s0 --out results/patch_both_v10
+  python -m mvp.mechanistic_interpretability.activation_patching.patch_tokens --run 2B_v10_xa3_nu_s0 --out results/patch_both_v10
 """
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
@@ -45,8 +45,8 @@ import numpy as np
 import torch
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
-from mvp.explain import ROOT
-from mvp.explain.patch_text import TYPES, spans
+from mvp.mechanistic_interpretability import ROOT
+from mvp.mechanistic_interpretability.activation_patching.patch_text import TYPES, spans
 
 COARSE = ["V", "M", "T", "VM", "VT", "MT", "VMT", "last", "T_wo_last"]
 FINE = ["question", "options", "opt_end", "letters", "tail", "rand4"]

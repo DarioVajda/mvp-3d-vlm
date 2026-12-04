@@ -24,16 +24,16 @@ size: norms of the two runs' values at the patched slice and of their difference
 repeat: the mirror run repeated untouched (largest difference of any component, and of the margin): the numerical floor.
 pilot: the margins stored by patch_modules.py for the same question and patch (--pilot), and the differences.
 
-  python -m mvp.explain.patch_audit --run 2B_v10_xa3_qknu_s0 --ids 1107 1252 --patches "mix@10|V" "mix@7|question"
+  python -m mvp.mechanistic_interpretability.activation_patching.patch_audit --run 2B_v10_xa3_qknu_s0 --ids 1107 1252 --patches "mix@10|V" "mix@7|question"
 """
 import argparse, glob, json, os, sys, time
 sys.path.insert(0, "src")
 import torch
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
-from mvp.explain import ROOT
-from mvp.explain.forward_conditions import read_answer
-from mvp.explain.patch_both import sample, set_mirrored_geometry
+from mvp.mechanistic_interpretability import ROOT
+from mvp.mechanistic_interpretability.behaviour.fusion_conditions import read_answer
+from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample, set_mirrored_geometry
 from mvp.explain.patch_modules import Sites, component_sites, position_masks
 
 ALL = slice(None)
