@@ -1,4 +1,4 @@
-"""Report of the interventions of steering.py (no GPU; reads results/revsi/steer/<run>/).
+"""Report of the interventions of steering.py (no GPU; reads results/explainability/revsi/steer/<run>/).
 
 Terms (those of steering.py, plus)
   p            softmax of the four letter logits of a pass, in quadrant order (the four options only)
@@ -27,7 +27,7 @@ a seed use the same resamples (identical recipients).
 Subsets: disc, conf (partition); /joint: recipients all four runs answer correctly; /front, /back: half of the
 baseline pick; /<dataset>.
 
-  python -m mvp.mechanistic_interpretability.shared.steering_report [--out results/revsi/steer]
+  python -m mvp.mechanistic_interpretability.shared.steering_report [--out results/explainability/revsi/steer]
 """
 import argparse, collections, json, os, sys, warnings
 sys.path.insert(0, "src")
@@ -404,7 +404,7 @@ def report(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/revsi/steer")
+    ap.add_argument("--out", default="results/explainability/revsi/steer")
     report(ap.parse_args())
 
 

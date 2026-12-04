@@ -37,7 +37,7 @@ default, "off") gives it an input it never saw. The two others keep the fusion o
 The records keep the names of the default: "off", m_off, on2off and off2on then stand for this second run ("corrupt"
 names it, "donor" the other video).
 
-  python -m mvp.mechanistic_interpretability.activation_patching.patch_tokens --run 2B_v10_xa3_nu_s0 --out results/patch_both_v10
+  python -m mvp.mechanistic_interpretability.activation_patching.patch_tokens --run 2B_v10_xa3_nu_s0 --out results/explainability/patch_both_v10
 """
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
@@ -149,7 +149,7 @@ def main():
     ap.add_argument("--full-forward", action=argparse.BooleanOptionalAction, default=True,
                     help="run the whole model (and VGGT) in every patched run instead of continuing from the stored state")
     ap.add_argument("--corrupt", choices=["off", "other", "mirror"], default="off", help="the second run (see above)")
-    ap.add_argument("--out", default="results/patch_both_v10")
+    ap.add_argument("--out", default="results/explainability/patch_both_v10")
     args = ap.parse_args()
     k, n = map(int, args.shard.split("/"))
     assert set(args.fine_layers) <= set(args.layers) and args.once_layer in args.layers

@@ -1,7 +1,7 @@
 """Screen candidate questions for the detailed analysis: SAM 3 on each question's 32 frames, frames in which each named
 object is detected (score >= thr, at a low threshold too), so the detailed examples have their objects in view.
 
-  python -m mvp.explain.screen --ids 1076 1221 ... --out results/detail_v10/screen.json
+  python -m mvp.explain.screen --ids 1076 1221 ... --out results/explainability/detail_v10/screen.json
 """
 import argparse, json, sys
 sys.path.insert(0, "src")

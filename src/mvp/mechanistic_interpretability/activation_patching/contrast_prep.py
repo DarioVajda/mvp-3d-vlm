@@ -28,7 +28,7 @@ Contrast B, video. The question and its option list are fixed; the video changes
                 video. Discovery: the broad-scan question of every discovery video (split.json). Confirmation: every
                 sampled question on a confirmation video.
 
-  python -m mvp.mechanistic_interpretability.activation_patching.contrast_prep --out results/patch_donor
+  python -m mvp.mechanistic_interpretability.activation_patching.contrast_prep --out results/explainability/patch_donor
 """
 import argparse, collections, csv, hashlib, json, os, sys
 sys.path.insert(0, "src")
@@ -165,8 +165,8 @@ def reflection(docs, split):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/patch_donor")
-    ap.add_argument("--prep", default="results/forward_conditions")
+    ap.add_argument("--out", default="results/explainability/patch_donor")
+    ap.add_argument("--prep", default="results/explainability/forward_conditions")
     ap.add_argument("--sheet", default="pairs_sheet_reviewed.csv")
     args = ap.parse_args()
     out = f"{ROOT}/{args.out}"

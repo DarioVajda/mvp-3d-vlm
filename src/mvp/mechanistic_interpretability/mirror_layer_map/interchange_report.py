@@ -1,5 +1,5 @@
 """Report of the interchange map and the learned subspaces of interchange.py (no GPU; reads
-results/revsi/interchange/<run>/). A follow-up to the two-site test reported by steering_report.py.
+results/explainability/revsi/interchange/<run>/). A follow-up to the two-site test reported by steering_report.py.
 
 Terms (those of interchange.py, plus)
   p, LO_LR      softmax of the four letter logits of a pass in quadrant order; LO_LR = log P(right) - log P(left)
@@ -46,7 +46,7 @@ Intervals: 95%, 2,000 bootstrap resamples of rooms; differences between the two 
 Subsets: disc, conf (confirmation rooms are held out from subspace fitting and from the choice of k); /joint: recipients
 all four runs answer correctly; /front, /back: half of the baseline pick; /<dataset>.
 
-  python -m mvp.mechanistic_interpretability.mirror_layer_map.interchange_report [--out results/revsi/interchange] [--runs ...]
+  python -m mvp.mechanistic_interpretability.mirror_layer_map.interchange_report [--out results/explainability/revsi/interchange] [--runs ...]
 """
 import argparse, json, os, sys
 sys.path.insert(0, "src")
@@ -352,8 +352,8 @@ def report(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/revsi/interchange")
-    ap.add_argument("--prep", default="results/revsi")
+    ap.add_argument("--out", default="results/explainability/revsi/interchange")
+    ap.add_argument("--prep", default="results/explainability/revsi")
     ap.add_argument("--runs", nargs="+", default=list(RUNS))
     ap.add_argument("--report-out", default=None, help="write report.json / report.txt here instead of --out (runs are read from --out)")
     report(ap.parse_args())

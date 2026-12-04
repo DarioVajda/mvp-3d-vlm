@@ -9,7 +9,7 @@ seed values (rooms present in both seeds), and every summary is computed from th
 The tests of the earlier reports were fixed per checkpoint; tests on seed-averaged rooms are an added, descriptive
 summary.
 
-Output results/revsi/seedavg_v1/report.json
+Output results/explainability/revsi/seedavg_v1/report.json
 
   python -m mvp.mechanistic_interpretability.heading_pairs_swaps.seed_average
 """
@@ -18,7 +18,7 @@ sys.path.insert(0, "src")
 import numpy as np
 from mvp.mechanistic_interpretability import ROOT
 
-OUT = "results/revsi/seedavg_v1"
+OUT = "results/explainability/revsi/seedavg_v1"
 MODELS = {"SpaceTime-VLM": ("2B_v10_xa3_qknu_s0", "2B_v10_xa3_qknu_s1"), "LoRA-only": ("2B_v9_fmix_lora_s0", "2B_v9_fmix_lora_s1")}
 
 
@@ -45,7 +45,7 @@ def avg(s0, s1):
 
 
 def main():
-    H = json.load(open(f"{ROOT}/results/revsi/heading_v1/report/report.json"))["runs"]
+    H = json.load(open(f"{ROOT}/results/explainability/revsi/heading_v1/report/report.json"))["runs"]
     out = {"rule": "see src/mvp/mechanistic_interpretability/heading_pairs_swaps/seed_average.py", "heading": {}}
 
     hp = lambda run, where, cond, ptype, key: H[run]["patch"].get(where, {}).get("conditions", {}).get(cond, {}).get(ptype, {}).get("all", {}).get(key)

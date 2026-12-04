@@ -58,7 +58,7 @@ the stored one of states and against each other, identities between conditions t
 recorded states against the saved ones, the final-site replacement against steering, and for the first --check
 pairs edited full-sequence passes against the cached ones. --selftest runs the mechanics on a small random model.
 
-Output results/revsi/interchange/<run>/: logits.npy float32 [recipients, conditions, 4] (letter logit of each quadrant,
+Output results/explainability/revsi/interchange/<run>/: logits.npy float32 [recipients, conditions, 4] (letter logit of each quadrant,
 NaN where a condition does not apply), mass.npy, checks.npy, conditions.json, recipients.json, segments.jsonl, das.json
 (training log, out-of-fold accuracies, k*), das_bases.npz, meta.json.
 
@@ -626,9 +626,9 @@ def run(args):
     X = torch.from_numpy(states("mix_last")[SOFT.index(MIX)].astype(np.float32)).to(dev)   # saved final-site states, [rows, d]
     res_qend, res_last = states("res_qend"), states("res_last")
     steer = None
-    if os.path.exists(f"{ROOT}/results/revsi/steer/{args.run}/logits.npy"):
-        sc = json.load(open(f"{ROOT}/results/revsi/steer/{args.run}/conditions.json"))
-        steer = (np.load(f"{ROOT}/results/revsi/steer/{args.run}/logits.npy", mmap_mode="r"), {r: n for n, r in enumerate(sc["recipients"])},
+    if os.path.exists(f"{ROOT}/results/explainability/revsi/steer/{args.run}/logits.npy"):
+        sc = json.load(open(f"{ROOT}/results/explainability/revsi/steer/{args.run}/conditions.json"))
+        steer = (np.load(f"{ROOT}/results/explainability/revsi/steer/{args.run}/logits.npy", mmap_mode="r"), {r: n for n, r in enumerate(sc["recipients"])},
                  sc["names"].index("final/mirror/full"))
 
     print(f"{args.run}: arm {m.arm}, {torch.cuda.get_device_name(0)}; {len(pairs)} pairs ({sum(map(disc, pairs))} discovery), {NC} conditions, "
@@ -948,8 +948,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run")
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/revsi")
-    ap.add_argument("--out", default="results/revsi/interchange")
+    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--out", default="results/explainability/revsi/interchange")
     ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--epochs", type=int, default=12)
     ap.add_argument("--limit", type=int, default=0, help="smoke run on this many pairs, half of them discovery (output under interchange/smoke)")

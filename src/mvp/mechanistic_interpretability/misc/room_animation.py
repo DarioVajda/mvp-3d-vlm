@@ -6,11 +6,11 @@ microwave front-right (items.json, pair 3). Same scan, boxes, plan frame and col
 Then the experiment that this pair belongs to: the same question run twice (facing the tv / the microwave), each with
 its bird's-eye view, and the layer-9 subspace Q at the faced word copied from the microwave run into the tv run, which
 moves the left/right score S = LSE(z_FR, z_BR) - LSE(z_FL, z_BL) and flips the answer; and the control, a random
-subspace of the same size, which does not. All scores are this pair's own (results/revsi/heading_v1/heading/<run>/
+subspace of the same size, which does not. All scores are this pair's own (results/explainability/revsi/heading_v1/heading/<run>/
 logits.npy, fusion on, original video; SpaceTimeVLM seed 0). The state column is a schematic of the 2,048-d state.
 
 Output (16:9, 1920x1080, looping; MP4, GIF and a still for PDF):
-  results/revsi/heading_v1/figs/video1_turn, video2_q_swap, video3_random_swap
+  results/explainability/revsi/heading_v1/figs/video1_turn, video2_q_swap, video3_random_swap
 
   .venv/bin/python -m mvp.mechanistic_interpretability.misc.room_animation          # needs the scan under data/raw/ARKitScenes-3dod (see room_figure)
 """
@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw
 from mvp.mechanistic_interpretability import ROOT
 from mvp.mechanistic_interpretability.heading_pairs_swaps import room_figure as R
 
-FIGS = f"{ROOT}/results/revsi/heading_v1/figs"
+FIGS = f"{ROOT}/results/explainability/revsi/heading_v1/figs"
 VW, VH = 1920, 1080                                                  # 16:9 video
 FPS = 30
 HOLD, TURN = 2.0, 1.5            # seconds facing each object, seconds turning
@@ -54,7 +54,7 @@ def pair_data(run="2B_v10_xa3_qknu_s0"):
     member after the Q swap and after a random-subspace swap at the facing object's name, and the coordinates of the
     layer-9 state at that name along the frozen Q (heading_swaps.frozen) in both members."""
     from mvp.mechanistic_interpretability.heading_pairs_swaps.heading_swaps import frozen
-    d = f"{ROOT}/results/revsi/heading_v1/heading/{run}"
+    d = f"{ROOT}/results/explainability/revsi/heading_v1/heading/{run}"
     c, L = json.load(open(f"{d}/conditions.json")), np.load(f"{d}/logits.npy")
     item = json.load(open(R.ITEMS))["pairs"][R.PAIR]
     p, nm = c["pairs"].index(item["pair_id"]), c["names"]

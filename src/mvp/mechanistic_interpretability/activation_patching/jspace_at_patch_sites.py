@@ -134,7 +134,7 @@ def main():
     ap.add_argument("--per-type", type=int, default=70, help="as patch_tokens.py: per difficulty, seed 0, plus id 3584")
     ap.add_argument("--prompts", type=int, default=40, help="wikitext prompts for the text lens; the next 20 check its quality (the cache holds 60)")
     ap.add_argument("--videos", type=int, default=6, help="videos for the visual lens (as jspace.py)")
-    ap.add_argument("--out", default="results/jspace_v10")
+    ap.add_argument("--out", default="results/explainability/jspace_v10")
     args = ap.parse_args()
     JS.SOURCES = LAYERS                      # the lens is fitted at the layers read out here
     from mvp.fusion.model import FusionVL

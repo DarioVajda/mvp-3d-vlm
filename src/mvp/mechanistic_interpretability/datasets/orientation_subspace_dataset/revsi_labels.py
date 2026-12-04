@@ -22,11 +22,11 @@ Toward/away pairs: two four-option questions about the same video with the same 
 one toward and one away.
 
 Prior study overlap: for every ReVSI scene, the roles its video had in the VSI-Bench donor-patching study
-(results/patch_donor/split.json: discovery, confirmation, pilot; results/forward_conditions/donors.json: donor), matched by
+(results/explainability/patch_donor/split.json: discovery, confirmation, pilot; results/explainability/forward_conditions/donors.json: donor), matched by
 room with the prior study's own rule (patch_both.scene: two visits sceneXXXX_YY of one ScanNet room are one scene; the
 ARKitScenes and ScanNet++ ids are the same strings in both benchmarks).
 
-  python -m mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.revsi_labels --out results/revsi
+  python -m mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.revsi_labels --out results/explainability/revsi
 """
 import argparse, collections, hashlib, json, os, re, sys
 sys.path.insert(0, "src")
@@ -146,8 +146,8 @@ def prior_roles(prior):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/revsi")
-    ap.add_argument("--prior", default="results", help="folder holding the prior study's patch_donor/ and forward_conditions/")
+    ap.add_argument("--out", default="results/explainability/revsi")
+    ap.add_argument("--prior", default="results/explainability", help="folder holding the prior study's patch_donor/ and forward_conditions/")
     args = ap.parse_args()
     out = f"{ROOT}/{args.out}"
     os.makedirs(out, exist_ok=True)

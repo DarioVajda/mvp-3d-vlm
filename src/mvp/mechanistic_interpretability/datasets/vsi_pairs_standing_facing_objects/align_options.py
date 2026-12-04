@@ -12,7 +12,7 @@ prompt changes. The pairs without the mark already have equal option lists and a
                        prompts (benchmarks.vsibench.build_prompt). fusion_conditions.py --set aligned reads it, and
                        fusion_report.py checks every record against it before the pair is admitted.
 
-  python -m mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.align_options --sheet results/forward_conditions/pairs_sheet_reviewed.csv
+  python -m mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.align_options --sheet results/explainability/forward_conditions/pairs_sheet_reviewed.csv
 """
 import argparse, csv, hashlib, json, sys
 sys.path.insert(0, "src")
@@ -41,8 +41,8 @@ def aligned(d1, d2):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sheet", default="results/forward_conditions/pairs_sheet_reviewed.csv")
-    ap.add_argument("--out", default="results/forward_conditions/pairs_aligned.json")
+    ap.add_argument("--sheet", default="results/explainability/forward_conditions/pairs_sheet_reviewed.csv")
+    ap.add_argument("--out", default="results/explainability/forward_conditions/pairs_aligned.json")
     args = ap.parse_args()
     raw = open(f"{ROOT}/{args.sheet}", "rb").read()
     rows = list(csv.DictReader(raw.decode("utf-8").splitlines()))

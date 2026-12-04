@@ -128,10 +128,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+", default=["2B_v10_xa3_qknu_s0", "2B_v9_fmix_additive_s0"])
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/forward_conditions")
+    ap.add_argument("--prep", default="results/explainability/forward_conditions")
     ap.add_argument("--limit", type=int, help="videos (smoke test)")
     ap.add_argument("--rev", default="")
-    ap.add_argument("--out", default="results/mirror_geometry")
+    ap.add_argument("--out", default="results/explainability/mirror_geometry")
     args = ap.parse_args()
     from mvp.fusion.model import FusionVL
     torch.manual_seed(0)

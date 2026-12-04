@@ -1,9 +1,9 @@
 """Panel (a) of the activation-patching figure (fig:mech-summary): the panel of margin_figure.py with accuracy
 instead of the log-odds margin: accuracy of the fusion-off run when one group of tokens
 receives the normal run's hidden states after layer l. SpaceTime-VLM seed 0, 211 relative-direction questions.
-Band: 95% bootstrap interval over videos (2000 draws). Data: results/patch_both_v10/2B_v10_xa3_qknu_s0/patch_shard*.jsonl
+Band: 95% bootstrap interval over videos (2000 draws). Data: results/explainability/patch_both_v10/2B_v10_xa3_qknu_s0/patch_shard*.jsonl
 (records of activation_patching/patch_tokens.py, on2off cells "<set>@<layer>" = [margin, pick]).
-Output results/paper_figs/mech_where_accuracy.{png,pdf}.
+Output results/explainability/paper_figs/mech_where_accuracy.{png,pdf}.
   PYTHONPATH=src python3 src/mvp/mechanistic_interpretability/activation_patching/accuracy_figure.py   (login python3: matplotlib, no model)
 """
 import glob, json, os, sys
@@ -16,7 +16,7 @@ from mvp.benchmarks.vsibench import load_vsibench
 plt = F.plt
 OUT = F.OUT
 
-R = [json.loads(l) for p in sorted(glob.glob(f"{ROOT}/results/patch_both_v10/2B_v10_xa3_qknu_s0/patch_shard*.jsonl")) for l in open(p)]
+R = [json.loads(l) for p in sorted(glob.glob(f"{ROOT}/results/explainability/patch_both_v10/2B_v10_xa3_qknu_s0/patch_shard*.jsonl")) for l in open(p)]
 R = sorted(R, key=lambda r: r["id"])
 assert len(R) == 211
 video = load_vsibench("full").set_index("id")["video_path"].to_dict()

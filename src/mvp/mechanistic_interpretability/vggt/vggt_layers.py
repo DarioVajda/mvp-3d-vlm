@@ -30,7 +30,7 @@ fusion/points.py, at patch instead of cell resolution); low-confidence patches a
 Object masks are the per-cell SAM 3 coverages of detail.py / object_masks.py; a patch is on the object when its cell's
 coverage is >= 0.5 and off it when the coverage is 0.
 
-  python -m mvp.mechanistic_interpretability.vggt.vggt_layers --masks results/detail_v10/2B_v10_xa3_qknu_s0 --out results/vggt_similarity
+  python -m mvp.mechanistic_interpretability.vggt.vggt_layers --masks results/explainability/detail_v10/2B_v10_xa3_qknu_s0 --out results/explainability/vggt_similarity
 """
 import argparse, glob, json, os, sys, time, zlib
 sys.path.insert(0, "src")
@@ -197,8 +197,8 @@ def layer_stats(X, geo, objs, rois):
 @torch.no_grad()
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--masks", default="results/detail_v10/2B_v10_xa3_qknu_s0", help="directory of <id>_masks.npz")
-    ap.add_argument("--out", default="results/vggt_similarity")
+    ap.add_argument("--masks", default="results/explainability/detail_v10/2B_v10_xa3_qknu_s0", help="directory of <id>_masks.npz")
+    ap.add_argument("--out", default="results/explainability/vggt_similarity")
     ap.add_argument("--frames", type=int, default=32)
     ap.add_argument("--anchors", type=int, default=2048)
     ap.add_argument("--pairs", type=int, default=200_000, help="pairs sampled for each Spearman correlation")

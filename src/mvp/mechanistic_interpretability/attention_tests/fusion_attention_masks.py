@@ -43,9 +43,9 @@ Measures (--report; per run; 95% intervals from 10,000 bootstrap draws over room
   mirror flip   share of pairs whose picked side differs between the two members (95% in the full mode)
   q reflection  per question token, corr of the centred Q coordinate between the members (k = 1; for k > 1 the cosine
                 over the k columns; -0.89 in the full mode of seed 1, see rgb_geometry_2_by_2)
-Output results/revsi/xattn_mask_v1/<run>/ (smoke runs under smoke/): logits.npy [pairs, 8, 4], coords.npy
+Output results/explainability/revsi/xattn_mask_v1/<run>/ (smoke runs under smoke/): logits.npy [pairs, 8, 4], coords.npy
 [pairs, 8, NQ, K], attn.npz (per video, layer, head), conditions.json, checks.npy, done.npy, meta.json; report.json and
-report.txt of --report in results/revsi/xattn_mask_v1/.
+report.txt of --report in results/explainability/revsi/xattn_mask_v1/.
 
   python -m mvp.mechanistic_interpretability.attention_tests.fusion_attention_masks --run 2B_v10_xa3_qknu_s0 [--limit 4 --strict]
   python -m mvp.mechanistic_interpretability.attention_tests.fusion_attention_masks --report --runs 2B_v10_xa3_qknu_s0 2B_v10_xa3_qknu_s1
@@ -59,8 +59,8 @@ from mvp.mechanistic_interpretability.mirror_layer_map.interchange import Sessio
 from mvp.mechanistic_interpretability.shared.states import FRAMES, offsets
 from mvp.mechanistic_interpretability.shared.steering import QUADS
 
-OUT = "results/revsi/xattn_mask_v1"
-RGBGEO = "results/revsi/rgbgeo_v1"
+OUT = "results/explainability/revsi/xattn_mask_v1"
+RGBGEO = "results/explainability/revsi/rgbgeo_v1"
 MODES = ("full", "same_frame", "diag", "cross_frame")
 CONDS = [(rgb, mode) for mode in MODES for rgb in ("O", "M")]
 NAMES = [f"{rgb}_{mode}" for rgb, mode in CONDS]
@@ -408,7 +408,7 @@ def main():
     ap.add_argument("--run")
     ap.add_argument("--runs", nargs="+")
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/revsi")
+    ap.add_argument("--prep", default="results/explainability/revsi")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--check", type=int, default=3)
     ap.add_argument("--strict", action="store_true")

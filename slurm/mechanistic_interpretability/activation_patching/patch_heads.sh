@@ -24,7 +24,7 @@ CODE="src/mvp/mechanistic_interpretability/activation_patching/patch_heads.py sr
 submit() {  # submit <job name> <GPUs> <hours> <tag> <shards per checkpoint> <patch_heads.py options ...>
     local name=$1 gpus=$2 hours=$3 rev
     shift 3
-    for f in results/patch_donor/split.json results/patch_donor/head_screen.json results/forward_conditions/donors.json; do
+    for f in results/explainability/patch_donor/split.json results/explainability/patch_donor/head_screen.json results/explainability/forward_conditions/donors.json; do
         [[ -s $f ]] || { echo "missing $f: run the prep scripts first" >&2; exit 1; }
     done
     git ls-files --error-unmatch $CODE > /dev/null && git diff --quiet HEAD -- $CODE || { echo "commit the code first: $(git status --short -- $CODE | tr '\n' ' ')" >&2; exit 1; }

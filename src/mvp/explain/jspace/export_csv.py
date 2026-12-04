@@ -5,8 +5,8 @@ from collections import Counter
 import numpy as np
 
 from mvp.explain import ROOT
-SRC = f"{ROOT}/results/jspace_v7"
-OUT = f"{ROOT}/results/jspace_v7/exports"
+SRC = f"{ROOT}/results/explainability/jspace_v7"
+OUT = f"{ROOT}/results/explainability/jspace_v7/exports"
 os.makedirs(OUT, exist_ok=True)
 MODELS = {"lora_s0": "lora_only", "additive_s0": "additive", "xa3_both_s0": "cross_attention"}
 CELLS = {"top": "additive_salient", "own": "own_salient", "rand": "random", "text": "last_12_prompt_tokens"}

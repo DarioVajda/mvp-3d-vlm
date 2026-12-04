@@ -1,5 +1,5 @@
 """Report of the learned subspaces at the upstream sites of das_method.py (no GPU; reads
-results/revsi/upstream/<site>/<run>/). A follow-up to the interchange map and the final-site subspaces
+results/explainability/revsi/upstream/<site>/<run>/). A follow-up to the interchange map and the final-site subspaces
 (interchange_report.py), whose terms and outcomes are used here.
 
 Terms (those of das_method.py and interchange_report.py, plus)
@@ -17,7 +17,7 @@ Estimates: [point, lower, upper, recipients with a value, denominator]; 95% inte
 Subsets: disc, conf (confirmation rooms are held out from subspace fitting, the choice of k and the choice of the site
 layer); /joint, /front, /back, /<dataset>.
 
-  python -m mvp.mechanistic_interpretability.das.das_report [--out results/revsi/upstream] [--runs ...]
+  python -m mvp.mechanistic_interpretability.das.das_report [--out results/explainability/revsi/upstream] [--runs ...]
 """
 import argparse, json, os, re, sys
 sys.path.insert(0, "src")
@@ -211,8 +211,8 @@ def report(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/revsi/upstream")
-    ap.add_argument("--prep", default="results/revsi")
+    ap.add_argument("--out", default="results/explainability/revsi/upstream")
+    ap.add_argument("--prep", default="results/explainability/revsi")
     ap.add_argument("--runs", nargs="+", default=list(RUNS))
     report(ap.parse_args())
 

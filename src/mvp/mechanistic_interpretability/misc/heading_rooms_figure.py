@@ -1,6 +1,6 @@
 """Heading pairs by room (not used in the report): original video, edit after layer 9, one dot per room (mean of two
-seeds), bar: mean over rooms. Data: results/revsi/seedavg_v1/report.json (seed_average.py).
-Output results/revsi/paper_figs/heading_rooms.{png,pdf}.
+seeds), bar: mean over rooms. Data: results/explainability/revsi/seedavg_v1/report.json (seed_average.py).
+Output results/explainability/revsi/paper_figs/heading_rooms.{png,pdf}.
   PYTHONPATH=src python3 -m mvp.mechanistic_interpretability.misc.heading_rooms_figure   (matplotlib, no model)
 """
 import glob, json, os
@@ -11,8 +11,8 @@ import matplotlib.font_manager as fm
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-SEEDAVG = f"{ROOT}/results/revsi/seedavg_v1/report.json"
-OUT = f"{ROOT}/results/revsi/paper_figs"
+SEEDAVG = f"{ROOT}/results/explainability/revsi/seedavg_v1/report.json"
+OUT = f"{ROOT}/results/explainability/revsi/paper_figs"
 for p in glob.glob("/shared/workspace/povejmo/fonts/open-sans/*.ttf"):
     fm.fontManager.addfont(p)
 INK, GREY, RULE, GRID, ACC, WARM, PALE = "#232830", "#5f6670", "#c9ced6", "#eceef1", "#133844", "#9c5a24", "#9aa1ab"

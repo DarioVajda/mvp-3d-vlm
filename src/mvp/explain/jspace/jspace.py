@@ -24,8 +24,8 @@ from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.fusion.model import FusionVL
 
-OUT = "results/jspace_v7"
-SAL = "results/explain_v7/sal"
+OUT = "results/explainability/jspace_v7"
+SAL = "results/explainability/explain_v7/sal"
 from mvp.explain import JLENS
 GLOSS = str(JLENS / "assets" / "qwen_gloss.json.gz")  # scripts/fetch_jacobian_lens.sh
 SOURCES = [0, 1, 2, 5, 8, 11, 14, 17, 20, 22]

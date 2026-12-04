@@ -3,10 +3,10 @@ axis labels, legend inside, source line; sizes in px of a 1920x1080 slide, drawn
 at 2x). Nothing is fitted or selected here; every number is read from stored results.
 
   slide_vggt_curve     over 31 videos and all VGGT layers, how well the similarity of patches from different frames
-                       follows 3D distance and object identity (results/vggt_similarity/metrics.npz; vggt_layers.py)
+                       follows 3D distance and object identity (results/explainability/vggt_similarity/metrics.npz; vggt_layers.py)
   slide_xattn_evidence three panels, why cross-attention adds little over additive fusion:
                        (1) quadrant accuracy with the cross-attention masked at inference
-                           (results/revsi/xattn_mask_v1/report.json; mean of seeds 0 and 1, dots: the seeds)
+                           (results/explainability/revsi/xattn_mask_v1/report.json; mean of seeds 0 and 1, dots: the seeds)
                        (2) where the cross-attention looks against what it writes, own cell vs distant cells in other
                            frames (same file; all heads, mean over the three fusion layers and the two seeds)
                        (3) VSI-Bench at the step-5750 decay branch by VGGT layers read and fusion type
@@ -28,7 +28,7 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 MAIN = "/shared/workspace/povejmo/math/projects/mvp"                    # training runs live in the main checkout
-MASK = f"{ROOT}/results/revsi/xattn_mask_v1/report.json"
+MASK = f"{ROOT}/results/explainability/revsi/xattn_mask_v1/report.json"
 PATCH = f"{ROOT}/task-results/2026-11-15-lm-attention-weights-3584/page/v10_all/patch_both.json"
 OUT = f"{ROOT}/results/slide_figs"
 for p in glob.glob("/shared/workspace/povejmo/fonts/open-sans/*.ttf"):
@@ -72,14 +72,14 @@ def branch(run):
 # ---------------------------------------------------------------------------------------------------------------- 1
 def vggt_curve():
     """Over 31 videos and all VGGT layers: how well the similarity of patches from different frames follows their 3D
-    distance (-Spearman) and picks out the same object (AUC); results/vggt_similarity/metrics.npz (vggt_layers.py;
+    distance (-Spearman) and picks out the same object (AUC); results/explainability/vggt_similarity/metrics.npz (vggt_layers.py;
     index l + 1 = aggregator layer l; concat view, centred tokens)."""
-    Mx = np.load(f"{ROOT}/results/vggt_similarity/metrics.npz")
+    Mx = np.load(f"{ROOT}/results/explainability/vggt_similarity/metrics.npz")
     assert Mx["rho3c"].shape[:2] == (31, 25)
     Ls = np.arange(24)
     geo = -np.nanmean(Mx["rho3c"][:, 1:, 2, 1], 0)
     hit = np.nanmean(Mx["nn_hit"][:, 1:, 2, 1], 0)                        # most similar other-frame patch within 2 units in 3D
-    chance = np.nanmean([v["nn_chance"] for v in json.load(open(f"{ROOT}/results/vggt_similarity/meta.json"))["videos"]])
+    chance = np.nanmean([v["nn_chance"] for v in json.load(open(f"{ROOT}/results/explainability/vggt_similarity/meta.json"))["videos"]])
     fig = plt.figure(figsize=(1000 / 72, 820 / 72), dpi=72)
     ax = fig.add_axes([0.13, 0.2, 0.83, 0.6])
     ax.axvspan(1.5, 9.5, color=GRID, zorder=0)
@@ -355,8 +355,8 @@ def mask_simple():
 
 
 # ---------------------------------------------------------------------------------------------------------------- paper
-FWD = f"{ROOT}/results/forward_conditions/report_s{{}}_final.log"
-HEADING = f"{ROOT}/results/revsi/heading_v1/report_with_additive/report.json"
+FWD = f"{ROOT}/results/explainability/forward_conditions/report_s{{}}_final.log"
+HEADING = f"{ROOT}/results/explainability/revsi/heading_v1/report_with_additive/report.json"
 
 
 def forward_acc(seed):
@@ -421,8 +421,8 @@ def vggt_maps_vertical():
     figure A) as one column: the query patch, then its cosine similarity to every patch of the same frame at five
     depths, raw and centred tokens (concat view). Same video (scene0357_01), patch (backpack) and colour scale."""
     from matplotlib.colors import LinearSegmentedColormap as LSC
-    z = np.load(f"{ROOT}/results/vggt_similarity/maps_scene0357_01.npz")
-    NL = json.load(open(f"{ROOT}/results/vggt_similarity/meta.json"))["layers"]
+    z = np.load(f"{ROOT}/results/explainability/vggt_similarity/maps_scene0357_01.npz")
+    NL = json.load(open(f"{ROOT}/results/explainability/vggt_similarity/meta.json"))["layers"]
     T, H, W = (int(v) for v in z["grid"])
     r = list(z["objects"]).index("backpack")
     roi = int(z["rois"][r])

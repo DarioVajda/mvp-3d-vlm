@@ -23,5 +23,5 @@ bench() {
 ( states 1 2B_v10_xa3_qknu_s0 --limit 4 && states 1 2B_v10_xa3_qknu_s0 && states 1 2B_v9_fmix_lora_s0 && states 1 2B_v10_xa3_qknu_s1 && states 1 2B_v9_fmix_additive_s0 ) &
 wait
 for r in 2B_v9_fmix_lora_s0 2B_v9_fmix_lora_s1; do
-    PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.misc.toward_away --run $r --report > results/revsi/$r/away_report.txt
+    PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.misc.toward_away --run $r --report > results/explainability/revsi/$r/away_report.txt
 done

@@ -36,7 +36,7 @@ these checkpoints). Checks stored per recipient: the unedited cached pass agains
 states (letter logits, pick) and the state at the three main sites against the saved one; for the first --check
 recipients three edited conditions are also run as full-sequence passes.
 
-Output results/revsi/steer/<run>/: logits.npy float32 [recipients, conditions, 4] (letter logit of each quadrant, NaN
+Output results/explainability/revsi/steer/<run>/: logits.npy float32 [recipients, conditions, 4] (letter logit of each quadrant, NaN
 where a condition does not apply), mass.npy [recipients, conditions] (probability of the four letters under the full
 vocabulary), checks.npy, conditions.json, recipients.json, meta.json.
 
@@ -466,8 +466,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/revsi")
-    ap.add_argument("--out", default="results/revsi/steer")
+    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--out", default="results/explainability/revsi/steer")
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--limit", type=int, default=0, help="smoke run on this many recipients (output under steer/smoke)")
     ap.add_argument("--check", type=int, default=3, help="recipients whose edited conditions are also run as full-sequence passes")
