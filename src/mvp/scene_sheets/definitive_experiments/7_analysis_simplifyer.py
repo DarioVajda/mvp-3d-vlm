@@ -12,11 +12,11 @@ STATS = ["mean", "std", "median", "p10", "p90"]
 MIN_SCENES = 10  # a class in fewer scenes is left out of the classes found least often
 
 DROP = {  # section: the measures taken out whole (as the tables name them, without " (%)")
-    1: {"gold rows", "rows − gold rows (signed)", "|rows − gold rows|"},
+    1: {"gold rows", "rows − gold rows (signed)", "|rows − gold rows|", "with relations"},
     2: {"gold longest side (m)", "longest side difference (m)", "longer horizontal ratio",
         "trimmed: longer horizontal ratio", "trimmed: volume ratio", "trimmed: over 1.5x (longest side)"},
     3: {"named classes", "named found", "missed, gold has the class", "missed, gold lacks the class"},
-    4: {"gold objects", "pipeline rows", "centre spread across the scene's sheets (m)"},
+    4: {"gold objects", "pipeline rows", "rows − gold (signed)", "centre spread across the scene's sheets (m)"},
     5: {"candidate pairs", "alignment matches", "alignment classes", "fitted scale (gold m per pipeline m)",
         "tilt between the ups (deg)", "floor normal vs cameras' up (deg)", "camera height (m)"},
     6: {"position error (m)", "horizontal error (m)", "vertical error (m)", "gold distance (m)",
@@ -37,8 +37,8 @@ COUNTS = {"pipeline rows", "pipeline rows of named objects", "gold rows", "rows 
           "gold split", "false rows", "merged rows", "candidate pairs", "alignment matches", "alignment classes"}
 NOTE = ("Simplified by `7_analysis_simplifyer.py` from `7.md`: the measures of little interest are taken out. "
         f"A number taken out is written \"{DASH}\". Std is left out everywhere, shares (%) keep only the mean (the "
-        "share), ratios lose their mean, and counts that are almost always 0 keep only the mean. A table whose rows "
-        "all have the same n gives it above the table.")
+        "share), ratios lose their mean, and counts that are almost always 0 keep only the mean and the median. A "
+        "table whose rows all have the same n gives it above the table.")
 
 
 # ---------------------------------------------------------------------------- cells
@@ -87,7 +87,12 @@ def stats_table(section, header, align, rows, seen):
         if name in DROP.get(section, ()):
             seen.add((section, name))
             continue
-        keep = {"mean"} if share or name in SPARSE_COUNTS else set(STATS) - {"std"} - ({"mean"} if is_ratio(name) else set())
+        if share:
+            keep = {"mean"}
+        elif name in SPARSE_COUNTS:
+            keep = {"mean", "median"}
+        else:
+            keep = set(STATS) - {"std"} - ({"mean"} if is_ratio(name) else set())
         for s in STATS:
             if s not in keep or is_dash(row[col[s]]):
                 row[col[s]] = DASH

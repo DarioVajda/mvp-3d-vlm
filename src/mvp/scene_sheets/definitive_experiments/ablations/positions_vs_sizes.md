@@ -271,6 +271,7 @@ bash src/mvp/scene_sheets/definitive_experiments/ablations/run_positions_vs_size
 | `positions_vs_sizes.py` | the subset, the pairing and the four roots; the checks; R23–R26, each made once by `definitive.py`'s own code (locks, resuming, `run_log.jsonl`) |
 | `analysis_positions_vs_sizes.py` | the Results block, with `analysis.py`'s bootstrap, sign test, Holm and tables |
 | `test_positions_vs_sizes.py` | its tests (CPU, made-up roots, boxes and runs) |
+| `latex_table_positions_vs_sizes.py`, `test_latex_table_positions_vs_sizes.py` | the report's LaTeX table of the conditions (by default the per-question and tasks-with-30-or-more scores, every task, and each column's questions), from the analysis's conditions csv and `build.json`; its tests |
 
 It needs what experiments 1 and 3 needed (`../README.md` 6.1), and R9, R3, `environment.json`, `run_log.jsonl` and
 `pipeline_v4_root.json` as committed with them. The roots go to `tasks/openvocab_adapter/out_v4_ablation/` (`ABL_ROOT`).

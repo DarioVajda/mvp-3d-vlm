@@ -4,7 +4,7 @@ Written by `sheet_statistics.py` at `dcc25af722` (CSVs in `/shared/workspace/pov
 
 Sheets root `/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4`: 287 scenes, 5125 questions, 1984 scene × class pairs, 1974 pipeline rows matched one to one to gold objects.
 
-Simplified by `7_analysis_simplifyer.py` from `7.md`: the measures of little interest are taken out. A number taken out is written "-". Std is left out everywhere, shares (%) keep only the mean (the share), ratios lose their mean, and counts that are almost always 0 keep only the mean. A table whose rows all have the same n gives it above the table.
+Simplified by `7_analysis_simplifyer.py` from `7.md`: the measures of little interest are taken out. A number taken out is written "-". Std is left out everywhere, shares (%) keep only the mean (the share), ratios lose their mean, and counts that are almost always 0 keep only the mean and the median. A table whose rows all have the same n gives it above the table.
 
 ### 1. The sheets as the model sees them (per question)
 
@@ -15,7 +15,6 @@ n = 5125 for every row.
 | pipeline rows | 3.759 | 3 | 1 | 8 |
 | pipeline rows of named objects | 3.337 | 2 | 0 | 7 |
 | empty sheet (%) | 5.8 | - | - | - |
-| with relations (%) | 23.3 | - | - | - |
 
 ### 2. Object sizes (matched objects; pipeline over gold)
 
@@ -65,13 +64,12 @@ Counts are the undeduplicated sheets' rows. Matching needs the scene's alignment
 
 | Measure | n | mean | median | p10 | p90 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| rows − gold (signed) | 1528 | 0.297 | 0 | -1 | 3 |
 | \|rows − gold\| | 1528 | 1.457 | 1 | 0 | 3 |
 | count equal (%) | 1528 | 33.2 | - | - | - |
-| gold missed | 1352 | 0.791 | - | - | - |
-| gold split | 1352 | 0.251 | - | - | - |
-| false rows | 1352 | 0.745 | - | - | - |
-| merged rows | 1352 | 0.087 | - | - | - |
+| gold missed | 1352 | 0.791 | 0 | - | - |
+| gold split | 1352 | 0.251 | 0 | - | - |
+| false rows | 1352 | 0.745 | 0 | - | - |
+| merged rows | 1352 | 0.087 | 0 | - | - |
 
 Rows of named classes gold has no object of: 1081.
 
