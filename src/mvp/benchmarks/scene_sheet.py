@@ -37,7 +37,7 @@ NEARBY_FRAMES = 4  # nearby: frames on each side of a VLM frame, in the 128; the
 NEARBY_MIN = 2  # nearby: sightings needed on each side
 STEP_ORDERS = ["move-turn", "turn-move"]  # how the camera text and the narrative word each step between two frames
 OBJECT_DIRECTIONS = ["floor", "camera"]  # how the narrative says where an object is (floor_side, view_side)
-N_FRAMES = 16  # the VLM's frames: 16 uniform over the 128 exported ones (docs/scene_sheets_75.md)
+N_FRAMES = 16  # the VLM's frames: 16 uniform over the 128 exported ones
 N_CANDIDATES = 128  # the frames VGGT reconstructed, a dense sheet's
 # The VLM's frames among the 128: the eval's --sampling uniform128 (sa_sampling.uniform_subset: truncated, not rounded)
 VLM_FRAMES = tuple(int(i) for i in np.linspace(0, N_CANDIDATES - 1, N_FRAMES, dtype=int))

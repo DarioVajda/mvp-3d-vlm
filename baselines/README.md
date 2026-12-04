@@ -1,8 +1,7 @@
 # Baselines
 
 Released 3D-aware VLMs, run with their authors' code to check their reported numbers and to compare them with ours.
-The protocol, the reproduced numbers and the deviations are in [docs/baselines_plan.md](../docs/baselines_plan.md);
-the comparison with our models is in [docs/zeroshot_baselines.md](../docs/zeroshot_baselines.md).
+Their scores are in the README's "Zero-shot baselines" table, and every run's outputs in `experiments/results/baselines/`.
 
 | Folder | Model | Upstream code (`third_party/`) | Outputs (`experiments/results/baselines/`) |
 |---|---|---|---|

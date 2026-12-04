@@ -1,4 +1,4 @@
-"""New trainable modules for geometry fusion (docs/idea.md, "Architecture details"; sizes in docs/param_budget.md)."""
+"""New trainable modules for geometry fusion."""
 import math
 
 import torch

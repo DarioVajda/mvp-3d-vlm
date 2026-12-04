@@ -9,8 +9,7 @@
 # about 8 times the work of the 16-frame sheets, whose 75 scenes took about 15 minutes on one B300: expect about 2 hours.
 #
 # Outputs (gitignored), in $OUT: the sheets in <dataset>__<scene>/<frames>/ and <dataset>__<scene>/gold/, each scene's
-# two reports in reports/<dataset>__<scene>_{pipeline,gold}.txt, index.csv, and README.md (a copy of
-# docs/scene_sheets_75.md). Then tasks/openvocab_adapter/$ZIP: all of it as ${ZIP%.zip}/, without the per-scene depth
+# two reports in reports/<dataset>__<scene>_{pipeline,gold}.txt, and index.csv. Then tasks/openvocab_adapter/$ZIP: all of it as ${ZIP%.zip}/, without the per-scene depth
 # maps (the shared VGGT depth, cut to the selected frames).
 #
 # Optional settings:
@@ -22,8 +21,8 @@
 #              and mask; centroid and global are the original tracking)
 #   AXES       question_scene_sheet.py's --axes (default: its default, upright; camera0 is the original). sheet_index.py
 #              lists the scenes where no floor plane was found (their reports end with a WARNING)
-#   OUT        where everything goes (default tasks/openvocab_adapter/out_<frames>, e.g. out_all). The sheets of
-#              docs/scene_sheets_75.md were made in tasks/openvocab_adapter/out with FRAMES=subset:uniform16 and the
+#   OUT        where everything goes (default tasks/openvocab_adapter/out_<frames>, e.g. out_all). The 75-scene
+#              sheets (data/scene_sheets_75) were made in tasks/openvocab_adapter/out with FRAMES=subset:uniform16 and the
 #              original tracking and axes (ASSOCIATION=centroid DEPTH_RULE=global AXES=camera0).
 #   ZIP        the zip's name (default scene_sheets_75_<frames>.zip)
 set -uo pipefail
@@ -69,7 +68,6 @@ for s in $(seq 0 $((STREAMS - 1))); do
 done
 wait
 $PY src/mvp/openvocab_adapter/sheet_index.py --data-root "$DATA_ROOT" --out "$OUT"
-cp docs/scene_sheets_75.md "$OUT/README.md"
 NAME=${ZIP%.zip}
 cd tasks/openvocab_adapter && rm -f "$ZIP" && ln -sfn "$OUT" "$NAME" \
     && zip -qr "$ZIP" "$NAME/" -x '*/depth.npz' -x '*/__pycache__/*'; rm -f "$NAME"

@@ -1,4 +1,4 @@
-"""Figures for docs/walkthrough.md."""
+"""Figures of one question worked through from video to answer (experiments/results/figures/walkthrough/)."""
 import argparse
 import json
 

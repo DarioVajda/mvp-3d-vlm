@@ -13,8 +13,8 @@ from mvp.paths import ROOT, TRAIN_ANN, TRAIN_MEDIA
 from mvp.reporting.examples import frame_grid
 from mvp.train.data import task_of
 
-MD = ROOT / "docs" / "training_data_examples.md"
-OUT = ROOT / "docs" / "training_data_examples"  # images
+OUT = ROOT / "experiments" / "results" / "figures" / "training_data_examples"  # images
+MD = OUT.with_suffix(".md")  # next to them, so the image links are relative
 
 SPAR_PICKS = [  # (source, task type)
     ("scannet", "distance_prediction_oc"), ("scannet", "obj_spatial_relation_oo_mv"),

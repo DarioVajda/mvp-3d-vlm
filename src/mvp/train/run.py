@@ -1,4 +1,4 @@
-"""Train one arm (docs/idea.md, "Arms") on VLM-3R ScanNet QA: LoRA on Qwen3.5 plus the arm's new modules."""
+"""Train one arm on VLM-3R ScanNet QA: LoRA on Qwen3.5 plus the arm's new modules."""
 import argparse
 import json
 import math

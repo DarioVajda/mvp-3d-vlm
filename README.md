@@ -2,8 +2,6 @@
 
 [Project page](https://vtwoptwo.github.io/mvp-3d-vlm/) ·
 [Models (Hugging Face collection)](https://huggingface.co/collections/DarioVajda/spacetimevlm) ·
-[Project idea](docs/idea.md) ·
-[Zero-shot baselines](docs/zeroshot_baselines.md) ·
 [Definitive scene sheet experiments](src/mvp/scene_sheets/definitive_experiments/README.md)
 
 <!-- TODO: paper link (arXiv) once there is one. -->
@@ -24,8 +22,7 @@ three approaches:
    names into a table of 3D positions and sizes in metres, written into the prompt.
 3. **Gated cross-attention, trained.** The LLM reads frozen VGGT features through new gated cross-attention blocks,
    trained with LoRA adapters. It is compared with SpatialStack-style additive injection and a LoRA-only control
-   ([docs/idea.md](docs/idea.md), [docs/param_budget.md](docs/param_budget.md); code in
-   [`src/mvp/fusion/`](src/mvp/fusion) and [`src/mvp/train/`](src/mvp/train)). The trained models are released as
+   (code in [`src/mvp/fusion/`](src/mvp/fusion) and [`src/mvp/train/`](src/mvp/train)). The trained models are released as
    **SpaceTimeVLM** (see [Models](#models)).
 
 <!-- TODO: News (dated releases and milestones) if wanted; there is no dated changelog in the repository yet. -->
@@ -118,8 +115,8 @@ gitignored.
   `slurm/setup/download_eval_benchmarks.sh` downloads them into the shared Hugging Face cache and unpacks their media to
   `data/bench_media/<bench>/`.
 * **Training data.** `slurm/setup/download_train_data.sh` downloads the media of SpatialStack's training mix to
-  `data/train_media/`; `python -m mvp.train.mix` builds the question mixes in `data/mix/`. Examples of the training
-  data (SpatialStack's mix): [docs/training_data_examples.md](docs/training_data_examples.md).
+  `data/train_media/`; `python -m mvp.train.mix` builds the question mixes in `data/mix/`. `python -m mvp.reporting.train_examples`
+  draws examples of SpatialStack's mix into `experiments/results/figures/training_data_examples/`.
 * **VGGT reconstructions.** Extraction is sharded over 4 GPUs:
 
   ```bash
@@ -133,9 +130,6 @@ gitignored.
   * **Portrait videos.** Portrait ARKitScenes videos are kept upright, because VGGT fails on them when they are
     rotated.
   * **Uses.** Space-aware sampling and the scene sheets read these outputs.
-  * **More detail.** The file layout and check figures are in
-    [docs/zeroshot_baselines.md](docs/zeroshot_baselines.md#vggt-reconstructions), and one question worked through
-    end to end is in [docs/walkthrough.md](docs/walkthrough.md).
 * **Scene sheets.** The three sheet folders are described under
   [Scene sheets](#scene-sheets-explicit-3d-cues-as-text).
 
@@ -170,8 +164,9 @@ With this repository, one VSI-Bench condition on 20 questions (2 per question ty
 
 ## Training
 
-The trained arms (gated cross-attention, SpatialStack-style additive injection, LoRA only) are described in
-[docs/idea.md](docs/idea.md) ("Arms"), with their parameter counts in [docs/param_budget.md](docs/param_budget.md).
+The trained arms are cross-attention (`AlignedXAttn` in [`src/mvp/fusion/modules.py`](src/mvp/fusion/modules.py): each
+visual token attends to the VGGT geometry tokens of its video; by default VGGT layers 11, 17 and 23 are read after
+decoder layers 0, 1 and 2), SpatialStack-style additive injection, and LoRA only as the control.
 [`src/mvp/train/run.py`](src/mvp/train/run.py) trains one arm (LoRA on Qwen3.5 plus the arm's new modules), and
 [`src/mvp/fusion/`](src/mvp/fusion) holds the fusion modules.
 
@@ -191,8 +186,7 @@ arguments, best-epoch dev metrics and eval summaries are in [`experiments/result
 
 VSI-Bench follows lmms-eval's protocol and prompt: greedy decoding, exact match on multiple choice, mean relative
 accuracy on numeric answers, and an overall score that averages the 8 tasks. MMSI-Bench uses its official prompt and
-answer regex. The full protocol, every table, example predictions and failure cases are in
-[docs/zeroshot_baselines.md](docs/zeroshot_baselines.md).
+answer regex.
 
 ```bash
 # VSI-Bench (full 5130 questions); --per-type N for a stratified subset, --split debiased for the debiased subset,
@@ -360,8 +354,7 @@ The eval adds a sheet with `--sheet-source gold|pipeline|gold_relations|pipeline
 * `tasks/openvocab_adapter/out_v4` (local, not tracked) has pipeline_v4's sheets and relations for the 5,125 analysed questions. They are
   already in metres (`--metric-scale sheet`).
 
-`--cameras` adds the camera path, and `--no-video` leaves the video out. The design and its history are in
-[docs/scene_sheet_plan.md](docs/scene_sheet_plan.md). The final experiments and their methodology are in
+`--cameras` adds the camera path, and `--no-video` leaves the video out. The final experiments and their methodology are in
 [src/mvp/scene_sheets/definitive_experiments/README.md](src/mvp/scene_sheets/definitive_experiments/README.md).
 
 ### Look at the prompts (no GPU needed)
@@ -485,8 +478,6 @@ experiments/
     ├── figures/          examples/ and walkthrough/
     └── _scratch/         smoke tests and cancelled runs (gitignored)
 baselines/<method>/       Spatial-MLLM, SpatialStack, VG-LLM, DK-VLM: env/ (setup, freezes), eval/ (wrappers), checks/
-docs/                     idea, baselines plan and results, stage 1 details (zeroshot_baselines.md), walkthrough of
-                          one question, training data examples, scene sheet plan and the 75-scene sheets
 data/                     benchmarks (raw/), VGGT outputs (vggt/), video previews (previews/); local, gitignored
 tasks/                    scene sheet pipeline outputs and the shared VGGT export (local, gitignored)
 task-results/<id>/        outputs of each task, same name as its task file (local, gitignored)

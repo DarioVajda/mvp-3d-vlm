@@ -1,4 +1,4 @@
-"""Qwen3.5 with LoRA and VGGT geometry fusion: one module for training and evaluation (docs/idea.md, "Arms")."""
+"""Qwen3.5 with LoRA and VGGT geometry fusion: one module for training and evaluation."""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
