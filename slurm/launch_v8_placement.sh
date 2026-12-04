@@ -9,7 +9,7 @@
 #   late  after decoder layers 6, 10, 14 only; three pairs, exactly v7's fusion parameters
 # Checked by mvp.fusion.checks.placement.
 # Trunks and branches on one B300 / B200 / H100 (slurm/submit.sh's default), 6 h for the branch as H100s are slower.
-#   slurm/launch_v8_placement.sh        -> results/train/jobs_2B_v8_placement.txt
+#   slurm/launch_v8_placement.sh        -> experiments/results/train/jobs_2B_v8_placement.txt
 set -euo pipefail
 CAP=${CAP:-50000}
 common=(--appearance --vsi590k --cap "$CAP" --lr 5e-5 --fusion-lr 5e-6 --weight-decay 0.01 --bias-lr 1e-3
@@ -19,7 +19,7 @@ late=(--fusion-after 6 10 14 --vggt-layers 11 17 23)
 xa3=(--pe 3d --rope3 --local-bias --bias-nu 1.5 --pe-dmax 10)
 export STABLE=5000 BRANCH_STEPS=5750
 export BRANCH_SBATCH="-t 06:00:00"
-jobs=results/train/jobs_2B_v8_placement.txt
+jobs=experiments/results/train/jobs_2B_v8_placement.txt
 : > "$jobs"
 for seed in 0 1; do
     slurm/wsd.sh xattn_aligned "2B_v8_xa3_deep_s$seed" "${common[@]}" "${xa3[@]}" "${deep[@]}" --init-seed "$seed" | tee -a "$jobs"

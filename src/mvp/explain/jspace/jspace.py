@@ -7,10 +7,10 @@ from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.fusion.model import FusionVL
 
-OUT = "results/explainability/jspace_v7"
-SAL = "results/explainability/explain_v7/sal"
+OUT = "experiments/results/explainability/jspace_v7"
+SAL = "experiments/results/explainability/explain_v7/sal"
 from mvp.explain import JLENS
-GLOSS = str(JLENS / "assets" / "qwen_gloss.json.gz")  # scripts/fetch_jacobian_lens.sh
+GLOSS = str(JLENS / "assets" / "qwen_gloss.json.gz")  # slurm/fetch_jacobian_lens.sh
 SOURCES = [0, 1, 2, 5, 8, 11, 14, 17, 20, 22]
 SPATIAL = ["left", "right", "behind", "front", "near", "far", "close", "distance", "meter", "meters", "depth", "height", "width",
            "wide", "tall", "above", "below", "under", "over", "corner", "wall", "floor", "ceiling", "room", "direction", "position",
@@ -352,7 +352,7 @@ def main():
     print(f"{len(pick)} questions, {len(fit_p)} text prompts, {len(fit_docs)} fit videos", flush=True)
     for name in args.models:
         t0 = time.time()
-        m = FusionVL.load(f"results/train/2B_v7_{name}/branches/step10750/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
+        m = FusionVL.load(f"experiments/results/train/2B_v7_{name}/branches/step10750/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
         R = Reader(m)
         print(f"== {name} arm {m.arm}", flush=True)
         os.makedirs(f"{args.out}/{name}", exist_ok=True)

@@ -11,9 +11,9 @@ change). Protocol variations are separate, labelled runs.
 ## Layout
 
 - `baselines/<method>/`: venvs (`.venv*`), `env/` (setup scripts, `freeze*.txt`), `eval/` (run and merge scripts,
-  lmms-eval tasks), `checks/` (weight checks).
-- `baselines/_shared/input_dump_hook/`: hook that dumps prompts, frame indices and tensor hashes for the first questions.
-- `results/baselines/<method>/`: outputs, each with `manifest.txt`, `freeze.txt` and `inputs.jsonl`.
+  lmms-eval tasks), `checks/` (weight checks). DK-VLM has only `env/`: its venvs are `.venv-dkvlm*` in the
+  repository root and its eval is `src/mvp/eval/dkvlm.py`.
+- `experiments/results/baselines/<method>/`: outputs, each with `manifest.txt` and `freeze.txt`.
 - Upstream repos in `third_party/` (gitignored): Spatial-MLLM `9fc4738` (+ branch `v1.0`), SpatialStack `b84ebaa`,
   VG-LLM `c77fd1d`, VLM-3R `206afd0`.
 

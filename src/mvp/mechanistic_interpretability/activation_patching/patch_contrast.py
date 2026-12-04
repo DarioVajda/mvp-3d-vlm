@@ -406,17 +406,17 @@ def main():
     ap.add_argument("--step", type=int, default=5750)
     ap.add_argument("--contrast", choices=["C", "A", "B_reflection", "B_natural"], required=True)
     ap.add_argument("--batch", type=int, default=8, help="rows per forward pass")
-    ap.add_argument("--split", default="results/explainability/patch_donor/split.json")
-    ap.add_argument("--prep", default="results/explainability/forward_conditions", help="folder of donors.json")
+    ap.add_argument("--split", default="experiments/results/explainability/patch_donor/split.json")
+    ap.add_argument("--prep", default="experiments/results/explainability/forward_conditions", help="folder of donors.json")
     ap.add_argument("--review", default="contrast_b_natural_review.csv", help="B_natural: the review sheet, in --out")
     ap.add_argument("--shard", default="0/1", help="k/n: every n-th video starting at k")
     ap.add_argument("--limit", type=int, help="stop after this many cases (smoke test)")
     ap.add_argument("--rows", nargs="*", help="only these rows (a smoke test, or the object rows with V_mirror)")
     ap.add_argument("--suffix", default="", help="added to the output file names (smoke tests)")
     ap.add_argument("--rev", default="", help="commit of the code that runs")
-    ap.add_argument("--out", default="results/explainability/patch_donor")
+    ap.add_argument("--out", default="experiments/results/explainability/patch_donor")
     ap.add_argument("--object-rows", action="store_true", help="add V_target, V_random, V_rest (C and B_reflection)")
-    ap.add_argument("--masks", default="results/explainability/detail_v10/2B_v10_xa3_qknu_s0", help="folder of <id>_masks.npz")
+    ap.add_argument("--masks", default="experiments/results/explainability/detail_v10/2B_v10_xa3_qknu_s0", help="folder of <id>_masks.npz")
     args = ap.parse_args()
     k, n = map(int, args.shard.split("/"))
     from mvp.fusion.model import ALIGNED, FusionVL
@@ -440,7 +440,7 @@ def main():
           f"{len(done)} done, batch {args.batch}", flush=True)
 
     t0 = time.time()
-    ckpt = f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt"
+    ckpt = f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt"
     m = FusionVL.load(ckpt, grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     assert m.vggt is not None and m.arm in ("additive", "xattn_aligned") and not m.text_queries, m.arm

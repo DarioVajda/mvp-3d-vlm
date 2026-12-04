@@ -109,8 +109,8 @@ As `README.md` 2.7. In addition:
 
 ```bash
 C=src/mvp/scene_sheets/2026-11-18-scene-sheet-formats   # cluster_checks.py and the check ids
-OUT=results/zeroshot/vsibench/definitive
-S=results/_scratch/definitive_smoke
+OUT=experiments/results/zeroshot/vsibench/definitive
+S=experiments/results/_scratch/definitive_smoke
 ROOT=tasks/openvocab_adapter/out_v4         # the pipeline_v4 build (build_pipeline_v4.sh)
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
 PIPE="--sheet-source pipeline --sheets-root $ROOT --metric-scale sheet"   # in metres already: said so, not rescaled
@@ -157,7 +157,7 @@ python -m mvp.eval.vsibench $COMMON $PIPE --sheet-format narrative          --ou
 ```
 
 **Analysis:** `analysis.py 4` writes the Results table and the letter table
-(`results/zeroshot/vsibench/definitive/analysis/4.md`; `--write-file` also puts it below).
+(`experiments/results/zeroshot/vsibench/definitive/analysis/4.md`; `--write-file` also puts it below).
 
 ## Results
 

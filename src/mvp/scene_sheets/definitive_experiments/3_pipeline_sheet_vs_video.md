@@ -48,7 +48,7 @@ video, and how far is each condition from its gold twin in experiment 2?
 - **The model copies the relations it is given,** even wrong ones (same file). So C on the distance questions mostly
   measures how accurate the relations are.
 - **The gold twins** (experiment 2, `2_gold_sheet_relations.md`), all 5,130 questions: A 43.3, B 48.9, C 61.3,
-  D 39.9, E 55.0 (`results/zeroshot/vsibench/gold_sheet_relations_full/`, at `0f7c5f2`).
+  D 39.9, E 55.0 (`experiments/results/zeroshot/vsibench/gold_sheet_relations_full/`, at `0f7c5f2`).
 
 ## Design
 
@@ -66,7 +66,7 @@ video, and how far is each condition from its gold twin in experiment 2?
 
 - **First family (Holm):** B − A and C − B. Also C − A on the distance questions (H1) and on relative direction (H2).
 - **Second family (Holm):** B − D, E − C and D − A.
-- **Third family (Holm):** pipeline − gold for each of B, C, D and E, against experiment 2's runs (`results/zeroshot/vsibench/gold_sheet_relations_full/`), per question type.
+- **Third family (Holm):** pipeline − gold for each of B, C, D and E, against experiment 2's runs (`experiments/results/zeroshot/vsibench/gold_sheet_relations_full/`), per question type.
 - **The full method (H3):** C's answer for absolute distance, relative distance, relative direction and route planning,
   A's for the rest. Compared with A, with its interval. It needs no extra run.
 
@@ -105,8 +105,8 @@ gold. For distance questions with a relation, its error against VSI-Bench's answ
 
 ```bash
 C=src/mvp/scene_sheets/2026-11-18-scene-sheet-formats   # cluster_checks.py and the check ids
-OUT=results/zeroshot/vsibench/definitive
-S=results/_scratch/definitive_smoke
+OUT=experiments/results/zeroshot/vsibench/definitive
+S=experiments/results/_scratch/definitive_smoke
 ROOT=tasks/openvocab_adapter/out_v4         # the pipeline_v4 build (build_pipeline_v4.sh)
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
 PIPE="--sheets-root $ROOT --sheet-format csv --metric-scale sheet"   # in metres already: said so, not rescaled
@@ -151,7 +151,7 @@ python -m mvp.eval.vsibench $COMMON $PIPE --sheet-source pipeline_relations --no
 ```
 
 **Analysis:** `analysis.py 3` writes the Results table, with pipeline − gold against experiment 2's runs
-(`results/zeroshot/vsibench/definitive/analysis/3.md`; `--write-file` also puts it below).
+(`experiments/results/zeroshot/vsibench/definitive/analysis/3.md`; `--write-file` also puts it below).
 
 ## Results
 

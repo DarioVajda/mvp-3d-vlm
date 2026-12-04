@@ -13,12 +13,12 @@ g=0
 for run in $runs; do
     if [ "$mode" = test ]; then
         CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python -m mvp.mechanistic_interpretability.activation_patching.patch_modules --run $run --corrupt mirror \
-            --ids 3584 1107 1252 --out results/explainability/patch_modules_mirror_test \
+            --ids 3584 1107 1252 --out experiments/results/explainability/patch_modules_mirror_test \
             > logs/pool/patch_modules_test_${run}.log 2>&1 &
     else
         for s in 0 4 8 12; do
             CUDA_VISIBLE_DEVICES=$g PYTHONPATH=src python -m mvp.mechanistic_interpretability.activation_patching.patch_modules --run $run --corrupt mirror \
-                --shard $s/16 --out results/patch_modules_mirror > logs/pool/patch_modules_${run}_shard${s}of16.log 2>&1 &
+                --shard $s/16 --out experiments/results/patch_modules_mirror > logs/pool/patch_modules_${run}_shard${s}of16.log 2>&1 &
         done
         g=$((g + 1))
     fi

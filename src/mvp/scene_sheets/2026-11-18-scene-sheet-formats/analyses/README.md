@@ -2,14 +2,14 @@
 
 Each `.py` here writes the `.md` of the same name (`analyse_<x>.py` writes `<x>_analysis.md`) to stdout, except
 `compare_variants.py`, which writes `variants_table.md` into its work folder. All of them read the predictions in
-`../results/<run>/`, as each notebook saved them; most also read sheets from `data/` (not in git, see the README's
+`../experiments/results/<run>/`, as each notebook saved them; most also read sheets from `data/` (not in git, see the README's
 "Running the pipeline"). Run from the repository root with `PYTHONPATH=src`. `<M>` is a checkout whose `data/` has the
 sheets named, and `<E>` is this experiment folder.
 
 Which results are confirmatory is set by the pre-registrations alone (`../pipeline_tests.md`). Everything here is
 descriptive or exploratory unless it is marked as a registered result recomputed from the predictions.
 
-## Runs (`../results/`)
+## Runs (`../experiments/results/`)
 
 | Folder | Notebook | Questions | Conditions |
 |---|---|---|---|

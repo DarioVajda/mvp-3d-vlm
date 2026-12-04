@@ -53,7 +53,7 @@ def main():
     ap.add_argument("--add", type=int, nargs="*", default=[3584], help="ids always included")
     ap.add_argument("--layers", type=int, nargs="+", default=[3, 7, 11, 15, 19])
     ap.add_argument("--shard", default="0/1", help="k/n: process every n-th question starting at k")
-    ap.add_argument("--out", default="results/explainability/patch_text_v10")
+    ap.add_argument("--out", default="experiments/results/explainability/patch_text_v10")
     args = ap.parse_args()
     k, n = map(int, args.shard.split("/"))
 
@@ -72,7 +72,7 @@ def main():
     print(f"{args.run}: {len(docs)} questions in shard {k}/{n}, {len(done)} done, layers {args.layers}", flush=True)
 
     t0 = time.time()
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     tok = m.processor.tokenizer
     layers = m.qwen.model.language_model.layers

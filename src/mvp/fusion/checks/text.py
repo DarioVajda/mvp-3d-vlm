@@ -20,7 +20,7 @@ from mvp.train.data import to_device
 
 DEV = "cuda"
 QKNU = dict(rope3=True, local_bias=True, pe="3d", bias_nu=[0.1, 6.0], pe_dmax=10.0, pixels=TRAIN_PIXELS, grad_ckpt=True)
-CKPT = "results/train/2B_v10_xa3_qknu_s0/branches/step5750/final.pt"
+CKPT = "experiments/results/train/2B_v10_xa3_qknu_s0/branches/step5750/final.pt"
 QS = ["How many chairs are in this room?", "What is the size of the room in square meters?",
       "Is the door to the left of the bed? Answer in one sentence."]
 

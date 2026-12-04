@@ -1,4 +1,4 @@
-"""Per-task results tables for the main zero-shot VSI-Bench / MMSI-Bench runs in results/zeroshot/ (shards merged)."""
+"""Per-task results tables for the main zero-shot VSI-Bench / MMSI-Bench runs in experiments/results/zeroshot/ (shards merged)."""
 import json
 import re
 from collections import defaultdict

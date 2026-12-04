@@ -4,8 +4,8 @@ sys.path.insert(0, "src")
 import numpy as np
 from mvp.mechanistic_interpretability import ROOT
 
-ITEMS = "results/explainability/revsi/heading_v1/select/items.json"
-OUT = "results/explainability/revsi/masks_v1"
+ITEMS = "experiments/results/explainability/revsi/heading_v1/select/items.json"
+OUT = "experiments/results/explainability/revsi/masks_v1"
 FRAMES, MAX_INST, SHEET = 32, 3, 8
 slug = lambda s: s.replace(" ", "_").replace("/", "_")
 

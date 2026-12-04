@@ -100,7 +100,7 @@ tokens, the first-word answer.
 - **One environment:** every run of every experiment at one commit, in one environment, with the linear-attention
   kernels. Qwen3.5's answers differ with and without them (repository README: 89.6% identical). Each model's revision is
   the cached snapshot, recorded by the smoke test in
-  `results/zeroshot/vsibench/definitive/model_revision_<model>.txt` (e.g. `model_revision_qwen3_5_2B.txt`).
+  `experiments/results/zeroshot/vsibench/definitive/model_revision_<model>.txt` (e.g. `model_revision_qwen3_5_2B.txt`).
 
 ### 2.2 Video
 
@@ -254,7 +254,7 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
 - **Earlier runs.** No earlier run is reused for experiments 1 and 3–6. Every earlier run differs from these settings
   in at least one way: relative units or first-camera axes, `first_seen` fields, 256 tokens, a subset of the questions,
   or another commit and environment. Earlier results are background only. Experiment 2 has its own runs (2B, `0f7c5f2`,
-  `results/zeroshot/vsibench/gold_sheet_relations_full/`); experiment 3 reads them as its gold twins.
+  `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/`); experiment 3 reads them as its gold twins.
 
 ### 2.8 Running
 
@@ -271,7 +271,7 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
   running reports measured times.
 - **Data on the final cluster:** it needs its own copies of VSI-Bench's videos and `test.jsonl`, every scene's VGGT
   outputs with their dense depth, the gold and pipeline sheet roots (checked by hash), and the model snapshots.
-- **Outputs:** every run goes to `results/zeroshot/vsibench/definitive/`, named by its run (section 4), so that a
+- **Outputs:** every run goes to `experiments/results/zeroshot/vsibench/definitive/`, named by its run (section 4), so that a
   shared run exists once and every experiment's analysis reads it there. Commit only that folder, with the commit the
   runs were made at.
 - **Stops:** stop and report on any failed hash, count, test or check. Don't edit code, settings or the experiment file
@@ -308,7 +308,7 @@ hypothesis.
 Registered in `src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/README.md` and run with Qwen3.5-2B at `0f7c5f2`, on all
 5,130 questions. `2_gold_sheet_relations.md` holds its design, results and conclusion, and wins over this file where
 they differ. Like every experiment, it is analysed on the 5,125 analysed questions (2.3): `drop_excluded.py` writes
-that analysis to `results/zeroshot/vsibench/definitive/analysis/2.md`; the one on all 5,130 stays in its README. Its
+that analysis to `experiments/results/zeroshot/vsibench/definitive/analysis/2.md`; the one on all 5,130 stays in its README. Its
 five conditions (A video only, B + gold sheet, C + gold sheet + relations, D and E the two sheets without the video)
 are the gold twins of experiment 3, on the same 5,125 questions.
 
@@ -463,7 +463,7 @@ A run with the same flags serves every condition it matches, so it is made once.
 | R22 | gold, csv; Qwen3.5-9B | yes | direct | S9D |
 
 That is 17 runs; R2 and R4 (structured CoT, 3.5) were dropped on 2026-11-29. Each writes
-`results/zeroshot/vsibench/definitive/<model>_<run>.jsonl`: `qwen3_5_2B_R1.jsonl` to `qwen3_5_2B_R17.jsonl`, then
+`experiments/results/zeroshot/vsibench/definitive/<model>_<run>.jsonl`: `qwen3_5_2B_R1.jsonl` to `qwen3_5_2B_R17.jsonl`, then
 `qwen3_5_4B_R20.jsonl` and `qwen3_5_9B_R22.jsonl`. A run another experiment has already made is skipped (`definitive.py`, section 6). The pipeline rows (R9–R16) all read pipeline_v4's sheets with
 `--metric-scale sheet` (`--sheets-root tasks/openvocab_adapter/out_v4`); `python
 src/mvp/scene_sheets/definitive_experiments/definitive.py list` prints every run's full command.
@@ -515,7 +515,7 @@ reads the build alone.
    does (`mvp.eval.vsibench.prompt_parts`), without a model. For pipeline sheets it also checks their frames against
    the video's, their visible times against the video's labels, that they say metres, and the cameras or narrative.
 5. **Analysis scripts:** `analysis.py <n>` reads the shared runs and writes experiment n's Results block (the measures
-   of 2.7 and the comparisons of section 3) to `results/zeroshot/vsibench/definitive/analysis/<n>.md`; `--write-file`
+   of 2.7 and the comparisons of section 3) to `experiments/results/zeroshot/vsibench/definitive/analysis/<n>.md`; `--write-file`
    also puts it in the experiment file.
 
 ### TODO (experiment 6 only)
@@ -553,7 +553,7 @@ are built (6.4).
 
 1. **The code.** Check out `scene_sheet_formats` at the commit to run and note it. Change nothing in `src/` until every
    run is done: the first job records git's tree id of that folder and the Python packages in
-   `results/zeroshot/vsibench/definitive/environment.json`, and every later job stops if they differ or if the folder
+   `experiments/results/zeroshot/vsibench/definitive/environment.json`, and every later job stops if they differ or if the folder
    has uncommitted changes. Committing results does not change them.
 2. **The environments.**
    - `.venv`, the project's (`slurm/setup_venv.sh`), with Qwen3.5's linear-attention kernels
@@ -604,10 +604,10 @@ these steps in order; `run_1_formats.sh runs analysis` runs only the steps named
 | `prompts` | `--print-prompt 4` on `prompt_check_ids.txt` (no weights loaded), checked against the renderer and the video's frames and labels | a prompt differs |
 | `smoke` | each smoke run on 20 questions (2 per question type; F1 on its 6 computing questions, every prompt and reply printed), then each model's revision in `model_revision_<model>.txt` | an answer is missing, under 90% parse, a sheet adds no tokens, a `--no-video` answer has frames, an F1 reply has no "Answer:" line, a revision differs from the one recorded |
 | `runs` | the experiment's runs, each made once (6.3) | a run does not finish |
-| `analysis` | `analysis.py <n>`: the Results tables in `results/zeroshot/vsibench/definitive/analysis/<n>.md` | a run is missing or incomplete |
+| `analysis` | `analysis.py <n>`: the Results tables in `experiments/results/zeroshot/vsibench/definitive/analysis/<n>.md` | a run is missing or incomplete |
 
 Experiments 3 and 4 first build pipeline_v4's sheets unless they are built (6.4). Everything a script prints also goes
-to `results/zeroshot/vsibench/definitive/logs/`.
+to `experiments/results/zeroshot/vsibench/definitive/logs/`.
 
 **On any failure, stop and report** (2.8) with the end of the log. Don't edit code, settings, id lists or experiment
 files to get past a check.
@@ -617,7 +617,7 @@ files to get past a check.
 - Before a run starts, its prediction file is read. If it answers every question once, the run is skipped without
   loading the model; if it answers some, the eval resumes after them. A last line cut off by a kill is first moved to
   `<file>.cut-<time>`.
-- A run is made under a lock: a folder `results/zeroshot/vsibench/definitive/locks/<model>_<run>.lock/` with its
+- A run is made under a lock: a folder `experiments/results/zeroshot/vsibench/definitive/locks/<model>_<run>.lock/` with its
   owner's host, process and Slurm job. A job that finds a run locked does its other runs first, then waits for it.
 - A lock whose owner is gone is taken over when the job can tell: the same host and the process is dead, or a Slurm job
   that `squeue` no longer lists. Otherwise the job waits and prints the owner every 10 minutes; if that job is no
@@ -655,12 +655,12 @@ peak; don't change the batch size yourself.
 ### 6.6 What to send back, and what to commit
 
 - **Report:** the output of `definitive.py status` (each run's measured time, GPU and peak memory: report measured
-  times, there are no estimates for this cluster), `results/zeroshot/vsibench/definitive/pipeline_v4_build_report.md`,
+  times, there are no estimates for this cluster), `experiments/results/zeroshot/vsibench/definitive/pipeline_v4_build_report.md`,
   and the log of any step that failed.
-- **Commit** only `results/zeroshot/vsibench/definitive/`: the predictions and their summaries, `run_log.jsonl`,
+- **Commit** only `experiments/results/zeroshot/vsibench/definitive/`: the predictions and their summaries, `run_log.jsonl`,
   `environment.json`, `packages.txt`, `model_revision_*.txt`, `pipeline_v4_root.json` and the build report, `logs/`,
   `analysis/` and `sheet_statistics/`. Name the code commit the runs were made at in the commit message (`environment.json` has it). Not
-  `results/_scratch/` (smoke runs and printed prompts) or `tasks/`.
+  `experiments/results/_scratch/` (smoke runs and printed prompts) or `tasks/`.
 
 ### 6.7 Settings
 
@@ -676,8 +676,8 @@ The scripts read these environment variables (`common.sh`). Set them the same wa
 | `GOLD_ROOT` | `tasks/openvocab_adapter/out_full` | the gold sheets |
 | `PIPE_ROOT` | `tasks/openvocab_adapter/out_v4` | pipeline_v4's sheets |
 | `PIPE_WORK` | `tasks/openvocab_adapter/out_v4_work` | the build's work folder |
-| `DEF_OUT` | `results/zeroshot/vsibench/definitive` | the runs and everything recorded with them |
-| `DEF_GOLD_TWINS` | `results/zeroshot/vsibench/gold_sheet_relations_full` | experiment 2's five runs (experiment 3's gold twins) |
+| `DEF_OUT` | `experiments/results/zeroshot/vsibench/definitive` | the runs and everything recorded with them |
+| `DEF_GOLD_TWINS` | `experiments/results/zeroshot/vsibench/gold_sheet_relations_full` | experiment 2's five runs (experiment 3's gold twins) |
 | `BATCH_9B` | `8` | the 9B's `--batch-size` |
 | `HF_HUB_OFFLINE` | `1` | models from the cache only |
 
@@ -714,7 +714,7 @@ PYTHONPATH=src .venv/bin/python src/mvp/scene_sheets/definitive_experiments/drop
   experiment 2's `make_table.py` into `analysis/2.md`. It also checks that experiment 7's statistics cover exactly the
   analysed questions. `--write-file` also puts each Results block into its experiment file.
 - Running it again changes nothing. A run whose lock is held is left alone.
-- Commit `results/zeroshot/vsibench/definitive/` and `results/zeroshot/vsibench/gold_sheet_relations_full/` (both get
+- Commit `experiments/results/zeroshot/vsibench/definitive/` and `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/` (both get
   an `excluded/` folder), and the experiment files if `--write-file` changed them.
 
 **The build.** The pipeline_v4 root built before 2026-11-29 has 286 scenes: scannetpp/7831862f02, now analysed, failed

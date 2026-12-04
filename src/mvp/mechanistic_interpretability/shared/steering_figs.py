@@ -162,7 +162,7 @@ def steering(Ss, ax, path, sub="conf"):
            "direction = difference of class means,", 19, GREY)
     c.text(118, 946, "strength in units of the class gap · end-of-question site = residual state at the question mark, final site = layer-15 attention output at the last "
            "prompt position ·", 19, GREY)
-    c.text(118, 972, f"bands = 95% room-bootstrap intervals (seed 0) · label-permuted = mean of {N_CTRL} directions, seed 0 · results/explainability/revsi/steer/<run>/logits.npy", 19, GREY)
+    c.text(118, 972, f"bands = 95% room-bootstrap intervals (seed 0) · label-permuted = mean of {N_CTRL} directions, seed 0 · experiments/results/explainability/revsi/steer/<run>/logits.npy", 19, GREY)
     c.save(path)
 
 
@@ -197,13 +197,13 @@ def transfer(Ss, path, sub="conf"):
            "from readout fitting and", 19, GREY)
     c.text(118, 946, "steering selection) · end of question = residual state at the question mark, before options = residual state at the line break after 'Options:', each at its "
            "frozen layer;", 19, GREY)
-    c.text(118, 972, "final site = layer-15 attention output at the last prompt position · projections on difference-of-class-means directions · results/explainability/revsi/steer/<run>/logits.npy", 19, GREY)
+    c.text(118, 972, "final site = layer-15 attention output at the last prompt position · projections on difference-of-class-means directions · experiments/results/explainability/revsi/steer/<run>/logits.npy", 19, GREY)
     c.save(path)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/explainability/revsi/steer")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi/steer")
     args = ap.parse_args()
     Ss = {r: load(r, args.out) for r in RUNS}
     d = os.path.join(ROOT, args.out, "figs")

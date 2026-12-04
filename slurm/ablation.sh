@@ -8,11 +8,11 @@
 #   slurm/ablation.sh run <run>       one run on the (first) visible GPU: trunk (mvp.train.run), decay branch + VSI
 #                                     eval (slurm/decay_eval.sh), collector (mvp.train.wsd_collect)
 #   slurm/ablation.sh smoke <row>     short smoke test of <row>: 20 steps, decay 10 steps, 5 VSI questions per task,
-#                                     frames 8/16/32 in equal shares; writes results/train/smoke_<row>_s1 (not tracked)
+#                                     frames 8/16/32 in equal shares; writes experiments/results/train/smoke_<row>_s1 (not tracked)
 # Runs inside the container from the project root, e.g.
 #   slurm/submit.sh -J 2B_abl_grid_s1 -A lkm --constraint 'GPU_BRD:B300|GPU_BRD:B200' -c 12 --mem 128G -t 1-00:00:00 \
 #       -- bash slurm/ablation.sh run 2B_abl_grid_s1
-# Logs go to logs/train/ablation/; the node and GPU type of each run to results/train/<run>/gpu.txt.
+# Logs go to logs/train/ablation/; the node and GPU type of each run to experiments/results/train/<run>/gpu.txt.
 # Scale check (2026-11-20): the same recipe on Qwen3.5-4B, cross-attention and LoRA only, seed 0 (rows 4B_*, options
 # as their 2B rows). One B300 node with 2 GPUs per run, NPROC=2 (torchrun; the same steps and batch as on one GPU):
 #   NPROC=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True slurm/submit.sh -J 4B_v10_xa3_nu_s0 -A lkm \
@@ -62,7 +62,7 @@ log() { echo "[$(date '+%F %T')] $*"; }
 # DECAY_STEPS and EVAL_ARGS override the schedule and the eval (smoke tests).
 lane() {
     local run=$1; shift
-    local row=${run%_s*} seed=${run##*_s} trunk=results/train/$run rc=0
+    local row=${run%_s*} seed=${run##*_s} trunk=experiments/results/train/$run rc=0
     row=${row#smoke_}  # smoke tests: smoke_<row>_s<seed>
     local size=${row%%_*}  # 2B, 4B or 9B; a 4B or 9B row has its 2B row's options
     local warm=${WARMUP:-750} stable=${STABLE:-5000} np=${NPROC:-1}

@@ -76,13 +76,13 @@ def main():
     ap.add_argument("--step", type=int, default=5750)
     ap.add_argument("--per-type", type=int, default=70, help="as patch_tokens.py: per difficulty, seed 0, plus id 3584")
     ap.add_argument("--identity-checks", type=int, default=3, help="questions on which the identity variant is run")
-    ap.add_argument("--out", default="results/explainability/attn_decomp_v10")
+    ap.add_argument("--out", default="experiments/results/explainability/attn_decomp_v10")
     args = ap.parse_args()
     from mvp.fusion.model import FusionVL
     out = f"{ROOT}/{args.out}/{args.run}"
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
     lm = m.qwen.model.language_model
     lm.config._attn_implementation = "sdpa_store"
     assert all(lm.config.layer_types[L] == "full_attention" for L in LAYERS) and max(m.pairs) < min(LAYERS)

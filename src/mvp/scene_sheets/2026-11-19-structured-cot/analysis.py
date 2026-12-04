@@ -14,7 +14,7 @@ from mvp.paths import ROOT, SCENE_SHEETS
 from mvp.reporting.compare_runs import holm, paired, sign_test
 
 HERE = Path(__file__).parent
-RESULTS = ROOT / "results/zeroshot/vsibench/structured_cot/explore200"
+RESULTS = ROOT / "experiments/results/zeroshot/vsibench/structured_cot/explore200"
 CONDITIONS = {"A": ("A_video", "video only, direct"), "B": ("video_cot", "video only, structured CoT"),
               "C": ("gold_csv", "gold sheet, direct"), "D": ("gold_cot", "gold sheet, structured CoT"),
               "E": ("gold_relations", "gold sheet + relations, direct")}
@@ -107,7 +107,7 @@ def report(root):
     boot = bootstrap(runs)
     lines = ["# Structured CoT pilot: analysis", "",
              "<!-- Written by analysis.py in this folder; edit that, not this file. -->", "",
-             f"The predictions of `explore_cot.ipynb` (`results/zeroshot/vsibench/structured_cot/explore200/`), "
+             f"The predictions of `explore_cot.ipynb` (`experiments/results/zeroshot/vsibench/structured_cot/explore200/`), "
              f"analysed as the README's Metrics and analysis section specifies: {n} questions (`explore200_ids.txt`, "
              "25 per task), Qwen3.5-2B, 16 frames (`uniform128`), 2,048 new tokens, final answer scored, gold sheets "
              "as csv, on one L4. Bootstrap intervals: questions resampled within each question type, the same "

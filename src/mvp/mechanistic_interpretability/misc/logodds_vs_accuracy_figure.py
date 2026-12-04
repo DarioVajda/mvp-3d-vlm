@@ -3,7 +3,7 @@ import json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 sys.path.insert(0, f"{ROOT}/src")
 import numpy as np
-OUT = f"{ROOT}/results/explainability/paper_figs"
+OUT = f"{ROOT}/experiments/results/explainability/paper_figs"
 DATA = f"{OUT}/logodds_vs_accuracy.npz"
 if sys.argv[1:] == ["data"]:                    # step 1, project venv (torch, no matplotlib): dump the per-answer values
     from mvp.mechanistic_interpretability.heading_pairs_swaps import heading_report as R

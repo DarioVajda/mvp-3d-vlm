@@ -210,7 +210,7 @@ def main():
     ap.add_argument("--thr", type=float, default=0.25, help="OWLv2 score threshold")
     ap.add_argument("--max-inst", type=int, default=3, help="boxes kept per phrase per frame")
     ap.add_argument("--masker", choices=["owl_sam2", "sam3"], default="owl_sam2")
-    ap.add_argument("--out", default="results/explainability/objsal_test")
+    ap.add_argument("--out", default="experiments/results/explainability/objsal_test")
     args = ap.parse_args()
     out = f"{args.out}/{args.id}"
     os.makedirs(out, exist_ok=True)
@@ -223,7 +223,7 @@ def main():
     # the grid each frame gets from Qwen's processor (the same processor every checkpoint uses)
     from transformers import AutoProcessor
     from mvp.fusion.inputs import EVAL_PIXELS, InputBuilder
-    model_id = json.load(open(f"results/train/{args.runs[0]}/args.json")).get("model", "Qwen/Qwen3.5-2B")
+    model_id = json.load(open(f"experiments/results/train/{args.runs[0]}/args.json")).get("model", "Qwen/Qwen3.5-2B")
     grids = InputBuilder(AutoProcessor.from_pretrained(model_id, **EVAL_PIXELS)).visual(frames)["image_grid_thw"].tolist()
 
     masker = object_masks_sam3 if args.masker == "sam3" else object_masks
@@ -241,7 +241,7 @@ def main():
               "models": {}}
     maps_by_run = {}
     for run in args.runs:
-        rec, maps, attn = saliency(f"results/train/{run}/branches/step{args.step}", doc, frames, idx)
+        rec, maps, attn = saliency(f"experiments/results/train/{run}/branches/step{args.step}", doc, frames, idx)
         print(f"{run}: {rec['arm']} margin {rec['margin']:.2f} top {rec['top_token']!r} gt {rec['gt_token']!r} {time.time() - t0:.0f}s", flush=True)
         dest = sum(maps[k] for k in maps if k.startswith("dest_"))
         rec["enrichment"] = {name: {p: enrichment(v, cells[p], fr) for p in phrases}

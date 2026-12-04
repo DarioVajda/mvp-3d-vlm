@@ -9,7 +9,7 @@ from mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.revs
 from mvp.mechanistic_interpretability.shared.states import FRAMES, offsets
 from mvp.mechanistic_interpretability.shared.steering import QUADS
 
-OUT = "results/explainability/revsi/heading_v1"
+OUT = "experiments/results/explainability/revsi/heading_v1"
 COPIED = ("README.md", "SHA256SUMS", "agent", "inputs", "plan/Study_plan.md", "plan/revsi_heading_protocol.md", "tools")
 PARTS = ("prefix", "facing", "pre", "target", "post")
 SHIFTS = (1, 2, 3)                                    # label-only control: line j shows the letter j + shift (mod 4)
@@ -75,7 +75,7 @@ def main():
     ap.add_argument("--csv", action="store_true", help="only write the dataset csv from the frozen item list")
     ap.add_argument("--handoff", help="the extracted hand-off archive (required unless --csv)")
     ap.add_argument("--out", default=OUT)
-    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
     args = ap.parse_args()
     if args.csv:
         return write_csv(args.out)

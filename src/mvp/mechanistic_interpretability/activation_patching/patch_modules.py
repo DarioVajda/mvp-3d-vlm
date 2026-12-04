@@ -149,7 +149,7 @@ def main():
     print(f"{args.run}: {len(docs)} questions in shard {k}/{n}, {len(done)} done, corrupt {args.corrupt}, parts {args.parts}", flush=True)
 
     t0 = time.time()
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     tok = m.processor.tokenizer
     layers = m.qwen.model.language_model.layers

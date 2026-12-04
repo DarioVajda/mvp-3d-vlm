@@ -5,7 +5,7 @@
 set -euo pipefail
 common=(--epochs 5 --cap 6000 --appearance --evals-per-epoch 2 --lr 1e-4 --weight-decay 0.01)
 export TRAIN_SBATCH="-t 16:00:00 --constraint GPU_BRD:B300|GPU_BRD:B200"
-jobs=results/train/jobs_2B_v4.txt
+jobs=experiments/results/train/jobs_2B_v4.txt
 : > "$jobs"
 slurm/train_eval.sh lora     2B_v4_lora              "${common[@]}"                                  | tee -a "$jobs"
 for nm in 1e-5 3e-5; do

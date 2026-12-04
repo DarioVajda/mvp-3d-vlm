@@ -5,8 +5,8 @@ from collections import Counter
 import numpy as np
 
 from mvp.explain import ROOT
-SRC = f"{ROOT}/results/explainability/jspace_v7"
-OUT = f"{ROOT}/results/explainability/jspace_v7/exports"
+SRC = f"{ROOT}/experiments/results/explainability/jspace_v7"
+OUT = f"{ROOT}/experiments/results/explainability/jspace_v7/exports"
 os.makedirs(OUT, exist_ok=True)
 MODELS = {"lora_s0": "lora_only", "additive_s0": "additive", "xa3_both_s0": "cross_attention"}
 CELLS = {"top": "additive_salient", "own": "own_salient", "rand": "random", "text": "last_12_prompt_tokens"}
@@ -34,7 +34,7 @@ kinds = Counter()
 with gzip.open(f"{OUT}/jspace_readouts.csv.gz", "wt", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, COLS); w.writeheader()
     for m, arm in MODELS.items():
-        ev = {x["id"]: x for x in map(json.loads, open(f"{ROOT}/results/train/2B_v7_{m}/branches/step10750/eval/vsi_f32_full.jsonl"))}
+        ev = {x["id"]: x for x in map(json.loads, open(f"{ROOT}/experiments/results/train/2B_v7_{m}/branches/step10750/eval/vsi_f32_full.jsonl"))}
         recs = [json.loads(l) for l in open(f"{SRC}/{m}/readouts.jsonl")]
         # text-token records are stored in prompt order, 12 per question x lens x layer
         total = Counter((r["id"], r["lens"], r["layer"]) for r in recs if r["kind"] == "text"); seen = Counter()

@@ -10,9 +10,9 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 MAIN = "/shared/workspace/povejmo/math/projects/mvp"                    # training runs live in the main checkout
-MASK = f"{ROOT}/results/explainability/revsi/xattn_mask_v1/report.json"
+MASK = f"{ROOT}/experiments/results/explainability/revsi/xattn_mask_v1/report.json"
 PATCH = f"{ROOT}/task-results/2026-11-15-lm-attention-weights-3584/page/v10_all/patch_both.json"
-OUT = f"{ROOT}/results/slide_figs"
+OUT = f"{ROOT}/experiments/results/slide_figs"
 for p in glob.glob("/shared/workspace/povejmo/fonts/open-sans/*.ttf"):
     fm.fontManager.addfont(p)
 INK, GREY, GREY2, RULE, GRID, ACC, WARM = "#232830", "#5f6670", "#9aa1ab", "#c9ced6", "#eceef1", "#133844", "#9c5a24"
@@ -46,7 +46,7 @@ def save(fig, name):
 
 
 def branch(run):
-    b = [x for x in json.load(open(f"{MAIN}/results/train/{run}/branches.json"))["branches"] if x["trunk_step"] == 5750]
+    b = [x for x in json.load(open(f"{MAIN}/experiments/results/train/{run}/branches.json"))["branches"] if x["trunk_step"] == 5750]
     assert len(b) == 1 and b[0]["vsi_n"] == 5130, run
     return b[0]
 
@@ -54,14 +54,14 @@ def branch(run):
 # ---------------------------------------------------------------------------------------------------------------- 1
 def vggt_curve():
     """Over 31 videos and all VGGT layers: how well the similarity of patches from different frames follows their 3D
-    distance (-Spearman) and picks out the same object (AUC); results/explainability/vggt_similarity/metrics.npz (vggt_layers.py;
+    distance (-Spearman) and picks out the same object (AUC); experiments/results/explainability/vggt_similarity/metrics.npz (vggt_layers.py;
     index l + 1 = aggregator layer l; concat view, centred tokens)."""
-    Mx = np.load(f"{ROOT}/results/explainability/vggt_similarity/metrics.npz")
+    Mx = np.load(f"{ROOT}/experiments/results/explainability/vggt_similarity/metrics.npz")
     assert Mx["rho3c"].shape[:2] == (31, 25)
     Ls = np.arange(24)
     geo = -np.nanmean(Mx["rho3c"][:, 1:, 2, 1], 0)
     hit = np.nanmean(Mx["nn_hit"][:, 1:, 2, 1], 0)                        # most similar other-frame patch within 2 units in 3D
-    chance = np.nanmean([v["nn_chance"] for v in json.load(open(f"{ROOT}/results/explainability/vggt_similarity/meta.json"))["videos"]])
+    chance = np.nanmean([v["nn_chance"] for v in json.load(open(f"{ROOT}/experiments/results/explainability/vggt_similarity/meta.json"))["videos"]])
     fig = plt.figure(figsize=(1000 / 72, 820 / 72), dpi=72)
     ax = fig.add_axes([0.13, 0.2, 0.83, 0.6])
     ax.axvspan(1.5, 9.5, color=GRID, zorder=0)
@@ -337,8 +337,8 @@ def mask_simple():
 
 
 # ---------------------------------------------------------------------------------------------------------------- paper
-FWD = f"{ROOT}/results/explainability/forward_conditions/report_s{{}}_final.log"
-HEADING = f"{ROOT}/results/explainability/revsi/heading_v1/report_with_additive/report.json"
+FWD = f"{ROOT}/experiments/results/explainability/forward_conditions/report_s{{}}_final.log"
+HEADING = f"{ROOT}/experiments/results/explainability/revsi/heading_v1/report_with_additive/report.json"
 
 
 def forward_acc(seed):
@@ -403,8 +403,8 @@ def vggt_maps_vertical():
     figure A) as one column: the query patch, then its cosine similarity to every patch of the same frame at five
     depths, raw and centred tokens (concat view). Same video (scene0357_01), patch (backpack) and colour scale."""
     from matplotlib.colors import LinearSegmentedColormap as LSC
-    z = np.load(f"{ROOT}/results/explainability/vggt_similarity/maps_scene0357_01.npz")
-    NL = json.load(open(f"{ROOT}/results/explainability/vggt_similarity/meta.json"))["layers"]
+    z = np.load(f"{ROOT}/experiments/results/explainability/vggt_similarity/maps_scene0357_01.npz")
+    NL = json.load(open(f"{ROOT}/experiments/results/explainability/vggt_similarity/meta.json"))["layers"]
     T, H, W = (int(v) for v in z["grid"])
     r = list(z["objects"]).index("backpack")
     roi = int(z["rois"][r])

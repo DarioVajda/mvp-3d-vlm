@@ -164,8 +164,8 @@ def layer_stats(X, geo, objs, rois):
 @torch.no_grad()
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--masks", default="results/explainability/detail_v10/2B_v10_xa3_qknu_s0", help="directory of <id>_masks.npz")
-    ap.add_argument("--out", default="results/explainability/vggt_similarity")
+    ap.add_argument("--masks", default="experiments/results/explainability/detail_v10/2B_v10_xa3_qknu_s0", help="directory of <id>_masks.npz")
+    ap.add_argument("--out", default="experiments/results/explainability/vggt_similarity")
     ap.add_argument("--frames", type=int, default=32)
     ap.add_argument("--anchors", type=int, default=2048)
     ap.add_argument("--pairs", type=int, default=200_000, help="pairs sampled for each Spearman correlation")

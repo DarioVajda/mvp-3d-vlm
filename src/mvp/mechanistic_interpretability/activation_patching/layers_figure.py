@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-SRC = sys.argv[1] if len(sys.argv) > 1 else f"{ROOT}/results/explainability/patch_both_v10/by_gpu/patch_both_gpu.json"
-OUT = sys.argv[2] if len(sys.argv) > 2 else f"{ROOT}/results/explainability/paper_figs"
+SRC = sys.argv[1] if len(sys.argv) > 1 else f"{ROOT}/experiments/results/explainability/patch_both_v10/by_gpu/patch_both_gpu.json"
+OUT = sys.argv[2] if len(sys.argv) > 2 else f"{ROOT}/experiments/results/explainability/paper_figs"
 os.makedirs(OUT, exist_ok=True)
 for p in glob.glob("/shared/workspace/povejmo/fonts/open-sans/*.ttf"):
     fm.fontManager.addfont(p)

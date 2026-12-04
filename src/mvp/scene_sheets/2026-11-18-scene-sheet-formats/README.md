@@ -68,7 +68,7 @@ docs/, earlier experiments, and papers in papers/ (file, page and verbatim quote
 paper backs as an assumption. -->
 
 - **Baseline model.** Qwen3.5-2B, thinking off, 16 frames: **43.5** overall on the full VSI-Bench (README, "Qwen3.5
-  (VSI-Bench, 16 uniform frames)"; `results/zeroshot/vsibench/qwen3_5/qwen3_5_2B_f16.jsonl`). That run used
+  (VSI-Bench, 16 uniform frames)"; `experiments/results/zeroshot/vsibench/qwen3_5/qwen3_5_2B_f16.jsonl`). That run used
   `sampling: qwen` (16 frames over the whole video, per its `_summary.json`), not the sheets' frames, so it is not
   reused as condition A.
 - **The sheets.** One pipeline sheet (VGGT + SAM 3 + tracking on the 16 `uniform128` frames) for each of the 2,728
@@ -110,7 +110,7 @@ was run with exactly this configuration; compare on the questions both runs shar
 Example, from docs/scene_sheet_plan.md (varies: [visual.video, scene_sheet.source]):
 | ID | Condition | `visual.video` | `scene_sheet.source` | Role | Existing run |
 |---|---|---|---|---|---|
-| A | Video only | true | none | baseline | results/zeroshot/vsibench/spatial_mllm_sampling/4B_uniform16.jsonl |
+| A | Video only | true | none | baseline | experiments/results/zeroshot/vsibench/spatial_mllm_sampling/4B_uniform16.jsonl |
 | B | Sheet only | false | pipeline | treatment | |
 | C | Video + sheet | true | pipeline | treatment | |
 | D | Video + perfect sheet | true | oracle | upper bound | |
@@ -315,14 +315,14 @@ All commands run from the repository root on the cluster, at a commit with this 
 
    ```bash
    python -m mvp.eval.vsibench --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 \
-       --final-answer --ids src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/smoke_ids.txt --out results/_scratch/ssf_smoke/A.jsonl
+       --final-answer --ids src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/smoke_ids.txt --out experiments/results/_scratch/ssf_smoke/A.jsonl
    python -m mvp.eval.vsibench --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 \
-       --final-answer --ids src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/smoke_ids.txt --out results/_scratch/ssf_smoke/B.jsonl \
+       --final-answer --ids src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/smoke_ids.txt --out experiments/results/_scratch/ssf_smoke/B.jsonl \
        --sheet-source pipeline --sheet-format csv --sheets-root tasks/openvocab_adapter/out
-   python src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/cluster_checks.py smoke results/_scratch/ssf_smoke/A.jsonl \
-       results/_scratch/ssf_smoke/B.jsonl --n 20
+   python src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/cluster_checks.py smoke experiments/results/_scratch/ssf_smoke/A.jsonl \
+       experiments/results/_scratch/ssf_smoke/B.jsonl --n 20
    python src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/cluster_checks.py revision Qwen/Qwen3.5-2B \
-       results/zeroshot/vsibench/scene_sheet_formats/model_revision.txt
+       experiments/results/zeroshot/vsibench/scene_sheet_formats/model_revision.txt
    ```
 
 **The 11 runs**, one command per condition. They are independent, so they can run in parallel, and each resumes
@@ -330,7 +330,7 @@ from its `--out` file if stopped:
 
 ```bash
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --ids src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/question_ids.txt"
-OUT=results/zeroshot/vsibench/scene_sheet_formats
+OUT=experiments/results/zeroshot/vsibench/scene_sheet_formats
 SHEETS=tasks/openvocab_adapter/out
 python -m mvp.eval.vsibench $COMMON --out $OUT/qwen3_5_2B_A_video.jsonl
 python -m mvp.eval.vsibench $COMMON --sheet-source pipeline --sheet-format csv            --sheets-root $SHEETS --out $OUT/qwen3_5_2B_B_csv.jsonl
@@ -369,7 +369,7 @@ The checks add a few minutes. No sheets are built (they exist) and nothing is tr
 ## Results
 
 <!-- make_table:start -->
-Written by `make_table.py` from `results/zeroshot/vsibench/scene_sheet_formats` (2,728 questions per condition; scores ×100).
+Written by `make_table.py` from `experiments/results/zeroshot/vsibench/scene_sheet_formats` (2,728 questions per condition; scores ×100).
 
 | ID | Sheet | Format | Overall | Count | Abs. dist. | Obj. size | Room size | Rel. dist. | Rel. dir. | Route | Order | Parsed | Sheet tokens | vs A: better / worse | p | Holm p |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -715,9 +715,9 @@ Step C of `v5_dev_plan.md` (dev200 with the VLM) needs all 50 scenes.
 - 2026-11-24: the pipeline work after the format experiment is now in the repository: the code that makes
   pipeline_v3 and pipeline_v4 (byte for byte as `prereg_full_method.md` and `prereg_batch2_A.md` pin it), the
   notebooks as they ran, the pre-registration of the relative-direction test (`prereg_v3_relative_direction.md`,
-  written before its run and not committed until now), each run's predictions (`results/`) and the analyses
+  written before its run and not committed until now), each run's predictions (`experiments/results/`) and the analyses
   (`analyses/`). Three pre-registered tests were run, and none confirmed its hypothesis (`pipeline_tests.md`). The
-  analysis scripts read the predictions from `results/` instead of the folders they were first run from, and
+  analysis scripts read the predictions from `experiments/results/` instead of the folders they were first run from, and
   `explore200_v3.ipynb` is the version that ran, not a later local edit of it.
 - 2026-11-24: `pipeline_scorecard.py` changes, so that it can compare sheets made on all 128 frames (the pipeline's
   new default, `tasks/2026-11-24-dense-tracking.md`) with 16-frame ones:

@@ -57,7 +57,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--nframes", type=int, default=32)
     args = ap.parse_args()
-    ckpt = f"results/train/{args.run}/branches/step{args.step}/final.pt"
+    ckpt = f"experiments/results/train/{args.run}/branches/step{args.step}/final.pt"
 
     from mvp.fusion import model as M
     orig = M.FusionVL.load

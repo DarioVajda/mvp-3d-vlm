@@ -7,12 +7,12 @@
 #   3. speed: timing of SpaceTimeVLM on 24 videos, on one GPU with nothing else running
 #   slurm/submit.sh -J drop_visual -t 06:00:00 -c 32 --mem 256G --gres gpu:3 --constraint GPU_BRD:B300 \
 #       -- bash slurm/drop_visual.sh
-# SMOKE=1: 2 videos for check and speed, 1 question per type for eval, results under results/drop_visual/smoke/.
+# SMOKE=1: 2 videos for check and speed, 1 question per type for eval, results under experiments/results/drop_visual/smoke/.
 set -uo pipefail
-XA=results/train/2B_ext500_xa3_nu_s0/branches/step16451/final.pt
-LORA=results/train/2B_ext500_lora_s0/branches/step16451/final.pt
+XA=experiments/results/train/2B_ext500_xa3_nu_s0/branches/step16451/final.pt
+LORA=experiments/results/train/2B_ext500_lora_s0/branches/step16451/final.pt
 DROPS=(${DROPS:--1 3 7 9 11 15})
-OUT=results/drop_visual${SMOKE:+/smoke}
+OUT=experiments/results/drop_visual${SMOKE:+/smoke}
 IFS=, read -ra gpus <<< "${CUDA_VISIBLE_DEVICES:?}"
 export OMP_NUM_THREADS=$(( $(nproc) / ${#gpus[@]} > 0 ? $(nproc) / ${#gpus[@]} : 1 ))
 export MKL_NUM_THREADS=$OMP_NUM_THREADS

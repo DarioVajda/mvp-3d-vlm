@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
-SHEET_STATISTICS = REPO / "results/zeroshot/vsibench/definitive/sheet_statistics"
+SHEET_STATISTICS = REPO / "experiments/results/zeroshot/vsibench/definitive/sheet_statistics"
 DASH = "-"
 STATS = ["mean", "std", "median", "p10", "p90"]
 MIN_SCENES = 10  # a class in fewer scenes is left out of the classes found least often

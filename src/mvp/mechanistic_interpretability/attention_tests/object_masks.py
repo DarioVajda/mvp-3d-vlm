@@ -13,7 +13,7 @@ def main():
     ap.add_argument("--ids", type=int, nargs="+", required=True)
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--thr", type=float, default=0.5, help="SAM 3 score threshold (detail.py uses 0.5)")
-    ap.add_argument("--out", default="results/explainability/detail_v10")
+    ap.add_argument("--out", default="experiments/results/explainability/detail_v10")
     ap.add_argument("--info", default=None, help="detection summary to write (default <out>/masks_sam3.json); parallel "
                                                  "shards must each write their own file")
     args = ap.parse_args()

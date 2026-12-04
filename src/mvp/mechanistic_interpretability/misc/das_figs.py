@@ -66,7 +66,7 @@ def fig_sites(U, I, runs, path, title):
     colourbar(c, 1640, 1792, 84, "Share of pairs")
     source(c, ["ReVSI-32 relative direction · confirmation rooms (held out from subspace fitting, the choice of k and the choice of the layer) · learned = left/right subspace",
                "by distributed alignment search on discovery rooms, at k* · re-ordered: three cyclic shifts of the recipient’s options, source states from the printed order; option lines",
-               "aligned by text · other question: diagonally opposite answer, another room, both correct · dash: not defined · results/explainability/revsi/{upstream,interchange}/report.json"])
+               "aligned by text · other question: diagonally opposite answer, another room, both correct · dash: not defined · experiments/results/explainability/revsi/{upstream,interchange}/report.json"])
     c.save(path)
 
 
@@ -96,7 +96,7 @@ def fig_k(U, runs, path, title):
             p.legend(items, p.x0 + 30, p.y0 + 150, 34)
     source(c, ["ReVSI-32 relative direction · confirmation rooms (held out from subspace fitting, the choice of k and the choice of the layer), mirror pairs whose two unedited",
                "answers differ in side only, printed option order · question tokens: residual state after layer 9; option lines: after layer 13 (SpaceTime-VLM) or 12 (LoRA only) ·",
-               "ring = the k chosen on discovery rooms · random subspaces of every k move at most 1% of pairs (not drawn) · results/explainability/revsi/upstream/report.json"])
+               "ring = the k chosen on discovery rooms · random subspaces of every k move at most 1% of pairs (not drawn) · experiments/results/explainability/revsi/upstream/report.json"])
     c.save(path)
 
 
@@ -106,8 +106,8 @@ TITLES = {"sites": "Upstream of the final site, the learned subspace moves the s
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/explainability/revsi/upstream")
-    ap.add_argument("--interchange", default="results/explainability/revsi/interchange")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi/upstream")
+    ap.add_argument("--interchange", default="experiments/results/explainability/revsi/interchange")
     args = ap.parse_args()
     out = os.path.join(ROOT, args.out)
     R = json.load(open(f"{out}/report.json"))

@@ -29,10 +29,10 @@ frames) at the step-5,750 decay branch, ± the standard deviation over seeds; n 
 | Nov 26–29 | How much do the visual tokens matter after layer L? (dropped from the decoder) | L | | | | `slurm/drop_visual.sh` |
 | Dec 1–3 | Cosine attention and pooling variants | attention / pooling variant | 3 + 4 × 1 | cosine 70.2 ± 0.8; entropy penalty 70.1, DropKey 69.0, early pooling 66.8, early + cosine 67.0 | | branch `extra-training-tests` (not on main) |
 | Oct 26–Dec 1 | Scene sheets, no training: formats, gold vs pipeline, relations, camera path, chain of thought, sheet errors | see each | R1–R26 | README, "Results" | done | `src/mvp/scene_sheets/` |
-| Nov 1–14 | Explainability, first wave: saliency, J-lens readouts, object words, swaps | | | | | `results/{explain_v7,jspace_v7,objwords_v7}` |
+| Nov 1–14 | Explainability, first wave: saliency, J-lens readouts, object words, swaps | | | | | `experiments/results/explainability/{explain_v7,jspace_v7,objwords_v7}` |
 | Nov 15–30 | Mechanistic: forward conditions, activation patching, attention tests | | | | | `src/mvp/mechanistic_interpretability/` |
-| Nov 15–30 | ReVSI: mirror interchange, DAS subspace, RGB × geometry, heading swaps | | | | | `results/revsi/` |
-| Dec 4 | Which VGGT layers carry 3D and object structure? (SpatialStack Fig. 2) | VGGT layer | | | | `results/vggt_similarity/` |
+| Nov 15–30 | ReVSI: mirror interchange, DAS subspace, RGB × geometry, heading swaps | | | | | `experiments/results/explainability/revsi/` |
+| Dec 4 | Which VGGT layers carry 3D and object structure? (SpatialStack Fig. 2) | VGGT layer | | | | `experiments/results/explainability/vggt_similarity/` |
 
 ## Entries
 
@@ -42,7 +42,7 @@ Each entry has the same five parts:
 ### <title> (<dates>)
 - **Question:** what we want to know, and what result would change our mind.
 - **Set-up:** Changed: ... Held fixed: ... Baseline: ... Seeds: ...
-- **Runs:** results/train/<run>, job ids, code commit (+ diff if uncommitted), GPU type, GPU hours.
+- **Runs:** experiments/results/train/<run>, job ids, code commit (+ diff if uncommitted), GPU type, GPU hours.
 - **Result:** the numbers, ± over seeds, per task where it matters.
 - **Decision:** adopt / reject / keep as control / open, why, and what comes next.
 ```
@@ -53,7 +53,7 @@ Each entry has the same five parts:
   time?
 - **Set-up:** Changed: test frames, 32 → 128. Held fixed: the checkpoints (step-5,750 branches) and the rest of the
   eval. Seeds: 0 and 1.
-- **Runs:** `results/train/<run>/branches/step5750/eval/vsi_f128_full_summary.json`; `slurm/launch_eval_f128.sh`.
+- **Runs:** `experiments/results/train/<run>/branches/step5750/eval/vsi_f128_full_summary.json`; `slurm/launch_eval_f128.sh`.
 - **Result (VSI):**
 
   | Arm | 32 frames | 128 frames |
@@ -74,7 +74,7 @@ Each entry has the same five parts:
   early + late placement, a Flamingo-style block. Held fixed: Qwen3.5-2B, VSI-590K, frame mix, lr 5e-5 / fusion lr
   5e-6, warmup-stable-decay schedule, LoRA r64. Baseline: v10 ν spread (`2B_v10_xa3_nu_s{0,1,2}`). Seeds: 0–2 for
   every row. Scored at the step-5,750 branch.
-- **Runs:** `results/train/2B_abl_*_s{0,1,2}`, `slurm/ablation.sh`. `2B_abl_late_s1_branch_crashed_222925` is a
+- **Runs:** `experiments/results/train/2B_abl_*_s{0,1,2}`, `slurm/ablation.sh`. `2B_abl_late_s1_branch_crashed_222925` is a
   crashed branch that was run again.
 - **Result (VSI, mean ± sd over 3 seeds):**
 
@@ -99,7 +99,7 @@ Each entry has the same five parts:
 - **Set-up:** Changed: data (one pass over the ~450k mix, then the 500k mix) and model size (2B, 4B, 9B, 35B-A3B).
   Held fixed: the ablation recipe (lr, frame mix, LoRA r64), with one decay branch at the end of the pass. Baseline:
   LoRA only at the same size. Seeds: 0 only.
-- **Runs:** `results/train/{2B_ext,*_ext500}_{lora,xa3_nu}_s0`, `slurm/extended.sh`.
+- **Runs:** `experiments/results/train/{2B_ext,*_ext500}_{lora,xa3_nu}_s0`, `slurm/extended.sh`.
 - **Result (VSI, one seed):**
 
   | Model | Data | LoRA only | Cross-attention | Gap |
@@ -116,4 +116,4 @@ Each entry has the same five parts:
 ## Log
 
 - 2026-12-04: log started. The index reconstructed from git history, the headers of the `slurm/` scripts and
-  `results/train/*/branches.json`. Scores are VSI at the comparison point, recomputed from those files.
+  `experiments/results/train/*/branches.json`. Scores are VSI at the comparison point, recomputed from those files.

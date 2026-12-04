@@ -12,7 +12,7 @@ set -euo pipefail
 arm=$1; name=$2; shift 2
 WARMUP=${WARMUP:-750}; STABLE=${STABLE:-10000}
 BRANCH_STEPS=${BRANCH_STEPS:-$(for k in 5000 6000 7000 8000 9000 10000; do echo -n "$((WARMUP + k)) "; done)}
-trunk=results/train/$name
+trunk=experiments/results/train/$name
 train=$(LOGDIR=train slurm/submit.sh -J "train_$name" -t 20:00:00 -c 8 ${TRAIN_SBATCH:-} -- \
     ${TRAIN_LAUNCH:-python} -m mvp.train.run --model Qwen/Qwen3.5-2B --arm "$arm" --out "$trunk" --schedule wsd \
     --warmup-steps "$WARMUP" --stable-steps "$STABLE" --branch-steps $BRANCH_STEPS "$@")

@@ -99,8 +99,8 @@ As `README.md` 2.7. In addition, sheet tokens per format (mean, median, max) wit
 
 ```bash
 C=src/mvp/scene_sheets/2026-11-18-scene-sheet-formats   # cluster_checks.py and the check ids
-OUT=results/zeroshot/vsibench/definitive
-S=results/_scratch/definitive_smoke
+OUT=experiments/results/zeroshot/vsibench/definitive
+S=experiments/results/_scratch/definitive_smoke
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
 GOLD="--sheet-source gold --sheets-root tasks/openvocab_adapter/out_full"
 ```
@@ -135,7 +135,7 @@ python -m mvp.eval.vsibench $COMMON $GOLD --sheet-format json           --out $O
 python -m mvp.eval.vsibench $COMMON $GOLD --sheet-format text           --out $OUT/qwen3_5_2B_R8.jsonl
 ```
 
-**Analysis:** `analysis.py 1` writes the Results table (`results/zeroshot/vsibench/definitive/analysis/1.md`;
+**Analysis:** `analysis.py 1` writes the Results table (`experiments/results/zeroshot/vsibench/definitive/analysis/1.md`;
 `--write-file` also puts it below).
 
 ## Results

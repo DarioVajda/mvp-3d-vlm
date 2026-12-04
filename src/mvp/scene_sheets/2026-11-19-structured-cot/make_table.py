@@ -17,7 +17,7 @@ from mvp.paths import SCENE_SHEETS
 from mvp.reporting.compare_runs import holm, paired, parse_rate, sign_test
 
 HERE = Path(__file__).parent
-RESULTS = Path("results/zeroshot/vsibench/structured_cot")
+RESULTS = Path("experiments/results/zeroshot/vsibench/structured_cot")
 # (condition, name, prediction file stem)
 CONDITIONS = [("A", "video, direct", "qwen3_5_2B_A_direct_video"),
               ("B", "video, CoT", "qwen3_5_2B_B_cot_video"),

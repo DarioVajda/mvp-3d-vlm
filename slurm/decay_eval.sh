@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # One decay branch of a wsd trunk, then its full VSI-Bench evaluation at 32 frames. Submitted by slurm/watch_branches.sh
 # through slurm/submit.sh (runs in the container, from the project root):
-#   bash slurm/decay_eval.sh results/train/<trunk> <step>
+#   bash slurm/decay_eval.sh experiments/results/train/<trunk> <step>
 # DECAY_STEPS (750) and EVAL_ARGS (extra vsibench options, e.g. --per-type 5 for smoke tests) come from the watcher.
 # NPROC (1): GPUs for the branch (torchrun, the visible ones) and for the evaluation (that many video shards in
 # parallel, merged into one file; vsibench then only writes the summary, as every question is already answered).
-# Writes results/train/<trunk>/branches/step<step>/ (log.jsonl with the post-decay dev accuracy, final.pt, eval/).
+# Writes experiments/results/train/<trunk>/branches/step<step>/ (log.jsonl with the post-decay dev accuracy, final.pt, eval/).
 set -euo pipefail
 trunk=$1; step=$2
 out=$trunk/branches/step$step

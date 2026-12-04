@@ -25,8 +25,8 @@ def env_path(name, default):
     return Path(value) if value else REPO / default
 
 
-OUT = env_path("DEF_OUT", "results/zeroshot/vsibench/definitive")
-SMOKE = env_path("DEF_SMOKE", "results/_scratch/definitive_smoke")
+OUT = env_path("DEF_OUT", "experiments/results/zeroshot/vsibench/definitive")
+SMOKE = env_path("DEF_SMOKE", "experiments/results/_scratch/definitive_smoke")
 GOLD_ROOT = env_path("GOLD_ROOT", "tasks/openvocab_adapter/out_full")
 PIPE_ROOT = env_path("PIPE_ROOT", "tasks/openvocab_adapter/out_v4")
 VGGT_ROOT = env_path("VGGT_ROOT", "data/vggt")
@@ -283,7 +283,7 @@ def check_environment(require_gpu=True):
 
 # ---------------------------------------------------------------------------- inputs
 
-GOLD_TWINS = env_path("DEF_GOLD_TWINS", "results/zeroshot/vsibench/gold_sheet_relations_full")  # experiment 2's runs
+GOLD_TWINS = env_path("DEF_GOLD_TWINS", "experiments/results/zeroshot/vsibench/gold_sheet_relations_full")  # experiment 2's runs
 GOLD_TWIN_FILES = {"A": "qwen3_5_2B_A_video", "B": "qwen3_5_2B_B_gold_csv", "C": "qwen3_5_2B_C_gold_relations_csv",
                    "D": "qwen3_5_2B_D_gold_csv_no_video", "E": "qwen3_5_2B_E_gold_relations_csv_no_video"}
 

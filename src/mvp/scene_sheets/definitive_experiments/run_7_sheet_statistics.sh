@@ -5,7 +5,7 @@
 #
 #   bash src/mvp/scene_sheets/definitive_experiments/run_7_sheet_statistics.sh
 #
-# Writes results/zeroshot/vsibench/definitive/sheet_statistics/ (7.md and one CSV per unit).
+# Writes experiments/results/zeroshot/vsibench/definitive/sheet_statistics/ (7.md and one CSV per unit).
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 need_python "$PY" PY
 log_to experiment_7

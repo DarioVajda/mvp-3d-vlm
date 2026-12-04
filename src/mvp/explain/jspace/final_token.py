@@ -3,7 +3,7 @@ import json, re
 
 import os
 from mvp.explain import ROOT
-OUT = os.environ.get("JSPACE_OUT", f"{ROOT}/results/explainability/jspace_v7")
+OUT = os.environ.get("JSPACE_OUT", f"{ROOT}/experiments/results/explainability/jspace_v7")
 clean = lambda n: (n.split("(")[0] if "(" in n else n).strip()
 for m in ("lora_s0", "additive_s0"):
     rs = [json.loads(l) for l in open(f"{OUT}/{m}/readouts.jsonl")]

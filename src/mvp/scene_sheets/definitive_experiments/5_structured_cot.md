@@ -73,7 +73,7 @@ As written before the pilot (structured-cot README):
 | D | Video + gold sheet, CoT | cot | gold | treatment | `gold_cot.jsonl` |
 | E | Video + gold sheet + relations, direct | direct | gold_relations | upper reference | `gold_relations.jsonl` |
 
-All in `results/zeroshot/vsibench/structured_cot/explore200/`, run at one commit; none reused.
+All in `experiments/results/zeroshot/vsibench/structured_cot/explore200/`, run at one commit; none reused.
 
 ### Comparisons
 
@@ -366,7 +366,7 @@ answer or numbers; and others), with empty columns for reading by hand.
    questions the smoke stage did not answer, the smoke stage's 3 reused (same prompt fingerprint). 246.5 s (F1) and
    532.6 s (F2) for the 27, 24.1 and 32.8 s per question.
 
-The predictions are in `results/zeroshot/vsibench/concise_math_cot/dev_v1/` (the run folder `dev_v1`, from the notebook's
+The predictions are in `experiments/results/zeroshot/vsibench/concise_math_cot/dev_v1/` (the run folder `dev_v1`, from the notebook's
 `cot_9b_results_main.zip`, SHA-256 `5db6d4d61a28374f0729477fae705d53e6b7ffc95c96123fadaf52e774dfb4c3`; its top-level
 `analysis.md` and `errors.csv` are the smoke stage's).
 
@@ -469,8 +469,8 @@ C and E on the same questions.
 ```bash
 C=src/mvp/scene_sheets/2026-11-18-scene-sheet-formats   # cluster_checks.py and the check ids
 DEF=src/mvp/scene_sheets/definitive_experiments         # computing_ids.txt, computing_smoke_ids.txt
-OUT=results/zeroshot/vsibench/definitive
-S=results/_scratch/definitive_smoke
+OUT=experiments/results/zeroshot/vsibench/definitive
+S=experiments/results/_scratch/definitive_smoke
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
 GOLD="--sheets-root tasks/openvocab_adapter/out_full --sheet-format csv"
 ```
@@ -522,7 +522,7 @@ python -m mvp.eval.vsibench $COMMON $GOLD --sheet-source gold --reasoning cot_f1
 ```
 
 **Analysis:** `analysis.py 5` writes the Results table and F1's CoT measures
-(`results/zeroshot/vsibench/definitive/analysis/5.md`). For F1 it uses `src/mvp/scene_sheets/2026-11-25-concise-math-cot/analysis.py`'s
+(`experiments/results/zeroshot/vsibench/definitive/analysis/5.md`). For F1 it uses `src/mvp/scene_sheets/2026-11-25-concise-math-cot/analysis.py`'s
 flags and writes `5_errors.csv`.
 
 ## Log

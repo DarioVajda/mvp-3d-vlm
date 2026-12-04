@@ -11,7 +11,7 @@ from mvp.paths import SCENE_SHEETS
 from mvp.reporting.compare_runs import holm, paired, parse_rate, sign_test
 
 HERE = Path(__file__).parent
-RESULTS = Path("results/zeroshot/vsibench/gold_sheet_relations")
+RESULTS = Path("experiments/results/zeroshot/vsibench/gold_sheet_relations")
 # (condition, name, prediction file stem)
 CONDITIONS = [("A", "video only", "qwen3_5_2B_A_video"),
               ("B", "+ gold sheet", "qwen3_5_2B_B_gold_csv"),

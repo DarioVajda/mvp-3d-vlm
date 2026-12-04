@@ -134,8 +134,8 @@ def reflection(docs, split):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/explainability/patch_donor")
-    ap.add_argument("--prep", default="results/explainability/forward_conditions")
+    ap.add_argument("--out", default="experiments/results/explainability/patch_donor")
+    ap.add_argument("--prep", default="experiments/results/explainability/forward_conditions")
     ap.add_argument("--sheet", default="pairs_sheet_reviewed.csv")
     args = ap.parse_args()
     out = f"{ROOT}/{args.out}"

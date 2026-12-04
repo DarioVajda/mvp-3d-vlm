@@ -130,8 +130,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/explainability/revsi")
-    ap.add_argument("--out", default="results/explainability/revsi/states")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi/states")
     ap.add_argument("--rev", default="", help="git revision of the code")
     ap.add_argument("--limit", type=int, help="only the first N rows (smoke test; writes to <out>/smoke)")
     ap.add_argument("--stage", default="answer", choices=["answer", "question"],
@@ -148,7 +148,7 @@ def main():
     plan_sha = hashlib.sha256(json.dumps([[r["row"], r["kind"], r["condition"], r["id"], r["prompt"]] for r in rows]).encode()).hexdigest()
 
     t0 = time.time()
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     tok = m.processor.tokenizer
     image_token_id = m.qwen.config.image_token_id

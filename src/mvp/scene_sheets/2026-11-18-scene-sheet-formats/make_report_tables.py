@@ -64,7 +64,7 @@ def main():
               "table, which uses other frames and other questions.")
 
     ex = [int(x) for x in (HERE / "explore200_ids.txt").read_text().split()]
-    cot = REPO / "results/zeroshot/vsibench/structured_cot/explore200"
+    cot = REPO / "experiments/results/zeroshot/vsibench/structured_cot/explore200"
     a = [("Video only", summarize(load(cot / "A_video.jsonl", ex))),
          ("Video + gold sheet", summarize(load(Path(args.preview_dir) / "B_gold_csv.jsonl", ex))),
          ("Video + gold sheet + relations", summarize(load(Path(args.preview_dir) / "C_gold_relations_csv.jsonl", ex)))]

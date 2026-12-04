@@ -90,10 +90,10 @@ def draw(pool, date, kind="question"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/explainability/patch_donor")
+    ap.add_argument("--out", default="experiments/results/explainability/patch_donor")
     ap.add_argument("--date", default="20261120", help="the prefix of every hashed string")
     ap.add_argument("--pilot", type=int, nargs="+", default=[1107, 1252, 3584], help="pilot questions: their videos go to discovery first")
-    ap.add_argument("--prep", default="results/explainability/forward_conditions", help="folder of donors.json (construct_vsi_pairs_standing_facing_objects.py)")
+    ap.add_argument("--prep", default="experiments/results/explainability/forward_conditions", help="folder of donors.json (construct_vsi_pairs_standing_facing_objects.py)")
     ap.add_argument("--per-type", type=int, default=70)
     ap.add_argument("--add", type=int, nargs="*", default=[3584])
     args = ap.parse_args()

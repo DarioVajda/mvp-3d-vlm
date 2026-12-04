@@ -19,14 +19,14 @@ echo "worktree $REV; $(nproc) cpus"
 RUNS="2B_v10_xa3_qknu_s0 2B_v10_xa3_qknu_s1 2B_v9_fmix_lora_s0 2B_v9_fmix_lora_s1"
 ADDITIVE="2B_v9_fmix_additive_s0 2B_v9_fmix_additive_s1"
 for r in $RUNS; do
-    [ -f results/explainability/revsi/states/$r/records_question.jsonl ] && [ -f results/explainability/revsi/steer/$r/logits.npy ] || { echo "no states or steering results for $r"; exit 1; }
+    [ -f experiments/results/explainability/revsi/states/$r/records_question.jsonl ] && [ -f experiments/results/explainability/revsi/steer/$r/logits.npy ] || { echo "no states or steering results for $r"; exit 1; }
 done
 for r in $ADDITIVE; do
-    [ -f results/explainability/revsi/states/$r/records_question.jsonl ] || { echo "no states for $r"; exit 1; }
+    [ -f experiments/results/explainability/revsi/states/$r/records_question.jsonl ] || { echo "no states for $r"; exit 1; }
 done
 L=logs/revsi_interchange_${SLURM_JOB_ID}
 inter() { CUDA_VISIBLE_DEVICES=$1 OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.mirror_layer_map.interchange --run $2 --rev "$REV" --strict "${@:3}"; }
-rm -rf results/explainability/revsi/interchange/smoke
+rm -rf experiments/results/explainability/revsi/interchange/smoke
 inter 0 2B_v10_xa3_qknu_s0 --limit 6 --epochs 2 > ${L}_smoke_qknu.log 2>&1 &
 p0=$!
 inter 1 2B_v9_fmix_lora_s0 --limit 6 --epochs 2 > ${L}_smoke_lora.log 2>&1 &
@@ -57,5 +57,5 @@ for r in $ADDITIVE; do tail -n 4 ${L}_$r.log; done
 [ $bad -eq 0 ] || { echo "$bad runs failed or did not pass the checks"; exit 1; }
 report() { OMP_NUM_THREADS=16 PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.mirror_layer_map.interchange_report "$@"; }
 report --runs $RUNS
-for r in $ADDITIVE; do report --runs $r --report-out results/explainability/revsi/interchange/site/$r; done
-report --runs $RUNS $ADDITIVE --report-out results/explainability/revsi/interchange/with_additive
+for r in $ADDITIVE; do report --runs $r --report-out experiments/results/explainability/revsi/interchange/site/$r; done
+report --runs $RUNS $ADDITIVE --report-out experiments/results/explainability/revsi/interchange/with_additive

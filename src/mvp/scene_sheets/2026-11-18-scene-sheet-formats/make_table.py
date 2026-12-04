@@ -12,7 +12,7 @@ from mvp.paths import VGGT_DIR
 from mvp.reporting.compare_runs import holm, paired, parse_rate, sign_test
 
 HERE = Path(__file__).parent
-RESULTS = Path("results/zeroshot/vsibench/scene_sheet_formats")
+RESULTS = Path("experiments/results/zeroshot/vsibench/scene_sheet_formats")
 ORDER = ["csv", "markdown_table", "json", "markdown_kv", "text"]  # B–F and G–K, as in the README
 # (condition, sheet source, sheet format, prediction file stem)
 CONDITIONS = [("A", None, None, "qwen3_5_2B_A_video")] + [

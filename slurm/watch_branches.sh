@@ -2,7 +2,7 @@
 # Watch a wsd trunk and submit one decay branch (slurm/decay_eval.sh, 1 GPU) per branch state as soon as the trunk
 # has written it; once the trunk has left the queue and every state is handled, submit mvp.train.wsd_collect to run
 # after all branches. Runs as a CPU-only Slurm job (slurm/wsd.sh starts it), outside the container:
-#   bash slurm/watch_branches.sh results/train/<trunk> <trunk job id> <step> [<step> ...]
+#   bash slurm/watch_branches.sh experiments/results/train/<trunk> <trunk job id> <step> [<step> ...]
 # Without steps (a --fit-epoch trunk, whose branch steps depend on the epoch length), the steps are read from the
 # trunk's args.json (branch_steps) once the trunk has written it.
 # Idempotent and restartable: a branch counts as submitted once <trunk>/branches/step<N>/submitted holds its job id.

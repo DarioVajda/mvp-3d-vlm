@@ -4,10 +4,10 @@
 # benchmark) tasks form one queue, longest benchmarks first; one worker per GPU takes the next task until none is left.
 # Tasks with a summary are skipped and unfinished ones resume, so a resubmission picks up where a job stopped.
 # A model is a trained arm's final.pt (results go to <its dir>/eval/) or a base model id (through mvp.fusion; results
-# go to results/zeroshot/images/<id>/). A base model reasons before it answers MMSI and MindCube, past their short
+# go to experiments/results/zeroshot/images/<id>/). A base model reasons before it answers MMSI and MindCube, past their short
 # answer limits, so it gets BASE_MAX_NEW_TOKENS (default 1024) there. Runs inside the container:
 #   slurm/submit.sh -p dev -A lkm --gres gpu:A100_80GB:4 -c 32 --mem 240G -t 12:00:00 -J eval_bench \
-#       -- bash slurm/eval_bench.sh results/train/2B_mix500k_xattn/branches/step54691/final.pt ... Qwen/Qwen3.5-2B
+#       -- bash slurm/eval_bench.sh experiments/results/train/2B_mix500k_xattn/branches/step54691/final.pt ... Qwen/Qwen3.5-2B
 # SMOKE=1 first runs 2 questions per task of the first and the last model (to eval/smoke/) and stops if any fails.
 # BENCHES, LIMIT (questions per task; results go to eval/smoke/) and TOKEN_BUDGET (default 120000) can be set.
 # Exits non-zero if any summary is missing.
@@ -22,7 +22,7 @@ export MKL_NUM_THREADS=$OMP_NUM_THREADS
 
 outdir() {
     local base
-    if [[ $1 == *.pt ]]; then base=$(dirname "$1")/eval; else base=$(basename "$1" | tr '.-' '__'); base=results/zeroshot/images/${base,}; fi
+    if [[ $1 == *.pt ]]; then base=$(dirname "$1")/eval; else base=$(basename "$1" | tr '.-' '__'); base=experiments/results/zeroshot/images/${base,}; fi
     echo "$base${LIMIT:+/smoke}"
 }
 

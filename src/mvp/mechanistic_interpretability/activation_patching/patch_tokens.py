@@ -109,7 +109,7 @@ def main():
     ap.add_argument("--full-forward", action=argparse.BooleanOptionalAction, default=True,
                     help="run the whole model (and VGGT) in every patched run instead of continuing from the stored state")
     ap.add_argument("--corrupt", choices=["off", "other", "mirror"], default="off", help="the second run (see above)")
-    ap.add_argument("--out", default="results/explainability/patch_both_v10")
+    ap.add_argument("--out", default="experiments/results/explainability/patch_both_v10")
     args = ap.parse_args()
     k, n = map(int, args.shard.split("/"))
     assert set(args.fine_layers) <= set(args.layers) and args.once_layer in args.layers
@@ -128,7 +128,7 @@ def main():
     print(f"{args.run}: {len(docs)} questions in shard {k}/{n}, {len(done)} done, layers {args.layers}", flush=True)
 
     t0 = time.time()
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     tok = m.processor.tokenizer
     layers = m.qwen.model.language_model.layers

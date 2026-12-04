@@ -117,8 +117,8 @@ def prior_roles(prior):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/explainability/revsi")
-    ap.add_argument("--prior", default="results/explainability", help="folder holding the prior study's patch_donor/ and forward_conditions/")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi")
+    ap.add_argument("--prior", default="experiments/results/explainability", help="folder holding the prior study's patch_donor/ and forward_conditions/")
     args = ap.parse_args()
     out = f"{ROOT}/{args.out}"
     os.makedirs(out, exist_ok=True)

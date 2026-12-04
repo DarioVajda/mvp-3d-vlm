@@ -56,8 +56,8 @@ def main():
     ap.add_argument("--step", type=int, default=5750)
     ap.add_argument("--ids", type=int, nargs="+", required=True)
     ap.add_argument("--device", default="mps", choices=["mps", "cpu", "cuda"])
-    ap.add_argument("--detail", default="results/explainability/detail_v10", help="where <run>/<id>_masks.npz and _maps.npz are")
-    ap.add_argument("--out", default="results/explainability/attn_v10")
+    ap.add_argument("--detail", default="experiments/results/explainability/detail_v10", help="where <run>/<id>_masks.npz and _maps.npz are")
+    ap.add_argument("--out", default="experiments/results/explainability/attn_v10")
     ap.add_argument("--fp32", action="store_true", help="float32 throughout (numerical check against bf16)")
     ap.add_argument("--skip-existing", action="store_true", help="leave questions whose <id>_attn.json exists (resume)")
     args = ap.parse_args()
@@ -67,7 +67,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
 
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
     m = m.to(args.device).eval().requires_grad_(False)
     if args.fp32:
         m = m.float()

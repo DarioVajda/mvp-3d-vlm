@@ -7,7 +7,7 @@ set -euo pipefail
 common=(--epochs 5 --cap 6000 --appearance --evals-per-epoch 2 --lr 1e-4 --fusion-lr 1e-5 --weight-decay 0.01
         --bias-lam 1.5 --bias-mu 3)
 export EVAL_SBATCH="--constraint GPU_BRD:B300|GPU_BRD:B200|GPU_BRD:H100"
-jobs=results/train/jobs_2B_xa.txt
+jobs=experiments/results/train/jobs_2B_xa.txt
 : > "$jobs"
 hw=("$@")
 i=0

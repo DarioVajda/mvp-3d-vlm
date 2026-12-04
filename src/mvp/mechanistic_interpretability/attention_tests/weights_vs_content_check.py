@@ -10,7 +10,7 @@ from mvp.fusion.inputs import uniform_frames
 from mvp.fusion.model import FusionVL
 
 RUN, N = sys.argv[1], int(sys.argv[2])
-m = FusionVL.load(f"{ROOT}/results/train/{RUN}/branches/step5750/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
+m = FusionVL.load(f"{ROOT}/experiments/results/train/{RUN}/branches/step5750/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
 lm = m.qwen.model.language_model
 lm.config._attn_implementation = "sdpa_store"
 for L in AD.LAYERS:

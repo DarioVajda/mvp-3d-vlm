@@ -107,7 +107,7 @@ unparsed answers is *not* used; those answers count as wrong (about 1% of answer
 - question both before and after them (`--layout stit`, optionally with `--echo-system`, which adds a system-prompt
   note).
 
-The runs are in `results/zeroshot/vsibench/prompt_echo/`, all with space-aware frames. Neither layout helps, for either model or any
+The runs are in `experiments/results/zeroshot/vsibench/prompt_echo/`, all with space-aware frames. Neither layout helps, for either model or any
 frame count:
 - **Before only:** 8–13 points below the usual layout, with appearance order and counting falling furthest.
 - **Before and after:** still 3–5 points below; for example, 4B at 32 frames drops from 55.6 to 52.5.
@@ -181,64 +181,64 @@ with still images only, so there is no video to link.
 **Object counting** ([▶ `scannetpp/5942004064`](../data/previews/scannetpp/5942004064.webm) · [mp4](../data/raw/VSI-Bench/scannetpp/5942004064.mp4), id 2587): *How many pillow(s) are in this room?*
 GT **4** · 2B: `2` (MRA 0.1) · 4B: `2` (MRA 0.1)
 
-![](../results/figures/examples/vsi_2587.jpg)
+![](../experiments/results/figures/examples/vsi_2587.jpg)
 
 **Absolute distance** ([▶ `scannetpp/f3d64c30f8`](../data/previews/scannetpp/f3d64c30f8.webm) · [mp4](../data/raw/VSI-Bench/scannetpp/f3d64c30f8.mp4), id 1746): *Measuring from the closest point of each object, what is the distance between the cup and the heater (in meters)?*
 GT **2.3** · 2B: `2.0` (MRA 0.8) · 4B: `3.0` (MRA 0.4)
 
-![](../results/figures/examples/vsi_1746.jpg)
+![](../experiments/results/figures/examples/vsi_1746.jpg)
 
 **Object size** ([▶ `scannet/scene0693_00`](../data/previews/scannet/scene0693_00.webm) · [mp4](../data/raw/VSI-Bench/scannet/scene0693_00.mp4), id 3330): *What is the length of the longest dimension (length, width, or height) of the trash bin, measured in centimeters?*
 GT **26** · 2B: `34` (MRA 0.4) · 4B: `35` (MRA 0.4)
 
-![](../results/figures/examples/vsi_3330.jpg)
+![](../experiments/results/figures/examples/vsi_3330.jpg)
 
 **Room size** ([▶ `scannet/scene0144_00`](../data/previews/scannet/scene0144_00.webm) · [mp4](../data/raw/VSI-Bench/scannet/scene0144_00.mp4), id 3834): *What is the size of this room (in square meters)? If multiple rooms are shown, estimate the size of the combined space.*
 GT **13.0** · 2B: `18.4` (MRA 0.2) · 4B: `17.0` (MRA 0.4)
 
-![](../results/figures/examples/vsi_3834.jpg)
+![](../experiments/results/figures/examples/vsi_3834.jpg)
 
 **Relative distance** ([▶ `arkitscenes/42897629`](../data/previews/arkitscenes/42897629.webm) · [mp4](../data/raw/VSI-Bench/arkitscenes/42897629.mp4), id 1358): *Which of these objects (washer, tv, sofa, table) is the closest to the stove?*
 A. washer · B. tv · C. sofa · D. table. GT **D** · 2B: `D. table` ✓ · 4B: `D. table` ✓
 
-![](../results/figures/examples/vsi_1358.jpg)
+![](../experiments/results/figures/examples/vsi_1358.jpg)
 
 **Relative direction, hard** ([▶ `arkitscenes/47430468`](../data/previews/arkitscenes/47430468.webm) · [mp4](../data/raw/VSI-Bench/arkitscenes/47430468.mp4), id 1097): *If I am standing by the stove and facing the stool, is the refrigerator to my front-left, front-right, back-left, or back-right?*
 A. back-left · B. front-left · C. back-right · D. front-right. GT **D** · 2B: `B. front-left` ✗ · 4B: `A. back-left` ✗
 
-![](../results/figures/examples/vsi_1097.jpg)
+![](../experiments/results/figures/examples/vsi_1097.jpg)
 
 **Route planning** ([▶ `scannet/scene0412_00`](../data/previews/scannet/scene0412_00.webm) · [mp4](../data/raw/VSI-Bench/scannet/scene0412_00.mp4), id 5119): *You are a robot beginning at the orange traffic cone and facing the sink. You want to navigate to the elevator. ... 1. [please fill in] 2. Go forward until the metal rack 3. [please fill in] 4. Go forward until the cardboard boxes 5. [please fill in] 6. Go forward until the trash bin 7. [please fill in] 8. Go forward until the elevator.*
 A. R,R,R,R · B. R,R,L,R · C. Back,L,L,R · D. L,L,R,R. GT **B** · 2B: `A` ✗ · 4B: `A` ✗
 
-![](../results/figures/examples/vsi_5119.jpg)
+![](../experiments/results/figures/examples/vsi_5119.jpg)
 
 **Appearance order** ([▶ `scannet/scene0207_02`](../data/previews/scannet/scene0207_02.webm) · [mp4](../data/raw/VSI-Bench/scannet/scene0207_02.mp4), id 4207): *What will be the first-time appearance order of the following categories in the video: door, backpack, mirror, closet?*
 A. door, backpack, mirror, closet · B. mirror, backpack, closet, door · C. closet, backpack, door, mirror · D. closet, mirror, backpack, door. GT **C** · 2B: `C. closet, backpack, door, mirror` ✓ · 4B: same ✓
 
-![](../results/figures/examples/vsi_4207.jpg)
+![](../experiments/results/figures/examples/vsi_4207.jpg)
 
 ### MMSI-Bench
 
 **Positional relationship, Cam.–Obj.** (medium, id 197): *These two photos were taken by you in succession. When you took the first photo, which pillow in the second photo is the farthest white pillow from you, and is it on your left or right?*
 A: left one, on the left · B: right one, on the right · C: left one, on the right · D: right one, on the left. GT **A** · 2B: `C: The one on the left, on the right,` ✗ · 4B: `A` ✓
 
-<img src="../results/figures/examples/mmsi_197_0.jpg" width="360"> <img src="../results/figures/examples/mmsi_197_1.jpg" width="360">
+<img src="../experiments/results/figures/examples/mmsi_197_0.jpg" width="360"> <img src="../experiments/results/figures/examples/mmsi_197_1.jpg" width="360">
 
 **Camera motion** (easy, id 320): *First-person continuous shooting, in which direction is the camera moving?*
 A: Not moving · B: Left · C: Up · D: Right. GT **A** · 2B: `D` ✗ · 4B: `A` ✓
 
-<img src="../results/figures/examples/mmsi_320_0.jpg" width="360"> <img src="../results/figures/examples/mmsi_320_1.jpg" width="360">
+<img src="../experiments/results/figures/examples/mmsi_320_0.jpg" width="360"> <img src="../experiments/results/figures/examples/mmsi_320_1.jpg" width="360">
 
 **Attribute, measurement** (hard, id 810): *Which has a larger volume, the cardboard box or the printer?*
 A: Printer · B: Cannot be determined · C: Cardboard box · D: The same size. GT **B** · 2B: `C: Cardboard box` ✗ · 4B: `C` ✗
 
-<img src="../results/figures/examples/mmsi_810_0.jpg" width="360"> <img src="../results/figures/examples/mmsi_810_1.jpg" width="360">
+<img src="../experiments/results/figures/examples/mmsi_810_0.jpg" width="360"> <img src="../experiments/results/figures/examples/mmsi_810_1.jpg" width="360">
 
 **Multi-step reasoning** (medium, id 535, 5 images): *Suppose I am taking the first picture facing north, then in which direction is the camera facing when taking the second picture?*
 A: Southwest · B: Northwest · C: Northeast · D: Southeast. GT **A** · 2B: `C: Northeast` ✗ · 4B: `C` ✗
 
-<img src="../results/figures/examples/mmsi_535_0.jpg" width="200"> <img src="../results/figures/examples/mmsi_535_1.jpg" width="200"> <img src="../results/figures/examples/mmsi_535_2.jpg" width="200"> <img src="../results/figures/examples/mmsi_535_3.jpg" width="200"> <img src="../results/figures/examples/mmsi_535_4.jpg" width="200">
+<img src="../experiments/results/figures/examples/mmsi_535_0.jpg" width="200"> <img src="../experiments/results/figures/examples/mmsi_535_1.jpg" width="200"> <img src="../experiments/results/figures/examples/mmsi_535_2.jpg" width="200"> <img src="../experiments/results/figures/examples/mmsi_535_3.jpg" width="200"> <img src="../experiments/results/figures/examples/mmsi_535_4.jpg" width="200">
 
 ### VSI-Bench-Debiased: where 4B fails
 
@@ -267,7 +267,7 @@ What the examples show:
 
 GT **8** · **4B: `2` (MRA 0.0)** · 2B: `4` (MRA 0.1)
 
-![](../results/figures/examples/vsi_2556.jpg)
+![](../experiments/results/figures/examples/vsi_2556.jpg)
 
 **2. object_abs_distance** ([▶ `scannetpp/27dd4da69e`](../data/previews/scannetpp/27dd4da69e.webm) · [mp4](../data/raw/VSI-Bench/scannetpp/27dd4da69e.mp4), id 1794)
 
@@ -275,7 +275,7 @@ GT **8** · **4B: `2` (MRA 0.0)** · 2B: `4` (MRA 0.1)
 
 GT **9.1** · **4B: `2.3` (MRA 0.0)** · 2B: `2.0` (MRA 0.0)
 
-![](../results/figures/examples/vsi_1794.jpg)
+![](../experiments/results/figures/examples/vsi_1794.jpg)
 
 **3. object_size_estimation** ([▶ `scannetpp/286b55a2bf`](../data/previews/scannetpp/286b55a2bf.webm) · [mp4](../data/raw/VSI-Bench/scannetpp/286b55a2bf.mp4), id 2288)
 
@@ -283,7 +283,7 @@ GT **9.1** · **4B: `2.3` (MRA 0.0)** · 2B: `2.0` (MRA 0.0)
 
 GT **12** · **4B: `25` (MRA 0.0)** · 2B: `24` (MRA 0.0)
 
-![](../results/figures/examples/vsi_2288.jpg)
+![](../experiments/results/figures/examples/vsi_2288.jpg)
 
 **4. room_size_estimation** ([▶ `scannetpp/3f15a9266d`](../data/previews/scannetpp/3f15a9266d.webm) · [mp4](../data/raw/VSI-Bench/scannetpp/3f15a9266d.mp4), id 2672)
 
@@ -292,7 +292,7 @@ GT **12** · **4B: `25` (MRA 0.0)** · 2B: `24` (MRA 0.0)
 
 GT **11.9** · **4B: `18.0` (MRA 0.0)** · 2B: `20.0` (MRA 0.0)
 
-![](../results/figures/examples/vsi_2672.jpg)
+![](../experiments/results/figures/examples/vsi_2672.jpg)
 
 **5. object_rel_distance** ([▶ `scannetpp/21d970d8de`](../data/previews/scannetpp/21d970d8de.webm) · [mp4](../data/raw/VSI-Bench/scannetpp/21d970d8de.mp4), id 1988)
 
@@ -302,7 +302,7 @@ A. tv · B. whiteboard · C. telephone · D. chair
 
 GT **B** · **4B: `D. chair` ✗** · 2B: `B. whiteboard` ✓
 
-![](../results/figures/examples/vsi_1988.jpg)
+![](../experiments/results/figures/examples/vsi_1988.jpg)
 
 **6. object_rel_direction_easy** ([▶ `scannet/scene0357_01`](../data/previews/scannet/scene0357_01.webm) · [mp4](../data/raw/VSI-Bench/scannet/scene0357_01.mp4), id 3710)
 
@@ -312,7 +312,7 @@ A. left · B. right
 
 GT **B** · **4B: `A. left` ✗** · 2B: `A. left` ✗
 
-![](../results/figures/examples/vsi_3710.jpg)
+![](../experiments/results/figures/examples/vsi_3710.jpg)
 
 **7. route_planning** ([▶ `arkitscenes/47331262`](../data/previews/arkitscenes/47331262.webm) · [mp4](../data/raw/VSI-Bench/arkitscenes/47331262.mp4), id 5073)
 
@@ -322,7 +322,7 @@ A. Turn Back, Turn Right · B. Turn Right, Turn Left · C. Turn Left, Turn Right
 
 GT **C** · **4B: `D. Turn Right, Turn Right` ✗** · 2B: `B. Turn Right, Turn Left` ✗
 
-![](../results/figures/examples/vsi_5073.jpg)
+![](../experiments/results/figures/examples/vsi_5073.jpg)
 
 **8. obj_appearance_order** ([▶ `scannet/scene0580_01`](../data/previews/scannet/scene0580_01.webm) · [mp4](../data/raw/VSI-Bench/scannet/scene0580_01.mp4), id 4069)
 
@@ -332,7 +332,7 @@ A. chair, bookshelf, door, table · B. bookshelf, table, chair, door · C. door,
 
 GT **D** · **4B: `C. door, table, chair, bookshelf` ✗** · 2B: `D. door, chair, table, bookshelf` ✓
 
-![](../results/figures/examples/vsi_4069.jpg)
+![](../experiments/results/figures/examples/vsi_4069.jpg)
 
 **9. object_counting** ([▶ `scannetpp/21d970d8de`](../data/previews/scannetpp/21d970d8de.webm) · [mp4](../data/raw/VSI-Bench/scannetpp/21d970d8de.mp4), id 2546)
 
@@ -340,7 +340,7 @@ GT **D** · **4B: `C. door, table, chair, bookshelf` ✗** · 2B: `D. door, chai
 
 GT **12** · **4B: `4` (MRA 0.0)** · 2B: `4` (MRA 0.0)
 
-![](../results/figures/examples/vsi_2546.jpg)
+![](../experiments/results/figures/examples/vsi_2546.jpg)
 
 **10. object_abs_distance** ([▶ `arkitscenes/42897629`](../data/previews/arkitscenes/42897629.webm) · [mp4](../data/raw/VSI-Bench/arkitscenes/42897629.mp4), id 751)
 
@@ -348,7 +348,7 @@ GT **12** · **4B: `4` (MRA 0.0)** · 2B: `4` (MRA 0.0)
 
 GT **9.1** · **4B: `1.0` (MRA 0.0)** · 2B: `4.4` (MRA 0.0)
 
-![](../results/figures/examples/vsi_751.jpg)
+![](../experiments/results/figures/examples/vsi_751.jpg)
 
 ## VGGT reconstructions
 
@@ -384,9 +384,9 @@ cloud with the camera path coloured from purple at the first frame to yellow at 
 
 | ScanNet++ | ARKitScenes |
 |---|---|
-| ![](../results/figures/examples/vggt_scannetpp_09c1414f1b.jpg) | ![](../results/figures/examples/vggt_arkitscenes_41069025.jpg) |
+| ![](../experiments/results/figures/examples/vggt_scannetpp_09c1414f1b.jpg) | ![](../experiments/results/figures/examples/vggt_arkitscenes_41069025.jpg) |
 | **ARKitScenes, portrait (kept upright)** | **ScanNet (low confidence, still coherent)** |
-| ![](../results/figures/examples/vggt_arkitscenes_45261121.jpg) | ![](../results/figures/examples/vggt_scannet_scene0671_01.jpg) |
+| ![](../experiments/results/figures/examples/vggt_arkitscenes_45261121.jpg) | ![](../experiments/results/figures/examples/vggt_scannet_scene0671_01.jpg) |
 
 A step-by-step example of how these outputs are used (frame sampling, Spatial-MLLM's model, training and
 inference) is in [docs/walkthrough.md](walkthrough.md).

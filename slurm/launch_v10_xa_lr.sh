@@ -7,7 +7,7 @@
 #   xa3_qknu  xa3_qk with nu log-spaced over the 16 heads from 0.1 to 6 per cell (--bias-nu 0.1 6)
 #   add_mlr   additive with its mergers at 1e-4 (--merger-lr), the matching control for a higher fusion lr
 # Two seeds; the seed-1 runs are submitted with a lower priority (--nice) so all three seed-0 trunks start first.
-#   slurm/launch_v10_xa_lr.sh        -> results/train/jobs_2B_v10_xa_lr.txt
+#   slurm/launch_v10_xa_lr.sh        -> experiments/results/train/jobs_2B_v10_xa_lr.txt
 set -euo pipefail
 CAP=${CAP:-50000}
 common=(--appearance --vsi590k --cap "$CAP" --lr 5e-5 --fusion-lr 5e-6 --weight-decay 0.01 --bias-lr 1e-3
@@ -15,7 +15,7 @@ common=(--appearance --vsi590k --cap "$CAP" --lr 5e-5 --fusion-lr 5e-6 --weight-
 xa3=(--pe 3d --rope3 --local-bias --pe-dmax 10)
 blackwell="-A lkm --constraint GPU_BRD:B300|GPU_BRD:B200"
 export STABLE=5000 BRANCH_STEPS=5750 NO_WATCH=1
-jobs=results/train/jobs_2B_v10_xa_lr.txt
+jobs=experiments/results/train/jobs_2B_v10_xa_lr.txt
 : > "$jobs"
 for seed in 0 1; do
     nice=$(( seed ? 1000 : 0 ))
@@ -26,7 +26,7 @@ for seed in 0 1; do
         --init-seed "$seed" | tee -a "$jobs"
     slurm/wsd.sh additive "2B_v10_add_mlr_s$seed" "${common[@]}" --merger-lr 1e-4 --init-seed "$seed" | tee -a "$jobs"
 done
-pairs=$(awk '{printf "results/train/%s %s ", $1, $3}' "$jobs")
+pairs=$(awk '{printf "experiments/results/train/%s %s ", $1, $3}' "$jobs")
 mkdir -p logs/watch
 watch=$(sbatch --parsable -p frida -A lkm -c 1 --mem 2G -t 4-00:00:00 -J watch_2B_v10_xa_lr -o "logs/watch/%x_%j.out" \
     --export=ALL,POLL=${POLL:-300} --wrap "bash slurm/watch_many.sh '$BRANCH_STEPS' $pairs" | grep -oE '^[0-9]+' | tail -1)

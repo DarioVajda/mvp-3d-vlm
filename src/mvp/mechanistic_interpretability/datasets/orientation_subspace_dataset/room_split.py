@@ -85,8 +85,8 @@ def rescan_check(prep):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prep", default="results/explainability/revsi")
-    ap.add_argument("--prior", default="results/explainability")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
+    ap.add_argument("--prior", default="experiments/results/explainability")
     ap.add_argument("--rescan-check", action="store_true", help="only the 3RScan reference check (split_3rscan.json)")
     args = ap.parse_args()
     if args.rescan_check:

@@ -20,7 +20,7 @@ VGGT_FILES = ["models/aggregator.py", "layers/__init__.py", "layers/mlp.py", "la
               "layers/swiglu_ffn.py", "layers/drop_path.py", "layers/layer_scale.py", "layers/attention.py",
               "layers/block.py", "layers/rope.py", "layers/vision_transformer.py", "heads/dpt_head.py",
               "heads/head_act.py", "heads/utils.py"]
-CKPT = "results/train/{size}_ext500_xa3_nu_s0/branches/step16451"
+CKPT = "experiments/results/train/{size}_ext500_xa3_nu_s0/branches/step16451"
 CLASSES = {False: ("SpaceTimeVLMConfig", "SpaceTimeVLMForConditionalGeneration"),
            True: ("SpaceTimeVLMMoeConfig", "SpaceTimeVLMMoeForConditionalGeneration")}
 

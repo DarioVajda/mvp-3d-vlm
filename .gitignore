@@ -1,5 +1,6 @@
 # Python environment and caches
 .venv/
+.vscode/
 .venv-*/
 __pycache__/
 *.egg-info/
@@ -16,31 +17,31 @@ logs/
 
 # Results: keep full-run predictions, summaries and the figures used in README.md;
 # drop smoke tests, cancelled partial runs and scratch figures
-results/_scratch/
-results/figures/examples/reldist_*.jpg
+experiments/results/_scratch/
+experiments/results/figures/examples/reldist_*.jpg
 
 # Baselines: keep manifests, environment freezes, metrics and merged predictions; drop input dumps, per-question
 # lmms-eval samples, per-shard outputs, dataset caches, smoke tests and failed or superseded runs
-results/baselines/**/inputs.jsonl
-results/baselines/**/hf_datasets_cache/
-results/baselines/**/*_samples_*.jsonl
-results/baselines/spatial_mllm/*/shard*/eval_result/
-results/baselines/spatial_mllm/*_r2/
-results/baselines/spatial_mllm/135K_sa/
-results/baselines/spatial_mllm/135K_uniform/
-results/baselines/spatial_mllm/820K_sa/
-results/baselines/spatial_mllm/820K_uniform/
-results/baselines/spatialstack/smoke_qwen35/
-results/baselines/spatialstack/full_qwen25/
-results/baselines/spatialstack/qwen25_vsi/
-results/baselines/spatialstack/qwen25_mmsi/
-results/baselines/spatialstack/*_r2/
-results/baselines/vg_llm/smoke_4b/
+experiments/results/baselines/**/inputs.jsonl
+experiments/results/baselines/**/hf_datasets_cache/
+experiments/results/baselines/**/*_samples_*.jsonl
+experiments/results/baselines/spatial_mllm/*/shard*/eval_result/
+experiments/results/baselines/spatial_mllm/*_r2/
+experiments/results/baselines/spatial_mllm/135K_sa/
+experiments/results/baselines/spatial_mllm/135K_uniform/
+experiments/results/baselines/spatial_mllm/820K_sa/
+experiments/results/baselines/spatial_mllm/820K_uniform/
+experiments/results/baselines/spatialstack/smoke_qwen35/
+experiments/results/baselines/spatialstack/full_qwen25/
+experiments/results/baselines/spatialstack/qwen25_vsi/
+experiments/results/baselines/spatialstack/qwen25_mmsi/
+experiments/results/baselines/spatialstack/*_r2/
+experiments/results/baselines/vg_llm/smoke_4b/
 # VG-LLM shard runs that were cancelled or crashed in aggregation (no results); their reruns are the *_r2 dirs
-results/baselines/vg_llm/4b_vsi/shard[0124]/
-results/baselines/vg_llm/8b_vsi/shard1/
-results/baselines/vg_llm/blackwell_env/4b_vsi/shard[12]/
-results/baselines/vg_llm/blackwell_env/8b_vsi/shard[124]/
+experiments/results/baselines/vg_llm/4b_vsi/shard[0124]/
+experiments/results/baselines/vg_llm/8b_vsi/shard1/
+experiments/results/baselines/vg_llm/blackwell_env/4b_vsi/shard[12]/
+experiments/results/baselines/vg_llm/blackwell_env/8b_vsi/shard[124]/
 
 # Large binary artefacts that should never be committed
 *.mp4
@@ -71,37 +72,37 @@ results/baselines/vg_llm/blackwell_env/8b_vsi/shard[124]/
 third_party/
 
 # per-run copies of the environment freeze and raw logs (the env freeze is in baselines/<method>/env/)
-results/baselines/vg_llm/**/freeze*.txt
-results/baselines/vg_llm/**/run.log
-results/baselines/vg_llm/*_merged/per_question.jsonl
+experiments/results/baselines/vg_llm/**/freeze*.txt
+experiments/results/baselines/vg_llm/**/run.log
+experiments/results/baselines/vg_llm/*_merged/per_question.jsonl
 
 # pip-installed CUDA toolkit and locally built wheels (slurm/install_linear_attn_kernels.sh)
 .build/
 wandb/
-results/train/**/*.pt
-results/train/**/wandb/
+experiments/results/train/**/*.pt
+experiments/results/train/**/wandb/
 # training runs: keep args, best-epoch dev metrics and eval summaries; drop per-step logs, per-question predictions,
 # dev ids and environment freezes
-results/train/**/log.jsonl
-results/train/**/dev_ids.txt
-results/train/**/freeze.txt
-results/train/**/eval/**/*.jsonl
-results/train/smoke_*/
-results/train/2B_xa_both_s1/
-results/train/**/submitted
+experiments/results/train/**/log.jsonl
+experiments/results/train/**/dev_ids.txt
+experiments/results/train/**/freeze.txt
+experiments/results/train/**/eval/**/*.jsonl
+experiments/results/train/smoke_*/
+experiments/results/train/2B_xa_both_s1/
+experiments/results/train/**/submitted
 
 # smoke tests, a crashed run and eval logs from the v7+ training and evaluation runs
-results/eval_f128_smoke/
-results/**/eval/smoke/
-results/zeroshot/images/*/smoke/
-results/train/2B_v9_fmix_lora_s0_crashed_213002/
-results/**/eval_bench.log
+experiments/results/eval_f128_smoke/
+experiments/results/**/eval/smoke/
+experiments/results/zeroshot/images/*/smoke/
+experiments/results/train/2B_v9_fmix_lora_s0_crashed_213002/
+experiments/results/**/eval_bench.log
 
 # explainability: per-question arrays are large (about 2.8 GB); summaries, readouts and figures are tracked.
-# The *_undecayed_trunk runs used the wrong checkpoint and are superseded by results/explainability/jspace_v7 and objwords_v7.
-results/explainability/explain_v7/sal/**/*.npz
-results/explainability/objwords_v7/**/*.npz
-results/explainability/*_undecayed_trunk/
+# The *_undecayed_trunk runs used the wrong checkpoint and are superseded by experiments/results/explainability/jspace_v7 and objwords_v7.
+experiments/results/explainability/explain_v7/sal/**/*.npz
+experiments/results/explainability/objwords_v7/**/*.npz
+experiments/results/explainability/*_undecayed_trunk/
 
 # Scene sheet-related ignores
 # tasks/: local pipeline outputs and the shared VGGT export, written by src/mvp/openvocab_adapter (not tracked)
@@ -123,46 +124,46 @@ ablation_pool/
 # mechanistic interpretability: raw per-question captures, decoder states and readouts (about 18 GB) are rebuilt by
 # the job scripts; the logits, subspaces, reports, summaries and figures that the paper's tables and figures read
 # are tracked
-results/explainability/attn_v10_all/
-results/explainability/attn_v10/**/*.npz
-results/explainability/attn_onoff_v10/**/*.npz
-results/explainability/detail_v10/**/*.npz
-results/explainability/vggt_similarity/*.npz
-results/explainability/jspace_v10/**/readouts.jsonl
-results/explainability/revsi/states/**/*.npy
-results/explainability/revsi/**/states.npy
-results/explainability/revsi/heading_v1/heading/**/states_[qo].npy
-results/explainability/revsi/rgbgeo_v1/**/coords.npy
-results/explainability/revsi/**/records/
+experiments/results/explainability/attn_v10_all/
+experiments/results/explainability/attn_v10/**/*.npz
+experiments/results/explainability/attn_onoff_v10/**/*.npz
+experiments/results/explainability/detail_v10/**/*.npz
+experiments/results/explainability/vggt_similarity/*.npz
+experiments/results/explainability/jspace_v10/**/readouts.jsonl
+experiments/results/explainability/revsi/states/**/*.npy
+experiments/results/explainability/revsi/**/states.npy
+experiments/results/explainability/revsi/heading_v1/heading/**/states_[qo].npy
+experiments/results/explainability/revsi/rgbgeo_v1/**/coords.npy
+experiments/results/explainability/revsi/**/records/
 # the full interchange reports exceed GitHub's file limit; report.txt holds the same tables
-results/explainability/revsi/interchange/report.json
-results/explainability/revsi/interchange/with_additive/report.json
+experiments/results/explainability/revsi/interchange/report.json
+experiments/results/explainability/revsi/interchange/with_additive/report.json
 # the interchange subspaces (54 MB each) are only reread by their own run; the upstream ones stay, later studies load them
-results/explainability/revsi/interchange/*/das_bases.npz
+experiments/results/explainability/revsi/interchange/*/das_bases.npz
 # the colour-against-direction study was dropped; its outputs are kept locally only
-results/explainability/revsi/colour_v1/
-results/explainability/revsi/colour_spread_v1/
+experiments/results/explainability/revsi/colour_v1/
+experiments/results/explainability/revsi/colour_spread_v1/
 # task outputs stay local
 task-results/
 # smoke tests, quick checks and the local job pool
-results/_smoke/
-results/**/smoke/
-results/**/report_smoke/
-results/**/figs_smoke/
-results/*_smoke/
-results/explainability/patch_both_fasttest*/
+experiments/results/_smoke/
+experiments/results/**/smoke/
+experiments/results/**/report_smoke/
+experiments/results/**/figs_smoke/
+experiments/results/*_smoke/
+experiments/results/explainability/patch_both_fasttest*/
 revsi_pool/
 # metric-scale predictions (about 17 GB), per-question drop-visual and zero-shot image-protocol predictions and their
 # logs, smoke tests and failed training runs
-results/metric_scale/pred/
-results/drop_visual/**/*.jsonl
-results/drop_visual/**/*.log
-results/drop_visual/smoke/
-results/zeroshot/images/*/*_long*.jsonl
-results/baselines/**/smoke_*
-results/train/*_crashed_*/
-results/train/*_aborted_*/
-results/train/*_oom_*/
+experiments/results/metric_scale/pred/
+experiments/results/drop_visual/**/*.jsonl
+experiments/results/drop_visual/**/*.log
+experiments/results/drop_visual/smoke/
+experiments/results/zeroshot/images/*/*_long*.jsonl
+experiments/results/baselines/**/smoke_*
+experiments/results/train/*_crashed_*/
+experiments/results/train/*_aborted_*/
+experiments/results/train/*_oom_*/
 
 # The project page (served by GitHub Pages) is tracked, including its videos
 !website/index.html

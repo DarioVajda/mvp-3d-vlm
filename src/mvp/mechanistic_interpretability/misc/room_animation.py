@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 from mvp.mechanistic_interpretability import ROOT
 from mvp.mechanistic_interpretability.heading_pairs_swaps import room_figure as R
 
-FIGS = f"{ROOT}/results/explainability/revsi/heading_v1/figs"
+FIGS = f"{ROOT}/experiments/results/explainability/revsi/heading_v1/figs"
 VW, VH = 1920, 1080                                                  # 16:9 video
 FPS = 30
 HOLD, TURN = 2.0, 1.5            # seconds facing each object, seconds turning
@@ -39,7 +39,7 @@ def pair_data(run="2B_v10_xa3_qknu_s0"):
     member after the Q swap and after a random-subspace swap at the facing object's name, and the coordinates of the
     layer-9 state at that name along the frozen Q (heading_swaps.frozen) in both members."""
     from mvp.mechanistic_interpretability.heading_pairs_swaps.heading_swaps import frozen
-    d = f"{ROOT}/results/explainability/revsi/heading_v1/heading/{run}"
+    d = f"{ROOT}/experiments/results/explainability/revsi/heading_v1/heading/{run}"
     c, L = json.load(open(f"{d}/conditions.json")), np.load(f"{d}/logits.npy")
     item = json.load(open(R.ITEMS))["pairs"][R.PAIR]
     p, nm = c["pairs"].index(item["pair_id"]), c["names"]

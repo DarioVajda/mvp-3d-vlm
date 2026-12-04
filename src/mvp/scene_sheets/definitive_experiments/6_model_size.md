@@ -144,7 +144,7 @@ weights, 14.6 s), peaking at 19.5 GB.
 2. **Main stage**, the 27 other questions: 9B C 92.5 s, 9B F1 773.4 s, 9B E 97.5 s, 2B F1 246.5 s, 9B A 89.9 s; then
    all 30 of 9B F2, 1,408.5 s; then 2B F2, 532.6 s.
 
-The predictions are in `results/zeroshot/vsibench/concise_math_cot/dev_v1/` (the run folder `dev_v1`, from the notebook's
+The predictions are in `experiments/results/zeroshot/vsibench/concise_math_cot/dev_v1/` (the run folder `dev_v1`, from the notebook's
 `cot_9b_results_main.zip`, SHA-256 `5db6d4d61a28374f0729477fae705d53e6b7ffc95c96123fadaf52e774dfb4c3`; its top-level
 `analysis.md` and `errors.csv` are the smoke stage's).
 
@@ -219,8 +219,8 @@ All three have the video and the gold sheet (csv), answered directly.
 
 ```bash
 C=src/mvp/scene_sheets/2026-11-18-scene-sheet-formats   # cluster_checks.py and the check ids
-OUT=results/zeroshot/vsibench/definitive
-S=results/_scratch/definitive_smoke
+OUT=experiments/results/zeroshot/vsibench/definitive
+S=experiments/results/_scratch/definitive_smoke
 BASE="--nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
 GOLD="--sheets-root tasks/openvocab_adapter/out_full --sheet-format csv --sheet-source gold"
 M4="--model Qwen/Qwen3.5-4B"
@@ -255,7 +255,7 @@ python -m mvp.eval.vsibench $M9 $BASE $GOLD --out $OUT/qwen3_5_9B_R22.jsonl
 ```
 
 **Analysis:** `analysis.py 6` writes the Results table, with each model's measured time and peak GPU memory
-(`results/zeroshot/vsibench/definitive/analysis/6.md`).
+(`experiments/results/zeroshot/vsibench/definitive/analysis/6.md`).
 
 ### Open questions
 

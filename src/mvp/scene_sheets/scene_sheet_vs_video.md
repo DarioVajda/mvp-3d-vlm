@@ -67,7 +67,7 @@ was run with exactly this configuration; compare on the questions both runs shar
 Example, from docs/scene_sheet_plan.md (varies: [visual.video, scene_sheet.source]):
 | ID | Condition | `visual.video` | `scene_sheet.source` | Role | Existing run |
 |---|---|---|---|---|---|
-| A | Video only | true | none | baseline | results/zeroshot/vsibench/spatial_mllm_sampling/4B_uniform16.jsonl |
+| A | Video only | true | none | baseline | experiments/results/zeroshot/vsibench/spatial_mllm_sampling/4B_uniform16.jsonl |
 | B | Sheet only | false | pipeline | treatment | |
 | C | Video + sheet | true | pipeline | treatment | |
 | D | Video + perfect sheet | true | oracle | upper bound | |
@@ -162,7 +162,7 @@ training:                      # "training: none" instead of this block if nothi
   train_frames: 8
   seeds: [0]                   # --init-seed per rerun; --seed fixes the training subsample and dev split
   checkpoint: best dev         # python -m mvp.train.select_best: highest dev accuracy (60 held-out videos)
-  args: results/train/<run>/args.json  # every argument of the run
+  args: experiments/results/train/<run>/args.json  # every argument of the run
 ```
 
 ## Metrics and analysis

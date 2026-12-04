@@ -35,7 +35,7 @@ def run(args):
     path = f"{out}/away_pairs.jsonl"
     done = {(json.loads(l)["pair"], json.loads(l)["prompt"]) for l in open(path)} if os.path.exists(path) else set()
     t0 = time.time()
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     tok = m.processor.tokenizer
     conds = ("on", "off") if m.vggt is not None else ("on",)
@@ -146,8 +146,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/explainability/revsi")
-    ap.add_argument("--out", default="results/explainability/revsi")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi")
     ap.add_argument("--report", action="store_true")
     args = ap.parse_args()
     report(args) if args.report else run(args)

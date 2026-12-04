@@ -167,16 +167,16 @@ def aligned_pairs(args, out, pairs, S, P, A):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/explainability/forward_conditions")
+    ap.add_argument("--out", default="experiments/results/explainability/forward_conditions")
     ap.add_argument("--runs", nargs="+", default=DEFAULT)
     ap.add_argument("--sheet", default="pairs_sheet.csv", help="pair sheet in --out; rows with an entry under exclude are left out")
     ap.add_argument("--all-pairs", action="store_true", help="ignore the column exclude of the sheet")
     ap.add_argument("--report", default="report.json", help="file name of the report in --out")
     ap.add_argument("--aligned", default="pairs_aligned.json", help="manifest of the option-aligned questions in --out (align_options.py)")
     ap.add_argument("--aligned-sheet", default="pairs_sheet_aligned_v1.csv", help="sheet written in --out once the aligned records are validated")
-    ap.add_argument("--aligned-manifest", default="results/explainability/patch_donor/manifest",
+    ap.add_argument("--aligned-manifest", default="experiments/results/explainability/patch_donor/manifest",
                     help="manifest written when the aligned reruns were queued (head.txt, sha256.txt, ...)")
-    ap.add_argument("--phase1", default="results/explainability/patch_both_v10")
+    ap.add_argument("--phase1", default="experiments/results/explainability/patch_both_v10")
     ap.add_argument("--draws", type=int, default=10000)
     args = ap.parse_args()
     out = f"{ROOT}/{args.out}"
@@ -337,7 +337,7 @@ def main():
                                                "picks_different": picks, "not_identical": sorted(set(common) - set(exact))}
             print(f"  {NAMES.get(run, run)} against phase 1 ({len(common)} questions): both margins identical to the last bit in {len(exact)}; "
                   f"largest |margin difference| clean {d_on:.3g}, off {d_off:.3g}; questions with a different pick {picks}")
-        bench = f"{ROOT}/results/train/{run}/branches/step5750/eval/vsi_f32_full.jsonl"
+        bench = f"{ROOT}/experiments/results/train/{run}/branches/step5750/eval/vsi_f32_full.jsonl"
         pred = {r["id"]: r for r in map(json.loads, open(bench))}
         rec = {**S[run], **P.get(run, {})}
         same = sum(str(pred[i]["prediction"]).strip()[:1].upper() == rec[i]["runs"]["clean"]["pick"] for i in rec)

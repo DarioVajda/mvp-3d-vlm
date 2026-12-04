@@ -93,10 +93,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+", default=["2B_v10_xa3_qknu_s0", "2B_v9_fmix_additive_s0"])
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/explainability/forward_conditions")
+    ap.add_argument("--prep", default="experiments/results/explainability/forward_conditions")
     ap.add_argument("--limit", type=int, help="videos (smoke test)")
     ap.add_argument("--rev", default="")
-    ap.add_argument("--out", default="results/explainability/mirror_geometry")
+    ap.add_argument("--out", default="experiments/results/explainability/mirror_geometry")
     args = ap.parse_args()
     from mvp.fusion.model import FusionVL
     torch.manual_seed(0)
@@ -109,7 +109,7 @@ def main():
     summary = {"videos": len(videos), "frames": FRAMES, "code_rev": args.rev, "runs": {}}
     for run in args.runs:
         t0 = time.time()
-        m = FusionVL.load(f"{ROOT}/results/train/{run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+        m = FusionVL.load(f"{ROOT}/experiments/results/train/{run}/branches/step{args.step}/final.pt", grad_ckpt=False)
         m = m.cuda().eval().requires_grad_(False)
         layers = sorted(set(m.pairs.values()))
         print(f"{run}: arm {m.arm}, pe {m.pe}, point head {m.point_head is not None}, VGGT layers {layers}, "

@@ -7,8 +7,8 @@ import matplotlib.font_manager as fm
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-INTER = f"{ROOT}/results/explainability/revsi/interchange/report.json"
-OUT = f"{ROOT}/results/explainability/revsi/paper_figs"
+INTER = f"{ROOT}/experiments/results/explainability/revsi/interchange/report.json"
+OUT = f"{ROOT}/experiments/results/explainability/revsi/paper_figs"
 for p in glob.glob("/shared/workspace/povejmo/fonts/open-sans/*.ttf"):
     fm.fontManager.addfont(p)
 INK, GREY, RULE, GRID, ACC, WARM, PALE = "#232830", "#5f6670", "#c9ced6", "#eceef1", "#133844", "#9c5a24", "#9aa1ab"

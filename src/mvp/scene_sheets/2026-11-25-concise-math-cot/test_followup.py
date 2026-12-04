@@ -20,7 +20,7 @@ import followup  # noqa: E402
 
 TYPES = followup.COMPUTING
 # the structured-CoT pilot's predictions, which the analysis reuses as baselines: they must stay as they were
-PILOT = followup.REPO / "results/zeroshot/vsibench/structured_cot/explore200"
+PILOT = followup.REPO / "experiments/results/zeroshot/vsibench/structured_cot/explore200"
 PILOT_SHA256 = {"A_video.jsonl": "69f2bc2f994ae864", "gold_csv.jsonl": "b2216572001a8fec", "gold_cot.jsonl": "f9ce594e4ddbaa63",
                 "gold_relations.jsonl": "9b11b3fa2bb61d6d"}
 

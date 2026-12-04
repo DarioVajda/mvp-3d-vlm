@@ -8,7 +8,7 @@ from mvp.mechanistic_interpretability.mirror_layer_map.interchange import DAS_FO
 from mvp.mechanistic_interpretability.misc.interchange_figs import source
 from mvp.mechanistic_interpretability.shared.steering_figs import ACCENT, GREY, GRID, INK, MID, RULE, SS, Canvas
 
-HEAD, UPQ = "results/explainability/revsi/heading_v1", "results/explainability/revsi/upstream/question"
+HEAD, UPQ = "experiments/results/explainability/revsi/heading_v1", "experiments/results/explainability/revsi/upstream/question"
 RUNS2 = ("2B_v10_xa3_qknu_s0", "2B_v10_xa3_qknu_s1")
 N_LAYERS = 24
 D_MODEL = 2048

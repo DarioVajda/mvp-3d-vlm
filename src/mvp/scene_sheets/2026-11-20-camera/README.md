@@ -385,7 +385,7 @@ stop before the runs and ask for `SUBSET`. `SUBSET = 10` (95 CoT questions) brin
 ### Run 2: metres, with chain of thought
 
 The full tables are in [`analysis_metres.md`](analysis_metres.md), written by `analysis_metres.py` from
-`results/zeroshot/vsibench/camera/explore200_metres/`. It has:
+`experiments/results/zeroshot/vsibench/camera/explore200_metres/`. It has:
 - scores per task and question type, and every comparison with its interval (metres − relative included);
 - the CoT replies;
 - the answer letters;
@@ -483,7 +483,7 @@ table format is the markdown table: its direct `cam_markdown_table` scored 44.6 
 ### Run 1: relative units
 
 The full tables are in [`analysis.md`](analysis.md), written by `analysis.py` from
-`results/zeroshot/vsibench/camera/explore200/`: scores per task and question type, every comparison with its interval,
+`experiments/results/zeroshot/vsibench/camera/explore200/`: scores per task and question type, every comparison with its interval,
 the answer letters, and the numeric answers. `video` was copied from the structured-CoT pilot's run, which passed the
 reuse check. All 200 questions ran in every condition, at commit `8f027cb`, in about 70 minutes on a Colab L4.
 
@@ -597,7 +597,7 @@ conditions are worse than video only and the objects-only tables. Its caveats:
     questions differently from the batch-8 predictions.
 - 2026-11-21: run 1, on a Colab L4 on 2026-11-20, at commit `8f027cb`: all 200 questions in all 14 conditions, in
   about 70 minutes. `video` was copied from the structured-CoT pilot's `A_video` (reused.json), as the reuse check
-  allowed. The notebook's results zip was unpacked into `results/zeroshot/vsibench/camera/explore200/`.
+  allowed. The notebook's results zip was unpacked into `experiments/results/zeroshot/vsibench/camera/explore200/`.
   `analysis.py` recomputes the scores and intervals from the predictions; they match the notebook's tables. It adds a
   check that was not in the plan, the answer letters, because several sheet conditions answered B on 21–24 of the 25
   relative-direction questions. Results, conclusion and outcome were written the same day. Status: done.
@@ -625,7 +625,7 @@ conditions are worse than video only and the objects-only tables. Its caveats:
   - All 15 direct conditions and the 3 CoT ones ran on all 200 questions, in about 4.3 hours. `video` was copied again
     from the CoT pilot's `A_video`.
   - The rule chose the markdown table for CoT (`cot_table.json`).
-  - The results zip was unpacked into `results/zeroshot/vsibench/camera/explore200_metres/`.
+  - The results zip was unpacked into `experiments/results/zeroshot/vsibench/camera/explore200_metres/`.
   - `analysis_metres.py` recomputes the scores, reply counts and intervals; they match the notebook's tables. It adds
     two checks that were not in the plan: numeric answers copied from the sheet (the `room` rows, the narrative's
     distances from the camera), and counting answers against the sheet's count.

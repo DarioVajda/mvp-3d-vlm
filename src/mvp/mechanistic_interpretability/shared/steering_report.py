@@ -1,4 +1,4 @@
-"""Report of the interventions of steering.py (no GPU; reads results/explainability/revsi/steer/<run>/)."""
+"""Report of the interventions of steering.py (no GPU; reads experiments/results/explainability/revsi/steer/<run>/)."""
 import argparse, collections, json, os, sys, warnings
 sys.path.insert(0, "src")
 import numpy as np
@@ -374,7 +374,7 @@ def report(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/explainability/revsi/steer")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi/steer")
     report(ap.parse_args())
 
 

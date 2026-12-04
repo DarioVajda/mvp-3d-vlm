@@ -5,7 +5,7 @@ import numpy as np
 from mvp.mechanistic_interpretability.shared.figure_style import (ACC, ACC_LIGHT, GREY, INK, ROOT, RUNS, SIZE, SOFTMAX, WARM,
                                                                 legend, save, style)
 
-INTER, HEAD, SEEDAVG = (f"{ROOT}/results/explainability/revsi/{p}" for p in ("interchange/report.json", "heading_v1/report/report.json",
+INTER, HEAD, SEEDAVG = (f"{ROOT}/experiments/results/explainability/revsi/{p}" for p in ("interchange/report.json", "heading_v1/report/report.json",
                                                               "seedavg_v1/report.json"))
 
 

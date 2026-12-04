@@ -34,10 +34,10 @@ def main():
     ap.add_argument("--set", choices=["sample", "partners", "aligned"], default="sample")
     ap.add_argument("--per-type", type=int, default=70, help="sample: questions per difficulty (easy / medium / hard), seed 0")
     ap.add_argument("--add", type=int, nargs="*", default=[3584], help="sample: ids always included")
-    ap.add_argument("--prep", default="results/explainability/forward_conditions", help="folder of donors.json and pairs.json (construct_vsi_pairs_standing_facing_objects.py)")
+    ap.add_argument("--prep", default="experiments/results/explainability/forward_conditions", help="folder of donors.json and pairs.json (construct_vsi_pairs_standing_facing_objects.py)")
     ap.add_argument("--shard", default="0/1", help="k/n: every n-th video starting at k")
     ap.add_argument("--limit", type=int, help="stop after this many questions (smoke test)")
-    ap.add_argument("--out", default="results/explainability/forward_conditions")
+    ap.add_argument("--out", default="experiments/results/explainability/forward_conditions")
     args = ap.parse_args()
     k, n = map(int, args.shard.split("/"))
     assert len(set(args.conditions)) == len(args.conditions)
@@ -73,7 +73,7 @@ def main():
           f"{len(done)} done, conditions {args.conditions}", flush=True)
 
     t0 = time.time()
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     tok = m.processor.tokenizer
     if m.vggt is None:

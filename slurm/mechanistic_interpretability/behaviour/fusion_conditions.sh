@@ -14,7 +14,7 @@ cd "$(dirname "$0")/../../.."
 OURS=2B_v10_xa3_qknu_s0
 ADDITIVE=2B_v9_fmix_additive_s0
 LORA=2B_v9_fmix_lora_s0
-[[ -s results/explainability/forward_conditions/donors.json && -s results/explainability/forward_conditions/pairs.json ]] || { echo "run forward_prep first" >&2; exit 1; }
+[[ -s experiments/results/explainability/forward_conditions/donors.json && -s experiments/results/explainability/forward_conditions/pairs.json ]] || { echo "run forward_prep first" >&2; exit 1; }
 
 add() {  # add <name> <command ...>; the queue is ordered by time stamp (seconds), so one task per second
     slurm/pool.sh add -n "$1" -H 1 -- "${@:2}"

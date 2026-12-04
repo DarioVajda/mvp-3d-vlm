@@ -20,7 +20,7 @@ CHECKS = ("base_vs_stored_max_abs", "base_same_pick", "base_vs_record_max_abs", 
 
 def site_layer(run, site, report=None):
     """The site layer of a run (see the module docstring) and the discovery shares by layer it was chosen from."""
-    E = json.load(open(report or f"{ROOT}/results/explainability/revsi/interchange/report.json"))["estimates"][run]["disc"]
+    E = json.load(open(report or f"{ROOT}/experiments/results/explainability/revsi/interchange/report.json"))["estimates"][run]["disc"]
     v = np.array([E[f"{MAP_ROW[site]}/L{l}/to_src"][0] for l in range(N_LAYERS)])
     return int(np.argmax(v)), [round(float(x), 4) for x in v]             # argmax: the first of equal maxima
 
@@ -243,7 +243,7 @@ def run(args):
     M = Session(args.run, args.step, rows, qrec)
     m, dev, mech = M.m, M.dev, M.mech
     inter = None                                                           # joint/question/L<layer> of interchange
-    ip = f"{ROOT}/results/explainability/revsi/interchange/{args.run}"
+    ip = f"{ROOT}/experiments/results/explainability/revsi/interchange/{args.run}"
     if args.site == "question" and os.path.exists(f"{ip}/logits.npy"):
         ic = json.load(open(f"{ip}/conditions.json"))
         inter = (np.load(f"{ip}/logits.npy", mmap_mode="r"), {r: n for n, r in enumerate(ic["recipients"])}, ic["names"].index(f"joint/question/L{layer}"))
@@ -506,8 +506,8 @@ def main():
     ap.add_argument("--run")
     ap.add_argument("--site", choices=SITES)
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/explainability/revsi")
-    ap.add_argument("--out", default="results/explainability/revsi/upstream")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi/upstream")
     ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--epochs", type=int, default=12)
     ap.add_argument("--limit", type=int, default=0, help="smoke run on this many pairs, half of them discovery (output under <site>/smoke)")
@@ -515,7 +515,7 @@ def main():
     ap.add_argument("--strict", action="store_true", help="exit with an error if the checks are off")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--rev", default="")
-    ap.add_argument("--report", default=None, help="the interchange report.json to read the site layer from (default results/explainability/revsi/interchange/report.json)")
+    ap.add_argument("--report", default=None, help="the interchange report.json to read the site layer from (default experiments/results/explainability/revsi/interchange/report.json)")
     args = ap.parse_args()
     selftest() if args.selftest else run(args)
 

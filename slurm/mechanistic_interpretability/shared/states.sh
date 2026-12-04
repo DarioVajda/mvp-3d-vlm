@@ -17,11 +17,11 @@ diag() { CUDA_VISIBLE_DEVICES=$1 PYTHONPATH=$WT/src python -m mvp.mechanistic_in
 states() { CUDA_VISIBLE_DEVICES=$1 PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.shared.states --run $2 --rev "$REV" "${@:3}"; }
 bench() {
     (cd "$MAIN" && CUDA_VISIBLE_DEVICES=$1 PYTHONPATH=$MAIN/src python -m mvp.eval.bench --bench revsi \
-        --fusion-ckpt results/train/$2/branches/step5750/final.pt --out "$MAIN/results/train/$2/branches/step5750/eval/revsi.jsonl")
+        --fusion-ckpt experiments/results/train/$2/branches/step5750/final.pt --out "$MAIN/experiments/results/train/$2/branches/step5750/eval/revsi.jsonl")
 }
 ( diag 0 2B_v9_fmix_lora_s0; diag 0 2B_v9_fmix_lora_s1; bench 0 2B_v10_xa3_qknu_s1; states 0 2B_v9_fmix_lora_s1; states 0 2B_v9_fmix_additive_s1 ) &
 ( states 1 2B_v10_xa3_qknu_s0 --limit 4 && states 1 2B_v10_xa3_qknu_s0 && states 1 2B_v9_fmix_lora_s0 && states 1 2B_v10_xa3_qknu_s1 && states 1 2B_v9_fmix_additive_s0 ) &
 wait
 for r in 2B_v9_fmix_lora_s0 2B_v9_fmix_lora_s1; do
-    PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.misc.toward_away --run $r --report > results/explainability/revsi/$r/away_report.txt
+    PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.misc.toward_away --run $r --report > experiments/results/explainability/revsi/$r/away_report.txt
 done

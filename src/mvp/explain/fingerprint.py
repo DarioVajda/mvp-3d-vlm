@@ -43,7 +43,7 @@ def run(args):
 
     AW._DeviceAutocast.device = args.device
     fp = {"run": args.run, "id": args.id, "env": env()}
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
     m = m.to(args.device).eval().requires_grad_(False)
     doc = dict(load_vsibench("full").set_index("id", drop=False).loc[args.id])
 

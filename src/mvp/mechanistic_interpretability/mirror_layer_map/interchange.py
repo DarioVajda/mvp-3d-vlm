@@ -425,7 +425,7 @@ class Session:
     def __init__(self, run_name, step, rows, qrec):
         import torch
         from mvp.fusion.model import FusionVL
-        m = FusionVL.load(f"{ROOT}/results/train/{run_name}/branches/step{step}/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
+        m = FusionVL.load(f"{ROOT}/experiments/results/train/{run_name}/branches/step{step}/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
         assert not getattr(m, "text_queries", False), "text queries would add a fusion term at the text tokens of the cached passes"
         tok = m.processor.tokenizer
         letter_id = {a: tok(a, add_special_tokens=False).input_ids for a in "ABCD"}
@@ -560,9 +560,9 @@ def run(args):
     X = torch.from_numpy(states("mix_last")[SOFT.index(MIX)].astype(np.float32)).to(dev)   # saved final-site states, [rows, d]
     res_qend, res_last = states("res_qend"), states("res_last")
     steer = None
-    if os.path.exists(f"{ROOT}/results/explainability/revsi/steer/{args.run}/logits.npy"):
-        sc = json.load(open(f"{ROOT}/results/explainability/revsi/steer/{args.run}/conditions.json"))
-        steer = (np.load(f"{ROOT}/results/explainability/revsi/steer/{args.run}/logits.npy", mmap_mode="r"), {r: n for n, r in enumerate(sc["recipients"])},
+    if os.path.exists(f"{ROOT}/experiments/results/explainability/revsi/steer/{args.run}/logits.npy"):
+        sc = json.load(open(f"{ROOT}/experiments/results/explainability/revsi/steer/{args.run}/conditions.json"))
+        steer = (np.load(f"{ROOT}/experiments/results/explainability/revsi/steer/{args.run}/logits.npy", mmap_mode="r"), {r: n for n, r in enumerate(sc["recipients"])},
                  sc["names"].index("final/mirror/full"))
 
     print(f"{args.run}: arm {m.arm}, {torch.cuda.get_device_name(0)}; {len(pairs)} pairs ({sum(map(disc, pairs))} discovery), {NC} conditions, "
@@ -882,8 +882,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run")
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/explainability/revsi")
-    ap.add_argument("--out", default="results/explainability/revsi/interchange")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi/interchange")
     ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--epochs", type=int, default=12)
     ap.add_argument("--limit", type=int, default=0, help="smoke run on this many pairs, half of them discovery (output under interchange/smoke)")

@@ -2,7 +2,7 @@
 
 <!-- Written by analysis.py in this folder; edit that, not this file. -->
 
-The predictions of `explore_cot.ipynb` (`results/zeroshot/vsibench/structured_cot/explore200/`), analysed as the README's Metrics and analysis section specifies: 200 questions (`explore200_ids.txt`, 25 per task), Qwen3.5-2B, 16 frames (`uniform128`), 2,048 new tokens, final answer scored, gold sheets as csv, on one L4. Bootstrap intervals: questions resampled within each question type, the same resample for every condition (10,000 resamples, seed 0).
+The predictions of `explore_cot.ipynb` (`experiments/results/zeroshot/vsibench/structured_cot/explore200/`), analysed as the README's Metrics and analysis section specifies: 200 questions (`explore200_ids.txt`, 25 per task), Qwen3.5-2B, 16 frames (`uniform128`), 2,048 new tokens, final answer scored, gold sheets as csv, on one L4. Bootstrap intervals: questions resampled within each question type, the same resample for every condition (10,000 resamples, seed 0).
 
 ## Scores
 

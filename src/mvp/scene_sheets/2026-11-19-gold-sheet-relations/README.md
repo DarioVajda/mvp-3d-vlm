@@ -82,7 +82,7 @@ paper backs as an assumption. -->
   than two classes that are in the gold sheet: counting, object size and room size, and the rest of absolute distance
   and route planning.
 - **The same three conditions on 200 questions** (`2026-11-19-structured-cot`, its direct conditions A, C and E, on
-  `explore200_ids.txt`; Colab L4, code at `7d39234`; `results/zeroshot/vsibench/structured_cot/explore200/`): video
+  `explore200_ids.txt`; Colab L4, code at `7d39234`; `experiments/results/zeroshot/vsibench/structured_cot/explore200/`): video
   only 48.6, gold sheet 52.1, gold sheet + relations 62.7. Most of the gain is on the types where the relations state
   the answer:
 
@@ -278,16 +278,16 @@ counting questions (the others are where VSI-Bench's labels and its answer disag
 
   ```bash
   SMOKE="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --ids src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/smoke_ids.txt"
-  python -m mvp.eval.vsibench $SMOKE --out results/_scratch/gsr_smoke/A.jsonl
+  python -m mvp.eval.vsibench $SMOKE --out experiments/results/_scratch/gsr_smoke/A.jsonl
   python -m mvp.eval.vsibench $SMOKE --sheet-source gold_relations --sheet-format csv \
-      --sheets-root tasks/openvocab_adapter/out_full --out results/_scratch/gsr_smoke/C.jsonl
+      --sheets-root tasks/openvocab_adapter/out_full --out experiments/results/_scratch/gsr_smoke/C.jsonl
   python src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/cluster_checks.py smoke \
-      results/_scratch/gsr_smoke/A.jsonl results/_scratch/gsr_smoke/C.jsonl --n 20
+      experiments/results/_scratch/gsr_smoke/A.jsonl experiments/results/_scratch/gsr_smoke/C.jsonl --n 20
   python -m mvp.eval.vsibench $SMOKE --sheet-source gold_relations --sheet-format csv --no-video \
-      --sheets-root tasks/openvocab_adapter/out_full --out results/_scratch/gsr_smoke/E.jsonl
+      --sheets-root tasks/openvocab_adapter/out_full --out experiments/results/_scratch/gsr_smoke/E.jsonl
   PYTHONPATH=src python -m unittest mvp.benchmarks.tests.test_scene_sheet.NoVideo   # 6 tests, none skipped here
   python src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/cluster_checks.py revision Qwen/Qwen3.5-2B \
-      results/zeroshot/vsibench/gold_sheet_relations_full/model_revision.txt
+      experiments/results/zeroshot/vsibench/gold_sheet_relations_full/model_revision.txt
   ```
 
 `E.jsonl` must have 20 lines, each with `"n_frames": 0`, an `n_prompt_tokens` and an input far shorter than C's for
@@ -298,7 +298,7 @@ from its `--out` file if stopped:
 
 ```bash
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
-OUT=results/zeroshot/vsibench/gold_sheet_relations_full
+OUT=experiments/results/zeroshot/vsibench/gold_sheet_relations_full
 SHEETS=tasks/openvocab_adapter/out_full
 python -m mvp.eval.vsibench $COMMON --out $OUT/qwen3_5_2B_A_video.jsonl
 python -m mvp.eval.vsibench $COMMON --sheet-source gold           --sheet-format csv --sheets-root $SHEETS --out $OUT/qwen3_5_2B_B_gold_csv.jsonl
@@ -312,7 +312,7 @@ made at (`git rev-parse HEAD`) in the Log.
 
 | Run | Conditions | Task or command | Output | Commit |
 |---|---|---|---|---|
-| A | A | the first command above | `results/zeroshot/vsibench/gold_sheet_relations_full/qwen3_5_2B_A_video.jsonl` | `0f7c5f2` |
+| A | A | the first command above | `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/qwen3_5_2B_A_video.jsonl` | `0f7c5f2` |
 | B | B | the second | `.../qwen3_5_2B_B_gold_csv.jsonl` | `0f7c5f2` |
 | C | C | the third | `.../qwen3_5_2B_C_gold_relations_csv.jsonl` | `0f7c5f2` |
 | D | D | the fourth | `.../qwen3_5_2B_D_gold_csv_no_video.jsonl` | `0f7c5f2` |
@@ -328,7 +328,7 @@ minutes on a laptop CPU.
 ### Fallback: the 75 exported scenes (2,728 questions)
 
 If the full runs are too much, the same steps with `--ids src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/question_ids.txt`
-added to `COMMON` and `OUT=results/zeroshot/vsibench/gold_sheet_relations`. Keep `SHEETS=tasks/openvocab_adapter/out_full`
+added to `COMMON` and `OUT=experiments/results/zeroshot/vsibench/gold_sheet_relations`. Keep `SHEETS=tasks/openvocab_adapter/out_full`
 (step 1 still runs): its sheets of these scenes are the current code's, unlike `tasks/openvocab_adapter/out`'s
 (Decisions). About 15–20 GPU minutes with the checks (8,184 answers). These questions are a subset of the full run,
 so the fallback is not a replication of it. D and E take the same `--ids` (about 5 minutes more).
@@ -530,8 +530,8 @@ tokens), and every D and E prediction has `"n_frames": 0`.
 - 2026-11-25: the five full-benchmark runs (A–E, 5,130 questions each) were made at `0f7c5f2`, which has
   `1abeca4`'s `--no-video` fix and predates the merge (`6ead380`) whose frame check `b0ed3c1` fixes, so B and C ran
   without it. Qwen/Qwen3.5-2B at revision `15852e8c16360a2fea060d615a32b45270f8a8fc` (`model_revision.txt`). The
-  predictions and summaries are in `results/zeroshot/vsibench/gold_sheet_relations_full/` (`c4d74df`).
-- 2026-11-27: results written with `make_table.py --results results/zeroshot/vsibench/gold_sheet_relations_full
+  predictions and summaries are in `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/` (`c4d74df`).
+- 2026-11-27: results written with `make_table.py --results experiments/results/zeroshot/vsibench/gold_sheet_relations_full
   --sheets-root tasks/openvocab_adapter/out_full` and `--ids` all 5,130 question ids (the full run has no ids file;
   the script checks that each of A–E answered exactly them), into Results and `results.csv`. The Holm families are the
   registered ones, {B − A, C − B} and {B − D, E − C, D − A}; C − A and B − A without counting are descriptive. The

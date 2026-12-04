@@ -512,12 +512,12 @@ def main():
     ap.add_argument("--stage", choices=["pilot", "broad"], required=True)
     ap.add_argument("--batch", type=int, default=8, help="rows per forward pass of a scan")
     ap.add_argument("--time-batches", type=int, nargs="*", default=[1, 2, 4, 8, 16, 32], help="pilot: batch sizes timed on the first question")
-    ap.add_argument("--split", default="results/explainability/patch_donor/split.json")
-    ap.add_argument("--prep", default="results/explainability/forward_conditions", help="folder of donors.json and of the forward-only records")
+    ap.add_argument("--split", default="experiments/results/explainability/patch_donor/split.json")
+    ap.add_argument("--prep", default="experiments/results/explainability/forward_conditions", help="folder of donors.json and of the forward-only records")
     ap.add_argument("--shard", default="0/1", help="k/n: every n-th video starting at k")
     ap.add_argument("--limit", type=int, help="stop after this many questions (smoke test)")
     ap.add_argument("--rev", default="", help="commit of the code that runs")
-    ap.add_argument("--out", default="results/explainability/patch_donor")
+    ap.add_argument("--out", default="experiments/results/explainability/patch_donor")
     args = ap.parse_args()
     k, n = map(int, args.shard.split("/"))
     from mvp.fusion.model import ALIGNED, FusionVL
@@ -545,7 +545,7 @@ def main():
           f"{len(done)} done, batch {args.batch}", flush=True)
 
     t0 = time.time()
-    ckpt = f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt"
+    ckpt = f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt"
     m = FusionVL.load(ckpt, grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     assert m.vggt is not None and m.arm in ("additive", "xattn_aligned") and not m.text_queries, m.arm

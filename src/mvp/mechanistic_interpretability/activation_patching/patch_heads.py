@@ -188,13 +188,13 @@ def main():
     ap.add_argument("--tag", help="name of the output files (default: the stage, with the part of --ids if it is not screen)")
     ap.add_argument("--full-checks", action="store_true", help="parent check on all layers, the checks inside the hook, the timing")
     ap.add_argument("--batch", type=int, default=8, help="rows per forward pass of a scan (8: as the stored broad map)")
-    ap.add_argument("--split", default="results/explainability/patch_donor/split.json")
-    ap.add_argument("--screen", default="results/explainability/patch_donor/head_screen.json")
-    ap.add_argument("--prep", default="results/explainability/forward_conditions", help="folder of donors.json")
+    ap.add_argument("--split", default="experiments/results/explainability/patch_donor/split.json")
+    ap.add_argument("--screen", default="experiments/results/explainability/patch_donor/head_screen.json")
+    ap.add_argument("--prep", default="experiments/results/explainability/forward_conditions", help="folder of donors.json")
     ap.add_argument("--shard", default="0/1", help="k/n: every n-th video starting at k")
     ap.add_argument("--limit", type=int, help="stop after this many questions (smoke test)")
     ap.add_argument("--rev", default="", help="commit of the code that runs")
-    ap.add_argument("--out", default="results/explainability/patch_donor")
+    ap.add_argument("--out", default="experiments/results/explainability/patch_donor")
     args = ap.parse_args()
     k, n = map(int, args.shard.split("/"))
     tag = args.tag or (args.stage if args.ids == "screen" else f"{args.stage}_{args.ids}")
@@ -221,7 +221,7 @@ def main():
           f"batch {args.batch}, full checks {args.full_checks}", flush=True)
 
     t0 = time.time()
-    ckpt = f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt"
+    ckpt = f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt"
     m = FusionVL.load(ckpt, grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     assert m.vggt is not None and m.arm in ("additive", "xattn_aligned") and not m.text_queries, m.arm

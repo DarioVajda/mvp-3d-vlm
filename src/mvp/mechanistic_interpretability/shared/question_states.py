@@ -11,7 +11,7 @@ N_LAYERS = 24
 CANDIDATES = range(N_LAYERS - 1)                                             # layers a site can be chosen from
 PARTNER = {"2B_v10_xa3_qknu_s0": "2B_v9_fmix_lora_s0", "2B_v10_xa3_qknu_s1": "2B_v9_fmix_lora_s1",
            "2B_v9_fmix_lora_s0": "2B_v10_xa3_qknu_s0", "2B_v9_fmix_lora_s1": "2B_v10_xa3_qknu_s1"}
-BASE = f"{ROOT}/results/explainability/revsi"
+BASE = f"{ROOT}/experiments/results/explainability/revsi"
 
 
 def load(run):

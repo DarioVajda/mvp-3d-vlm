@@ -16,7 +16,7 @@ from mvp.paths import ROOT
 from mvp.reporting.compare_runs import holm, paired, sign_test
 
 COMPUTING = ("object_abs_distance", "object_rel_distance", "object_size_estimation")
-BASELINES = ROOT / "results/zeroshot/vsibench/structured_cot/explore200"
+BASELINES = ROOT / "experiments/results/zeroshot/vsibench/structured_cot/explore200"
 BASELINE_FILES = {"A": ("A_video", "video only, direct"), "C": ("gold_csv", "gold sheet, direct"),
                   "D": ("gold_cot", "gold sheet, structured CoT (pilot)"),
                   "E": ("gold_relations", "gold sheet + relations, direct")}

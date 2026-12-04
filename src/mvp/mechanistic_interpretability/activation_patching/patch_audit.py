@@ -18,8 +18,8 @@ def main():
     ap.add_argument("--step", type=int, default=5750)
     ap.add_argument("--ids", type=int, nargs="+", default=[1107, 1252])
     ap.add_argument("--patches", nargs="+", default=["mix@10|V", "mix@7|question"], help="<component>@<layer>|<position set>")
-    ap.add_argument("--pilot", default="results/explainability/patch_modules_mirror_test", help="results of patch_modules.py to compare with")
-    ap.add_argument("--out", default="results/explainability/patch_audit")
+    ap.add_argument("--pilot", default="experiments/results/explainability/patch_modules_mirror_test", help="results of patch_modules.py to compare with")
+    ap.add_argument("--out", default="experiments/results/explainability/patch_audit")
     args = ap.parse_args()
     from mvp.fusion.model import FusionVL
 
@@ -33,7 +33,7 @@ def main():
     fh = open(path, "w")
 
     t0 = time.time()
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False)
     m = m.cuda().eval().requires_grad_(False)
     tok = m.processor.tokenizer
     assert m.vggt is not None and not m.text_queries, m.arm

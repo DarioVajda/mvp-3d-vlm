@@ -150,7 +150,7 @@ def unit(F, method):
 
 
 def run(args):
-    base = f"{ROOT}/results/explainability/revsi"
+    base = f"{ROOT}/experiments/results/explainability/revsi"
     split = json.load(open(f"{base}/split.json"))
     room_of_scene = {s: next(k for k, v in split["rooms"].items() if s in v["scenes"]) for s in split["scenes"]}
     recs = [json.loads(l) for l in open(f"{base}/states/{args.run}/records.jsonl")]
@@ -268,7 +268,7 @@ def run(args):
                        for k, v in res_site.items() if not k.endswith("cv_loss")}
         print(f"{args.run} {name:12s} " + "  ".join(f"{ax}/{meth} bal {res_site[f'{ax}/{meth}']['pooled']['bal_acc']:.3f}"
                                                    for ax in AXES for meth in ("logistic", "dom")), flush=True)
-    meta = {"rule": "see src/mvp/mechanistic_interpretability/shared/readouts.py", "run": args.run, "split_sha_of": "results/explainability/revsi/split.json",
+    meta = {"rule": "see src/mvp/mechanistic_interpretability/shared/readouts.py", "run": args.run, "split_sha_of": "experiments/results/explainability/revsi/split.json",
             "n_train": int(train.sum()), "n_conf_direction": int((D & conf).sum()),
             "train_counts": {ax: {"pos": int(lab[ax][train].sum()), "neg": int((1 - lab[ax][train]).sum())} for ax in AXES},
             "conf_counts": {ax: {"pos": int(lab[ax][D & conf].sum()), "neg": int((1 - lab[ax][D & conf]).sum())} for ax in AXES}}
@@ -289,7 +289,7 @@ RUNS = ["2B_v10_xa3_qknu_s0", "2B_v10_xa3_qknu_s1", "2B_v9_fmix_lora_s0", "2B_v9
 
 def report(args):
     """Tables over the four runs: primary sites (with intervals) and the layer sweep (logistic, pooled confirmation)."""
-    base = f"{ROOT}/results/explainability/revsi/readouts"
+    base = f"{ROOT}/experiments/results/explainability/revsi/readouts"
     f3 = lambda v: f"{v:.2f}" if v is not None and np.isfinite(v) else "-"
     ci = lambda c: f"{c[0]:.2f} [{c[1]:.2f}, {c[2]:.2f}]"
     L = []

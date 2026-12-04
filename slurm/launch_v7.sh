@@ -6,13 +6,13 @@
 # dev accuracy and full VSI-Bench at 32 frames, collected into the trunk's W&B run.
 # Data: VLM-3R ScanNet + VSI-590K's six VSI-Bench tasks on all video sources (--vsi590k) + all appearance order,
 # capped at CAP questions per task; same dev split as v4-v6. lr 0.5x of v6 (LoRA 5e-5, new modules 5e-6), slopes 1e-3.
-#   slurm/launch_v7.sh        -> results/train/jobs_2B_v7.txt
+#   slurm/launch_v7.sh        -> experiments/results/train/jobs_2B_v7.txt
 set -euo pipefail
 CAP=${CAP:-50000}
 common=(--appearance --vsi590k --cap "$CAP" --lr 5e-5 --fusion-lr 5e-6 --weight-decay 0.01 --bias-lr 1e-3
         --eval-every 1000 --dev-every 200)
 xa3=(--pe 3d --rope3 --local-bias --bias-nu 1.5 --pe-dmax 10)
-jobs=results/train/jobs_2B_v7.txt
+jobs=experiments/results/train/jobs_2B_v7.txt
 : > "$jobs"
 for seed in 0 1; do
     slurm/wsd.sh lora "2B_v7_lora_s$seed" "${common[@]}" --init-seed "$seed" | tee -a "$jobs"

@@ -15,7 +15,7 @@ from mvp.benchmarks.vsibench import (MCA_QUESTION_TYPES, METRIC_TASKS, TASKS, fi
 from mvp.paths import ROOT
 
 HERE = Path(__file__).parent
-RESULTS = ROOT / "results/zeroshot/vsibench/camera/explore200_metres"
+RESULTS = ROOT / "experiments/results/zeroshot/vsibench/camera/explore200_metres"
 IDS = [int(x) for x in (ROOT / "src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/explore200_ids.txt").read_text().split()]
 DIRECT = ["video", "obj_csv", "cam_csv", "obj_text", "cam_text", "narrative", "obj_markdown_table",
           "cam_markdown_table", "cam_csv_frames", "cam_text_turn_move", "cam_text_frames", "narrative_turn_move",
@@ -301,7 +301,7 @@ def report():
     out = [
         "# Camera pilot, run 2 (metres, with chain of thought): analysis", "",
         "<!-- Written by analysis_metres.py in this folder; edit that, not this file. -->", "",
-        f"The predictions of `explore_camera_metres.ipynb` (`results/zeroshot/vsibench/camera/explore200_metres/`), on "
+        f"The predictions of `explore_camera_metres.ipynb` (`experiments/results/zeroshot/vsibench/camera/explore200_metres/`), on "
         f"one {info['gpu']} at commit `{info['code_commit'][:7]}` (the code zip, uncommitted `src/` changes included):",
         "- 200 questions (`explore200_ids.txt`, 25 per task), Qwen3.5-2B, 16 frames (`uniform128`), final answer "
         "scored, batches of 8;",
@@ -318,7 +318,7 @@ def report():
         f"Bootstrap intervals: questions resampled within each question type, the same draws for every condition "
         f"({B:,} resamples, seed {SEED}). The scores, the reply counts and every interval are recomputed here from the "
         "predictions and match the notebook's tables. Run 1's predictions (relative units) come from "
-        "`results/zeroshot/vsibench/camera/explore200/`; both runs share `video`.", "",
+        "`experiments/results/zeroshot/vsibench/camera/explore200/`; both runs share `video`.", "",
         "## Replies", "",
         f"**Direct:** every reply was parsed. Median 1 token, 90th percentile {short_reply['90th pct tokens'].min():g}–"
         f"{short_reply['90th pct tokens'].max():g}. {sum(len(q) for q in long_direct.values())} replies ran to the 256-token "

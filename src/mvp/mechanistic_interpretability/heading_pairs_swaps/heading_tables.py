@@ -9,7 +9,7 @@ ROWS = [("Q at the facing name", "on", "q/das/facing"), ("principal directions a
         ("random subspaces at the facing name", "on", "q/rand/facing"), ("Q at the facing name, fusion off", "off", "q/das/facing"),
         ("Q at the target's name", "on", "q/das/target"), ("whole state at the facing name", "on", "q/whole/facing")]
 NO_EDIT = "q/identity/target"
-OUT = "results/explainability/paper_figs/heading_table.json"
+OUT = "experiments/results/explainability/paper_figs/heading_table.json"
 
 
 def row(H, fus, name):

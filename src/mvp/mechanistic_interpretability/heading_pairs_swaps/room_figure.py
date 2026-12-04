@@ -10,8 +10,8 @@ PAIR = 3
 SCENE = "42446540"
 ARK = f"{ROOT}/data/raw/ARKitScenes-3dod"
 SNAP = "/shared/workspace/povejmo/huggingface_cache/hub/datasets--3dlg-hcvc--ReVSI/snapshots/345a811321e2c9ec2b91a2e8df13e3a124584fa8"
-ITEMS = f"{ROOT}/results/explainability/revsi/heading_v1/select/items.json"
-OUT = f"{ROOT}/results/explainability/revsi/heading_v1/figs/room_pair3.png"
+ITEMS = f"{ROOT}/experiments/results/explainability/revsi/heading_v1/select/items.json"
+OUT = f"{ROOT}/experiments/results/explainability/revsi/heading_v1/figs/room_pair3.png"
 BASE = "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/threedod"
 ZCUT = 0.95                     # metres; the ceiling of this scan starts at z = 1.0, the tallest box top is 0.46
 UNSCANNED = (222, 224, 226)     # fill of the refrigerator's top, which the scan did not capture

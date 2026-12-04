@@ -9,8 +9,8 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-RES = sys.argv[1] if len(sys.argv) > 1 else f"{ROOT}/results/explainability/vggt_similarity"
-OUT = sys.argv[2] if len(sys.argv) > 2 else f"{ROOT}/results/explainability/paper_figs"
+RES = sys.argv[1] if len(sys.argv) > 1 else f"{ROOT}/experiments/results/explainability/vggt_similarity"
+OUT = sys.argv[2] if len(sys.argv) > 2 else f"{ROOT}/experiments/results/explainability/paper_figs"
 os.makedirs(OUT, exist_ok=True)
 for p in glob.glob("/shared/workspace/povejmo/fonts/open-sans/*.ttf"):
     fm.fontManager.addfont(p)

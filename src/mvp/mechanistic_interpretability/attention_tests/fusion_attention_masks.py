@@ -8,8 +8,8 @@ from mvp.mechanistic_interpretability.mirror_layer_map.interchange import Sessio
 from mvp.mechanistic_interpretability.shared.states import FRAMES, offsets
 from mvp.mechanistic_interpretability.shared.steering import QUADS
 
-OUT = "results/explainability/revsi/xattn_mask_v1"
-RGBGEO = "results/explainability/revsi/rgbgeo_v1"
+OUT = "experiments/results/explainability/revsi/xattn_mask_v1"
+RGBGEO = "experiments/results/explainability/revsi/rgbgeo_v1"
 MODES = ("full", "same_frame", "diag", "cross_frame")
 CONDS = [(rgb, mode) for mode in MODES for rgb in ("O", "M")]
 NAMES = [f"{rgb}_{mode}" for rgb, mode in CONDS]
@@ -357,7 +357,7 @@ def main():
     ap.add_argument("--run")
     ap.add_argument("--runs", nargs="+")
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--check", type=int, default=3)
     ap.add_argument("--strict", action="store_true")

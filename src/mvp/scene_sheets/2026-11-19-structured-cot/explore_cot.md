@@ -21,7 +21,7 @@ VSI-Bench measures between their closest points. On top of that, the prompt's "c
   per batch, and the final answer read by `score_final` in every condition.
 - **One commit for all five:** none of explore200's predictions was copied (`reused.json` is empty; the notebook
   printed why, but its output was not kept).
-- **Predictions:** `results/zeroshot/vsibench/structured_cot/explore200/`, with the notebook's own tables
+- **Predictions:** `experiments/results/zeroshot/vsibench/structured_cot/explore200/`, with the notebook's own tables
   (`answers.csv`, `by_question_type.csv`, `differences_bootstrap.csv`, `per_question.csv`) and `timing.json`. The
   file-to-condition mapping is A `A_video`, B `video_cot`, C `gold_csv`, D `gold_cot`, E `gold_relations`.
 - **Time:** 53 ms per decoding step, timed on a batch of 5 that ran to 2,048 tokens in 108 s. The CoT runs took
@@ -32,7 +32,7 @@ VSI-Bench measures between their closest points. On top of that, the prompt's "c
 ## Results
 
 <!-- make_table:start -->
-Written by `make_table.py --explore` from `results/zeroshot/vsibench/structured_cot/explore200` (200 questions per condition; scores ×100; overall: the mean over the 8 tasks present; computing: the mean of absolute distance, relative distance and object size).
+Written by `make_table.py --explore` from `experiments/results/zeroshot/vsibench/structured_cot/explore200` (200 questions per condition; scores ×100; overall: the mean over the 8 tasks present; computing: the mean of absolute distance, relative distance and object size).
 
 | ID | Condition | Overall | Without counting | Computing | Count | Abs. dist. | Obj. size | Room size | Rel. dist. | Rel. dir. | Route | Order | Parsed | Input tokens | Reply tokens, median / p90 | At the limit |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

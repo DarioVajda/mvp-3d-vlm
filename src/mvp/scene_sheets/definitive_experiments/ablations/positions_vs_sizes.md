@@ -55,7 +55,7 @@ once. On the questions where the pipeline finds every object the question names:
   formats/README.md`): with the gold sheet, absolute distance fell from 37.2 (video only) to 30.9, relative distance
   stayed at 47.5 and relative direction moved from 45.6 to 46.6. Counting and object size were the only tasks to rise.
 - **How far pipeline_v4 is from gold** (experiment 7 on the 287-scene root, 1,974 rows paired one to one with gold
-  objects; `results/zeroshot/vsibench/definitive/sheet_statistics/7.md`):
+  objects; `experiments/results/zeroshot/vsibench/definitive/sheet_statistics/7.md`):
   - sizes, pipeline over gold: longest side median 0.98 (10th–90th percentile 0.49–1.80), 15.1% over 1.5×; small
     objects (< 0.5 m) 1.33 on average;
   - positions: held-out error median 0.47 m (90th percentile 1.09 m), 0.33 m with the scale fitted;
@@ -130,7 +130,7 @@ Room rows (`room`, `wall`, `floor`, `ceiling`) take no part: gold has none. They
 numbers in every condition.
 
 Before any run, the build writes the subset's ids (`subset_ids.txt`, a subset of `analysed_ids.txt`), the smoke
-questions and a record (`build.json`) into `results/zeroshot/vsibench/definitive/ablation_positions_vs_sizes/`. The
+questions and a record (`build.json`) into `experiments/results/zeroshot/vsibench/definitive/ablation_positions_vs_sizes/`. The
 record holds the SHA-256 of the subset and of each root, the counts per question type and dataset, the repeats removed,
 and the tasks with at least 30 of the subset's questions (Metrics). From then on the list is fixed: a build that would
 change it stops. It is built on the cluster, which has pipeline_v4's root, so it goes with the results rather than in
@@ -201,7 +201,7 @@ this folder (a file added here would change the code's tree between the ablation
 ```yaml
 # ../README.md section 2, except:
 data:
-  subset: results/zeroshot/vsibench/definitive/ablation_positions_vs_sizes/subset_ids.txt  # the build's (Design); A and F read on it
+  subset: experiments/results/zeroshot/vsibench/definitive/ablation_positions_vs_sizes/subset_ids.txt  # the build's (Design); A and F read on it
   n_questions:                 # fixed when the subset is built; estimated 1,750–2,100
 scene_sheet:
   source: pipeline             # pipeline_v4's rows (README 2.5) in A–E; gold (2.4) in F
@@ -285,12 +285,12 @@ It needs what experiments 1 and 3 needed (`../README.md` 6.1), and R9, R3, `envi
 | `prompts` | `--print-prompt 4` on the smoke questions for R23–R26, checked as `definitive.py` checks its runs' | a prompt differs from the renderer's |
 | `smoke` | R23–R26 on the smoke questions (up to 2 per question type): every question answered, at least 90% parsed; B's prompts as long as R9's where no repeat was removed and shorter where one was; the model's revision | any of these fails |
 | `runs` | R23–R26 on the subset, each made once | a run does not finish |
-| `analysis` | `analysis_positions_vs_sizes.py`: the Results block in `results/zeroshot/vsibench/definitive/analysis/ablation_positions_vs_sizes.md` (`--write-file`: also below) | a run is missing or incomplete, or the subset is not the recorded one |
+| `analysis` | `analysis_positions_vs_sizes.py`: the Results block in `experiments/results/zeroshot/vsibench/definitive/analysis/ablation_positions_vs_sizes.md` (`--write-file`: also below) | a run is missing or incomplete, or the subset is not the recorded one |
 
 **The runs**, each on the subset (`positions_vs_sizes.py list` prints the full commands):
 
 ```bash
-OUT=results/zeroshot/vsibench/definitive
+OUT=experiments/results/zeroshot/vsibench/definitive
 IDS=$OUT/ablation_positions_vs_sizes/subset_ids.txt
 ROOTS=tasks/openvocab_adapter/out_v4_ablation
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
@@ -303,10 +303,10 @@ python -m mvp.eval.vsibench $COMMON $PIPE --sheets-root $ROOTS/gold_both       -
 
 A (R9) and F (R3) are read from their files; nothing reruns them.
 
-**On any failure, stop and report** with the end of the log (`results/zeroshot/vsibench/definitive/logs/`). Don't
+**On any failure, stop and report** with the end of the log (`experiments/results/zeroshot/vsibench/definitive/logs/`). Don't
 edit code, settings or the subset to get past a check.
 
-**What to commit:** `results/zeroshot/vsibench/definitive/` as for the other experiments: the four runs and their
+**What to commit:** `experiments/results/zeroshot/vsibench/definitive/` as for the other experiments: the four runs and their
 summaries, `run_log.jsonl`, `logs/`, `analysis/` and `ablation_positions_vs_sizes/` (the subset, the build's record,
 report and CSVs, and the ablation's `environment.json`). Not `tasks/`.
 

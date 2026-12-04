@@ -68,7 +68,7 @@ def write_failures(vsi, preds, model, n, rng):
         if not numeric:
             md += [" · ".join(rec["options"]), ""]
         md += [f"GT **{rec['ground_truth']}** · **{model.split('_')[0]}: {fmt_pred(rec['predictions'][model], numeric)}**"
-               + (f" · {others}" if others else ""), "", f"![](results/figures/examples/vsi_{i}.jpg)", ""]
+               + (f" · {others}" if others else ""), "", f"![](experiments/results/figures/examples/vsi_{i}.jpg)", ""]
     json.dump(recs, open(OUT / "failures.json", "w"), indent=1, ensure_ascii=False)
     (OUT / "failures.md").write_text("\n".join(md))
     print(f"wrote {len(recs)} failures of {model} to {OUT}/failures.md")

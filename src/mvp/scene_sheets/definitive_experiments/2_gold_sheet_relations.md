@@ -90,7 +90,7 @@ As registered; the full text, with paths, is the gold-sheet README's Background.
 | D | Gold sheet only (csv), no video | gold | false | sheet only | `qwen3_5_2B_D_gold_csv_no_video.jsonl` |
 | E | Gold sheet + relations only (csv), no video | gold_relations | false | sheet only, with relations | `qwen3_5_2B_E_gold_relations_csv_no_video.jsonl` |
 
-All five in `results/zeroshot/vsibench/gold_sheet_relations_full/`, run new at one commit; no earlier run reused.
+All five in `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/`, run new at one commit; no earlier run reused.
 
 ### Comparisons
 
@@ -199,7 +199,7 @@ As run, on the cluster, from the repository root at `0f7c5f2`, with `PYTHONPATH=
 
 ```bash
 G=src/mvp/scene_sheets/2026-11-19-gold-sheet-relations
-OUT=results/zeroshot/vsibench/gold_sheet_relations_full
+OUT=experiments/results/zeroshot/vsibench/gold_sheet_relations_full
 SHEETS=tasks/openvocab_adapter/out_full
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer"
 ```
@@ -373,7 +373,7 @@ Nothing in this section was registered before the runs; it is exploratory.
   is the README at `0f7c5f2`; `d508cf7` later changed only its run requirements (`b0ed3c1` or later for B and C).
 - 2026-11-25: the five full-benchmark runs (A–E, 5,130 questions each) were made at `0f7c5f2`, with Qwen/Qwen3.5-2B at
   revision `15852e8c16360a2fea060d615a32b45270f8a8fc`; predictions and summaries in
-  `results/zeroshot/vsibench/gold_sheet_relations_full/` (`c4d74df`).
+  `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/` (`c4d74df`).
 - 2026-11-27: Results written with `make_table.py` into the gold-sheet README (committed 2026-11-28, `a00f631`).
 - 2026-11-28: this file rewritten to describe the experiment as registered and run, with the 2B; the criterion and
   model of the 2026-11-27 draft moved to Post-hoc.

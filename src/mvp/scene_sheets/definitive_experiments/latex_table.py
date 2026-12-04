@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
-ANALYSIS = REPO / "results/zeroshot/vsibench/definitive/analysis"
+ANALYSIS = REPO / "experiments/results/zeroshot/vsibench/definitive/analysis"
 
 
 def head(*words):

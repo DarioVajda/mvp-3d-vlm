@@ -191,8 +191,8 @@ def report(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/explainability/revsi/upstream")
-    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi/upstream")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
     ap.add_argument("--runs", nargs="+", default=list(RUNS))
     report(ap.parse_args())
 

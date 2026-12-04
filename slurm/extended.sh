@@ -12,7 +12,7 @@
 #                                     test of each, then per run: training, decay, VSI-Bench, then the other 8 benchmarks
 #                                     (mvp.eval.bench via slurm/eval_bench.sh, results in the checkpoint's eval/)
 #   slurm/extended.sh smoke <run>...  20 steps, decay 10, 5 VSI questions per task, 2 per task of the other benchmarks;
-#                                     results/train/smoke_<run> (not tracked)
+#                                     experiments/results/train/smoke_<run> (not tracked)
 #
 #   slurm/submit.sh -J 2B_ext500_xa3_nu_s0 -A lkm --constraint GPU_BRD:B300 --gres gpu:4 -c 64 --mem 512G \
 #       -t 3-00:00:00 -- bash slurm/extended.sh run 2B_ext500_xa3_nu_s0
@@ -38,7 +38,7 @@ log() { echo "[$(date '+%F %T')] $*"; }
 
 lane() {  # lane <run> [extra train options]
     local run=$1; shift
-    local row=${run%_s*} seed=${run##*_s} trunk=results/train/$run
+    local row=${run%_s*} seed=${run##*_s} trunk=experiments/results/train/$run
     row=${row#smoke_}
     [[ ${row}_s$seed =~ $RUN_RE ]] || { log "unknown run '$run'"; return 1; }
     local size=${BASH_REMATCH[1]} mix=${MIXES[${BASH_REMATCH[2]}]}
@@ -68,7 +68,7 @@ lane() {  # lane <run> [extra train options]
 # results to eval/smoke/)
 BENCHES="sitebench mvbench videomme viewspatial revsi cvbench mindcube mmsibench"
 bench() {
-    local run=$1 trunk=results/train/$1 step
+    local run=$1 trunk=experiments/results/train/$1 step
     step=$(python -c "import json; print(json.load(open('$trunk/args.json'))['branch_steps'][-1])") || return 1
     log "$run: benchmarks on step $step"
     BENCHES=$BENCHES bash slurm/eval_bench.sh "$trunk/branches/step$step/final.pt" \
@@ -77,7 +77,7 @@ bench() {
 }
 
 smoke() {  # smoke <run>: 20 steps, decay 10, 5 VSI questions per task, 2 questions per task of every benchmark
-    rm -rf "results/train/smoke_$1"
+    rm -rf "experiments/results/train/smoke_$1"
     DECAY_STEPS=10 EVAL_ARGS="--per-type 5" lane "smoke_$1" --no-wandb --max-steps 20 --stable-steps 10 \
         --warmup-steps 10 --branch-steps 20 --eval-every 10 --dev-every 10 && LIMIT=2 bench "smoke_$1"
 }

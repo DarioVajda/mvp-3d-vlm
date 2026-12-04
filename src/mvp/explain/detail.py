@@ -18,17 +18,17 @@ def main():
     ap.add_argument("--thr", type=float, default=0.5)
     ap.add_argument("--prompts", type=int, default=30, help="text-lens prompts (v7 used 30)")
     ap.add_argument("--videos", type=int, default=3, help="visual-lens videos (v7 used 3)")
-    ap.add_argument("--out", default="results/explainability/detail_v10")
+    ap.add_argument("--out", default="experiments/results/explainability/detail_v10")
     args = ap.parse_args()
     out = f"{args.out}/{args.run}"
     os.makedirs(out, exist_ok=True)
-    ckpt = f"results/train/{args.run}/branches/step{args.step}/final.pt"
+    ckpt = f"experiments/results/train/{args.run}/branches/step{args.step}/final.pt"
     t0 = time.time()
     df = load_vsibench("full")
     by_id = df.set_index("id", drop=False)
     docs = {i: dict(by_id.loc[i]) for i in args.ids}
     from transformers import AutoProcessor
-    model_id = json.load(open(f"results/train/{args.run}/args.json")).get("model", "Qwen/Qwen3.5-2B")
+    model_id = json.load(open(f"experiments/results/train/{args.run}/args.json")).get("model", "Qwen/Qwen3.5-2B")
     builder = InputBuilder(AutoProcessor.from_pretrained(model_id, **EVAL_PIXELS))
 
     # ---- masks + saliency + attention, per question ----

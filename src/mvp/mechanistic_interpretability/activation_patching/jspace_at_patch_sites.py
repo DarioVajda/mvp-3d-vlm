@@ -112,14 +112,14 @@ def main():
     ap.add_argument("--per-type", type=int, default=70, help="as patch_tokens.py: per difficulty, seed 0, plus id 3584")
     ap.add_argument("--prompts", type=int, default=40, help="wikitext prompts for the text lens; the next 20 check its quality (the cache holds 60)")
     ap.add_argument("--videos", type=int, default=6, help="videos for the visual lens (as jspace.py)")
-    ap.add_argument("--out", default="results/explainability/jspace_v10")
+    ap.add_argument("--out", default="experiments/results/explainability/jspace_v10")
     args = ap.parse_args()
     JS.SOURCES = LAYERS                      # the lens is fitted at the layers read out here
     from mvp.fusion.model import FusionVL
     out = f"{ROOT}/{args.out}/{args.run}"
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
     assert max(m.pairs) < min(LAYERS), "read out after the last injection point"
     R = JS.Reader(m)
 

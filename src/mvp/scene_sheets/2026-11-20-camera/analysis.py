@@ -10,7 +10,7 @@ from mvp.benchmarks.vsibench import (MCA_QUESTION_TYPES, METRIC_TASKS, TASKS, fi
 from mvp.paths import ROOT
 
 HERE = Path(__file__).parent
-RESULTS = ROOT / "results/zeroshot/vsibench/camera/explore200"
+RESULTS = ROOT / "experiments/results/zeroshot/vsibench/camera/explore200"
 CONDITIONS = ["video", "obj_csv", "cam_csv", "obj_text", "cam_text", "narrative", "obj_markdown_table",
               "cam_markdown_table", "cam_csv_frames", "cam_text_turn_move", "cam_text_frames", "narrative_turn_move",
               "narrative_camera_dirs", "narrative_frames", "narrative_exact"]
@@ -174,7 +174,7 @@ def report():
     r1 = lambda df: df.astype(float).round(1)
     out = ["# Camera pilot: analysis", "",
            "<!-- Written by analysis.py in this folder; edit that, not this file. -->", "",
-           f"The predictions of `explore_camera.ipynb` (`results/zeroshot/vsibench/camera/explore200/`): 200 questions "
+           f"The predictions of `explore_camera.ipynb` (`experiments/results/zeroshot/vsibench/camera/explore200/`): 200 questions "
            f"(`explore200_ids.txt`, 25 per task), Qwen3.5-2B, 16 frames (`uniform128`), direct answers, up to 256 new "
            f"tokens, final answer scored, batches of 8, pipeline sheets in VGGT's relative units, on one "
            f"{info['gpu']} at commit `{info['code_commit'][:7]}`. `video` was copied from "

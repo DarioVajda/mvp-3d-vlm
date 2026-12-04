@@ -26,8 +26,8 @@ def aligned(d1, d2):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sheet", default="results/explainability/forward_conditions/pairs_sheet_reviewed.csv")
-    ap.add_argument("--out", default="results/explainability/forward_conditions/pairs_aligned.json")
+    ap.add_argument("--sheet", default="experiments/results/explainability/forward_conditions/pairs_sheet_reviewed.csv")
+    ap.add_argument("--out", default="experiments/results/explainability/forward_conditions/pairs_aligned.json")
     args = ap.parse_args()
     raw = open(f"{ROOT}/{args.sheet}", "rb").read()
     rows = list(csv.DictReader(raw.decode("utf-8").splitlines()))

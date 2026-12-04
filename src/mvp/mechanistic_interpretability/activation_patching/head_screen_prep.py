@@ -20,8 +20,8 @@ def quotas(n, total):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="results/explainability/patch_donor/split.json")
-    ap.add_argument("--out", default="results/explainability/patch_donor/head_screen.json")
+    ap.add_argument("--split", default="experiments/results/explainability/patch_donor/split.json")
+    ap.add_argument("--out", default="experiments/results/explainability/patch_donor/head_screen.json")
     args = ap.parse_args()
     out = f"{ROOT}/{args.out}"
     assert not os.path.exists(out), f"{args.out} exists: the split of the head screen is made once"

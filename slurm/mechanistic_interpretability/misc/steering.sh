@@ -14,10 +14,10 @@ nvidia-smi --query-gpu=index,name --format=csv,noheader
 echo "worktree $REV; $(nproc) cpus"
 RUNS="2B_v10_xa3_qknu_s0 2B_v10_xa3_qknu_s1 2B_v9_fmix_lora_s0 2B_v9_fmix_lora_s1"
 for r in $RUNS; do
-    [ -f results/explainability/revsi/readouts/$r/question_selection.json ] && [ -f results/explainability/revsi/readouts/$r/question_directions.npz ] || { echo "no frozen site for $r"; exit 1; }
+    [ -f experiments/results/explainability/revsi/readouts/$r/question_selection.json ] && [ -f experiments/results/explainability/revsi/readouts/$r/question_directions.npz ] || { echo "no frozen site for $r"; exit 1; }
 done
 steer() { CUDA_VISIBLE_DEVICES=$1 OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.shared.steering --run $2 --rev "$REV" "${@:3}"; }
-rm -rf results/explainability/revsi/steer/smoke
+rm -rf experiments/results/explainability/revsi/steer/smoke
 steer 0 2B_v10_xa3_qknu_s0 --limit 6 --strict > logs/revsi_steer_${SLURM_JOB_ID}_smoke_qknu.log 2>&1 &
 p0=$!
 steer 1 2B_v9_fmix_lora_s0 --limit 6 --strict > logs/revsi_steer_${SLURM_JOB_ID}_smoke_lora.log 2>&1 &

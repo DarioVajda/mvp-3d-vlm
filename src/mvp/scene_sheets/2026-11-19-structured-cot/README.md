@@ -67,7 +67,7 @@ paper backs as an assumption. -->
   the overall by about 2.5. TODO: copy the pilot's summary into the repository, so this is checkable without the
   Drive.
 - **The 200-question CoT pilot** (`explore_cot.md`, from `explore_cot.ipynb`; predictions in
-  `results/zeroshot/vsibench/structured_cot/explore200/`): all five conditions on explore200's questions, one commit.
+  `experiments/results/zeroshot/vsibench/structured_cot/explore200/`): all five conditions on explore200's questions, one commit.
   D − C −3.3 (Holm p = 0.27), B − A −13.3 (Holm p = 0.004), E − D +13.9 (Holm p = 0.0002). With the sheet, the model
   computes centre-to-centre distances, with correct arithmetic, where VSI-Bench measures between closest points. 12%
   of D's and 28% of B's replies loop until the 2,048-token limit. The gold sheet also contains the object-size answers.
@@ -256,13 +256,13 @@ the project's environment. The sheets of `run_sheets.sh` are in `tasks/openvocab
 
    ```bash
    SMOKE="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --reasoning cot --ids src/mvp/scene_sheets/2026-11-19-structured-cot/smoke_ids.txt"
-   python -m mvp.eval.vsibench $SMOKE --out results/_scratch/scot_smoke/B.jsonl
+   python -m mvp.eval.vsibench $SMOKE --out experiments/results/_scratch/scot_smoke/B.jsonl
    python -m mvp.eval.vsibench $SMOKE --sheet-source gold --sheet-format csv --sheets-root tasks/openvocab_adapter/out \
-       --out results/_scratch/scot_smoke/D.jsonl
+       --out experiments/results/_scratch/scot_smoke/D.jsonl
    python src/mvp/scene_sheets/2026-11-19-broad-exploration-of-approaches/cluster_checks.py smoke \
-       results/_scratch/scot_smoke/B.jsonl results/_scratch/scot_smoke/D.jsonl --n 20
+       experiments/results/_scratch/scot_smoke/B.jsonl experiments/results/_scratch/scot_smoke/D.jsonl --n 20
    python src/mvp/scene_sheets/2026-11-19-broad-exploration-of-approaches/cluster_checks.py revision Qwen/Qwen3.5-2B \
-       results/zeroshot/vsibench/structured_cot/model_revision.txt
+       experiments/results/zeroshot/vsibench/structured_cot/model_revision.txt
    ```
 
    `cluster_checks.py smoke` also asks that the second run's prompts be longer than the first's, which holds here
@@ -275,7 +275,7 @@ resumes from its `--out` file if stopped:
 ```bash
 IDS=src/mvp/scene_sheets/2026-11-19-structured-cot/question_ids.txt
 COMMON="--model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --ids $IDS"
-OUT=results/zeroshot/vsibench/structured_cot
+OUT=experiments/results/zeroshot/vsibench/structured_cot
 SHEETS=tasks/openvocab_adapter/out
 python -m mvp.eval.vsibench $COMMON                                                                                 --out $OUT/qwen3_5_2B_A_direct_video.jsonl
 python -m mvp.eval.vsibench $COMMON --reasoning cot                                                                 --out $OUT/qwen3_5_2B_B_cot_video.jsonl
@@ -288,7 +288,7 @@ Record the commit each run was made at (`git rev-parse HEAD`) in the Log.
 
 | Run | Conditions | Task or command | Output | Commit |
 |---|---|---|---|---|
-| A | A | the first command above | `results/zeroshot/vsibench/structured_cot/qwen3_5_2B_A_direct_video.jsonl` | |
+| A | A | the first command above | `experiments/results/zeroshot/vsibench/structured_cot/qwen3_5_2B_A_direct_video.jsonl` | |
 | B | B | the second | `.../qwen3_5_2B_B_cot_video.jsonl` | |
 | C | C | the third | `.../qwen3_5_2B_C_direct_gold.jsonl` | |
 | D | D | the fourth | `.../qwen3_5_2B_D_cot_gold.jsonl` | |
@@ -340,7 +340,7 @@ Not run yet.
 - 2026-11-20, the pilot: `explore_cot.ipynb` ran A–E on explore200's 200 questions on Colab (one L4). The code was
   commit `7d39234`: `abde60f` plus `metric_scale=None` in the notebook, which the eval's `--metric-scale` option
   needs. All five conditions ran at that commit; none of explore200's predictions was reused. The predictions are in
-  `results/zeroshot/vsibench/structured_cot/explore200/` and the write-up is `explore_cot.md`. Its tables come from
+  `experiments/results/zeroshot/vsibench/structured_cot/explore200/` and the write-up is `explore_cot.md`. Its tables come from
   `make_table.py --explore`, which now also takes the reply lengths the eval records, adds a table of what fixed
   rules on the gold sheet answer, and counts the cut-off replies that loop. The reasoning check's 20 labels
   (`explore_cot_reasoning_labels.csv`) were assigned by an LLM, reading each reply; no second labeller and no human check. For the

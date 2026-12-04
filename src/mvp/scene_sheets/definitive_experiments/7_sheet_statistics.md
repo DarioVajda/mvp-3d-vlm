@@ -118,7 +118,7 @@ training: none
 ## Metrics and analysis
 
 `sheet_statistics.py` (this folder) writes the Results block and one CSV per unit (questions, classes, objects, pairs,
-scenes, relations) into `results/zeroshot/vsibench/definitive/sheet_statistics/`; `--write-file` also puts the block
+scenes, relations) into `experiments/results/zeroshot/vsibench/definitive/sheet_statistics/`; `--write-file` also puts the block
 below.
 
 ## Threats to validity and checks

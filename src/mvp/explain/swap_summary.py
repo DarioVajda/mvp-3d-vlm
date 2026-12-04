@@ -18,9 +18,9 @@ def main():
     ap.add_argument("--control", required=True)
     ap.add_argument("--step", type=int, default=5750)
     ap.add_argument("--modes", nargs="+", default=["bias", "uniform", "diag"])
-    ap.add_argument("--dir", default="results/explainability/ablation_v10")
+    ap.add_argument("--dir", default="experiments/results/explainability/ablation_v10")
     args = ap.parse_args()
-    ev = lambda r: f"results/train/{r}/branches/step{args.step}/eval/vsi_f32_full.jsonl"
+    ev = lambda r: f"experiments/results/train/{r}/branches/step{args.step}/eval/vsi_f32_full.jsonl"
     learned, control = load(ev(args.run)), load(ev(args.control))
     modes = {m: load(f"{args.dir}/{args.run}/step{args.step}_{m}.jsonl") for m in args.modes
              if os.path.exists(f"{args.dir}/{args.run}/step{args.step}_{m}.jsonl")}

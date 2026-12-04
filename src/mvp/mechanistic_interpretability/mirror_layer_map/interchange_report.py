@@ -303,8 +303,8 @@ def report(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/explainability/revsi/interchange")
-    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi/interchange")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
     ap.add_argument("--runs", nargs="+", default=list(RUNS))
     ap.add_argument("--report-out", default=None, help="write report.json / report.txt here instead of --out (runs are read from --out)")
     report(ap.parse_args())

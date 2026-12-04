@@ -14,7 +14,7 @@ Written by `token_cost.py` from the predictions in the repository: the whole inp
 
 Question sets:
 
-- **explore200:** structured-cot's 200 explore200 questions (25 scenes; gold sheets); `results/zeroshot/vsibench/structured_cot/explore200`
+- **explore200:** structured-cot's 200 explore200 questions (25 scenes; gold sheets); `experiments/results/zeroshot/vsibench/structured_cot/explore200`
 - **dev200_v4:** dev200's 50 questions run with pipeline v4; `src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/results/dev200_v4`
 - **batch2_A (final2):** the 798 questions of the registered pipeline v4 test; `src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/results/final2`
 

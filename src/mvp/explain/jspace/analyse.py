@@ -5,7 +5,7 @@ import numpy as np
 
 import os
 from mvp.explain import ROOT
-OUT = os.environ.get("JSPACE_OUT", f"{ROOT}/results/explainability/jspace_v7")
+OUT = os.environ.get("JSPACE_OUT", f"{ROOT}/experiments/results/explainability/jspace_v7")
 MODELS = ["lora_s0", "additive_s0"]
 LAYERS = [0, 1, 2, 5, 8, 11, 14, 17, 20, 22]
 FUNC = set(" and , . is in on the a to of with or are as at by for it its an be this that - / ( ) : ; ' \" 's".split()) | {"", " "}

@@ -3,7 +3,7 @@ import csv, json, os
 from mvp.mechanistic_interpretability import ROOT
 from mvp.mechanistic_interpretability.shared.states import plan
 
-PREP = "results/explainability/revsi"
+PREP = "experiments/results/explainability/revsi"
 CHECK_RUN = "2B_v10_xa3_qknu_s0"
 CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "orientation_subspace_dataset.csv")
 

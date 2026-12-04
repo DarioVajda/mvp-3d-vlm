@@ -244,7 +244,7 @@ def run(args):
             np.save(f"{out}/{k}.tmp.npy", v)
             os.replace(f"{out}/{k}.tmp.npy", f"{out}/{k}.npy")
 
-    m = FusionVL.load(f"{ROOT}/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
+    m = FusionVL.load(f"{ROOT}/experiments/results/train/{args.run}/branches/step{args.step}/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
     assert not getattr(m, "text_queries", False), "text queries would add a fusion term at the text tokens of the second pass"
     tok = m.processor.tokenizer
     letter_id = {a: tok(a, add_special_tokens=False).input_ids for a in "ABCD"}
@@ -423,8 +423,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/explainability/revsi")
-    ap.add_argument("--out", default="results/explainability/revsi/steer")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
+    ap.add_argument("--out", default="experiments/results/explainability/revsi/steer")
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--limit", type=int, default=0, help="smoke run on this many recipients (output under steer/smoke)")
     ap.add_argument("--check", type=int, default=3, help="recipients whose edited conditions are also run as full-sequence passes")

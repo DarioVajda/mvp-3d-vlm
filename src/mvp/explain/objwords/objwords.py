@@ -124,7 +124,7 @@ def main():
     ap.add_argument("--cap", type=int, default=200, help="questions per task for recording")
     ap.add_argument("--patch", type=int, default=0, help="questions per task for the patching pilot")
     ap.add_argument("--patch-layers", type=int, nargs="+", default=[3, 11, 19])
-    ap.add_argument("--out", default="results/explainability/objwords_v7")
+    ap.add_argument("--out", default="experiments/results/explainability/objwords_v7")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     df = load_vsibench("full")
@@ -141,7 +141,7 @@ def main():
     print(f"{len(docs)} questions", {t: sum(d['task'] == t for d in docs) for t in TASKS}, flush=True)
     for name in args.models:
         t0 = time.time()
-        m = FusionVL.load(f"results/train/2B_v7_{name}/branches/step10750/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
+        m = FusionVL.load(f"experiments/results/train/2B_v7_{name}/branches/step10750/final.pt", grad_ckpt=False).cuda().eval().requires_grad_(False)
         tok = m.processor.tokenizer
         layers = m.qwen.model.language_model.layers
         geo_arm = m.vggt is not None

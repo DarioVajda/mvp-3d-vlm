@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from mvp.benchmarks.vsibench import load_vsibench, task_of
 from mvp.fusion.inputs import uniform_frames
 
-SAL = "results/explainability/explain_v7/sal"
+SAL = "experiments/results/explainability/explain_v7/sal"
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 GEO = ["additive_s0", "additive_s1", "xa3_both_s0", "xa3_both_s1"]
@@ -16,7 +16,7 @@ HUE = np.array([255, 110, 20], float)
 df = load_vsibench("full").set_index("id")
 rec = {r: {d["id"]: d for d in map(json.loads, open(f"{SAL}/{r}/summary.jsonl"))} for r in GEO + ["lora_s0"]}
 ids = sorted(rec[GEO[0]])
-base = {r: {d["id"]: d for d in map(json.loads, open(f"results/train/2B_v7_{r}/branches/step10750/eval/vsi_f32_full.jsonl"))} for r in GEO + ["lora_s0"]}
+base = {r: {d["id"]: d for d in map(json.loads, open(f"experiments/results/train/2B_v7_{r}/branches/step10750/eval/vsi_f32_full.jsonl"))} for r in GEO + ["lora_s0"]}
 Z = lambda r, i: np.load(f"{SAL}/{r}/{i}.npz")
 dest = lambda r, i: sum(Z(r, i)[f"dest_{k}"] for k in "012")
 def overlap(a, b, f=.05):

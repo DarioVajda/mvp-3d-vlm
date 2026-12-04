@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 REPO = HERE.parents[3]
 SSF = REPO / "src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/results"
-COT = REPO / "results/zeroshot/vsibench/structured_cot/explore200"
+COT = REPO / "experiments/results/zeroshot/vsibench/structured_cot/explore200"
 # (question set, what it is, [(condition, file)]); the first file of each set is video only
 SETS = [
     ("explore200", "structured-cot's 200 explore200 questions (25 scenes; gold sheets)",

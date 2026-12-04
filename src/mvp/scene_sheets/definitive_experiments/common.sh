@@ -4,7 +4,7 @@
 # Settings, from the environment (defaults relative to the repository root):
 #   PY          the eval's Python, with the linear-attention kernels            .venv/bin/python
 #   OV_PY       SAM 3 and the tracker's Python (hpc/setup_env.sh)               .venv-ov4d/bin/python
-#   DEF_OUT     where every run's predictions go                                results/zeroshot/vsibench/definitive
+#   DEF_OUT     where every run's predictions go                                experiments/results/zeroshot/vsibench/definitive
 #   GOLD_ROOT   the gold sheets (built here if missing)                         tasks/openvocab_adapter/out_full
 #   PIPE_ROOT   pipeline_v4's sheets (built by build_pipeline_v4.sh)            tasks/openvocab_adapter/out_v4
 #   PIPE_WORK   the pipeline_v4 build's work folder                             tasks/openvocab_adapter/out_v4_work
@@ -20,7 +20,7 @@ REPO=$PWD
 DEF=src/mvp/scene_sheets/definitive_experiments
 PY=${PY:-.venv/bin/python}
 OV_PY=${OV_PY:-.venv-ov4d/bin/python}
-export DEF_OUT=${DEF_OUT:-$REPO/results/zeroshot/vsibench/definitive}
+export DEF_OUT=${DEF_OUT:-$REPO/experiments/results/zeroshot/vsibench/definitive}
 export GOLD_ROOT=${GOLD_ROOT:-$REPO/tasks/openvocab_adapter/out_full}
 export PIPE_ROOT=${PIPE_ROOT:-$REPO/tasks/openvocab_adapter/out_v4}
 export VGGT_ROOT=${VGGT_ROOT:-$REPO/data/vggt}

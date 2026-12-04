@@ -13,13 +13,13 @@ nvidia-smi --query-gpu=index,name --format=csv,noheader
 echo "worktree $(git -C "$WT" rev-parse HEAD) (+ uncommitted revsi_labels.py, toward_away.py); main $(git -C "$MAIN" rev-parse HEAD)"
 diag() { CUDA_VISIBLE_DEVICES=$1 PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.misc.toward_away --run $2; }
 bench() {
-    local out=$MAIN/results/train/$2/branches/step5750/eval/revsi.jsonl
+    local out=$MAIN/experiments/results/train/$2/branches/step5750/eval/revsi.jsonl
     (cd "$MAIN" && CUDA_VISIBLE_DEVICES=$1 PYTHONPATH=$MAIN/src python -m mvp.eval.bench --bench revsi \
-        --fusion-ckpt results/train/$2/branches/step5750/final.pt --out "$out")
+        --fusion-ckpt experiments/results/train/$2/branches/step5750/final.pt --out "$out")
 }
 (diag 0 2B_v10_xa3_qknu_s0 && diag 0 2B_v10_xa3_qknu_s1 && bench 0 2B_v10_xa3_qknu_s0) &
 (diag 1 2B_v9_fmix_lora_s0 && diag 1 2B_v9_fmix_lora_s1 && bench 1 2B_v10_xa3_qknu_s1) &
 wait
 for r in 2B_v10_xa3_qknu_s0 2B_v10_xa3_qknu_s1 2B_v9_fmix_lora_s0 2B_v9_fmix_lora_s1; do
-    PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.misc.toward_away --run $r --report > results/explainability/revsi/$r/away_report.txt
+    PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.misc.toward_away --run $r --report > experiments/results/explainability/revsi/$r/away_report.txt
 done

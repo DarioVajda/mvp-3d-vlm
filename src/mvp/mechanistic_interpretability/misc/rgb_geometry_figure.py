@@ -9,7 +9,7 @@ plt = F.plt
 OUT = F.OUT
 RIGHT = np.array([False, True, False, True])                          # front-left, front-right, back-left, back-right
 RUN = "2B_v10_xa3_qknu_s1"
-d = f"{ROOT}/results/explainability/revsi/rgbgeo_v1/{RUN}"
+d = f"{ROOT}/experiments/results/explainability/revsi/rgbgeo_v1/{RUN}"
 import json
 from matplotlib.colors import LinearSegmentedColormap
 X = np.load(f"{d}/coords.npy", mmap_mode="r")[:, :, :, 0, 0]          # [pairs, condition, token] along das (k = 1)
@@ -25,7 +25,7 @@ runs = ["2B_v10_xa3_qknu_s0", "2B_v10_xa3_qknu_s1", "2B_v9_fmix_additive_s0", "2
 labs = ["SpaceTime\nseed 0", "SpaceTime\nseed 1", "Additive\nseed 0", "Additive\nseed 1"]
 V = []
 for r in runs:
-    B = np.load(f"{ROOT}/results/explainability/revsi/upstream/question/{r}/das_bases.npz", allow_pickle=True)
+    B = np.load(f"{ROOT}/experiments/results/explainability/revsi/upstream/question/{r}/das_bases.npz", allow_pickle=True)
     V.append(B["Q"][[str(n) for n in B["names"]].index("das/k1/final")][:, 0])
 V = np.array(V); C = np.abs(V @ V.T)
 

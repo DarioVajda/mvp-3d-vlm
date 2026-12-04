@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Observer-heading study on ReVSI-32 (the hand-off in results/explainability/revsi/heading_v1/handoff), a follow-up to
+# Observer-heading study on ReVSI-32 (the hand-off in experiments/results/explainability/revsi/heading_v1/handoff), a follow-up to
 # slurm/mechanistic_interpretability/das/das_method.sh. One job; the work is spread over the GPUs
 # of the job (one process per GPU at a time, the tasks of a GPU one after another), so it runs on one GPU or on four:
 #   1. smoke runs, the job stops if any fails: mvp.mechanistic_interpretability.heading_pairs_swaps.heading_swaps (calibration on 4 mirror pairs, heading patch
@@ -9,7 +9,7 @@
 #      question subspace by token location on the mirror pairs, then the heading patch with label shifts and fusion
 #      off). Every stage resumes from its done.npy.
 #   4. the reports (CPU): the original four checkpoints (report/) and all six (report_with_additive/)
-# The subspaces, their ranks and layers are read from results/explainability/revsi/upstream (frozen there on the discovery rooms);
+# The subspaces, their ranks and layers are read from experiments/results/explainability/revsi/upstream (frozen there on the discovery rooms);
 # nothing is fitted here. The mechanics are tested without a GPU by the --selftest of heading_swaps.
 #   slurm/submit.sh -J heading_swaps -t 06:00:00 --gres gpu:1 -c 12 --mem 96G --constraint 'GPU_BRD:B300|GPU_BRD:B200' -- bash slurm/mechanistic_interpretability/heading_pairs_swaps/heading_swaps.sh
 set -uo pipefail
@@ -23,12 +23,12 @@ QKNU="2B_v10_xa3_qknu_s0 2B_v10_xa3_qknu_s1"
 LORA="2B_v9_fmix_lora_s0 2B_v9_fmix_lora_s1"
 ADDITIVE="2B_v9_fmix_additive_s0 2B_v9_fmix_additive_s1"
 RUNS="$QKNU $LORA $ADDITIVE"
-[ -f results/explainability/revsi/heading_v1/select/items.json ] || { echo "no results/explainability/revsi/heading_v1/select/items.json (mvp.mechanistic_interpretability.datasets.heading_pairs.construct_heading_pairs)"; exit 1; }
+[ -f experiments/results/explainability/revsi/heading_v1/select/items.json ] || { echo "no experiments/results/explainability/revsi/heading_v1/select/items.json (mvp.mechanistic_interpretability.datasets.heading_pairs.construct_heading_pairs)"; exit 1; }
 for r in $RUNS; do
-    [ -f results/explainability/revsi/upstream/options/$r/das_bases.npz ] && [ -f results/explainability/revsi/interchange/$r/logits.npy ] || { echo "no upstream or interchange results for $r"; exit 1; }
+    [ -f experiments/results/explainability/revsi/upstream/options/$r/das_bases.npz ] && [ -f experiments/results/explainability/revsi/interchange/$r/logits.npy ] || { echo "no upstream or interchange results for $r"; exit 1; }
 done
 for r in $QKNU $ADDITIVE; do
-    [ -f results/explainability/revsi/upstream/question/$r/das_bases.npz ] || { echo "no question-site subspaces for $r"; exit 1; }
+    [ -f experiments/results/explainability/revsi/upstream/question/$r/das_bases.npz ] || { echo "no question-site subspaces for $r"; exit 1; }
 done
 L=logs/revsi_heading_${SLURM_JOB_ID}
 T=$(( $(nproc) / G )); [ $T -gt 8 ] && T=8
@@ -54,7 +54,7 @@ queues() {
     : > $TASKS
     return $bad
 }
-rm -rf results/explainability/revsi/heading_v1/smoke
+rm -rf experiments/results/explainability/revsi/heading_v1/smoke
 task 0 smoke_heading_qknu mvp.mechanistic_interpretability.heading_pairs_swaps.heading_swaps --run 2B_v10_xa3_qknu_s0 --rev "$REV" --strict --limit 4 --check 2
 task $((1 % G)) smoke_heading_lora mvp.mechanistic_interpretability.heading_pairs_swaps.heading_swaps --run 2B_v9_fmix_lora_s0 --rev "$REV" --strict --limit 4 --check 2
 queues || { echo "smoke run failed"; exit 1; }

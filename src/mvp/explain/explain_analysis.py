@@ -1,13 +1,13 @@
-"""Reads results/explainability/explain_v7 (explain_saliency.py, explain_ablate.py). Run from the main mvp directory."""
+"""Reads experiments/results/explainability/explain_v7 (explain_saliency.py, explain_ablate.py). Run from the main mvp directory."""
 import glob, itertools, json, os, sys
 sys.path.insert(0, "src")
 import numpy as np, pandas as pd
 from mvp.benchmarks.vsibench import TASKS, summarize, task_of
 
-SAL = "results/explainability/explain_v7/sal"
+SAL = "experiments/results/explainability/explain_v7/sal"
 RUNS = ["additive_s0", "additive_s1", "xa3_both_s0", "xa3_both_s1", "lora_s0", "lora_s1"]
 KEYS = ["0", "1", "2"]
-branch = lambda r: f"results/train/2B_v7_{r}/branches/step10750/eval/vsi_f32_full.jsonl"
+branch = lambda r: f"experiments/results/train/2B_v7_{r}/branches/step10750/eval/vsi_f32_full.jsonl"
 rec = {r: {d["id"]: d for d in map(json.loads, open(f"{SAL}/{r}/summary.jsonl"))} for r in RUNS}
 ids = sorted(set.intersection(*(set(v) for v in rec.values())))
 print(len(ids), "questions in all six runs;", {r: len(v) for r, v in rec.items()})
@@ -124,11 +124,11 @@ for k in KEYS:
         out.append(f"{a[:3]}{a[-1]}->{b[:3]}{b[-1]} {r2(*D[a], *D[b]):.3f}")
     print(f"  layer {k} (train n {len(D[RUNS[0]][0])}): " + "  ".join(out))
 print("\n=== ablations on the 1,994-question sample: official overall (mean of tasks)")
-sample = [int(l) for l in open("results/explainability/explain_v7/ids_200.txt")]
+sample = [int(l) for l in open("experiments/results/explainability/explain_v7/ids_200.txt")]
 def load(path):
     return pd.DataFrame([json.loads(l) for l in open(path)]).set_index("id").loc[sample].sort_index()
 B = {r: pd.DataFrame(list(base[r].values())).set_index("id").loc[sample].sort_index() for r in RUNS}
-done = [p for p in sorted(glob.glob("results/explainability/explain_v7/abl/*.jsonl")) if sum(1 for _ in open(p)) >= len(sample)]
+done = [p for p in sorted(glob.glob("experiments/results/explainability/explain_v7/abl/*.jsonl")) if sum(1 for _ in open(p)) >= len(sample)]
 print(f"{len(done)} finished ablation runs")
 A = {(os.path.basename(p)[:-6].rsplit("_", 1)[0], os.path.basename(p)[:-6].rsplit("_", 1)[1]): load(p) for p in done}
 d0 = B[RUNS[0]]

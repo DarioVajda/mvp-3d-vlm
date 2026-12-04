@@ -8,7 +8,7 @@
 # TRAIN_SBATCH="--gres gpu:2 -c 32 --mem 256G --constraint GPU_BRD:H100" (same steps as one GPU, see mvp.train.run).
 set -euo pipefail
 arm=$1; name=$2; shift 2
-out=results/train/$name
+out=experiments/results/train/$name
 train=$(LOGDIR=train slurm/submit.sh -J "train_$name" -t 12:00:00 ${TRAIN_SBATCH:-} -- \
     ${TRAIN_LAUNCH:-python} -m mvp.train.run --model Qwen/Qwen3.5-2B --arm "$arm" --out "$out" "$@")
 eval=$(LOGDIR=eval slurm/submit.sh -J "eval_best_$name" -t 03:00:00 ${EVAL_SBATCH:-} --dependency="afterok:$train" -- \

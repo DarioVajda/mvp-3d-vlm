@@ -9,7 +9,7 @@ from mvp.benchmarks.vsibench import load_vsibench
 plt = F.plt
 OUT = F.OUT
 
-R = [json.loads(l) for p in sorted(glob.glob(f"{ROOT}/results/explainability/patch_both_v10/2B_v10_xa3_qknu_s0/patch_shard*.jsonl")) for l in open(p)]
+R = [json.loads(l) for p in sorted(glob.glob(f"{ROOT}/experiments/results/explainability/patch_both_v10/2B_v10_xa3_qknu_s0/patch_shard*.jsonl")) for l in open(p)]
 R = sorted(R, key=lambda r: r["id"])
 assert len(R) == 211
 video = load_vsibench("full").set_index("id")["video_path"].to_dict()

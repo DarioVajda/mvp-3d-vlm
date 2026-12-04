@@ -7,8 +7,8 @@ from mvp.mechanistic_interpretability.mirror_layer_map.interchange import N_LAYE
 from mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.revsi_labels import prompt
 from mvp.mechanistic_interpretability.shared.steering import QUADS
 
-OUT = "results/explainability/revsi/heading_v1"
-UP = "results/explainability/revsi/upstream"
+OUT = "experiments/results/explainability/revsi/heading_v1"
+UP = "experiments/results/explainability/revsi/upstream"
 LQ = 9                                                  # the layer of the question edit (the question site of das_method;
                                                         # main() sets the run's own site layer when its subspace is frozen)
 OPT0, OPT_N = 5, 20                                     # the option lines: 20 tokens from qend + 5
@@ -211,7 +211,7 @@ def calib(args, S):
         ref = [(f"{UP}/question/{args.run}", "base", "base", 2), (f"{UP}/question/{args.run}", f"das/k{fq['k']}/mirror", "q/das/joint", 3),
                (f"{UP}/question/{args.run}", "whole/mirror", "q/whole/joint", 4)]
     else:
-        ref = [(f"results/explainability/revsi/interchange/{args.run}", "base", "base", 2), (f"results/explainability/revsi/interchange/{args.run}", f"joint/question/L{LQ}", "q/whole/joint", 4)]
+        ref = [(f"experiments/results/explainability/revsi/interchange/{args.run}", "base", "base", 2), (f"experiments/results/explainability/revsi/interchange/{args.run}", f"joint/question/L{LQ}", "q/whole/joint", 4)]
     for d_, theirs, mine, k in ref:
         cj = json.load(open(f"{ROOT}/{d_}/conditions.json"))
         if theirs not in cj["names"]:
@@ -411,7 +411,7 @@ def main():
     ap.add_argument("--run")
     ap.add_argument("--step", type=int, default=5750)
     ap.add_argument("--stage", nargs="+", default=["calib", "heading"], choices=["calib", "heading"])
-    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--prep", default="experiments/results/explainability/revsi")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--batch", type=int, default=96)
     ap.add_argument("--limit", type=int, default=0, help="smoke run on this many pairs (output under <out>/smoke)")

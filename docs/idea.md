@@ -56,7 +56,7 @@ can cost general spatial reasoning.
 
 ### Revision after the 2B pilot (2026-10-24, evening)
 
-The pilot (3 epochs, `results/train/2B_*`) gave LoRA-only 56.6, cross-attention 56.5 with its gates never opening, and
+The pilot (3 epochs, `experiments/results/train/2B_*`) gave LoRA-only 56.6, cross-attention 56.5 with its gates never opening, and
 additive 42.5 on the 1,000-question VSI subset at 32 frames. The additive arm as built (one shared merger, the same
 delta added before all 6 softmax layers, lr 1e-4, LoRA) was not a faithful SpatialStack control. Decided changes:
 
@@ -181,7 +181,7 @@ At 32-frame eval the input is 4× longer; the output is still 256 × D.
 
 - Per step: loss, lr, the two gate values `tanh(a)` per block, gradient norm, step time, peak memory.
 - Per eval: VSI per task at 8 and 32 frames, MMSI per category, parse rate, mean attention entropy per block, share
-  of attention mass on camera/register tokens vs patches, answers dumped to jsonl as in `results/zeroshot/`.
+  of attention mass on camera/register tokens vs patches, answers dumped to jsonl as in `experiments/results/zeroshot/`.
 - Per run: full config, seed, frame indices, VGGT confidence stats, git commit, freeze.txt.
 
 ## Failure modes and checks

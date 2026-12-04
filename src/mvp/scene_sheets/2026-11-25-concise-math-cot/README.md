@@ -278,7 +278,7 @@ median 547 tokens on these questions at about 53 ms per decoding step on an L4.
 `RUN_NAME`. The fingerprint changes with the text, so old answers are never mixed with new ones (the run stops).
 
 **Comparing with the baselines:** `analysis.py --results <RESULTS_DIR> --sheets-root <out_full>` (the notebook's last
-cell); A, C, D and E are read from `results/zeroshot/vsibench/structured_cot/explore200/` for the same question ids.
+cell); A, C, D and E are read from `experiments/results/zeroshot/vsibench/structured_cot/explore200/` for the same question ids.
 
 ### Held-out evaluation (after the prompts are frozen)
 
@@ -377,7 +377,7 @@ on an A100 or L4 runtime, `RUN_NAME = "dev_v1"` (the 2B smoke stage's folder):
 **Exploratory:** development questions from explore200, on which the prompts were designed; one run per condition.
 Tables from `analysis.py` (smoke stage, the 2B's 30) and `analysis.py --model-size` (`model_size.md`). A, C, D and E
 are the pilot's predictions. Scores ×100, computing = the mean of the three tasks. The predictions are in
-`results/zeroshot/vsibench/concise_math_cot/dev_v1/` (the run folder `dev_v1`, from the notebook's `cot_9b_results_main.zip`, SHA-256
+`experiments/results/zeroshot/vsibench/concise_math_cot/dev_v1/` (the run folder `dev_v1`, from the notebook's `cot_9b_results_main.zip`, SHA-256
 `5db6d4d61a28374f0729477fae705d53e6b7ffc95c96123fadaf52e774dfb4c3`; its top-level `analysis.md` and `errors.csv` are
 the smoke stage's).
 
@@ -465,5 +465,5 @@ on both models (2B 85.3, 9B 98.7, against at most 66.7 and 79.3).
   written, so its table lacks it.
 - 2026-11-28: Results and Outcome written from those runs; Background gains the prior work on chain-of-thought and
   visual spatial reasoning. The held-out evaluation has not been run.
-- 2026-11-28: the run folder `dev_v1` added to `results/zeroshot/vsibench/concise_math_cot/dev_v1/`, unchanged from
+- 2026-11-28: the run folder `dev_v1` added to `experiments/results/zeroshot/vsibench/concise_math_cot/dev_v1/`, unchanged from
   the notebook's zip; Conclusion written.

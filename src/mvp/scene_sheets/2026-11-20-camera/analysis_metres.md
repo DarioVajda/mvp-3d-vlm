@@ -2,13 +2,13 @@
 
 <!-- Written by analysis_metres.py in this folder; edit that, not this file. -->
 
-The predictions of `explore_camera_metres.ipynb` (`results/zeroshot/vsibench/camera/explore200_metres/`), on one NVIDIA L4 at commit `ec85068` (the code zip, uncommitted `src/` changes included):
+The predictions of `explore_camera_metres.ipynb` (`experiments/results/zeroshot/vsibench/camera/explore200_metres/`), on one NVIDIA L4 at commit `ec85068` (the code zip, uncommitted `src/` changes included):
 - 200 questions (`explore200_ids.txt`, 25 per task), Qwen3.5-2B, 16 frames (`uniform128`), final answer scored, batches of 8;
 - every pipeline sheet in metres (`--metric-scale priors`): the objects, the camera tables, the compass path, the narrative;
 - 15 direct conditions (up to 256 new tokens). `video` was copied from `scot_explore_results/A_video.jsonl` after the reuse check, as in run 1;
 - 3 CoT conditions on all 200 questions (`--reasoning cot`, up to 2,048 new tokens). The table format was chosen by the rule fixed before the run: the direct `cam_markdown_table` scored 44.6 overall against `cam_csv`'s 38.4, so the CoT table is `cot_cam_markdown_table`. `cot_cam_csv.jsonl` holds only its 5 timing questions.
 
-Bootstrap intervals: questions resampled within each question type, the same draws for every condition (10,000 resamples, seed 0). The scores, the reply counts and every interval are recomputed here from the predictions and match the notebook's tables. Run 1's predictions (relative units) come from `results/zeroshot/vsibench/camera/explore200/`; both runs share `video`.
+Bootstrap intervals: questions resampled within each question type, the same draws for every condition (10,000 resamples, seed 0). The scores, the reply counts and every interval are recomputed here from the predictions and match the notebook's tables. Run 1's predictions (relative units) come from `experiments/results/zeroshot/vsibench/camera/explore200/`; both runs share `video`.
 
 ## Replies
 

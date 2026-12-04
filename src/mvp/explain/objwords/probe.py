@@ -119,7 +119,7 @@ def run_probe(items, task, role_pat, cond, kind, name, out, lab_fn=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--dir", default="results/explainability/objwords_v7"); args = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--dir", default="experiments/results/explainability/objwords_v7"); args = ap.parse_args()
     report = {}
     for md in sorted(glob.glob(f"{args.dir}/*/meta.jsonl")):
         name = md.split("/")[-2]

@@ -10,7 +10,7 @@ set -euo pipefail
 common=(--epochs 5 --cap 6000 --appearance --evals-per-epoch 2 --lr 1e-4 --fusion-lr 1e-5 --weight-decay 0.01)
 pe3d=(--pe 3d --bias-nu 1.5 --pe-dmax 10)
 export EVAL_SBATCH="--constraint GPU_BRD:B300|GPU_BRD:B200|GPU_BRD:H100"
-jobs=results/train/jobs_2B_v6.txt
+jobs=experiments/results/train/jobs_2B_v6.txt
 : > "$jobs"
 hw=("$@")
 [[ ${#hw[@]} == 5 ]] || { echo "need 5 hw letters (B or H)" >&2; exit 1; }
