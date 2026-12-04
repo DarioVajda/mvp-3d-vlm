@@ -1,6 +1,6 @@
 """Signed change of the answer margin under changed geometry (forward-only study), in the L344 data-chart style
 (docs/chart_style.md: title, axis labels, legend inside, source line).
-Data: <results>/<run>/sample_shard*.jsonl from src/mvp/explain/forward_conditions.py.
+Data: <results>/<run>/sample_shard*.jsonl from src/mvp/mechanistic_interpretability/behaviour/fusion_conditions.py.
 
 One panel per geometry model, one row per condition. Every dot is a question: m_condition - m_clean, signed and not
 normalised, so 0 is "the condition changed nothing". The diamond is the mean over the questions, its bar the 95%

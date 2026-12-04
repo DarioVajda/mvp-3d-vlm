@@ -18,7 +18,7 @@ import argparse, hashlib, importlib.metadata as md, json, re, sys, time
 import numpy as np
 import torch
 
-import mvp.explain.attn_weights as AW  # routes the code's torch.autocast("cuda") to the device in use
+import mvp.mechanistic_interpretability.attention_tests.lm_attention as AW  # routes the code's torch.autocast("cuda") to the device in use
 
 
 def st(x):

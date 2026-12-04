@@ -19,7 +19,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 GEOMETRY="2B_v10_xa3_qknu 2B_v9_fmix_additive"
 CODE="src/mvp/explain/patch_heads.py src/mvp/explain/head_screen_prep.py src/mvp/explain/patch_donor.py src/mvp/explain/patch_modules.py
-      src/mvp/explain/patch_both.py src/mvp/explain/split_prep.py src/mvp/fusion/model.py src/mvp/fusion/inputs.py src/mvp/benchmarks/vsibench.py"
+      src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py src/mvp/explain/split_prep.py src/mvp/fusion/model.py src/mvp/fusion/inputs.py src/mvp/benchmarks/vsibench.py"
 
 submit() {  # submit <job name> <GPUs> <hours> <tag> <shards per checkpoint> <patch_heads.py options ...>
     local name=$1 gpus=$2 hours=$3 rev

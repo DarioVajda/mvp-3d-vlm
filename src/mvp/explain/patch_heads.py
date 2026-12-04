@@ -50,7 +50,7 @@ import torch
 from mvp.benchmarks.vsibench import load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.explain import ROOT
-from mvp.explain.patch_both import sample
+from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample
 from mvp.explain.patch_donor import ALL, BROAD_MASKS, CHECK_LAYERS, CODE, FRAMES, TOL, Checks, Question, file_sha, tdiff
 from mvp.explain.patch_modules import component_sites
 

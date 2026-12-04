@@ -3,7 +3,7 @@ intervention). VSI-Bench relative-direction questions, 32 frames, the evaluation
 
 Runs of one question, all with the same frames, prompt and weights; only the VGGT input differs:
   clean      C    the geometry (VGGT features and 3D points) of the video itself
-  donor k    D_k  the geometry of the k-th donor video of the source video (k = 1, 2, 3; donors.json of forward_prep.py)
+  donor k    D_k  the geometry of the k-th donor video of the source video (k = 1, 2, 3; donors.json of construct_vsi_pairs_standing_facing_objects.py)
   off             no geometry is added (secondary contrast; pilot only)
 The geometry of every run is computed once per question and kept (FusionVL._geo, _pts, _pos); a forward pass selects one
 of the kept states. Every forward pass is a whole pass over the prompt with use_cache=False, so no attention or
@@ -71,7 +71,7 @@ import torch
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.explain import ROOT
-from mvp.explain.patch_both import sample
+from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample
 from mvp.explain.patch_modules import component_sites, position_masks
 
 FRAMES = 32
@@ -81,7 +81,7 @@ CHECK_LAYERS = [10, 11]                 # one DeltaNet and one softmax layer
 TOL_LOGIT, TOL_TENSOR = 0.05, 0.02
 TOL = {"hard": 0.0, "logit": TOL_LOGIT, "tensor": TOL_TENSOR, "info": float("inf")}   # "info" is reported and never fails
 ALL = slice(None)
-CODE = ["src/mvp/explain/patch_donor.py", "src/mvp/explain/patch_modules.py", "src/mvp/explain/patch_both.py",
+CODE = ["src/mvp/explain/patch_donor.py", "src/mvp/explain/patch_modules.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py",
         "src/mvp/explain/split_prep.py", "src/mvp/fusion/model.py", "src/mvp/fusion/inputs.py", "src/mvp/benchmarks/vsibench.py"]
 
 

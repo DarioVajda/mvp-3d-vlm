@@ -4,11 +4,11 @@
 #
 #   pilot            patch_donor.py --stage pilot for the two geometry checkpoints of seed 0: integrity checks of the
 #                    donor implementation, the eight subsets of the fusion updates, timing per batch size
-#   seed1            the forward-only study (forward_conditions.py) on seed 1 of the three models: the 211 sampled
+#   seed1            the forward-only study (fusion_conditions.py) on seed 1 of the three models: the 211 sampled
 #                    questions under six geometry conditions for the two geometry models (two shards each), clean for
 #                    the LoRA-only baseline, and the partner questions of the swap pairs for all three (clean)
 #   aligned          the second questions of the swap pairs with another option order, presented with their partner's
-#                    option list (pairs_aligned.json of aligned_prep.py), for the three models of seeds 0 and 1 (clean)
+#                    option list (pairs_aligned.json of align_options.py), for the three models of seeds 0 and 1 (clean)
 #   broad <n> <B>    patch_donor.py --stage broad for the two geometry checkpoints of seed 0, n shards by video per
 #                    checkpoint, B rows per forward pass (both chosen from the pilot's timing)
 #   fine <contrast> <n> <B>
@@ -18,7 +18,7 @@
 #                    V_mirror again, to compare with the fine map) for the two geometry checkpoints of seed 0, suffix
 #                    _objects, preceded by a one-case smoke task per checkpoint (suffix _objects_smoke)
 #
-# Before it: split_prep.py (split.json), forward_prep.py (donors.json, pairs.json), aligned_prep.py (pairs_aligned.json);
+# Before it: split_prep.py (split.json), construct_vsi_pairs_standing_facing_objects.py (donors.json, pairs.json), align_options.py (pairs_aligned.json);
 # the code committed, since every task records `git rev-parse HEAD`.
 # After it, one helper job for everything, on one GPU type, e.g. three B200 GPUs for at most a day:
 #   slurm/patch_donor.sh pilot seed1 aligned && IDLE_MIN=30 slurm/pool.sh helper 3 24 --constraint GPU_BRD:B200
@@ -37,7 +37,7 @@ add() {  # add <hours> <name> <command ...>; the queue is ordered by time stamp 
     slurm/pool.sh add -n "$2" -H "$1" -- "${@:3}"
     sleep 1.1
 }
-forward="python -m mvp.explain.forward_conditions"
+forward="python -m mvp.mechanistic_interpretability.behaviour.fusion_conditions"
 donor="python -m mvp.explain.patch_donor --rev $REV"
 
 while (( $# )); do

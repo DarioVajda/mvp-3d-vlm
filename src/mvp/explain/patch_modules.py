@@ -4,12 +4,12 @@ questions, 32 frames, the evaluation protocol. No training.
 
 Two runs per question, both with the fusion on, as the model was trained:
   clean     the geometry of the video
-  corrupt   wrong geometry for the same video and prompt (--corrupt, as in patch_both.py): "mirror", the geometry of
+  corrupt   wrong geometry for the same video and prompt (--corrupt, as in patch_tokens.py): "mirror", the geometry of
             the left-right mirrored video, or "other", the geometry of another video of the sample
 The clean run keeps the output of every component. The corrupt run is then repeated once per (component, positions):
 the component's output at those positions is overwritten with the clean run's and everything else is computed. Every
 patched run is a whole forward pass. Each run reads, at the last prompt position t (float32 logits),
-  m = z_gt - logsumexp(z_alt)   over the option letters (the margin of patch_both.py)
+  m = z_gt - logsumexp(z_alt)   over the option letters (the margin of patch_tokens.py)
   p = softmax(z)[gt]            over the vocabulary (NOTICE's restoration probability is p_patched - p_corrupt)
 Values only ever move between two runs of the same weights on the same prompt.
 
@@ -45,7 +45,7 @@ import torch
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.explain import ROOT
-from mvp.explain.patch_both import find_donor, position_sets, sample, set_corrupt_geometry
+from mvp.mechanistic_interpretability.activation_patching.patch_tokens import find_donor, position_sets, sample, set_corrupt_geometry
 
 FINE = ["system", "V", "M", "video_boundary", "question", "options_header", "options", "tail_wo_last", "last"]
 ROWS = FINE[1:] + ["anchor", "facing", "target"]                         # system is patched in a check only

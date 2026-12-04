@@ -34,10 +34,10 @@ import argparse, collections, csv, hashlib, json, os, sys
 sys.path.insert(0, "src")
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.explain import ROOT
-from mvp.explain.aligned_prep import aligned, letters
-from mvp.explain.forward_prep import OBJECTS, answer_text, video_shape
-from mvp.explain.patch_both import scene
-from mvp.explain.patch_text import TYPES
+from mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.align_options import aligned, letters
+from mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.construct_vsi_pairs_standing_facing_objects import OBJECTS, answer_text, video_shape
+from mvp.mechanistic_interpretability.activation_patching.patch_tokens import scene
+from mvp.mechanistic_interpretability.activation_patching.patch_text import TYPES
 from mvp.explain.split_prep import digest, draw
 
 MIRROR = {"left": "right", "right": "left", "back": "back", "front-left": "front-right", "front-right": "front-left",

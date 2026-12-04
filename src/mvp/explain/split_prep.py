@@ -23,7 +23,7 @@ Both sums are compared as integers (multiplied by N). The search is exact: every
 
 Also written: the question of every extra pilot scene (the first non-pilot discovery video of each dataset in the fill
 order, with its broad-scan question), all questions of the confirmation videos, and where confirmation videos were
-used as geometry donors (donors.json of forward_prep.py).
+used as geometry donors (donors.json of construct_vsi_pairs_standing_facing_objects.py).
 
   python -m mvp.explain.split_prep --out results/patch_donor
 """
@@ -32,8 +32,8 @@ sys.path.insert(0, "src")
 import numpy as np
 from mvp.benchmarks.vsibench import load_vsibench
 from mvp.explain import ROOT
-from mvp.explain.forward_prep import answer_text
-from mvp.explain.patch_both import sample, scene
+from mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.construct_vsi_pairs_standing_facing_objects import answer_text
+from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample, scene
 
 QUOTA = {"arkitscenes": (23, 15), "scannet": (20, 13), "scannetpp": (12, 9)}      # discovery, confirmation
 DIFFICULTY = ["easy", "medium", "hard"]
@@ -121,7 +121,7 @@ def main():
     ap.add_argument("--out", default="results/patch_donor")
     ap.add_argument("--date", default="20261120", help="the prefix of every hashed string")
     ap.add_argument("--pilot", type=int, nargs="+", default=[1107, 1252, 3584], help="pilot questions: their videos go to discovery first")
-    ap.add_argument("--prep", default="results/forward_conditions", help="folder of donors.json (forward_prep.py)")
+    ap.add_argument("--prep", default="results/forward_conditions", help="folder of donors.json (construct_vsi_pairs_standing_facing_objects.py)")
     ap.add_argument("--per-type", type=int, default=70)
     ap.add_argument("--add", type=int, nargs="*", default=[3584])
     args = ap.parse_args()
