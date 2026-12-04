@@ -142,6 +142,8 @@ results/revsi/**/records/
 # the full interchange reports exceed GitHub's file limit; report.txt holds the same tables
 results/revsi/interchange/report.json
 results/revsi/interchange/with_additive/report.json
+# the interchange subspaces (54 MB each) are only reread by their own run; the upstream ones stay, later studies load them
+results/revsi/interchange/*/das_bases.npz
 # the colour-against-direction study was dropped; its outputs are kept locally only
 results/revsi/colour_v1/
 results/revsi/colour_spread_v1/
