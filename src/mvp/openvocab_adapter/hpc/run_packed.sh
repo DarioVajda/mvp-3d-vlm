@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The whole comparison in one job: the setup (hpc/setup_env.sh, on the first GPU, only if no earlier setup finished),
 # then every scene of hpc/scenes.tsv, one scene per GPU at a time, then tasks/openvocab_adapter/results/SUMMARY.md. As in
-# slurm/eval_bench.sh, the scenes form one queue, most prompts first (SAM 3 time grows with them); one worker per GPU
+# slurm/eval/eval_bench.sh, the scenes form one queue, most prompts first (SAM 3 time grows with them); one worker per GPU
 # takes the next scene until none is left. A scene whose comparison.json exists for every selection in RUNS is skipped,
 # so a resubmission picks up where a job stopped. hpc/start.sh submits it; by hand (after creating .venv-ov4d):
 #

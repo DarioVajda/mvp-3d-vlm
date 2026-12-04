@@ -259,7 +259,7 @@ def check_environment(require_gpu=True):
         problems.append(f"the eval's packages don't import: {record['import_error']}")
     elif not all(record["kernels"].values()):
         problems.append(f"the linear-attention kernels are missing ({record['kernels']}): install them "
-                        f"(slurm/install_linear_attn_kernels.sh); Qwen3.5's answers differ without them")
+                        f"(slurm/setup/install_linear_attn_kernels.sh); Qwen3.5's answers differ without them")
     if require_gpu and not record.get("gpu"):
         problems.append("no GPU visible: run this as a GPU job")
     path = OUT / "environment.json"

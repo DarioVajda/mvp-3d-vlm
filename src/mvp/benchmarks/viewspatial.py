@@ -10,7 +10,7 @@ REPO = "lidingm/ViewSpatial-Bench"
 MAX_NEW_TOKENS = 16
 PRE = "These are frames of a video."
 POST = "Answer with the option's letter from the given choices directly."
-ROOT = BENCH_MEDIA / "viewspatial"  # scannetv2_val/ and val2017/ (slurm/download_eval_benchmarks.sh)
+ROOT = BENCH_MEDIA / "viewspatial"  # scannetv2_val/ and val2017/ (slurm/setup/download_eval_benchmarks.sh)
 
 
 def load():

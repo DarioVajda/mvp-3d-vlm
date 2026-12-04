@@ -100,7 +100,7 @@ no GPU.
 3. One Slurm job (smoke runs, SAM 3 masks, then per checkpoint the calibration and the heading edits):
 
        slurm/submit.sh -J heading_swaps -t 06:00:00 --gres gpu:1 -c 12 --mem 96G \\
-           --constraint 'GPU_BRD:B300|GPU_BRD:B200' -- bash slurm/mechanistic_interpretability/heading_pairs_swaps/heading_swaps.sh
+           --constraint 'GPU_BRD:B300|GPU_BRD:B200' -- bash slurm/explainability/mechanistic_interpretability/heading_pairs_swaps/heading_swaps.sh
 
    which first runs the two stages on a few items (`--limit`, outputs under `experiments/results/explainability/revsi/*/smoke`), then once
 
@@ -150,7 +150,7 @@ def main():
                                             *[f"experiments/results/explainability/revsi/states/{r}/res_target_last.npy" for r in QKNU],
                                             "experiments/results/explainability/revsi/split.json", "experiments/results/explainability/revsi/pairs.json", "experiments/results/explainability/revsi/labels.json"),
         "checkpoints": tree(*[f"experiments/results/train/{r}/branches/step{STEP}/{f}" for r in RUNS for f in ("final.pt", "args.json")]),
-        "code": tree("src/mvp/**/*.py", "slurm/mechanistic_interpretability/heading_pairs_swaps/heading_swaps.sh", "slurm/submit.sh", "docs/chart_style.md"),
+        "code": tree("src/mvp/**/*.py", "slurm/explainability/mechanistic_interpretability/heading_pairs_swaps/heading_swaps.sh", "slurm/submit.sh", "docs/chart_style.md"),
         "masks": tree(MASKS),
         "outputs_runs": tree(f"{HEAD}/calib", f"{HEAD}/heading"),
         "outputs_reports": tree(f"{HEAD}/report"),

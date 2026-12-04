@@ -15,18 +15,18 @@ frames) at the step-5,750 decay branch, ± the standard deviation over seeds; n 
 | Oct 21–24 | Do Qwen3.5's linear-attention kernels change speed or scores? | kernels on/off | 4 GPU types | 1.8–8.8× faster; VSI 48.4 vs 48.3 | adopt | `src/mvp/models/linear_attn_kernels/` |
 | Oct 24–28 | Pilot (v1, v2): does any arm train at all? | arm; 3 → 10 epochs | 6, 1 seed | | | `docs/idea.md`, "Revision after the 2B pilot" |
 | Oct 28 | v3: shorter schedule, larger data cap, first 4B | epochs, cap | | | | |
-| Oct 28 | v4: add VSI-590K appearance order; fusion lr 1e-5 vs 3e-5; cross-attention at 2 vs 8 layers | data, fusion lr, layers | 7, 1 seed | | | `slurm/launch_v4.sh` |
-| Oct 28–31 | v5/v6: aligned cross-attention, RoPE × locality bias (2 × 2), then both made 3D from VGGT's points | RoPE, bias, 3D signals | 4 + 3, + 2 second seeds | | | `slurm/launch_xa.sh`, `slurm/launch_xa3.sh` |
-| Nov 1–2 | v7: how long to train, under a warmup-stable-decay schedule with VSI-590K data | training length; arm | 4 arms × 2 | at step 5,750: LoRA 65.3 ± 0.1, additive 68.8 ± 0.7, cross-attention 68.7 ± 0.5, hybrid 67.8 ± 0.9 | | `slurm/launch_v7.sh`, `slurm/launch_v7_hybrid.sh` |
-| Nov 2 | v8: where the geometry enters (deep vs late layers) | injection points | 2 × 2 | deep 68.5 ± 0.0, late 67.6 ± 0.4 | | `slurm/launch_v8_placement.sh` |
-| Nov 3 | v9: train on 8/16/32 frames (60/30/10 % of steps) | frames per step | 3 arms × 3 | LoRA 67.0 ± 0.7, additive 69.8 ± 0.2, cross-attention 69.3 ± 0.5 | | `slurm/launch_v9_frames.sh` |
-| Nov 5 | v10: can cross-attention learn where to look? W_q, W_k lr × spread of the distance slopes ν (2 × 2) | qk lr, ν init | 3 variants × 2–3; additive with its own lr × 2 | ν spread 70.1 ± 0.8 (n=3), both 70.4 ± 0.5, qk lr 69.3 ± 0.7; additive 67.1 ± 0.7 | ν spread became the ablation's base | `slurm/launch_v10_xa_lr.sh`, `slurm/launch_v10_xa_nu.sh` |
+| Oct 28 | v4: add VSI-590K appearance order; fusion lr 1e-5 vs 3e-5; cross-attention at 2 vs 8 layers | data, fusion lr, layers | 7, 1 seed | | | `slurm/experiment_launchers/launch_v4.sh` |
+| Oct 28–31 | v5/v6: aligned cross-attention, RoPE × locality bias (2 × 2), then both made 3D from VGGT's points | RoPE, bias, 3D signals | 4 + 3, + 2 second seeds | | | `slurm/experiment_launchers/launch_xa.sh`, `slurm/experiment_launchers/launch_xa3.sh` |
+| Nov 1–2 | v7: how long to train, under a warmup-stable-decay schedule with VSI-590K data | training length; arm | 4 arms × 2 | at step 5,750: LoRA 65.3 ± 0.1, additive 68.8 ± 0.7, cross-attention 68.7 ± 0.5, hybrid 67.8 ± 0.9 | | `slurm/experiment_launchers/launch_v7.sh`, `slurm/experiment_launchers/launch_v7_hybrid.sh` |
+| Nov 2 | v8: where the geometry enters (deep vs late layers) | injection points | 2 × 2 | deep 68.5 ± 0.0, late 67.6 ± 0.4 | | `slurm/experiment_launchers/launch_v8_placement.sh` |
+| Nov 3 | v9: train on 8/16/32 frames (60/30/10 % of steps) | frames per step | 3 arms × 3 | LoRA 67.0 ± 0.7, additive 69.8 ± 0.2, cross-attention 69.3 ± 0.5 | | `slurm/experiment_launchers/launch_v9_frames.sh` |
+| Nov 5 | v10: can cross-attention learn where to look? W_q, W_k lr × spread of the distance slopes ν (2 × 2) | qk lr, ν init | 3 variants × 2–3; additive with its own lr × 2 | ν spread 70.1 ± 0.8 (n=3), both 70.4 ± 0.5, qk lr 69.3 ± 0.7; additive 67.1 ± 0.7 | ν spread became the ablation's base | `slurm/experiment_launchers/launch_v10_xa_lr.sh`, `slurm/experiment_launchers/launch_v10_xa_nu.sh` |
 | Nov | v11: text tokens as queries | queries | 3 | 70.0 ± 0.4 | | |
-| Nov 4–14 | How far do test frames extrapolate: v7 and v9 checkpoints at 128 frames | test frames | 8 evals | see entry | | `slurm/launch_eval_f128.sh` |
-| Nov 14–21 | Final ablation: what each part of the v10 recipe adds | one part removed per row | 7 rows × 3 | see entry | | `slurm/ablation.sh` |
-| Nov 14–21 | Does the gain over LoRA hold at 4B and 9B? | model size | 4, 1 seed | 4B 72.5 vs 69.6; 9B 73.9 vs 71.2 | | `slurm/ablation.sh` |
-| Nov 20–29 | One pass over a larger mix (~450k, then 500k), 2B to 35B-A3B | data size, model size | 10, 1 seed | see entry | | `slurm/extended.sh` |
-| Nov 26–29 | How much do the visual tokens matter after layer L? (dropped from the decoder) | L | | | | `slurm/drop_visual.sh` |
+| Nov 4–14 | How far do test frames extrapolate: v7 and v9 checkpoints at 128 frames | test frames | 8 evals | see entry | | `slurm/experiment_launchers/launch_eval_f128.sh` |
+| Nov 14–21 | Final ablation: what each part of the v10 recipe adds | one part removed per row | 7 rows × 3 | see entry | | `slurm/experiment_launchers/ablation.sh` |
+| Nov 14–21 | Does the gain over LoRA hold at 4B and 9B? | model size | 4, 1 seed | 4B 72.5 vs 69.6; 9B 73.9 vs 71.2 | | `slurm/experiment_launchers/ablation.sh` |
+| Nov 20–29 | One pass over a larger mix (~450k, then 500k), 2B to 35B-A3B | data size, model size | 10, 1 seed | see entry | | `slurm/experiment_launchers/extended.sh` |
+| Nov 26–29 | How much do the visual tokens matter after layer L? (dropped from the decoder) | L | | | | `slurm/experiment_launchers/drop_visual.sh` |
 | Dec 1–3 | Cosine attention and pooling variants | attention / pooling variant | 3 + 4 × 1 | cosine 70.2 ± 0.8; entropy penalty 70.1, DropKey 69.0, early pooling 66.8, early + cosine 67.0 | | branch `extra-training-tests` (not on main) |
 | Oct 26–Dec 1 | Scene sheets, no training: formats, gold vs pipeline, relations, camera path, chain of thought, sheet errors | see each | R1–R26 | README, "Results" | done | `src/mvp/scene_sheets/` |
 | Nov 1–14 | Explainability, first wave: saliency, J-lens readouts, object words, swaps | | | | | `experiments/results/explainability/{explain_v7,jspace_v7,objwords_v7}` |
@@ -53,7 +53,7 @@ Each entry has the same five parts:
   time?
 - **Set-up:** Changed: test frames, 32 → 128. Held fixed: the checkpoints (step-5,750 branches) and the rest of the
   eval. Seeds: 0 and 1.
-- **Runs:** `experiments/results/train/<run>/branches/step5750/eval/vsi_f128_full_summary.json`; `slurm/launch_eval_f128.sh`.
+- **Runs:** `experiments/results/train/<run>/branches/step5750/eval/vsi_f128_full_summary.json`; `slurm/experiment_launchers/launch_eval_f128.sh`.
 - **Result (VSI):**
 
   | Arm | 32 frames | 128 frames |
@@ -74,7 +74,7 @@ Each entry has the same five parts:
   early + late placement, a Flamingo-style block. Held fixed: Qwen3.5-2B, VSI-590K, frame mix, lr 5e-5 / fusion lr
   5e-6, warmup-stable-decay schedule, LoRA r64. Baseline: v10 ν spread (`2B_v10_xa3_nu_s{0,1,2}`). Seeds: 0–2 for
   every row. Scored at the step-5,750 branch.
-- **Runs:** `experiments/results/train/2B_abl_*_s{0,1,2}`, `slurm/ablation.sh`. `2B_abl_late_s1_branch_crashed_222925` is a
+- **Runs:** `experiments/results/train/2B_abl_*_s{0,1,2}`, `slurm/experiment_launchers/ablation.sh`. `2B_abl_late_s1_branch_crashed_222925` is a
   crashed branch that was run again.
 - **Result (VSI, mean ± sd over 3 seeds):**
 
@@ -99,7 +99,7 @@ Each entry has the same five parts:
 - **Set-up:** Changed: data (one pass over the ~450k mix, then the 500k mix) and model size (2B, 4B, 9B, 35B-A3B).
   Held fixed: the ablation recipe (lr, frame mix, LoRA r64), with one decay branch at the end of the pass. Baseline:
   LoRA only at the same size. Seeds: 0 only.
-- **Runs:** `experiments/results/train/{2B_ext,*_ext500}_{lora,xa3_nu}_s0`, `slurm/extended.sh`.
+- **Runs:** `experiments/results/train/{2B_ext,*_ext500}_{lora,xa3_nu}_s0`, `slurm/experiment_launchers/extended.sh`.
 - **Result (VSI, one seed):**
 
   | Model | Data | LoRA only | Cross-attention | Gap |

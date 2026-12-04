@@ -76,7 +76,7 @@ experiments/results/baselines/vg_llm/**/freeze*.txt
 experiments/results/baselines/vg_llm/**/run.log
 experiments/results/baselines/vg_llm/*_merged/per_question.jsonl
 
-# pip-installed CUDA toolkit and locally built wheels (slurm/install_linear_attn_kernels.sh)
+# pip-installed CUDA toolkit and locally built wheels (slurm/setup/install_linear_attn_kernels.sh)
 .build/
 wandb/
 experiments/results/train/**/*.pt
@@ -114,7 +114,7 @@ src/mvp/scene_sheets/openvocab-4D-main/trackA/milestone4_video_v5.py
 *.html
 *.htm
 
-# internal task pool and helper jobs that ran the slurm/ablation.sh runs (not part of the method)
+# internal task pool and helper jobs that ran the slurm/experiment_launchers/ablation.sh runs (not part of the method)
 ablation_pool/
 
 # HTML pages and reports are internal docs, kept locally only

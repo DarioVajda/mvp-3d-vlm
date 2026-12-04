@@ -13,7 +13,7 @@ MAX_NEW_TOKENS = 16
 NFRAMES = 32
 PRE = "These are frames of a video."
 POST = "Answer with the option's letter from the given choices directly."
-ROOT = BENCH_MEDIA / "site"  # data/<source benchmark>/... (slurm/download_eval_benchmarks.sh)
+ROOT = BENCH_MEDIA / "site"  # data/<source benchmark>/... (slurm/setup/download_eval_benchmarks.sh)
 VIDEO_SUFFIXES = (".mp4", ".webm", ".mkv", ".avi", ".mov", ".gif")
 
 

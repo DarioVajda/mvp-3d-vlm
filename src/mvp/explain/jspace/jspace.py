@@ -10,7 +10,7 @@ from mvp.fusion.model import FusionVL
 OUT = "experiments/results/explainability/jspace_v7"
 SAL = "experiments/results/explainability/explain_v7/sal"
 from mvp.explain import JLENS
-GLOSS = str(JLENS / "assets" / "qwen_gloss.json.gz")  # slurm/fetch_jacobian_lens.sh
+GLOSS = str(JLENS / "assets" / "qwen_gloss.json.gz")  # slurm/setup/fetch_jacobian_lens.sh
 SOURCES = [0, 1, 2, 5, 8, 11, 14, 17, 20, 22]
 SPATIAL = ["left", "right", "behind", "front", "near", "far", "close", "distance", "meter", "meters", "depth", "height", "width",
            "wide", "tall", "above", "below", "under", "over", "corner", "wall", "floor", "ceiling", "room", "direction", "position",

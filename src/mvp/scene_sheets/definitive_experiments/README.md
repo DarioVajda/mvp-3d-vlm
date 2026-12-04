@@ -556,8 +556,8 @@ are built (6.4).
    `experiments/results/zeroshot/vsibench/definitive/environment.json`, and every later job stops if they differ or if the folder
    has uncommitted changes. Committing results does not change them.
 2. **The environments.**
-   - `.venv`, the project's (`slurm/setup_venv.sh`), with Qwen3.5's linear-attention kernels
-     (`slurm/install_linear_attn_kernels.sh`). Every job checks that transformers finds `causal-conv1d` and
+   - `.venv`, the project's (`slurm/setup/setup_venv.sh`), with Qwen3.5's linear-attention kernels
+     (`slurm/setup/install_linear_attn_kernels.sh`). Every job checks that transformers finds `causal-conv1d` and
      `flash-linear-attention`, and stops if not.
    - `.venv-ov4d`, for experiments 3 and 4 only: SAM 3 and the tracker (`src/mvp/openvocab_adapter/hpc/setup_env.sh`,
      which also clones VGGT and SAM 3 at OpenVocab-4D's commits). Only the build's GPU stage uses it.
