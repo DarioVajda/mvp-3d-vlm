@@ -14,7 +14,7 @@ Per question, saved to <out>/<run>/:
                     mass, object enrichment (SAM 3 cells from the detail run), Spearman rank correlation with the saved
                     gradient-based saliency maps
 
-  python -m mvp.explain.attn_weights --run 2B_v10_xa3_qknu_s0 --ids 3584 --device mps
+  python -m mvp.mechanistic_interpretability.attention_tests.lm_attention --run 2B_v10_xa3_qknu_s0 --ids 3584 --device mps
 """
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
@@ -42,7 +42,7 @@ from transformers.integrations.sdpa_attention import sdpa_attention_forward
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.fusion.model import FusionVL
-from mvp.explain import ROOT
+from mvp.mechanistic_interpretability import ROOT
 from mvp.explain.explain_saliency import targets
 from mvp.explain.one_question import enrichment
 
@@ -76,6 +76,7 @@ def main():
     ap.add_argument("--detail", default="results/detail_v10", help="where <run>/<id>_masks.npz and _maps.npz are")
     ap.add_argument("--out", default="results/attn_v10")
     ap.add_argument("--fp32", action="store_true", help="float32 throughout (numerical check against bf16)")
+    ap.add_argument("--skip-existing", action="store_true", help="leave questions whose <id>_attn.json exists (resume)")
     args = ap.parse_args()
     _DeviceAutocast.device = args.device
     _DeviceAutocast.fp32 = args.fp32
@@ -92,6 +93,8 @@ def main():
 
     by_id = load_vsibench("full").set_index("id", drop=False)
     for qid in args.ids:
+        if args.skip_existing and os.path.exists(f"{out}/{qid}_attn.json"):
+            continue
         doc = dict(by_id.loc[qid])
         frames, idx = uniform_frames(doc["video_path"], 32)
         vis_in = m.inputs.visual(frames)
@@ -125,7 +128,7 @@ def main():
         tok = m.processor.tokenizer
         margin = (lg[gt] - torch.logsumexp(lg[alts], 0)).item()
         rec = {"id": qid, "run": args.run, "step": args.step, "device": args.device, "forward_seconds": round(sec, 2),
-               "question": doc["question"], "options": list(doc["options"]), "ground_truth": doc["ground_truth"],
+               "question": doc["question"], "options": list(doc["options"]) if doc["options"] is not None else None, "ground_truth": doc["ground_truth"],
                "top_token": tok.decode(lg.argmax().item()), "gt_token": tok.decode(gt), "logit_difference": margin,
                "T": int(len(visual)), "N_visual": int(visual.sum()), "softmax_layers": layers, "layers": {}}
 
