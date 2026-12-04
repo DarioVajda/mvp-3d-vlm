@@ -1,4 +1,4 @@
-"""Fixed inputs of the forward-only study (forward_conditions.py), written before any model runs. No GPU, no model.
+"""Fixed inputs of the forward-only study (fusion_conditions.py), written before any model runs. No GPU, no model.
 
   donors.json       for every video of the question sample, three donor videos whose VGGT geometry replaces its own
   pairs.json        the anchor/facing swap pairs among the relative-direction questions
@@ -6,7 +6,7 @@
 
 Donors. Eligible for a source video: the videos with a relative-direction question in VSI-Bench (--pool), of the same
 dataset, of another scene (patch_both.scene: two visits of one ScanNet room are one scene), with the same number of
-sampled frames and the same frame size (the frame size fixes the token grid; forward_conditions.py asserts that the
+sampled frames and the same frame size (the frame size fixes the token grid; fusion_conditions.py asserts that the
 grids are equal before a donor is used). One generator, numpy default_rng(--seed), goes through the sources in sorted
 order of their paths: it draws three eligible scenes uniformly without replacement, then, for each drawn scene in
 turn, one of its eligible videos uniformly if it has several. A source with fewer than three eligible scenes is listed
@@ -17,16 +17,16 @@ Pairs. Two questions form a pair when they are about the same video, have the sa
 the same target object, the anchor and the facing object exchanged, and different answer texts. Kept: the pairs with
 at least one question in the sample.
 
-  python -m mvp.explain.forward_prep --out results/forward_conditions
+  python -m mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.construct_vsi_pairs_standing_facing_objects --out results/forward_conditions
 """
 import argparse, csv, json, os, re, sys
 sys.path.insert(0, "src")
 import cv2
 import numpy as np
 from mvp.benchmarks.vsibench import load_vsibench
-from mvp.explain import ROOT
-from mvp.explain.patch_both import sample, scene
-from mvp.explain.patch_text import TYPES
+from mvp.mechanistic_interpretability import ROOT
+from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample, scene
+from mvp.mechanistic_interpretability.activation_patching.patch_text import TYPES
 
 OBJECTS = re.compile(r"standing by the (.+?) and facing the (.+?), is the (.+?) to ")
 FRAMES = 32
@@ -84,13 +84,39 @@ def swap_pairs(rel, sample_ids):
     return sorted(pairs), docs
 
 
+CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vsi_pairs_standing_facing_objects.csv")
+
+
+def write_csv(out="results/forward_conditions"):
+    """vsi_pairs_standing_facing_objects.csv from the frozen pair list: the 105 pairs with both questions, the hand review
+    (pairs_sheet_reviewed.csv) and, for the pairs whose two option lists differ, question 2 with the options of question
+    1 (pairs_aligned.json, align_options.py), which is how the pairs were scored."""
+    pairs = [tuple(p) for p in json.load(open(f"{ROOT}/{out}/pairs.json"))["pairs"]]
+    sheet = list(csv.DictReader(open(f"{ROOT}/{out}/pairs_sheet_reviewed.csv")))
+    aligned = {e["pair"]: e for e in json.load(open(f"{ROOT}/{out}/pairs_aligned.json"))["rerun"]}
+    assert [(int(r["id_1"]), int(r["id_2"])) for r in sheet] == pairs and len(pairs) == 105
+    cols = ["pair", "dataset", "scene", "difficulty", "target", "object_x", "object_y", "id_1", "in_sample_1", "question_1",
+            "options_1", "answer_1", "id_2", "in_sample_2", "question_2", "options_2", "answer_2"]
+    with open(CSV, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(cols + ["options_2_scored", "answer_2_scored", "review_note"])
+        for r in sheet:
+            a = aligned.get(int(r["pair"]))
+            scored = (" | ".join(a["options"]), a["ground_truth"]) if a else (r["options_2"], r["answer_2"].strip()[0])
+            w.writerow([r[c] for c in cols] + list(scored) + [r["note"]])
+    print(f"{len(pairs)} pairs ({len(aligned)} with question 2 in the option order of question 1) -> {os.path.relpath(CSV, ROOT)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", action="store_true", help="only write the dataset csv from the frozen pair list")
     ap.add_argument("--out", default="results/forward_conditions")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--per-type", type=int, default=70)
     ap.add_argument("--add", type=int, nargs="*", default=[3584])
     args = ap.parse_args()
+    if args.csv:
+        return write_csv(args.out)
     out = f"{ROOT}/{args.out}"
     os.makedirs(out, exist_ok=True)
     df = load_vsibench("full")
@@ -103,7 +129,7 @@ def main():
 
     mapping, flagged, shape = donors(sources, pool, dataset, args.seed)
     rel_path = lambda v: os.path.relpath(v, ROOT)
-    json.dump({"rule": "see forward_prep.py", "seed": args.seed, "pool": f"{len(pool)} videos with a relative-direction question",
+    json.dump({"rule": "see construct_vsi_pairs_standing_facing_objects.py", "seed": args.seed, "pool": f"{len(pool)} videos with a relative-direction question",
                "sources": len(sources), "flagged": {rel_path(v): n for v, n in flagged.items()},
                "shape": {rel_path(v): list(shape[v]) for v in sources},
                "donors": {rel_path(v): [rel_path(x) for x in ds] for v, ds in mapping.items()}},
@@ -119,7 +145,7 @@ def main():
     eligible = sorted({q for p in pairs for q in p if q in sample_ids})
     assert all(sum(q in p for p in pairs) == 1 for q in eligible), "a sampled question with more than one partner"
     assert all(by_id[q]["video_path"] in sources for q in partners), "a partner question about a video outside the sample"
-    json.dump({"rule": "see forward_prep.py", "pairs": [list(p) for p in pairs], "both_in_sample": [list(p) for p in inside],
+    json.dump({"rule": "see construct_vsi_pairs_standing_facing_objects.py", "pairs": [list(p) for p in pairs], "both_in_sample": [list(p) for p in inside],
                "partners_outside_sample": partners}, open(f"{out}/pairs.json", "w"), indent=1)
     with open(f"{out}/pairs_sheet.csv", "w", newline="") as fh:
         w = csv.writer(fh)
