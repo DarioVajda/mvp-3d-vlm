@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 from mvp.benchmarks.vsibench import TASKS, summarize
-from mvp.reporting.compare_runs import paired, sign_test
+from mvp.eval.compare_runs import paired, sign_test
 
 HERE = Path(__file__).parent
 IDS = [int(x) for x in (HERE / "batch2_A_ids.txt").read_text().split()]

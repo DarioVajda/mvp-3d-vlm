@@ -206,7 +206,7 @@ training: none
 - **Breakdowns:** question type, always; questions with relations vs without; absolute and relative distance (the
   relations state the answer) vs the other types with relations; dataset (ScanNet, ScanNet++, ARKitScenes).
 - **Statistics:** every condition on the same questions, compared question by question: how many get better and
-  worse, with an exact two-sided sign test (`mvp.reporting.compare_runs.sign_test`), Holm-corrected over B − A and
+  worse, with an exact two-sided sign test (`mvp.eval.compare_runs.sign_test`), Holm-corrected over B − A and
   C − B; B − D, E − C and D − A are a second family, Holm-corrected among themselves.
 - **Smallest difference that matters:** 2 points overall, 5 on a task, as in the format experiment.
 

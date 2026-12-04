@@ -169,3 +169,6 @@ experiments/results/train/*_oom_*/
 # The project page (served by GitHub Pages) is tracked, including its videos
 !website/index.html
 !website/static/videos/*.mp4
+
+# Local doc-figure and table scripts (not part of the released code)
+src/mvp/reporting/

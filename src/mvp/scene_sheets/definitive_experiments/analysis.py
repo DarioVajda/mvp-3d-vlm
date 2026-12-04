@@ -17,7 +17,7 @@ import definitive as d  # noqa: E402
 from mvp.benchmarks import scene_sheet as ss  # noqa: E402
 from mvp.benchmarks.vsibench import (MCA_QUESTION_TYPES, NA_QUESTION_TYPES, TASKS, final_letter, final_number,  # noqa: E402
                                      mean_relative_accuracy, summarize)
-from mvp.reporting.compare_runs import holm, paired, parse_rate, sign_test  # noqa: E402
+from mvp.eval.compare_runs import holm, paired, parse_rate, sign_test  # noqa: E402
 
 SEED, B = 0, 10_000
 LIMIT = 2048

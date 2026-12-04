@@ -226,9 +226,9 @@ training: none
   mean relative accuracy for numeric answers) on the 2,728 questions, for each condition.
 - **Secondary metrics:** score per question type; parse rate, the share of answers the extraction rule could read
   (an option letter for multiple choice, a number for numeric questions; `parsed` in `src/mvp/benchmarks/vsibench.py`,
-  printed per run by `src/mvp/reporting/compare_runs.py`); input tokens per question (`n_input_tokens` in each
+  printed per run by `src/mvp/eval/compare_runs.py`); input tokens per question (`n_input_tokens` in each
   `.jsonl`); the debiased overall on the **1,249** of the 2,728 questions that are in VSI-Bench's debiased split
-  (`test_debiased.parquet`, 2,362 questions; counted 2026-11-18), computed as in `src/mvp/reporting/tables.py`
+  (`test_debiased.parquet`, 2,362 questions; counted 2026-11-18), computed as in `src/mvp/reporting/tables.py` (no longer in the repository)
   (`summarize` on the debiased ids). Per type, the 1,249 are: appearance order 255, absolute distance 224, object
   size 165, relative direction easy 152 / medium 36 / hard 80, relative distance 147, counting 102, room size 54,
   route planning 34. Sheet tokens per format, with the Qwen3.5-2B tokenizer (`python -m mvp.benchmarks.scene_sheet --tokens Qwen/Qwen3.5-2B`, run
@@ -253,7 +253,7 @@ training: none
   better and worse, with an exact two-sided sign test (ties left out), as in the README's space-aware vs uniform
   table. The ten condition − A comparisons are corrected together with Holm's method, at α = 0.05; the five
   pipeline − gold comparisons are a second family, also Holm-corrected. The tests are `sign_test` and `holm` in
-  `src/mvp/reporting/compare_runs.py` (they reproduce the README's 4B 16-frame row, 941 better / 888 worse,
+  `src/mvp/eval/compare_runs.py` (they reproduce the README's 4B 16-frame row, 941 better / 888 worse,
   p = 0.22); `make_table.py` runs them all and writes the Results table. The table vs key-value vs text comparison is
   descriptive (no test).
 - **Smallest difference that matters:** 2 points on the overall, 5 points on a single question type. A format "helps"

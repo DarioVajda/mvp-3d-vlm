@@ -16,7 +16,7 @@ import sheet_statistics as st  # noqa: E402
 sys.path.insert(0, str(HERE))
 import positions_vs_sizes as pvs  # noqa: E402
 
-from mvp.reporting.compare_runs import holm, paired, sign_test  # noqa: E402
+from mvp.eval.compare_runs import holm, paired, sign_test  # noqa: E402
 
 NAMES = {"A": "pipeline sheet as built (R9)", "B": "repeats removed", "C": "gold positions", "D": "gold sizes",
          "E": "gold positions and sizes", "F": "gold sheet (R3)"}

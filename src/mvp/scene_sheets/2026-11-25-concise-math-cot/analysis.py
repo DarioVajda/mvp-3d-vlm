@@ -13,7 +13,7 @@ from mvp.benchmarks.cot_variants import EXAMPLES
 from mvp.benchmarks.vsibench import (MCA_QUESTION_TYPES, final_letter, final_number, parsed, score_final, summarize,
                                      task_of)
 from mvp.paths import ROOT
-from mvp.reporting.compare_runs import holm, paired, sign_test
+from mvp.eval.compare_runs import holm, paired, sign_test
 
 COMPUTING = ("object_abs_distance", "object_rel_distance", "object_size_estimation")
 BASELINES = ROOT / "experiments/results/zeroshot/vsibench/structured_cot/explore200"

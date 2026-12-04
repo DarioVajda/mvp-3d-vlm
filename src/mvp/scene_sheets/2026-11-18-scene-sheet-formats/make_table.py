@@ -9,7 +9,7 @@ import pandas as pd
 from mvp.benchmarks import scene_sheet as ss
 from mvp.benchmarks.vsibench import summarize
 from mvp.paths import VGGT_DIR
-from mvp.reporting.compare_runs import holm, paired, parse_rate, sign_test
+from mvp.eval.compare_runs import holm, paired, parse_rate, sign_test
 
 HERE = Path(__file__).parent
 RESULTS = Path("experiments/results/zeroshot/vsibench/scene_sheet_formats")

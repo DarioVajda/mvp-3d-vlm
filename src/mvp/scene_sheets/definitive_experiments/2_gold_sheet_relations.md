@@ -176,7 +176,7 @@ As registered:
 - **Breakdowns:** question type; questions with relations vs without; absolute and relative distance vs the other
   types with relations; dataset (ScanNet, ScanNet++, ARKitScenes).
 - **Statistics:** every condition on the same questions, compared question by question: how many get better and worse,
-  with an exact two-sided sign test (`mvp.reporting.compare_runs.sign_test`), Holm-corrected within each family above.
+  with an exact two-sided sign test (`mvp.eval.compare_runs.sign_test`), Holm-corrected within each family above.
   No bootstrap intervals were registered.
 - **Smallest difference that matters:** 2 points overall, 5 on a task.
 

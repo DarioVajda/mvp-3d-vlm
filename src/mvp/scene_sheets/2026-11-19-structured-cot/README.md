@@ -203,7 +203,7 @@ training: none
 - **Breakdowns:** question type, always; computing tasks vs the rest; multiple choice vs numeric; dataset (ScanNet,
   ScanNet++, ARKitScenes).
 - **Statistics:** every condition on the same questions, compared question by question: how many get better and
-  worse, with an exact two-sided sign test (`mvp.reporting.compare_runs.sign_test`), Holm-corrected over the three
+  worse, with an exact two-sided sign test (`mvp.eval.compare_runs.sign_test`), Holm-corrected over the three
   main comparisons (D − C, B − A, E − D) as one family. The descriptive comparisons are reported without a test.
 - **Smallest difference that matters:** 2 points overall, 5 on a task or on the computing tasks' mean, as in the
   format experiment.

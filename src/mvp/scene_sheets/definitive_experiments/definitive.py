@@ -476,7 +476,7 @@ ALLOWED_SKIPS = {  # test classes that may skip: they read data these experiment
 }
 TEST_SUITES = {  # label: a test module, or ("discover", start folder); each suite in a process of its own
     "scene sheets": "mvp.benchmarks.tests.test_scene_sheet",
-    "compare_runs": "mvp.reporting.tests.test_compare_runs",
+    "compare_runs": "mvp.eval.tests.test_compare_runs",
     "definitive": ("discover", "src/mvp/scene_sheets/definitive_experiments"),
     "cot variants": "mvp.benchmarks.tests.test_cot_variants",
     "concise-math-cot": ("discover", "src/mvp/scene_sheets/2026-11-25-concise-math-cot"),

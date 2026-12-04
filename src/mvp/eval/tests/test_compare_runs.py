@@ -1,4 +1,4 @@
-"""Checks of the paired comparison in mvp.reporting.compare_runs and of the parse rule in mvp.benchmarks.vsibench."""
+"""Checks of the paired comparison in mvp.eval.compare_runs and of the parse rule in mvp.benchmarks.vsibench."""
 import contextlib
 import io
 import json
@@ -11,7 +11,7 @@ from unittest import mock
 import pandas as pd
 
 from mvp.benchmarks.vsibench import parsed
-from mvp.reporting import compare_runs as cr
+from mvp.eval import compare_runs as cr
 
 
 class SignTest(unittest.TestCase):

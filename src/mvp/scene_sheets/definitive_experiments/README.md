@@ -228,7 +228,7 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
   tasks score accuracy and numeric tasks mean relative accuracy; relative direction's three types form one task.
 - **Paired tests:** every comparison is paired question by question.
   - Count the questions helped and hurt, and run an exact two-sided sign test with ties left out
-    (`mvp.reporting.compare_runs.sign_test`).
+    (`mvp.eval.compare_runs.sign_test`).
   - Apply Holm at 0.05 within each family that section 3 names (`compare_runs.holm`).
   - Give every difference a paired bootstrap 95% interval: 10,000 resamples of the questions within each question
     type, seed 0.

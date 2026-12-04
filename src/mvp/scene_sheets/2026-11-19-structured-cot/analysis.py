@@ -11,7 +11,7 @@ import pandas as pd
 from mvp.benchmarks.scene_sheet import fmt_float, load_index, object_id
 from mvp.benchmarks.vsibench import MCA_QUESTION_TYPES, parsed, summarize, task_of
 from mvp.paths import ROOT, SCENE_SHEETS
-from mvp.reporting.compare_runs import holm, paired, sign_test
+from mvp.eval.compare_runs import holm, paired, sign_test
 
 HERE = Path(__file__).parent
 RESULTS = ROOT / "experiments/results/zeroshot/vsibench/structured_cot/explore200"
