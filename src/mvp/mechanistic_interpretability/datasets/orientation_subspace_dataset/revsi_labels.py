@@ -1,33 +1,4 @@
-"""Geometric labels and toward/away pairs of the ReVSI-32 relative-direction questions, written before any model runs.
-No GPU, no model: only the benchmark's questions, its 3D annotation and the prior study's split and donors are read.
-
-Questions: the four question types object_rel_direction_{forward,backward}_{easy,hard} of the 32_frame config
-(3dlg-hcvc/ReVSI). "forward" questions say "facing the <F>" (toward), "backward" ones "facing in the opposite
-direction of the <F>" (away). queried_object_ids is (anchor, facing, target); this order is asserted against the
-object names of the question text.
-
-Labels (analysis inputs only; nothing here is shown to the model). Box centres of metadata/3d_annotation.json, projected
-onto the horizontal plane (the dataset's up axis is z; the agreement with the published answer is reported for x, y
-and z). The observer stands at the anchor centre a. Forward f = unit(F - a) in the plane, negated for an away question;
-right r = f x up (z up: r = (f_y, -f_x)). With d = T - a in the plane:
-  right    x = d . r        (> 0: right)
-  forward  y = d . f        (> 0: front)
-  angle    atan2(x, y) in degrees (0 ahead, +90 right)
-  four-option quadrant  ("front" if y > 0 else "back") + "-" + ("right" if x > 0 else "left")
-  three-option answer   "back" if |angle| >= 135, else the sign of x
-  boundary  min(|x|, |y|) in metres, and the angle to the nearest of the two axes in degrees
-The published answer is the text of the correct option; "agree" compares it with the quadrant.
-
-Toward/away pairs: two four-option questions about the same video with the same (anchor, facing, target) instance ids,
-one toward and one away.
-
-Prior study overlap: for every ReVSI scene, the roles its video had in the VSI-Bench donor-patching study
-(results/explainability/patch_donor/split.json: discovery, confirmation, pilot; results/explainability/forward_conditions/donors.json: donor), matched by
-room with the prior study's own rule (patch_both.scene: two visits sceneXXXX_YY of one ScanNet room are one scene; the
-ARKitScenes and ScanNet++ ids are the same strings in both benchmarks).
-
-  python -m mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.revsi_labels --out results/explainability/revsi
-"""
+"""Geometric labels and toward/away pairs of the ReVSI-32 relative-direction questions."""
 import argparse, collections, hashlib, json, os, re, sys
 sys.path.insert(0, "src")
 import numpy as np

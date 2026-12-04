@@ -1,26 +1,4 @@
-"""Zero-shot VSI-Bench evaluation of a Qwen3-VL model.
-
-  python -m mvp.eval.vsibench --model Qwen/Qwen3-VL-2B-Instruct --nframes 32 --out results/zeroshot/vsibench/qwen_sampling/2b_f32.jsonl
-  python -m mvp.eval.vsibench ... --per-type 5          # stratified subset: 5 questions per question type
-  python -m mvp.eval.vsibench ... --nframes 16 --sampling sa   # Spatial-MLLM space-aware frames (needs data/vggt)
-  python -m mvp.eval.vsibench ... --layout stit [--echo-system]  # prompt echoing (see mvp.benchmarks.vsibench.build_prompt_parts)
-  python -m mvp.eval.vsibench --model Qwen/Qwen3.5-4B --images --nframes 32 ...  # frames as images (SpatialStack protocol)
-  python -m mvp.eval.vsibench --fusion-ckpt results/train/2B_xattn/final.pt --nframes 32 ...  # a trained arm (images)
-  python -m mvp.eval.vsibench --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --sheet-source pipeline \
-      --sheet-format json ...  # + scene sheet (mvp.benchmarks.scene_sheet); Qwen3.5 runs with thinking off
-  python -m mvp.eval.vsibench ... --sheet-source pipeline --sheet-format markdown_table --cameras  # + its cameras
-  python -m mvp.eval.vsibench ... --sheet-source pipeline --sheet-format narrative --time-unit frames
-  python -m mvp.eval.vsibench ... --sheet-source gold_relations   # gold sheet + closest-point relations (csv)
-  python -m mvp.eval.vsibench ... --sheet-source pipeline --metric-scale priors   # pipeline sheet in estimated metres
-  python -m mvp.eval.vsibench ... --sheet-source pipeline_relations --metric-scale sheet \
-      --sheets-root tasks/openvocab_adapter/out_v4   # pipeline_v4's sheet (in metres already) + its relations
-  python -m mvp.eval.vsibench ... --sheet-source gold --no-video   # the scene sheet and the question, no video
-  python -m mvp.eval.vsibench ... --print-prompt 3     # print the first 3 full prompts and exit (no weights loaded)
-  python -m mvp.eval.vsibench ... --max-new-tokens 2048 --final-answer  # let the model reason; score its final answer
-  python -m mvp.eval.vsibench ... --reasoning cot      # ask it to reason step by step (implies --final-answer)
-
-Questions are grouped by video so each video is decoded once; resumes from an existing --out file.
-"""
+"""Zero-shot VSI-Bench evaluation of a Qwen3-VL model."""
 import argparse
 import json
 import os

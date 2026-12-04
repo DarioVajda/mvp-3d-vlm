@@ -1,13 +1,4 @@
-"""Spatial-MLLM's space-aware frame sampling, re-implemented on the saved VGGT outputs (data/vggt/).
-
-Follows space_aware_frame_sampling() in third_party/Spatial-MLLM/src/sampling/sa_sampling.py:
-  1. keep points whose world_points_conf is >= the median over all points of all frames and > 0.1;
-  2. axis-aligned bounding box of the kept points; voxel size = shortest box side / 20;
-  3. per frame, the set of voxels its kept points fall in;
-  4. greedy maximum coverage: repeatedly add the frame covering the most not-yet-covered voxels (ties go to
-     the earliest frame), up to K frames or until no frame adds anything; return the picks in temporal order.
-Uniform sampling in their pipeline takes np.linspace(0, 127, K, dtype=int) of the same 128 candidates.
-"""
+"""Spatial-MLLM's space-aware frame sampling, re-implemented on the saved VGGT outputs (data/vggt/)."""
 import json
 from pathlib import Path
 

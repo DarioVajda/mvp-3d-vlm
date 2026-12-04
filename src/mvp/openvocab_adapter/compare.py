@@ -1,26 +1,4 @@
-"""Compare OpenVocab-4D run on the saved VGGT outputs (adapted) with OpenVocab-4D's own VGGT, on the same frames and masks.
-
-  py src/mvp/openvocab_adapter/compare.py --run-dir tasks/openvocab_adapter/out/scannet__scene0025_01/smoke5 \
-      --masks tasks/openvocab_adapter/out/scannet__scene0025_01/masks
-
---run-dir holds adapted/ and native/ (each one is milestone 4's --out). Every comparison ends in one state:
-
-  PASS / FAIL   a requirement that has a right answer (file formats, same frames, identical masks)
-  MEASURED      a number with no pass mark: how far apart the two reconstructions are
-  BLOCKED       could not run, with the missing input named
-
-The saved poses come from one 128-frame reconstruction and the native ones from a reconstruction of only the selected
-frames, so the two have different world frames and scales. Before positions are compared, a Sim(3) is fitted on
-pixels that are confident in both depth maps. It uses no object information, so the object errors are not circular.
-
-If both runs have a scene sheet (scene_sheet/objects.csv, from scene_sheet_creator.py), the sheets are compared too,
-row by row through the same track matching.
-
-The report ends with a verdict against the provisional pass marks in CRITERIA: MATCHES, DIFFERS, or INCOMPLETE when
-a needed number could not be measured.
-
-Exit code 1 means a FAIL. BLOCKED alone exits 0. The verdict does not change the exit code.
-"""
+"""Compare OpenVocab-4D run on the saved VGGT outputs."""
 import argparse
 import csv
 import json

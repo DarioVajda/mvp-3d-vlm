@@ -1,18 +1,4 @@
-"""Metres per sheet unit for a pipeline scene sheet, without gold: typical object sizes times one calibration constant.
-
-The pipeline sheets are in VGGT's arbitrary per-scene units. For a scene, k (metres per unit) is CALIBRATION times the
-median, over the classes in PRIORS that the scene's pipeline sheets have, of the class's typical longest side divided by
-the longest side of its largest row (over every pipeline sheet of the scene in index.csv). Split objects make rows
-smaller than the objects, which makes this ratio too large on average; CALIBRATION corrects that. For an object-size
-question, the classes the question names are left out, so that its answer does not come from the prior; when no prior
-class is left, the scene gets FALLBACK.
-
-Fitted and compared with other conversions in experiments/2026-11-18-scene-sheet-formats/metric_scale.md (conversion
-d'): over the 34 scenes with a reliable oracle fit, in 5-fold cross-validation by scene, the scale is within 30% of the
-true one in 82% of scenes (median error 16%).
-
-  question_scale(question_id, root) -> {"k", "classes", "left_out", "fallback"}
-"""
+"""Metres per sheet unit for a pipeline scene sheet, without gold."""
 import csv
 import json
 from functools import lru_cache

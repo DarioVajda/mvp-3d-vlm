@@ -1,15 +1,4 @@
-"""Figures of the interventions of steering.py, drawn with PIL after docs/chart_style.md (no GPU).
-
-Reads results/explainability/revsi/steer/<run>/ through steering_report.load and writes PNGs (1920x1080) to results/explainability/revsi/steer/figs/.
-Terms are those of steering_report.py. Every point is a mean over confirmation recipients; bands and error bars are
-95% intervals from 2,000 bootstrap resamples of rooms.
-
-  steer_LR.png   mean P(right) and mean P(front) against the signed strength alpha of steering along u_LR at the site
-  steer_FB.png   the same for u_FB (exploratory)
-  transfer.png   mirror transfer: share of side-differing pairs whose pick becomes the source's pick, by projection set
-
-  python -m mvp.mechanistic_interpretability.shared.steering_figs [--out results/explainability/revsi/steer]
-"""
+"""Figures of the interventions of steering.py, drawn with PIL after docs/chart_style.md (no GPU)."""
 import argparse, os, sys
 sys.path.insert(0, "src")
 import numpy as np

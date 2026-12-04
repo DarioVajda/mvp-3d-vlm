@@ -1,19 +1,4 @@
-"""Fingerprints of every stage of one forward pass, to find where two machines diverge (Mac mps vs cluster cuda gave
-different logit differences for the same checkpoint and question). No training.
-
-Stages, in the order the forward pass computes them:
-  env        package versions, Hugging Face snapshot revisions of Qwen3.5-2B and VGGT-1B
-  frames     md5 of the decoded frames' bytes, mean pixel of each frame
-  text       md5 of the prompt text and of the token ids, T
-  pixels     Qwen pixel_values and the VGGT input images
-  vision     Qwen vision-encoder output (image embeddings)
-  vggt       the 3D points per visual token position (fusion arms with pe="3d"); fusion module outputs per layer
-  layers     hidden state after each decoder layer: at the last prompt position, and mean |h| over visual positions
-  logits     option-letter logits and the logit difference z_gt - logsumexp(z_alt)
-
-  python -m mvp.explain.fingerprint --run 2B_v10_xa3_qknu_s0 --id 3584 --device cuda --out fp_cuda.json
-  python -m mvp.explain.fingerprint --compare fp_mac.json fp_cuda.json
-"""
+"""Fingerprints of every stage of one forward pass, to find where two machines diverge."""
 import argparse, hashlib, importlib.metadata as md, json, re, sys, time
 import numpy as np
 import torch

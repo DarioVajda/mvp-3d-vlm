@@ -1,34 +1,4 @@
-"""The 500K-question SFT mix and the held-out RL pool (data/mix/), one sample per line in data.load_mix's format.
-
-  python -m mvp.train.mix build   # login node: annotations only (writes sft_500k.jsonl, rl_pool.jsonl, stats.json)
-  python -m mvp.train.mix check   # Slurm CPU job: decodes the media of every SFT sample not checked yet
-Run build, check, build, ... until check finds no new failures; build skips samples whose media failed.
-
-  python -m mvp.train.mix ext     # Slurm CPU job: the 450K extended mix (ext_450k.jsonl, see build_ext), with its
-                                  # own build / check rounds and the token estimates that data.pack_plan reads
-  python -m mvp.train.mix ext500  # Slurm CPU job, after ext: the 500K extended mix (ext_500k.jsonl, see build_ext500)
-
-Budgets (questions): VSI-590K the rest (~188K), DK-VLM route (RC) data 50K, SPAR 50K, VLM-3R VSI-Bench-style all on ScanNet
-videos (~12K; its ScanNet++/ARKitScenes videos are gated), VLM-3R VSTI-Bench 50K, MindCube 6K, LLaVA-Hound 48K, PhysGame PhysInstruct 48K, Cambrian-S (short-clip sources) 48K.
-
-Held out:
-  * rooms of VSI-Bench (test) and the dev rooms of run.py (load_vlm3r's dev videos and load_appearance's held-out
-    videos): in neither the mix nor the RL pool;
-  * RL rooms: 15% of all rooms (hashed, so one room is RL for every source; ScanNet re-scans _00, _01 are one room;
-    ScanNet++ v2 = ScanNet++ ids). Videos without a room (ADT, S3DIS, ProcTHOR, general video) and MindCube image sets
-    are their own room. Every question on an RL room goes to rl_pool.jsonl; the SFT budgets are sampled (seeded) from
-    the other rooms, and their unused questions are dropped, so the RL pool's media are never seen in SFT.
-
-Sample: {id, source, task, video (micro-batch group key), media (path under data/train_media, or a list of image
-paths), question (no <image>/<video> tags, except SPAR's "Frame-i: <image>" labels, where InputBuilder puts each
-image), answer, room, frames (only for questions that name frames: VSTI "frame 3 of 32", SPAR's 32 labelled frames)}.
-Selection per source:
-  * VSI-590K: every video question type (image rows skipped), uniform over its videos' questions;
-  * RC: the 2- and 3-step chains only; every video question (VSI-590K videos), the rest from SPAR's image tuples,
-    one question (heading or delta, seeded) per tuple;
-  * Cambrian-S: single-turn conversations only; the budget split as evenly as possible over the 14 sources
-    (a source with too few questions gives all of them, the rest is shared by the others).
-"""
+"""The 500K-question SFT mix and the held-out RL pool (data/mix/), one sample per line in data.load_mix's format."""
 import argparse
 import hashlib
 import json

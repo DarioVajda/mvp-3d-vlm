@@ -1,7 +1,4 @@
-"""Checks of the paired comparison in mvp.reporting.compare_runs and of the parse rule in mvp.benchmarks.vsibench.
-
-  PYTHONPATH=src python -m unittest discover -s src/mvp/reporting/tests -v      (from the repository root)
-"""
+"""Checks of the paired comparison in mvp.reporting.compare_runs and of the parse rule in mvp.benchmarks.vsibench."""
 import contextlib
 import io
 import json

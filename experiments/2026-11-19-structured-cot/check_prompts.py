@@ -1,15 +1,4 @@
-"""Check the eval's --print-prompt output against scene_sheet.build_sheet_prompt, for any condition of this experiment.
-
-  python -m mvp.eval.vsibench ... [--sheet-source S] [--reasoning cot] --print-prompt N > prompts.txt
-  PYTHONPATH=src python experiments/2026-11-19-structured-cot/check_prompts.py prompts.txt --source S --reasoning cot \
-      [--sheets-root DIR] [--vggt-root DIR]
-
-cluster_checks.check_prompts (2026-11-19-broad-exploration-of-approaches, now in 2026-11-18-scene-sheet-formats)
-rebuilds every prompt with direct reasoning and needs a sheet, so for the CoT conditions it reports a mismatch on every
-question and it cannot check the video-only ones. This passes --reasoning through to build_sheet_prompt and takes
---source none, so every condition (A–E) is checked whole: the chat template, the video's "<t seconds>" labels, the sheet
-and the question with its instructions. Exits non-zero on any mismatch.
-"""
+"""Check the eval's --print-prompt output against scene_sheet.build_sheet_prompt."""
 import argparse
 import re
 import sys

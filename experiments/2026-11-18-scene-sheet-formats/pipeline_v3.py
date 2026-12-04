@@ -1,19 +1,4 @@
-"""Make pipeline_v3's sheets from its tracks (a run folder of rerun_detection.ipynb, runs/pipeline_v3/), with the
-settings frozen in rerun_detection.FROZEN["pipeline_v3"]:
-
-  1. pipeline sheets from the tracks and the dense depth, sizes as scene_sheet_creator.py at the sizing commit,
-     dropping rows of tracks seen in one frame whose best detection score is below the cutoff (merge_points.py
-     --no-merge --min-single-frame-score)
-  2. gold sheets made again (the fixed prompts rename some questions' objects)
-  3. the point merge (merge_points.py), the scale from step 1's unmerged rows (scene_scale.SCALE_ROWS)
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/pipeline_v3.py --run data/rerun/pipeline_v3 \
-      --out data/rerun_sheets/pipeline_v3 --scenes <scene list> [--code <src tree at the sizing commit>]
-
---out gets the final sheets; <out>_unmerged keeps step 1's. Without --code, a src/ tree with scene_sheet_creator.py
-from the sizing commit is made in a temporary folder (git archive of HEAD plus that one file). Needs the dense depth in
-data/vggt and VSI-Bench's gold metadata (downloaded if missing).
-"""
+"""Make pipeline_v3's sheets from its tracks."""
 import argparse
 import shutil
 import subprocess

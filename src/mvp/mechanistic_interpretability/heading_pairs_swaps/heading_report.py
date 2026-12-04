@@ -1,36 +1,4 @@
-"""Report of the observer-heading study on ReVSI-32 (CPU). Reads the outputs of heading_swaps (calib, heading), the
-masks of object_masks, the stored states and logits of the published questions (results/explainability/revsi/states) and the published
-index of the hand-off; fits nothing on the confirmation rooms.
-
-Terms (as in heading_swaps)
-  heading pair   two generated questions on one video with the same anchor and target and two facing objects. Pair type
-                 side-only: the correct answers of the two members differ in left/right only; front/back-only: in
-                 front/back only.
-  recipient      the member whose pass is edited; source: the other member (same video, same fusion setting)
-  S, F           side score  S = logsumexp(z_FR, z_BR) - logsumexp(z_FL, z_BL)  (right positive) and front/back score
-                 F = logsumexp(z_FR, z_FL) - logsumexp(z_BR, z_BL)  (front positive) of the four option logits
-  side effect    sign(source's correct side) x (S_edited - S_unedited): positive when the edit moves the recipient's
-                 answer toward the source's side.  F effect: the same with the source's front/back and F.
-  room mean      directions (recipient 0, 1) averaged within pair, pairs within room, rooms equally. The rooms are the
-                 independent units; seeds, videos (original, reflected), fusion settings and label shifts are not.
-  readout        a scalar read from the frozen question subspace Q (layer 9) at the last target token: Fisher
-                 discriminant of left against right within Q, fitted on the published direction questions of the
-                 discovery rooms only (for rank one: the orientation and the threshold of the single coordinate)
-
-Sections of report.json / report.md (per checkpoint)
-  calibration   the frozen question edit by token location on the mirror pairs (same question, original against
-                mirrored video), confirmation and discovery rooms separately
-  unpatched     accuracy on the 184 inputs (46 pairs x 2 members x 2 videos), fully correct four-condition sets by room
-  wording       front/back preference on the published confirmation questions, wording exceptions against agreements
-  readout       the layer-9 readout on the heading pairs, against the correct side and the model's unedited choice
-  patch         the heading edits: side-only pairs (effect) and front/back-only pairs (specificity), controls, locations,
-                jointly correct subset, leave-one-room-out
-  options       the option-line edit in both models, with the label shifts (letter against line and text)
-  fusion off    the same tables with the geometry not set (SpaceTime-VLM only)
-  screen        screen side of the target (SAM 3 masks, not verified by hand) against the correct side
-
-  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.heading_report [--smoke]
-"""
+"""Report of the observer-heading study on ReVSI-32 (CPU)."""
 import argparse, csv, json, os, sys
 sys.path.insert(0, "src")
 import numpy as np

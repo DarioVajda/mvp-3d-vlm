@@ -1,43 +1,4 @@
-"""Module-wise and head-wise activation patching from the clean run into the corrupt run of one model, after NOTICE
-(Golovanevsky et al., 2025, arXiv 2406.16320: Fig. 3 module-wise, Fig. 5 per head). VSI-Bench relative-direction
-questions, 32 frames, the evaluation protocol. No training.
-
-Two runs per question, both with the fusion on, as the model was trained:
-  clean     the geometry of the video
-  corrupt   wrong geometry for the same video and prompt (--corrupt, as in patch_tokens.py): "mirror", the geometry of
-            the left-right mirrored video, or "other", the geometry of another video of the sample
-The clean run keeps the output of every component. The corrupt run is then repeated once per (component, positions):
-the component's output at those positions is overwritten with the clean run's and everything else is computed. Every
-patched run is a whole forward pass. Each run reads, at the last prompt position t (float32 logits),
-  m = z_gt - logsumexp(z_alt)   over the option letters (the margin of patch_tokens.py)
-  p = softmax(z)[gt]            over the vocabulary (NOTICE's restoration probability is p_patched - p_corrupt)
-Values only ever move between two runs of the same weights on the same prompt.
-
-Components (--parts)
-  modules  mix@l     the output of the token mixer of decoder layer l, before it is added to the residual stream.
-                     Qwen3.5 has softmax attention in layers 3, 7, 11, 15, 19, 23 and Gated DeltaNet (linear
-                     attention) in the other 18; both move information between positions.
-           mlp@l     the output of the MLP of decoder layer l
-           each at every row of ROWS (sets of prompt positions; the first eight are disjoint, and with `system` they
-           cover the prompt exactly once (position_masks); anchor / facing / target are the three object mentions inside the question)
-           fusion@k  the update the fusion adds to the visual tokens after decoder layer k: the output of AlignedXAttn
-                     (xattn_aligned) or the merged geometry tokens (additive). Patched at all visual tokens.
-  heads    mixh@l.h  head h of the token mixer of layer l: its slice of the input of the mixer's output projection
-                     (8 heads of 256 in a softmax layer, 16 of 128 in a DeltaNet layer; the projection is linear, so
-                     the heads' contributions add up to mix@l). Patched at --head-rows (default: t).
-           xah@k.h   head h of AlignedXAttn after layer k (16 of 128): its slice of the input of W_o, at all visual
-                     tokens. xattn_aligned only.
-
-Checks, stored per question under "checks" as differences that must be about zero:
-  fusion_all   all fusion updates patched at once, minus m_clean: the clean run is reproduced (before the first fusion
-               point the two runs are the same)
-  system       mix and mlp of --check-layers patched at the positions before the video, minus m_corrupt: those
-               positions precede every visual token, so their values are the same in both runs
-  heads_sum    all heads of a layer patched at t, minus the mix@l patch at t (needs both parts)
-Every hook must fire exactly once per patched run (asserted).
-
-  python -m mvp.mechanistic_interpretability.activation_patching.patch_modules --run 2B_v10_xa3_qknu_s0 --corrupt mirror --out results/patch_modules_mirror
-"""
+"""Module-wise and head-wise activation patching from the clean run into the corrupt run of one model, after NOTICE."""
 import argparse, json, os, re, sys, time
 sys.path.insert(0, "src")
 import numpy as np

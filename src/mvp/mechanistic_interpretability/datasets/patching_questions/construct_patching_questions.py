@@ -1,15 +1,4 @@
-"""The questions of the fusion-off, activation-patching and attention tests: 211 VSI-Bench relative-direction questions
-(70 of each difficulty, drawn with seed 0, and question 3584), and the 97 partner questions outside that sample that
-complete the standing/facing pairs (vsi_pairs_standing_facing_objects). No model.
-
-Selection, as in the runs: activation_patching.patch_tokens.sample(df, 70, [3584]) over the three
-object_rel_direction types; the partners from construct_vsi_pairs_standing_facing_objects.swap_pairs.
-Checks: the sampled ids are the ids of the patching records (results/explainability/patch_both_v10/2B_v10_xa3_qknu_s0) and the partners
-are the partners of results/explainability/forward_conditions/pairs.json.
-
-Output patching_questions.csv next to this file: one row per question (role sample or partner).
-  PYTHONPATH=src .venv/bin/python -m mvp.mechanistic_interpretability.datasets.patching_questions.construct_patching_questions
-"""
+"""The questions of the fusion-off, activation-patching and attention tests."""
 import csv, glob, json, os
 from mvp.benchmarks.vsibench import load_vsibench
 from mvp.mechanistic_interpretability import ROOT

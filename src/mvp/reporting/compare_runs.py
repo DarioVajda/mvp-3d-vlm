@@ -1,13 +1,4 @@
-"""Compare several VSI-Bench runs on the questions they share (e.g. 8 / 32 frames vs 2 fps on a subset).
-
-  python -m mvp.reporting.compare_runs results/zeroshot/vsibench/qwen_sampling/4B_f8.jsonl \
-      results/zeroshot/vsibench/qwen_sampling/4B_f32.jsonl results/zeroshot/vsibench/fail50_subset/4B_fps2_fail50.jsonl
-  ... --show         # also print every question with all predictions
-
-Besides the scores per task, it prints the VSI-Bench overall (macro average, as lmms-eval) and the parse rate of
-each run, and compares every run with a reference run (--reference, default the first) question by question: how many
-questions score higher and lower, with a two-sided sign test and Holm's correction over the comparisons.
-"""
+"""Compare several VSI-Bench runs on the questions they share."""
 import argparse
 from math import comb
 from pathlib import Path

@@ -1,24 +1,4 @@
-"""Fixed inputs of the forward-only study (fusion_conditions.py), written before any model runs. No GPU, no model.
-
-  donors.json       for every video of the question sample, three donor videos whose VGGT geometry replaces its own
-  pairs.json        the anchor/facing swap pairs among the relative-direction questions
-  pairs_sheet.csv   the same pairs with both questions in full, for checking by hand (columns exclude, note)
-
-Donors. Eligible for a source video: the videos with a relative-direction question in VSI-Bench (--pool), of the same
-dataset, of another scene (patch_both.scene: two visits of one ScanNet room are one scene), with the same number of
-sampled frames and the same frame size (the frame size fixes the token grid; fusion_conditions.py asserts that the
-grids are equal before a donor is used). One generator, numpy default_rng(--seed), goes through the sources in sorted
-order of their paths: it draws three eligible scenes uniformly without replacement, then, for each drawn scene in
-turn, one of its eligible videos uniformly if it has several. A source with fewer than three eligible scenes is listed
-under "flagged" and gets the scenes it has. The mapping belongs to the video: every question about it and every model
-use the same donors.
-
-Pairs. Two questions form a pair when they are about the same video, have the same question type (difficulty) and
-the same target object, the anchor and the facing object exchanged, and different answer texts. Kept: the pairs with
-at least one question in the sample.
-
-  python -m mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.construct_vsi_pairs_standing_facing_objects --out results/explainability/forward_conditions
-"""
+"""Fixed inputs of the forward-only study (fusion_conditions.py), written before any model runs."""
 import argparse, csv, json, os, re, sys
 sys.path.insert(0, "src")
 import cv2

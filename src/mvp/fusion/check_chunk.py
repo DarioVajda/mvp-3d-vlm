@@ -1,10 +1,4 @@
-"""AlignedXAttn on a long video (more than QUERY_CHUNK visual tokens) attends row block by row block, recomputing each
-block in the backward pass: outputs and gradients (inputs, q/k/v/o weights, the 3D bias slopes nu) match the one-block
-attention, in fp32 and in bf16 (to bf16 rounding), and the peak memory of a 9B-sized step (32 heads, D 4096, 27,648
-visual tokens, the size that ran out of memory) is printed for both.
-
-  slurm/submit.sh -J check_chunk -t 00:20:00 -- python -m mvp.fusion.check_chunk
-"""
+"""GPU check of AlignedXAttn on a long video, where it attends block by block and recomputes in the backward pass."""
 import torch
 
 from mvp.fusion.modules import AlignedXAttn

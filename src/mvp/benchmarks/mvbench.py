@@ -1,18 +1,4 @@
-"""MVBench (OpenGVLab/MVBench: 20 video tasks of 200 questions) data, prompts and metrics.
-
-Fine-grained pose is left out: its NTU RGB+D videos are not in the repo (nturgbd.zip was removed; NTU needs a licence
-request), so we report the other 19 tasks (3,800 questions). Videos and frame folders are where the official
-MVBench evaluation expects them (its data_list), unpacked to data/bench_media/mvbench/ (data0613/ holds a few
-replacement clips, used when a file is missing from the main folder). The tasks on Charades (STAR), STA and TVQA give
-a start/end time; as in the official evaluation, only that segment is sampled (TVQA is a folder of frames at 3 fps).
-32 frames spaced uniformly over the video or segment (np.linspace, like our other video benchmarks; DK-VLM uses up to
-32 frames for MVBench).
-
-Prompt (lmms-eval mvbench): "Question:{question}\nOption:\n(A) ...\n(B) ...\nOnly give the best option.\n", at most
-16 new tokens; options in the order given. The answer letter is the prediction's leading "A"/"(A)" (else the first
-"(X)" in it), a simplification of lmms-eval's parser that agrees on answers that start with the option. Overall = mean
-over questions (lmms-eval weights tasks by size; all have 200 questions, so it equals the mean of the task scores).
-"""
+"""MVBench (OpenGVLab/MVBench: 20 video tasks of 200 questions) data, prompts and metrics."""
 import json
 import re
 

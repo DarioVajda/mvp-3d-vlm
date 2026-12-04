@@ -1,15 +1,4 @@
-"""Add the example video and its expected-output figure to the exported repos and refresh their README.md and
-LICENSE (mvp.release.card).
-
-  python -m mvp.release.example SRC.webm data/release/SpaceTimeVLM-2B [...]
-
-SRC is "UE4Arch.com - Viennese apartment.webm" from Wikimedia Commons (CC BY-SA 4.0). The clip is cut to the
-dining room and kitchen (82-111 s), scaled to 960 x 540 at 15 fps, and written as H.264 without audio to
-<repo>/examples/room.mp4 with its attribution in <repo>/examples/README.md. The clip is cut once
-(data/release/room.mp4) and reused afterwards, since re-encoding is not bit-exact and the models' answers
-(card.EXAMPLE_ANSWERS, all correct: 6 chairs) were checked on that file. <repo>/examples/expected_output.jpg shows a
-few of its frames, the question and that model's answer.
-"""
+"""Add the example video and its expected-output figure to the exported repos; refresh their README.md and LICENSE."""
 import shutil
 import sys
 from fractions import Fraction

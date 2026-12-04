@@ -1,26 +1,4 @@
-"""Standalone SAM 3 inference: save masks for a list of frames, for reuse by OpenVocab-4D.
-
-Runs on a machine with an NVIDIA GPU (see README.md). VGGT is neither needed nor loaded. --dry-run checks the
-inputs and prints the plan without importing torch or SAM 3.
-
-Two ways to run the same SAM 3 model (--backend):
-  transformers  (default) transformers' Sam3Model, from the group's cached snapshot of facebook/sam3 at SAM3_REV, the
-                revision the explainability results used. Needs no Hugging Face login when the snapshot is cached.
-  sam3          Meta's sam3 package, as in milestone 2. Downloads sam3.pt, which needs an accepted license (or
-                --checkpoint).
-Both run SAM 3's promptable concept segmentation, one text prompt at a time, the image encoder once per frame.
-
-Output, in --out:
-
-  <stem>__masks.npz   one per frame, also when nothing was detected. The milestone 2 format:
-                      masks [N,H,W] bool, boxes [N,4] xyxy, scores [N], prompt_ids [N], prompts, source
-  <stem>__overlay.png with --overlays: the masks drawn on the frame, for a visual check
-  manifest.json       written last, so it marks a finished run: prompts, score threshold and, per frame, the
-                      image's SHA-256, its size and the detections per prompt
-
-  python src/mvp/openvocab_adapter/sam3_infer.py --images <scene>/frames --frames all \
-      --prompts "chair,door,fan" --out masks/scannet__scene0025_01
-"""
+"""Standalone SAM 3 inference: save masks for a list of frames, for reuse by OpenVocab-4D."""
 import argparse
 import json
 import os

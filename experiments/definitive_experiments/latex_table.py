@@ -1,25 +1,4 @@
-r"""The definitive experiments' conditions as one LaTeX table for the report, in the style of its tab:vsibench: one row
-per condition, a titled block per experiment, the blocks divided by \midrule, the best and second best value of each
-column in bold and underlined.
-
-  python experiments/definitive_experiments/latex_table.py 1 2 3 4 5          # add 6 once `analysis.py 6` has run
-  ... latex_table.py 1 3 --extra without-counting debiased --decimals 1 -o table.tex
-
-Reads results/zeroshot/vsibench/definitive/analysis/<n>_conditions.csv (analysis.py: experiments 1, 3, 4, 5 and 6) or,
-for experiment 2, 2_results.csv (drop_excluded.py, through make_table.py). Experiment 5 writes each condition twice
-(its second rows hold the computing score): the two are merged. Its Overall is the computing score, on its 2,494
-computing questions, and it has no other task, so the rest of its row is "--".
-
-A run shared by several experiments gives the same row in each of them (README.md section 4). The marks are given on
-the values as printed, and a column whose values are all equal gets none:
-  --rank experiment (default)   each experiment its own best and second best in each column; ties share a mark.
-  --rank table                  one bold and one underline per column over the whole table: the best and the second
-                                best value, each on the first row that has it (a run repeated in several experiments,
-                                or a tie, is marked once). Experiment 5's Overall, Without counting and Debiased (the
-                                mean of its three computing tasks) are not ranked against the others'; its task
-                                columns are.
-  --rank none                   no marks.
-"""
+r"""The definitive experiments' conditions as one LaTeX table for the report, in the style of its tab:vsibench."""
 
 import argparse
 import csv

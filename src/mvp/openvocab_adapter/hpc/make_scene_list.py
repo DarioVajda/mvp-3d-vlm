@@ -1,15 +1,4 @@
-"""Pick the scenes for the multi-scene comparison and the SAM 3 prompts for each, and write hpc/scenes.tsv.
-
-Prompts are the objects named in the scene's VSI-Bench questions, read from the questions' fixed templates (no NLP
-model needed). Route-planning questions are skipped: their free text names few objects that the other types don't.
-
-Scenes: scannet/scene0025_01 (the first test scene), then the first landscape scenes of each dataset in name order.
-Portrait scenes are left out: OpenVocab-4D's own VGGT loader resizes portrait frames to a different shape than the
-saved VGGT export, so the two runs' depth maps could not be compared pixel by pixel.
-
-  py src/mvp/openvocab_adapter/hpc/make_scene_list.py            (reads tasks/vggt_data/out/vggt_vsibench_75)
-  py src/mvp/openvocab_adapter/hpc/make_scene_list.py --data-root <export> --per-dataset scannet=4 scannetpp=3 arkitscenes=3
-"""
+"""Pick the scenes for the multi-scene comparison and the SAM 3 prompts for each, and write hpc/scenes.tsv."""
 import argparse
 import csv
 import json

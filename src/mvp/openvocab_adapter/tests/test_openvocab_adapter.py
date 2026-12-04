@@ -1,12 +1,4 @@
-"""CPU-only tests of the adapter, the saved-mask path and the comparison. No model is run or downloaded.
-
-The milestone scripts are run for real, on a small synthetic scene. Three things they import are replaced by small
-stand-ins written to a temporary folder: cv2, rerun, and vggt.utils.geometry (a numpy version of the same formulas).
-SAM 3 is replaced by a fake that returns fixed rectangles.
-
-  bash src/mvp/openvocab_adapter/run_tests.sh
-  (or, from the repository root, with the venv's Python: python -m unittest discover -s src/mvp/openvocab_adapter/tests -v)
-"""
+"""CPU-only tests of the adapter, the saved-mask path and the comparison."""
 import ast
 import contextlib
 import csv

@@ -1,15 +1,4 @@
-"""The experiment's results, once the 11 runs (A–K) have finished: README's Results table, results.csv and the two LaTeX
-tables (pipeline, gold), all in this folder.
-
-  PYTHONPATH=src python experiments/modified_2026-11-18-scene-sheet-formats/make_table.py \
-      [--results results/zeroshot/vsibench/scene_sheet_formats] [--sheets-root tasks/openvocab_adapter/out] \
-      [--vggt-root data/vggt] [--tokenizer Qwen/Qwen3.5-2B]
-
-Checks that every run answered exactly the questions of question_ids.txt, then per condition: VSI-Bench overall and
-per task and question type (mvp.benchmarks.vsibench.summarize), parse rate, mean sheet tokens (the rendered sheet,
-preamble included, with --tokenizer), and a two-sided sign test against A, Holm-corrected over the ten conditions.
-Pipeline vs gold per format is tested the same way (Holm over the five formats).
-"""
+"""The experiment's results, once the 11 runs (A–K) have finished."""
 import argparse
 import re
 import statistics

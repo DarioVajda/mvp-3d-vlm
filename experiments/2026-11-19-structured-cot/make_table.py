@@ -1,32 +1,4 @@
-"""The experiment's results once runs A–E have finished: the README's Results block, results.csv and the reasoning
-check's sample (reasoning_check.md), in this folder.
-
-  PYTHONPATH=src python experiments/2026-11-19-structured-cot/make_table.py \
-      [--results results/zeroshot/vsibench/structured_cot] [--ids .../question_ids.txt] \
-      [--sheets-root tasks/openvocab_adapter/out] [--tokenizer Qwen/Qwen3.5-2B] [--readme .../README.md]
-
-Checks that every run answered exactly the questions of --ids, then per condition: VSI-Bench overall (macro over the
-tasks present, mvp.benchmarks.vsibench.summarize), the overall without counting, the computing tasks' mean (absolute
-distance, relative distance, object size), per task and question type, the parse rate (the final-answer rule), the
-mean input tokens, and the reply length in tokens (median, 90th percentile, share at the run's --max-new-tokens).
-
-Comparisons, question by question with an exact two-sided sign test: D − C, B − A and E − D, Holm-corrected as one
-family; E − C and (D − C) − (B − A) descriptive. Breakdowns: question type, computing tasks vs the rest, multiple
-choice vs numeric, dataset.
-
-Reasoning check (README, Metrics): the share of D's replies that name a sheet row (an id such as chair_2) or copy one
-of its numbers (a number with two or more decimals that equals a sheet value rounded to as many); and 20 wrong D answers
-on the computing tasks (score below 0.5), drawn with seed 0, written to reasoning_check.md for labelling by reading
-them. The labels go in reasoning_labels.csv (id,label,note); once it exists, their counts are added to the Results block.
-
-Sheet rules: what a fixed rule reading the gold sheet alone scores (rows of the asked class, the object's longest side,
-the centre or closest-point distance, the nearest candidate), and how often each condition's answer is the rule's.
-Cut-off replies: how many narrate the video frame by frame or repeat themselves until the limit.
-
-  ... make_table.py --explore   # the pilot of explore_cot.ipynb: explore200's 200 questions, files A_video.jsonl, ...,
-                                # written to explore_cot.md (between its markers), explore_cot_results.csv and
-                                # explore_cot_reasoning_check.md, with labels from explore_cot_reasoning_labels.csv
-"""
+"""The experiment's results once runs A–E have finished."""
 import argparse
 import itertools
 import json

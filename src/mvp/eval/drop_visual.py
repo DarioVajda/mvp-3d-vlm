@@ -1,39 +1,4 @@
-"""VSI-Bench with the visual tokens removed from the decoder after a given layer: does it save time without losing
-accuracy? Images protocol, 32 frames, greedy answers of at most 16 tokens, as mvp.eval.vsibench --fusion-ckpt. No
-training.
-
-Why: in the mechanistic analysis of SpaceTimeVLM (2B), the effect of the geometry has left the visual tokens by layer
-11 (patching the visual tokens after layer 11 recovers none of it), and replacing the visual tokens after layer 9 with
-those of the mirrored video moves only ~4 % of left/right answers (LoRA-only: ~95 %). If the later layers do not need
-the visual tokens, the sequence of those layers shrinks from ~9.8k to ~0.2k tokens.
-
---drop-after L: after decoder layer L (0-23), the positions of the visual tokens (input_ids == image token) leave the
-sequence. Layers L+1 to 23 neither compute nor attend to them; their KV cache and recurrent states hold the other
-positions only, which keep their M-RoPE positions. Decoding steps run on the kept positions. L = -1 removes nothing and
-runs the same code (checked against FusionVL.generate in --mode check).
-
-Masks: a full-attention layer gets no mask when no key is padding (SDPA then uses its causal kernel), else a boolean
-mask: causal, padding keys excluded, and each padding query attends to itself (no fully masked row). A Gated DeltaNet
-layer gets the 2D padding mask of its positions in the prefill when there is padding, else none. The same rule for
-every setting, so timings compare like with like.
-
-Modes
-  eval   VSI-Bench (all 5,130 questions, or --per-type / --ids); answers and scores as mvp.eval.vsibench, plus
-         drop_after; resumes from --out; writes <out>_summary.json
-  speed  timing on the first --videos videos (sorted by path), frames decoded before timing, after one untimed video:
-         per stage (Qwen vision encoder, VGGT and geometry, prefill, decoding), for one question at a time and for all
-         questions of a video in batches of --batch-size; peak GPU memory. Settings alternate video by video so that
-         drift of the GPU clock affects all of them alike. Writes --out (JSON).
-  frames decode the 32 frames of every video once into data/cache/vsibench_frames32 (CPU, --workers processes);
-         the other modes read the frames from there when present (the same uint8 arrays uniform_frames returns), so
-         the 12 settings do not each decode the 288 videos again
-  check  --drop-after -1 against FusionVL.generate and a plain forward, on the first --videos videos: answers and the
-         first answer token's logits
-
-  python -m mvp.eval.drop_visual --mode eval --fusion-ckpt results/train/2B_ext500_xa3_nu_s0/branches/step16451/final.pt \
-      --drop-after 11 --out results/drop_visual/2B_ext500_xa3_nu_s0/vsi_drop11.jsonl
-  python -m mvp.eval.drop_visual --mode speed --fusion-ckpt ... --drop-list -1 7 9 11 15 --videos 24 --out .../speed.json
-"""
+"""VSI-Bench with the visual tokens removed from the decoder after a given layer."""
 import argparse
 import json
 import os

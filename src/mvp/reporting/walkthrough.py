@@ -1,8 +1,4 @@
-"""Figures for docs/walkthrough.md: one VSI-Bench question followed through frame sampling, VGGT, and the
-Spatial-MLLM-style model (training and inference).
-
-  python -m mvp.reporting.walkthrough --video scannetpp/09c1414f1b      # light: reads data/vggt, decodes 128 small frames
-"""
+"""Figures for docs/walkthrough.md."""
 import argparse
 import json
 

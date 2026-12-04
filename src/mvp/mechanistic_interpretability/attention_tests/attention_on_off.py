@@ -1,23 +1,4 @@
-"""Attention of the post-video text to the frames, geometry on against fusion off, for the 211 questions of the on/off
-patching study (patch_tokens.py). No training; the forward pass itself runs SDPA unchanged.
-
-patch_tokens.py found that the effect of the geometry moves from the visual tokens (layers 3-5) to the post-video text
-(sufficient from layer 11) and then to the answer position t (layers 15-19). The move from V to T can only happen
-through layers that mix positions; of these, layers 3, 7, 11, 15, 19, 23 use softmax attention (8 query heads, 2 key /
-value heads; the other layers are Gated DeltaNet and have no attention weights). This script records, at those layers
-and in both runs, where the query positions of the post-video text look:
-
-    a_l,h[i, :] = softmax(q_i,h K_h^T * head_dim^-1/2 + causal mask)     for every query i in T
-
-Per question, for the query groups question / options / tail / last (t) / T (all post-video text), per head and mean over
-heads: the attention share on system, V, M (frame markers) and T, and the mass on each of the 32 frames. Saved to
-<out>/<run>/:
-  attn.jsonl            one record per question (margins of both runs as in patch_tokens.py, the shares above)
-  cells/<id>.npz        mean over heads and over the queries of T, and at t: attention on every visual cell, float16,
-                        both runs (on_T, off_T, on_last, off_last), plus frame_of_cell
-
-  python -m mvp.mechanistic_interpretability.attention_tests.attention_on_off --run 2B_v10_xa3_qknu_s0
-"""
+"""Attention of the post-video text to the frames."""
 import argparse, json, os, time
 
 import numpy as np

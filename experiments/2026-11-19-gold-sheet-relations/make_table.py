@@ -1,17 +1,4 @@
-"""The experiment's results once runs A–C (and D, E if present) have finished: the README's Results block and
-results.csv, in this folder.
-
-  PYTHONPATH=src python experiments/2026-11-19-gold-sheet-relations/make_table.py \
-      [--results results/zeroshot/vsibench/gold_sheet_relations] [--ids .../question_ids.txt] \
-      [--sheets-root tasks/openvocab_adapter/out] [--readme .../README.md]
-
-Checks that every run answered exactly the questions of --ids, then per condition: VSI-Bench overall (macro over the
-tasks present, as mvp.benchmarks.vsibench.summarize), the overall without counting, per task and question type, the
-parse rate (the final-answer rule, compare_runs.parse_rate) and the mean and median input tokens (n_prompt_tokens). Comparisons, question by
-question with an exact two-sided sign test: B − A and C − B, Holm-corrected as one family; C − A and B − A without the
-counting questions, descriptive; with D and E (no video), B − D, E − C and D − A as a second Holm family. C − B is also broken down by whether the question gets relations (scene_sheet.relations) and,
-among those, by absolute and relative distance (where the relations state the answer) against the other types.
-"""
+"""The experiment's results once runs A–C (and D, E if present) have finished."""
 import argparse
 import re
 from pathlib import Path

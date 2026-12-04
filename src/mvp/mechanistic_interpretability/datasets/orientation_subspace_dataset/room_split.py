@@ -1,42 +1,4 @@
-"""The room split of ReVSI-32 for the left/right and front/back readouts: discovery and confirmation, frozen before any
-readout is fitted. Labels and metadata only; no model output is read.
-
-Rooms (one physical room; all its videos go to one partition):
-  ScanNet      sceneXXXX_YY             -> sceneXXXX (the visits YY of one room)
-  MultiScan    scene_XXXXX_YY           -> scene_XXXXX (the scans YY of one room)
-  ARKitScenes  video id                 -> visit id of the ARKitScenes metadata (raw/raw_train_val_splits.csv of
-                                           github.com/apple/ARKitScenes, sha256 in split.json): videos of one visit
-                                           are one room
-  ScanNet++    scene id                 -> itself, except bde1e479ad -> 21d970d8de (80% of object names shared,
-                                           revsi_labels audit)
-  3RScan       scan id                  -> itself. When the split was frozen, the reference/rescan mapping
-                                           (3RScan.json, campar.in.tum.de) was not reachable from the cluster and only
-                                           the largest share of object names between two 3RScan scans of the benchmark
-                                           was recorded in split.json; that share does not establish that two scans are
-                                           different rooms. --rescan-check settles it afterwards with the reference
-                                           lists of the 3RScan repository (splits/{train,val,test}.txt, one reference
-                                           scan per scene; rescans are not listed): if every 3RScan scan of the
-                                           benchmark is a reference scan, the scans are that many different scenes and
-                                           none is a rescan of another. Written to split_3rscan.json; split.json is
-                                           not changed.
-Prior-viewed rooms: rooms with any video in the VSI-Bench donor-patching study (results/explainability/patch_donor/split.json:
-discovery, confirmation, pilot; results/explainability/forward_conditions/donors.json: donors), mapped with the same rules (ARKitScenes
-via the visit id, so a different video of a room seen before counts as seen).
-
-Partitions:
-  discovery     every prior-viewed room, plus, for each source dataset with no prior-viewed room (3RScan, MultiScan),
-                rooms drawn in a seeded random order (seed 0) until discovery holds at least DISC_SHARE of that dataset's
-                toward questions, so that both partitions cover all five datasets
-  confirmation  every other room: never seen in the prior study in any role, and held out from readout fitting and from
-                the choice of steering strengths. The design (toward-only primary test, mirrored videos as the primary
-                contrast) was chosen after behavioural results pooled over all rooms, so confirmation rooms are held out
-                from fitting and selection, not from every look at the data.
-Counts are of four-option toward questions (object_rel_direction_forward_hard); every other prompt of a room (mirrored
-video, away question, neutral questions) follows its room.
-
-  python -m mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.room_split
-  python -m mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.room_split --rescan-check
-"""
+"""The room split of ReVSI-32 for the left/right and front/back readouts."""
 import argparse, collections, csv, hashlib, itertools, json, os, sys
 sys.path.insert(0, "src")
 import numpy as np

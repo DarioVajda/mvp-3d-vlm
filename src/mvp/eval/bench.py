@@ -1,17 +1,4 @@
-"""Evaluation of a trained arm or a base model (through mvp.fusion) on SPAR-Bench-Tiny, MindCube-Tiny, VSTI-Bench,
-Video-MME, ReVSI-32, CV-Bench, ViewSpatial-Bench, SITE-Bench, MVBench or DK-VLM's RC chains (data, prompts and scoring:
-mvp.benchmarks.<bench>).
-
-  python -m mvp.eval.bench --bench vstibench --fusion-ckpt results/train/2B_mix500k_xattn/branches/step54691/final.pt \
-      --out results/train/2B_mix500k_xattn/branches/step54691/eval/vstibench.jsonl
-  python -m mvp.eval.bench --bench spar --model Qwen/Qwen3.5-2B --out ...  # base model, same inputs as the arms
-  ... --limit 5  # first 5 questions per task (smoke test)
-  ... --max-new-tokens 2048  # room to reason first (base models)
-
-Questions are grouped by their visual input (the module's group_key(doc); default: the video path, else the question)
-and each group's frames are loaded once: the module's frames(doc) if it has one, else NFRAMES uniform frames of
-doc["video"] or the module's images(doc). Resumes from an existing --out file; writes <out>_summary.json.
-"""
+"""Evaluation of a trained arm or a base model."""
 import argparse
 import collections
 import importlib

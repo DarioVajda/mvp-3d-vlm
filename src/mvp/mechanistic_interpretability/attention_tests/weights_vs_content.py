@@ -1,27 +1,4 @@
-"""Does the geometry reach the post-video text through changed attention weights or through changed content? Causal
-split of the softmax-attention sublayer, for the 211 questions of the on/off patching study (patch_tokens.py). No training.
-
-attention_on_off.py found that the share of attention from the text T to the video V hardly changes when the geometry is on.
-Here the sublayer itself is split. At a softmax-attention layer l, for the query rows i in T, the input of o_proj is
-
-    x_i = (sum_j a_ij v_j) * sigmoid(g_i)        a: attention weights (q, k), v: values, g: output gate (from q_proj)
-
-The fusion-off run is repeated with x_i replaced, at one layer and for the rows of T only, by a mix of its own a, v, g
-and those of the geometry-on run (stored from one on run); everything after recomputes, as in patch_tokens.py:
-
-    full       a_on,  v_on,                 g_on    the whole sublayer output of the on run at T (upper bound)
-    weights    a_on,  v_off,                g_off   only where T looks changes
-    gate       a_off, v_off,                g_on    only the output gate changes
-    content    a_off, v_on,                 g_off   only what is read changes
-    content_V  a_off, v_on at V keys only,  g_off   ... read from the visual tokens
-    content_T  a_off, v_on at T keys only,  g_off   ... read from the text itself
-
-The rows outside T, and all other layers, stay those of the off run. For the first questions an "identity" variant
-(a_off, v_off, g_off) checks that the replacement itself does not change the off margin.
-Margins as in patch_tokens.py. Output <out>/<run>/decomp.jsonl, one record per question.
-
-  python -m mvp.mechanistic_interpretability.attention_tests.weights_vs_content --run 2B_v10_xa3_qknu_s0
-"""
+"""Does the geometry reach the post-video text through changed attention weights or through changed content?"""
 import argparse, json, os, time
 
 import torch

@@ -1,18 +1,4 @@
-"""Set-up figure of the observer-heading exchange (CPU; reads stored results and video frames, loads no model).
-
-Four steps, left to right and top to bottom:
-  1  why layer 9: share of discovery mirror pairs whose answer moves to the mirrored side when the whole state of all
-     question tokens is exchanged, by layer (results/explainability/revsi/upstream/question/<run>/meta.json, layer_shares_discovery;
-     the layer is its argmax, das_method.site_layer)
-  2  how the left/right subspace Q is learned (distributed alignment search on the same mirror pairs; das.json)
-  3  what one exchange does to a state, drawn in two dimensions
-  4  the heading exchange on a real pair: stored logits of results/explainability/revsi/heading_v1/heading/<run>/logits.npy
-Layers are counted from 0 (res@l = the output of decoder layer l, l = 0..23), as in the reports.
-
-Output results/explainability/revsi/heading_v1/figs/setup_heading.png
-
-  python -m mvp.mechanistic_interpretability.misc.setup_figure [--pair 3 --recipient 0 --run 2B_v10_xa3_qknu_s0]
-"""
+"""Set-up figure of the observer-heading exchange (CPU; reads stored results and video frames, loads no model)."""
 import argparse, json, os, sys
 sys.path.insert(0, "src")
 import numpy as np

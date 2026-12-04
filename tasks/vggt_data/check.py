@@ -1,13 +1,4 @@
-"""Consistency checks on the exported scenes (export.py), reading only the exported files.
-
-  * frame 0's camera is the world origin;
-  * patch points reproject into their own patch with their frame's camera;
-  * cloud points reproject onto pixels of their source frame JPEG with matching colour (so the frames are the
-    exact images VGGT saw);
-  * every frame / question / subset index is in range.
-
-  .venv/bin/python tasks/vggt_data/check.py [tasks/vggt_data/out]
-"""
+"""Consistency checks on the exported scenes (export.py), reading only the exported files."""
 import json
 import sys
 from pathlib import Path

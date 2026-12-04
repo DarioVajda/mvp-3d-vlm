@@ -1,15 +1,4 @@
-"""SPAR-Bench-Tiny (jasonzhango/SPAR-Bench-Tiny: 1,000 ScanNet questions, 50 per task) data, prompts and metrics.
-
-Prompts and scoring mirror the official lmms-eval task (LogosIntelligenceLab/SPAR, lmms-eval/lmms_eval/tasks/sparbench/
-utils.py), quirks included:
-  * fill tasks: "\n{question}\nPlease answer the question using a single word or phrase.", scored by MRA on the first
-    number of the answer (the last one for the multi-view tasks);
-  * select tasks: "\n{question}\n{bbox note}\nAnswer with the option's letter ...", scored by its loose exact match;
-  * view_change_infer: "\n{question}\n\n", the five signed motion components each scored by MRA with prediction and
-    ground truth swapped, as in the official code;
-  * overall = mean over the 20 tasks.
-One deviation: an empty answer scores 0 (the official exact match counts "" as a substring of the answer).
-"""
+"""SPAR-Bench-Tiny (jasonzhango/SPAR-Bench-Tiny: 1,000 ScanNet questions, 50 per task) data, prompts and metrics."""
 import io
 import re
 

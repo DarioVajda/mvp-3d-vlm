@@ -1,31 +1,4 @@
-"""Take the excluded scenes' questions (README.md 2.3, excluded_scenes.json) out of the runs made before the exclusion,
-then recalculate every analysis whose runs are complete.
-
-  PYTHONPATH=src python experiments/definitive_experiments/drop_excluded.py              # files, then analyses
-  ... drop_excluded.py --dry-run         # only say what would change
-  ... drop_excluded.py --no-analysis     # only the files
-  ... drop_excluded.py --write-file      # also put each Results block into its experiment file
-
-The runs: every run of definitive.RUNS in DEF_OUT (results/zeroshot/vsibench/definitive), and experiment 2's five runs in
-DEF_GOLD_TWINS (results/zeroshot/vsibench/gold_sheet_relations_full; experiment 3's gold twins). For each prediction
-file that answers an excluded question:
-
-  - the excluded questions' lines move, byte for byte, to <its folder>/excluded/<its name> (kept, never deleted);
-  - the file keeps every other line byte for byte and in its order (written to a temporary file, read back and checked
-    by SHA-256, then moved into place);
-  - <name>_summary.json gets the eval's scores on the questions left (mvp.benchmarks.vsibench.summarize, as the eval
-    computes them), their number "n", and "excluded": the scenes, the questions taken out and the scores before.
-
-A run whose lock is held (being made) is left alone: run the script again once it is done. Running it again changes
-nothing. Then the analyses, each only if all its runs answer exactly their questions:
-
-  experiments 1, 3, 4, 5, 6   analysis.py <n>: results/zeroshot/vsibench/definitive/analysis/<n>.md and its CSVs
-  experiment 2                experiments/2026-11-19-gold-sheet-relations/make_table.py on the analysed questions:
-                              analysis/2.md and analysis/2_results.csv. Its README and results.csv, the record of the
-                              analysis on all 5,130 questions, are not touched
-  experiment 7                nothing, if its statistics cover exactly the analysed questions (pipeline_v4's root holds
-                              no other); otherwise it says to build pipeline_v4 again and rerun it (README.md 6.9)
-"""
+"""Take the excluded scenes' questions out of earlier runs, then recalculate the complete analyses."""
 import argparse
 import csv
 import hashlib

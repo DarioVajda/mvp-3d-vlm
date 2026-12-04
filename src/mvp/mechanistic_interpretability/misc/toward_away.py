@@ -1,33 +1,4 @@
-"""The toward/away diagnostic on ReVSI-32: one model's answer to both questions of every toward/away pair
-(results/explainability/revsi/pairs.json of revsi_labels.py). Forward passes only; no patching, no training.
-
-Inputs, as in the ReVSI evaluation: the question's own 32-frame video (all 32 frames of 32_frame/<scene>.mp4, which are
-the benchmark's released frames: the indices are recorded) and the prompt of mvp.benchmarks.revsi (revsi_labels.prompt).
-Prompts per pair:
-  toward          the toward question as printed
-  away            the away question as printed
-  away_aligned    the away question presented with the toward question's option list (only the option lines differ
-                  from the printed away question), so that a letter means the same quadrant in both prompts
-Conditions: "on", the model as evaluated (for an arm with geometry: the geometry of the video itself), and "off", the
-fusion switched off (arms with geometry only; the LoRA-only arm has the condition "on" alone).
-Every pass stores the float32 logit z of every option letter at the last prompt position, the pick (largest letter
-logit) and the largest token over the vocabulary.
-
-Report (--report, no GPU). Quadrants: q_T the correct toward quadrant, q_A = 180-degree rotation of q_T the correct away
-quadrant; each pick is mapped back to a quadrant through the letters of its own prompt. Per pair, with t and a the
-quadrants picked in the toward and away prompt:
-  both correct      t = q_T and a = q_A
-  keeps toward      a = t (the away answer repeats the toward answer; split by whether t = q_T)
-  other wrong       a != t and a != q_A
-  away only         a = q_A and t != q_T
-The logit difference in a prompt P is d_P = z_P[letter of q_A] - z_P[letter of q_T]; the shift that the away instruction
-causes is S = d_away - d_toward (positive: towards the correct away answer). S_aligned uses the away_aligned prompt and
-is the primary measure (identical option order, so a letter-position preference cancels); S_printed uses the printed away
-prompt. Means with 95% intervals from 10,000 bootstrap resamples of scenes (seed 0), and the share of pairs with S > 0.
-
-  python -m mvp.mechanistic_interpretability.misc.toward_away --run 2B_v10_xa3_qknu_s0
-  python -m mvp.mechanistic_interpretability.misc.toward_away --run 2B_v10_xa3_qknu_s0 --report
-"""
+"""The toward/away diagnostic on ReVSI-32."""
 import argparse, collections, hashlib, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

@@ -1,43 +1,4 @@
-"""Pipeline scorecard: two pipeline sheet folders (old and new) against gold, side by side, on a list of scenes.
-Rerun it after every pipeline change; tune on dev_scenes.txt (the scenes with no question in explore200_ids.txt).
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/pipeline_scorecard.py \
-      --old data/scene_sheets_75 --new <new sheets folder> [--scenes dev_scenes.txt] [--out pipeline_scorecard.md]
-
-Each folder is a run_sheets.sh output (index.csv, the pipeline and gold sheet folders) and is scored against its own
-gold sheets. Measures, overall and by dataset:
-  - named objects found: (question, named class) pairs with at least one pipeline row; named classes are the
-    question's prompts without `room` (none for room-size questions), as sheet_quality.py counts them
-  - questions with every named object found
-  - empty sheets where gold has objects: questions whose pipeline sheet has no row while the gold sheet has one
-  - count match: (question, named class) pairs whose row count equals the gold count, among pairs gold has
-  - rows seen in only one of the VLM's 16 frames, over the rows of every distinct pipeline sheet folder (each folder
-    is its own pipeline run, so one object appears once per folder that names its class). The frames are counted as
-    the prompt counts them (mvp.benchmarks.scene_sheet, visibility "auto"), so a sheet made on all 128 frames and one
-    made on the 16 are measured alike: on a 16-frame sheet it is the rows with num_frames 1
-  - rows per unique object: for the (question, named class) pairs whose gold sheet has exactly one object and whose
-    pipeline sheet has at least one row, the rows the pipeline sheet has (1 is right), and the share with two or more
-  - unmatched rows: in each sheet folder, a class's rows beyond the count in the matching gold sheet, plus every row of
-    a class that gold sheet does not have; a count-based stand-in, since positions can only be matched to gold with an
-    alignment
-  - box size (key measures: inflated boxes shorten the closest-point distances the relations state), for classes with
-    one gold object, from the row seen in the most frames (the one the question-conditioned dedup keeps): its longest
-    side over the gold object's (median), the share of such boxes more than BOX_INFLATED times gold's longest side,
-    its volume over gold's (median), and the closest-point gap between two such classes' boxes against gold's (median
-    absolute error in metres); in metres as the size errors below
-  - size and distance errors with the priors scale (mvp.benchmarks.scene_scale, no gold), or with --scale oracle each
-    scene's scale fitted to its gold sheet (explore_sheets.oracle_scales; scenes without one are left out of these
-    measures): the longest side of a class's largest row against the gold object's, and the distance between class
-    centres against gold's, for classes with one gold object; median absolute error in metres and median relative
-    error. The priors scale's calibration was fitted on 16-frame sheets, whose objects are split into small rows, so
-    sheets whose rows are whole objects (128 frames, overlap tracking) need --scale oracle, or the calibration refitted.
-    Sheets already in metres (a folder with scales_v4.json or scales_v5.json: pipeline_v4, v5) are used as they are
-    under the priors scale, which on their rows would rescale them a second time
-  - fixed rules reading only the sheet, scaled the same way: counting (rows of the class), object size (largest row's
-    longest side), absolute distance (smallest gap between the two classes' boxes), relative distance (the candidate
-    whose boxes come closest to the target's); scored like VSI-Bench (MRA, exact match)
-Room fragments (room, wall, floor, ceiling) are left out of the row measures: they are never gold objects.
-"""
+"""Pipeline scorecard: two pipeline sheet folders (old and new) against gold, side by side, on a list of scenes."""
 import argparse
 import csv
 import itertools

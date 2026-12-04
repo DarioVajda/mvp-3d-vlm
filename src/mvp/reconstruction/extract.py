@@ -1,35 +1,4 @@
-"""Run VGGT-1B on every VSI-Bench video and save the 3D reconstruction and aggregator features.
-
-Frame selection and preprocessing follow Spatial-MLLM's space-aware sampling script
-(third_party/Spatial-MLLM/src/sampling/sa_sampling.py), so the saved world points / confidences are exactly
-the inputs its greedy voxel-coverage sampler needs:
-  * min(128, N) frames, uniformly spaced with np.linspace(0, N-1, dtype=int), decoded with decord;
-  * frames resized to width 518 and height round(h*518/w/14)*14 (bicubic), centre-cropped to 518 if taller
-    (640x480 videos -> 518x392, a 28x37 patch grid);
-  * portrait frames: Spatial-MLLM rotates them by -90 degrees to landscape (--portrait rotate). The 57 portrait
-    ARKitScenes videos are upright, so this turns them sideways and VGGT fails on them (median confidence at its
-    floor of 1.0). The default (--portrait keep) leaves them upright and scales the long side to 518 instead
-    (480x640 -> 392x518, 37x28 patches, no crop). The rotated outputs are kept in data/vggt_portrait_rotated/.
-  * one joint VGGT forward pass over all frames under bf16 autocast.
-
-Output per video, data/vggt/<dataset>/<scene>/ (one .npy per array, so large arrays can be memory-mapped):
-  meta.json            video / preprocessing info and array shapes
-  frame_indices.npy    int32 [T]          indices into the original video
-  extrinsic.npy        float32 [T,3,4]    OpenCV camera-from-world, world = first frame's camera
-  intrinsic.npy        float32 [T,3,3]    in pixels of the 518-wide input
-  pose_enc.npy         float32 [T,9]      raw camera head output
-  depth.npy            float16 [T,H,W]    depth (up to the scene's global scale)
-  depth_conf.npy       float16 [T,H,W]
-  world_points.npy     float16 [T,H,W,3]  point head output, world frame
-  world_points_conf.npy float16 [T,H,W]
-  tokens.npy           float16 [T,P,2048] last aggregator layer, patch tokens (frame || global attention);
-                                          the layer Spatial-MLLM feeds its connector (spatial_embeds_layer_idx=-1)
-  special_tokens.npy   float16 [T,5,2048] same layer, camera token + 4 register tokens
-  cloud.npz            fused point cloud from depth + cameras: xyz float32, rgb uint8, frame int16,
-                       confidence-filtered and voxel-downsampled for viewing
-
-  slurm/submit.sh -J vggt -t 04:00:00 -- python -m mvp.reconstruction.extract --shard 0 --num-shards 4
-"""
+"""Run VGGT-1B on every VSI-Bench video and save the 3D reconstruction and aggregator features."""
 import argparse
 import json
 import shutil

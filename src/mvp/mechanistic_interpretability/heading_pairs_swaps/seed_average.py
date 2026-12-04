@@ -1,18 +1,4 @@
-"""Seed-averaged summaries of the heading report (CPU; reads its report.json only).
-
-The two seeds of a model are repeated measurements on the same rooms. Here each room's value is the mean of its two
-seed values (rooms present in both seeds), and every summary is computed from those seed-averaged room values:
-  mean        mean over rooms of the seed-averaged room values
-  rooms       rooms whose seed-averaged value is above zero / rooms
-  p           exact two-sided sign-flip test on the seed-averaged room values (signflip below)
-  seeds       the two seed means (each the report's room mean of one seed), their mean and sample SD (n = 2)
-The tests of the earlier reports were fixed per checkpoint; tests on seed-averaged rooms are an added, descriptive
-summary.
-
-Output results/explainability/revsi/seedavg_v1/report.json
-
-  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.seed_average
-"""
+"""Seed-averaged summaries of the heading report (CPU; reads its report.json only)."""
 import itertools, json, os, sys
 sys.path.insert(0, "src")
 import numpy as np

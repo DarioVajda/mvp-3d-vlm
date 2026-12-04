@@ -1,41 +1,4 @@
-"""Rebuild the scene sheets of a finished sheet run (scene_sheets_75/) from its saved tracks, without SAM 3.
-
-hpc/run_sheets.sh makes the sheets with SAM 3 and tracking (GPU). Its output keeps, per scene, everything the sheet
-itself is computed from except the depth:
-
-  <dataset>__<scene>/<frames>/scene/   cameras.npz, adapter_report.json, tracks/<prompt>.npz
-  <dataset>__<scene>/<frames>/sheets/<prompts>/question.json   the prompts and settings of each sheet
-  <dataset>__<scene>/gold/sheets/<prompts>/question.json       the prompts of each gold sheet
-
-<frames> names the frames the pipeline ran on: subset-uniform16 (the VLM's 16, every run before 2026-11-24) or all (the
-128). Every such folder of a scene, one with scene/adapter_report.json, is rebuilt, or only --label's.
-
-This script writes every sheet again with the current scene_sheet_creator.py, so a change to how sheets are computed
-or written (sizes, columns) reaches all of them in minutes on a CPU:
-
-  pipeline  scene_sheet_creator.build_scene_sheet on the saved tracks, with the settings in each question.json (a
-            question.json that names no depth rule was made with the original one, "global", and one that names no
-            axes in the first camera's, "camera0"). The
-            zip leaves out scene/depth.npz (the shared VGGT depth, cut to the selected frames), so it is made again first
-            from data/vggt/<dataset>/<scene>/depth.npy and depth_conf.npy, cut to adapter_report.json's
-            selected_frames, exactly as adapt_vggt.py writes it. Checked: the dense depth's frame_indices.npy equals
-            the report's source_video_frames, and every track has the depth's shape.
-  gold      scene_sheet_creator.build_gold_scene_sheet with each question.json's prompts (VSI-Bench's labels).
-
-objects.csv, cameras.csv (pipeline) and sheet.json (gold) are replaced; question.json, the tracks, the masks and
-index.csv are left as they are (the sheet folders and their prompts don't change). Every sheet is then checked as
-scene_sheet_report.py checks it. A sheet whose prompt has no saved track is not rebuilt and is reported: making that
-track needs SAM 3 (scene_sheet_report.py on the cluster).
-
-Wrong tracks are never made again here, unlike question_scene_sheet.py, which deletes a scene's tracks when its
-depth.npz is missing. Needs numpy and Pillow only.
-
-  .venv/Scripts/python src/mvp/openvocab_adapter/rebuild_scene_sheets.py
-  .venv/Scripts/python src/mvp/openvocab_adapter/rebuild_scene_sheets.py --scenes arkitscenes__41069025 --source gold
-  .venv/Scripts/python src/mvp/openvocab_adapter/rebuild_scene_sheets.py --workers 8 --drop-depth
-
-The steps' logs go to stderr, one summary line per scene and the totals to stdout. Exit status 1 if any sheet failed.
-"""
+"""Rebuild the scene sheets of a finished sheet run (scene_sheets_75/) from its saved tracks, without SAM 3."""
 import argparse
 import contextlib
 import inspect

@@ -1,20 +1,4 @@
-"""3D positions of the merged 2x2 cells from VGGT's point head, for AlignedXAttn's 3D position signals (pe="3d").
-
-VGGT's point head gives a 3D point and a confidence per pixel, in the first camera's frame and at an arbitrary scale
-(VGGT is trained on scenes normalised to mean point distance 1, which is a learned habit, not a unit). Per video:
-
-  xyz_n  = mean of the points over the 28 x 28 px of merged cell n   (2 x 2 VGGT patches = one Qwen visual token)
-  low_n  = cell confidence at VGGT's floor (conf = 1 + exp(x) saturates at exactly 1), or below the 10th percentile
-           of the other cells' confidence                             (sky, glass, far field; floor cells are often
-           a third or half of a video, and their points do not line up across frames)
-  s      = median over frames of |xyz(r, c) - xyz(r, c + 1)| over horizontally adjacent pairs of confident cells
-  xyz_n /= s                                                          (1 unit = one merged cell on a typical surface)
-
-  dist_ij = min(|xyz_i - xyz_j|, d_max), set to d_max for low-confidence keys j except on the diagonal (dist_ii = 0)
-
-In cell units the 3D-distance slope nu has the units of the grid slope lam ("per cell"), the unit does not depend on
-how many frames are sampled, and the median over adjacent pairs ignores the junk at depth edges.
-"""
+"""3D positions of the merged 2x2 cells from VGGT's point head, for AlignedXAttn's 3D position signals (pe="3d")."""
 from dataclasses import dataclass
 
 import torch

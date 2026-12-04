@@ -1,18 +1,4 @@
-"""Attention-swap ablation of a trained AlignedXAttn arm: score VSI-Bench with the learned cross-attention replaced at
-inference by a fixed read pattern, everything else (weights, geometry tokens, prompts, frames) unchanged.
-
-  --mode bias     attention = softmax(3D bias b_ij) alone: the learned q.k term is dropped (where the fixed locality prior
-                  alone would look)
-  --mode uniform  every visual token reads the mean geometry token of the video (no spatial selection at all)
-  --mode diag     visual token n reads geometry token n only (the additive arm's pairing, through W_v and W_o)
-  --mode learned  unchanged: the ordinary eval (for a sanity check against results/train/<run>/branches/.../eval)
-
-The patch is applied at runtime to the loaded model's AlignedXAttn instances; no module on disk is changed. The eval
-loop, scoring and summary are mvp.eval.vsibench's.
-
-  python -m mvp.explain.swap_eval --run 2B_v10_xa3_qknu_s0 --step 5750 --mode bias --ids results/explainability/ablation_v10/ids.txt \
-      --out results/explainability/ablation_v10/2B_v10_xa3_qknu_s0/step5750_bias.jsonl
-"""
+"""Attention-swap ablation of a trained AlignedXAttn arm."""
 import argparse, sys, types
 sys.path.insert(0, "src")
 import torch

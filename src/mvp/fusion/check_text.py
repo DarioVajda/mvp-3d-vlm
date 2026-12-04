@@ -1,21 +1,4 @@
-"""GPU checks of text queries in AlignedXAttn (FusionVL(..., text_queries=True), run.py --text-queries) before
-training, on the v10 qknu recipe (pe="3d", spread nu). One GPU, about 15 minutes; real 8-frame micro-batches.
-
-  1. Module: AlignedXAttn.text == the formula written out in fp32 (W_q LN(x), rotated pairs zeroed, softmax over the
-     keys with no bias, W_v, W_o); it does not depend on the keys' positions; the visual path with precomputed keys
-     (kv) == without.
-  2. Init: the same parameters (names and values, same seed) as without text queries, and the same loss.
-  3. Rows (trained checkpoint, layer-0 update): text tokens get an update, padding none, and the visual tokens' update
-     is the same as without text queries; gradients reach W_q, W_k, W_v, W_o.
-  4. Generation, on a left-padded batch: the geometry keys / values are computed once per injection point (in the
-     prefill), not per decoded token; with the cache off the logits are the same; the decoding steps do use the text
-     queries (their logits differ from a run without them); and the logits of every decoded token match a
-     teacher-forced forward over prompt + answer (the training computation) as closely as without text queries,
-     while a run whose decoding steps skip the text queries (negative control) does not.
-  5. Save / load round trip; time and peak memory of 8 questions fwd + bwd and of generation, with and without.
-
-  slurm/submit.sh -J check_text -t 00:40:00 -- python -m mvp.fusion.check_text
-"""
+"""GPU checks of text queries in AlignedXAttn."""
 import argparse
 import math
 import os

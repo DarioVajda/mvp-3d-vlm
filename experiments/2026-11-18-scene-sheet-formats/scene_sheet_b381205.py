@@ -1,18 +1,4 @@
-"""Scene sheets as prompt text: one question's sheet rendered as csv, json, markdown_kv, markdown_table or text.
-
-The sheets are the CSVs of hpc/run_sheets.sh (docs/scene_sheets_75.md): index.csv gives each VSI-Bench question a
-pipeline sheet folder (VGGT + SAM 3 + tracking, 16 uniform frames) and a gold sheet folder (VSI-Bench's labelled boxes),
-each with an objects.csv. The formats are for comparing how the sheet is written, so they hold exactly the same
-information: one canonical object list per question (load_objects), the same preamble per source (PREAMBLES), and
-renderers that differ only in layout. cameras.csv is not used. Nothing here writes to the sheets folder.
-
-  render_sheet(question_id, source, fmt) -> str     source: pipeline | gold; fmt: one of FORMATS
-  build_sheet_prompt(question_id, source, fmt) -> str   the whole text input the eval sends with that sheet
-
-  python -m mvp.benchmarks.scene_sheet --examples experiments/2026-11-18-scene-sheet-formats/examples --question 706
-  python -m mvp.benchmarks.scene_sheet --tokens Qwen/Qwen3.5-2B     # needs the tokenizer (transformers)
-  python -m mvp.benchmarks.scene_sheet --question 706 --source pipeline --format csv --prompt
-"""
+"""Scene sheets as prompt text: one question's sheet rendered as csv, json, markdown_kv, markdown_table or text."""
 import argparse
 import csv
 import io

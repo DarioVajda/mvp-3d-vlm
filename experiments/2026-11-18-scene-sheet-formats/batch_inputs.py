@@ -1,21 +1,4 @@
-"""rerun_detection.ipynb's inputs for scenes of a new VGGT export (vggt_vsibench_batch2.zip and its depth add-on), made
-as for the first 75 scenes, in two steps.
-
-  geometry (here, numpy only)   per scene: the export's files and dense depth unpacked (the depth as
-                                <dense-root>/<dataset>/<scene>/depth.npy, depth_conf.npy, frame_indices.npy, where
-                                pipeline_v3.py and relations_v4.py read it), then adapt_vggt.py --frames
-                                subset:uniform16 --label subset-uniform16 --dense-dir into
-                                <out>/<dataset>__<scene>/subset-uniform16/scene/ (frames, cameras.npz, depth.npz,
-                                adapter_report.json), and the scene's questions.jsonl next to it
-  questions (spaCy, NLTK)       per question: the SAM 3 prompts (question_scene_sheet.extract_prompts, as
-                                scene_sheet_report.py takes them), each sheet folder's question.json (pipeline and gold,
-                                the fields question_scene_sheet.py and scene_sheet_report.py write) and index.csv
-                                (sheet_index.py's columns); then dev_scenes.txt and the scene list
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/batch_inputs.py geometry --export <main zip> \
-      --depth <depth zip> --scenes <scene list> --dense-root data/vggt --out <inputs folder>
-  python experiments/2026-11-18-scene-sheet-formats/batch_inputs.py questions --scenes <scene list> --out <inputs folder>
-"""
+"""rerun_detection.ipynb's inputs for scenes of a new VGGT export."""
 import argparse
 import csv
 import io

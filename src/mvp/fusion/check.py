@@ -1,14 +1,4 @@
-"""GPU checks of FusionVL before training (one GPU, a few minutes):
-
-  1. At init every arm computes the same per-question loss as the base model (zero-init output projections / mergers,
-     LoRA B zero-init).
-  2. Vision encoder run once per video and its output repeated for B questions == the standard per-question path.
-  3. With the output projections / mergers perturbed, the loss changes and gradients reach LoRA and every new module.
-  4. Generation runs (base arm), with the additive grid assertion exercised in the prefill.
-  5. Trainable parameter counts, and time + peak memory of one micro-batch of 8 questions (fwd + bwd).
-
-  slurm/submit.sh -J fusion_check -t 00:40:00 -- python -m mvp.fusion.check --model Qwen/Qwen3.5-2B
-"""
+"""GPU checks of FusionVL before training (one GPU, a few minutes)."""
 import argparse
 import gc
 import time

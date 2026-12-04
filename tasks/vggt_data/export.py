@@ -1,21 +1,4 @@
-"""Package the saved VGGT-1B reconstructions of a subset of VSI-Bench scenes for sharing (task tasks/vggt_data.md).
-
-Everything comes from data/vggt/ (made by mvp.reconstruction.extract) and the VSI-Bench videos; no model is run.
-Per scene, out/scenes/<dataset>/<scene>/:
-  frames/000.jpg ...   the 128 frames VGGT saw, at its input resolution (same resize / crop as extract.py)
-  cameras.npz          extrinsic [T,3,4] (OpenCV camera-from-world), intrinsic [T,3,3], camera_center [T,3],
-                       camera_forward [T,3], frame_indices [T], timestamps_s [T]
-  patch_points.npz     xyz [T,gh,gw,3]: per 14x14 patch, median of the depth map unprojected with the predicted
-                       cameras; conf [T,gh,gw]: mean depth confidence of the patch's pixels
-  point_cloud.ply      fused cloud (the saved cloud.npz) as binary PLY with colours and source frame
-  point_cloud.npz      the same cloud as arrays: xyz, rgb, frame
-  questions.jsonl      every VSI-Bench question of the scene, with Qwen3-VL 2B / 4B zero-shot answers
-  meta.json            video / preprocessing info, frame subsets (uniform and space-aware 16 / 32)
-  preview.jpg          check figure from mvp.reconstruction.show
-
-  .venv/bin/python tasks/vggt_data/export.py [--scenes arkitscenes/41069025 ...] [--out tasks/vggt_data/out]
-  ... --exclude tasks/vggt_data/out/scenes.csv --out tasks/vggt_data/out_batch2  # the next 75 by the same ranking
-"""
+"""Package the saved VGGT-1B reconstructions of a subset of VSI-Bench scenes for sharing (task tasks/vggt_data.md)."""
 import argparse
 import json
 import shutil

@@ -1,7 +1,4 @@
-"""The follow-up CoT variants (mvp.benchmarks.cot_variants): what each condition's prompt holds, the worked examples'
-arithmetic against the code that computes the precomputed relations (scene_sheet.box_gap), the unit conversion, and
-the final-answer parser on replies in the variants' structure. They test the prompts, not whether the model follows
-them."""
+"""The follow-up CoT variants (mvp.benchmarks.cot_variants)."""
 import csv
 import io
 import re

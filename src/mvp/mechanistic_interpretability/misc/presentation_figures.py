@@ -1,22 +1,4 @@
-"""Visuals for the two explainability slides of the project presentation, slide style of docs/chart_style.md (title,
-axis labels, legend inside, source line; sizes in px of a 1920x1080 slide, drawn at 72 dpi so 1 pt = 1 px and saved
-at 2x). Nothing is fitted or selected here; every number is read from stored results.
-
-  slide_vggt_curve     over 31 videos and all VGGT layers, how well the similarity of patches from different frames
-                       follows 3D distance and object identity (results/explainability/vggt_similarity/metrics.npz; vggt_layers.py)
-  slide_xattn_evidence three panels, why cross-attention adds little over additive fusion:
-                       (1) quadrant accuracy with the cross-attention masked at inference
-                           (results/explainability/revsi/xattn_mask_v1/report.json; mean of seeds 0 and 1, dots: the seeds)
-                       (2) where the cross-attention looks against what it writes, own cell vs distant cells in other
-                           frames (same file; all heads, mean over the three fusion layers and the two seeds)
-                       (3) VSI-Bench at the step-5750 decay branch by VGGT layers read and fusion type
-                           (results/train/<run>/branches.json; dots: the seeds)
-  slide_geometry_route the causal trace of the geometry's effect, three rows of panel (e) of causal_trace_figure.py
-                       (task-results/2026-11-15-lm-attention-weights-3584/page/v10_all/patch_both.json)
-
-Needs matplotlib (login node python3, light, no model):
-  python3 src/mvp/mechanistic_interpretability/misc/presentation_figures.py
-"""
+"""Visuals for the two explainability slides of the project presentation, slide style of docs/chart_style.md."""
 import glob, json, os
 import matplotlib
 matplotlib.use("Agg")

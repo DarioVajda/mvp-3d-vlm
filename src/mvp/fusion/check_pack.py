@@ -1,18 +1,4 @@
-"""Packed micro-batches (InputBuilder.pack) are the same computation as one micro-batch per media: per-question losses
-and gradients of a packed batch of three media (two ScanNet videos at 8 frames, 3 and 1 questions, and a one-image
-SPAR question at another resolution) match the three batches run one by one. Trainable weights get random values first,
-so the geometry injection is far from its zero init and a row reading another video's geometry would show.
-
-Each one-by-one reference holds its questions twice (losses and gradients from the first copy): a batch of one row runs
-other GPU kernels, whose bf16 rounding moves a long video question's loss by up to a few percent once LoRA is non-zero
-(it vanishes in fp32, and both are equally far from fp32), so a reference with one row would not be a like-for-like. For the same reason each reference is right-padded to the
-packed batch's length (padding changes the kernels' shapes, not what a row attends to); how much the padding alone moves
-a loss is printed for information. Gradients are summed in another order (one backward over all rows against one per
-media, in batches of other shapes), so they are held to the rounding level of a change of shape alone: the references
-again, padded 64 tokens longer.
-
-  slurm/submit.sh -J check_pack -t 00:30:00 -- python -m mvp.fusion.check_pack
-"""
+"""Packed micro-batches (InputBuilder.pack) are the same computation as one micro-batch per media."""
 import json
 
 import torch

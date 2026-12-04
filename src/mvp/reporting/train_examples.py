@@ -1,10 +1,4 @@
-"""A few examples from each of SpatialStack's training sets, to get a feel for the data.
-
-Writes docs/training_data_examples.md and its images in docs/training_data_examples/. SPAR's points and boxes are
-drawn with SpatialStack's own draw_marker.py, as its training loader does. Light enough for the login node.
-
-  python -m mvp.reporting.train_examples
-"""
+"""A few examples from each of SpatialStack's training sets, to get a feel for the data."""
 import importlib.util
 import json
 import math

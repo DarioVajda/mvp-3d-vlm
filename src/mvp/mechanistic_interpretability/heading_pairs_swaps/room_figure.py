@@ -1,26 +1,4 @@
-"""The example heading pair in its real room: the ARKitScenes scan of the room seen from above with the ReVSI 3D boxes
-of the four objects of the question and the two facing directions. A figure for the paper (PIL, after docs/chart_style.md:
-Open Sans, direct labels, a simple legend inside the plot; no title or source line, which the paper's caption carries).
-No model, no GPU.
-
-Pair: results/explainability/revsi/heading_v1/select/items.json, pair 3 (room arkit_visit_422381, ARKitScenes video 42446540):
-"If I am standing by the printer and facing the tv / the microwave, is the refrigerator to my front-left, ...?"
-(front-left at 35 degrees left / front-right at 38 degrees right; angles from items.json, between box centres).
-
-Data
-  scan     ARKitScenes 3DOD, video 42446540 (Validation split): mesh and 3D box annotation (the archive also holds the
-           camera frames), under data/raw/ARKitScenes-3dod/<video>/. Fetched once with --fetch inside a
-           Slurm job (CPU only; about 115 MB), never on the login node.
-  boxes    ReVSI metadata/3d_annotation.json (Hugging Face snapshot below): the same world frame as the scan (checked:
-           the box centres of the tv and the refrigerator equal those of the ARKitScenes annotation).
-Plan view  origin at the printer's box centre, v toward the refrigerator, u to the right of v (seen from above, z up:
-           a rotation, not a mirror image). Points of the mesh (vertices and face centroids) above ZCUT (the ceiling)
-           are dropped; the highest point wins each pixel; outside the room polygon of ReVSI the page is left white.
-           The scan did not capture the top of the refrigerator; its footprint is filled in light grey.
-
-  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.room_figure                # writes results/explainability/revsi/heading_v1/figs/room_pair3.png
-  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.room_figure --fetch        # downloads the scan (in a Slurm job)
-"""
+"""The example heading pair in its real room."""
 import argparse, json, os, sys, urllib.error, urllib.request, zipfile
 sys.path.insert(0, "src")
 import numpy as np

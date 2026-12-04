@@ -1,35 +1,4 @@
-"""The frozen cases of the two semantic contrasts of the donor-patching study, written before any model runs on them.
-No GPU, no model: only the benchmark's metadata and ground-truth labels, the reviewed pair sheet, the frozen split and
-the size of the videos are read. No model prediction is read.
-
-Contrast A, text. The video, its geometry, the target and the option list are fixed; the anchor and the facing object
-are exchanged with the partner question of a reviewed swap pair (pairs_sheet_reviewed.csv; question 2 is presented with
-the option list of question 1, pairs_aligned.json).
-  discovery     one pair per discovery video that has a pair, drawn as the broad-scan questions are (split_prep.draw:
-                difficulty balance, then balance of the answer direction of question 1, then the order of
-                sha256("<date>|pair|<video id>|<pair number>"))
-  confirmation  every pair on a confirmation video
-
-Contrast B, video. The question and its option list are fixed; the video changes, and with it the relation asked for.
-  natural       two benchmark questions on two videos with the same question text (so the same object roles and
-                wording), the same set of option directions and different answer directions. Both videos must be in the
-                same partition of the split; pairs across the partitions, or with a video outside the sample, are
-                counted and left out. The second question is presented with the option list of the first. Every
-                candidate is listed with what differs between the two videos (dataset, scene, frame size, token grid);
-                the column "review" is empty until object identity, visibility and the intended relation have been
-                checked on the frames, with predictions hidden. One candidate per discovery video is marked in the order
-                of sha256("<date>|natural|<id 1>|<id 2>") (a candidate is taken when neither of its videos has one yet).
-  reflection    the whole video mirrored left-right (every RGB frame, VGGT recomputed on the mirrored frames). The answer
-                of the mirrored video follows from the geometry: a reflection exchanges left and right as seen by any
-                observer in the scene and keeps front and back, so left <-> right, front-left <-> front-right,
-                back-left <-> back-right, back -> back. Per question: the direction before and after, the correct letter
-                after, and whether the label changes ("changed") or not ("invariant", the answer "back"). The benchmark
-                label itself is taken as given: it was not annotated again. A question inherits the partition of its
-                video. Discovery: the broad-scan question of every discovery video (split.json). Confirmation: every
-                sampled question on a confirmation video.
-
-  python -m mvp.mechanistic_interpretability.activation_patching.contrast_prep --out results/explainability/patch_donor
-"""
+"""The frozen cases of the two semantic contrasts of the donor-patching study, written before any model runs on them."""
 import argparse, collections, csv, hashlib, json, os, sys
 sys.path.insert(0, "src")
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench

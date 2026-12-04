@@ -1,16 +1,4 @@
-"""Model inputs for one video (or one multi-image question): frames as separate images, SpatialStack's protocol.
-
-Shared by training and evaluation, so both see exactly the same inputs:
-  * frames: PIL images, e.g. 8 (train) or 32 (eval) uniformly spaced video frames (np.linspace(0, n-1, k), as in
-    SpatialStack's data_qwen.read_video_images and lmms-eval qwen3_5._sample_video_frames);
-  * Qwen: each frame is one image, resized by the processor within [min_pixels, max_pixels] to multiples of 32;
-    a 640x480 frame gives a 40x30 patch grid = 300 visual tokens;
-  * VGGT: each frame resized to Qwen's patch grid x 14 px (SpatialStack's build_qwen3_5_geometry_inputs), so VGGT's
-    2x2 patch windows line up with Qwen's merged tokens (640x480 -> 560x420). Frames of different sizes (MMSI) are
-    padded with 1.0 at the bottom/right, not centred as in SpatialStack, so each frame's grid is a top-left crop;
-  * text: system prompt + [images..., question] + generation prompt with thinking off, which ends in
-    "<think>\n\n</think>\n\n"; for training the answer and <|im_end|> follow and are the only supervised tokens.
-"""
+"""Model inputs for one video (or one multi-image question): frames as separate images, SpatialStack's protocol."""
 import numpy as np
 import torch
 import torch.nn.functional as F

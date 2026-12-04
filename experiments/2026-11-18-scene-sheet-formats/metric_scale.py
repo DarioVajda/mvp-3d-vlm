@@ -1,20 +1,4 @@
-"""Can pipeline sheets be put in metres without gold at test time? Writes metric_scale.md next to this file.
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/metric_scale.py [--root data/scene_sheets_75]
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/metric_scale.py --fit   # scene_scale's constants
-
-1. The true scale (metres per sheet unit) of every scene with a reliable oracle fit: explore_sheets.align (gold ~ s R
-   pipeline + t) with a residual under MAX_RMS and the cameras a plausible height above the gold floor.
-2. How that scale relates to quantities read from the pipeline sheets alone (features).
-3. Candidate conversions that use no gold at test time, scored with 5-fold cross-validation by scene (stratified by
-   dataset, seed 0): fitted on the other folds' scenes, scored on this fold's against gold. Scores are the median
-   relative error of object sizes (the longest side of the largest pipeline row of a class against the gold object's,
-   for classes with one gold object) and of distances between object centres (pairs of classes with one gold object
-   each), next to no conversion and the oracle scale.
-Reads the sheets only (index.csv, objects.csv, cameras.csv, adapter_report.json). The size priors are
-mvp.benchmarks.scene_scale's; --fit prints the constants scene_scale uses for conversion d' at render time, fitted on the
-reliable scenes outside explore200_ids.txt's scenes, and checks them against the ones in the code.
-"""
+"""Can pipeline sheets be put in metres without gold at test time?"""
 import argparse
 import itertools
 import json

@@ -1,19 +1,4 @@
-"""SpaceTimeVLM: Qwen3.5 with 3D geometry from VGGT-1B, read through cross-attention after the first decoder layers.
-
-For one video (a list of frames):
-  1. Qwen3.5's vision encoder turns each frame into visual tokens (one per 28 x 28 px cell);
-  2. VGGT-1B's aggregator runs on the same frames (resized to the same cell grid); its point head gives a 3D point per
-     pixel, averaged per cell and rescaled so that one unit is about one cell on a typical surface;
-  3. after decoder layers 0, 1 and 2, every visual token attends over geometry tokens of all frames (VGGT layers
-     11, 17 and 23, one merged token per cell) with a 3D RoPE on (frame, x, y, z) and a learned 3D-distance bias, and
-     the result is added to the visual token.
-
-Usage:
-  model = AutoModel.from_pretrained("DarioVajda/SpaceTimeVLM-2B", trust_remote_code=True, device_map="cuda")
-  model.chat("room.mp4", "How many chairs are in the room?")
-
-VGGT and the cross-attention run in float32 weights under bfloat16 autocast, as in training; Qwen3.5 runs in bfloat16.
-"""
+"""SpaceTimeVLM: Qwen3.5 with 3D geometry from VGGT-1B, read through cross-attention after the first decoder layers."""
 import importlib
 import math
 import os

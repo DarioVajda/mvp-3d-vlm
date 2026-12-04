@@ -1,44 +1,4 @@
-"""An upright frame for a scene's pipeline sheets, from a fit of the floor plane (numpy only).
-
-VGGT's world frame is the first camera's (OpenCV axes: x right, y down, z forward), and that camera is usually
-pitched, often towards the floor, so its "down" is not the room's. The upright frame is the room's:
-
-  z  up, perpendicular to the floor, which is at z = 0
-  y  the way the first camera faces, along the floor
-  x  to its right (x = y cross z)
-  origin  the point of the floor below the first camera
-
-in the same units as the reconstruction (VGGT's per-scene scale). How it is found, from the scene's cameras and depth:
-
-  1. A first up from the cameras: people hold the camera level (little roll, any pitch), so each camera's right axis
-     is nearly horizontal and up is the direction most perpendicular to all of them
-     (camera_sheet_format_converter.estimate_up).
-  2. Points: every STRIDE-th pixel of every frame whose depth confidence is in the top (100 - CONF_PERCENTILE)%,
-     unprojected, at most MAX_POINTS of them. The scene's length unit is its median depth (about 1.5 m).
-  3. Two fits of the floor, each refined by least squares (a plane through the points within tau = TAU_FRAC units of
-     it, three times over):
-       seeded  along the first up, the lowest strong peak of the low points' heights (the lowest LOW_QUANTILE; a peak
-               at least PEAK_FRACTION of the highest), then planes through the points near it, from a band of
-               SEED_BAND tau (a floor the first up sees slightly tilted spreads over a few centimetres) down to tau
-       ransac  RANSAC_ITERS planes through three random low points, with normals within MAX_TILT_DEG of the first up
-               and at most BELOW_MAX of the points more than BELOW_TAU tau below them (nothing is under the floor:
-               this rejects table and bed tops), scored by the points within tau
-  4. Checks: at least MIN_INLIER_SHARE of the points (and MIN_INLIERS) on the plane, at most BELOW_MAX more than
-     BELOW_TAU tau below it, its normal within ACCEPT_TILT_DEG of the first up, at least MIN_CAMERAS_ABOVE of the cameras above it at a median height within
-     CAMERA_HEIGHT_RANGE units. The better-supported fit that passes is the floor. If neither passes, the floor is not
-     found: up is the cameras' up, z = 0 is the FALLBACK_FLOOR_PERCENTILE-th percentile of the points' heights, and a
-     WARNING says so.
-  5. The frame: z the floor's normal; y the first camera's forward along the floor (its image's up when it looks
-     nearly straight down or up, FORWARD_MIN); x = y cross z; the origin below the first camera.
-
-On the 75 exported scenes (16 and 128 frames), the floor's normal is a median 1-2 degrees from the cameras' up, the two
-frame selections of one reconstruction agree to a median 0.3 degrees, and the cameras are a median 1.4 m above the
-floor (with the gold scale, where there is a reliable one).
-
-scene_upright(scene_dir) does all of it for a scene folder (cameras.npz, depth.npz) and keeps the result in
-scene_dir/upright.json, so that every sheet of the scene gets the same frame; it is computed again if the cameras,
-the settings or this format change. to_upright(points, frame) moves points into the frame.
-"""
+"""An upright frame for a scene's pipeline sheets, from a fit of the floor plane (numpy only)."""
 import hashlib
 import json
 import sys

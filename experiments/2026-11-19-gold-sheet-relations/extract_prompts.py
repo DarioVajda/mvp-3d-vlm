@@ -1,13 +1,4 @@
-"""Each VSI-Bench question's SAM 3 prompts, as the scene-sheet reports take them (question_scene_sheet.extract_prompts:
-prompt_object_extractor.py's full mode, the syntactic mode when it keeps nothing), into one .jsonl that
-scene_sheet_report.py --prompts and build_gold_sheets.py read, so that building the gold sheets needs no spaCy.
-
-Needs spaCy 3.8 with en_core_web_md 3.8.0 and NLTK WordNet, the versions hpc/setup_env.sh installs (CPU only; on
-Colab, prompts_full.ipynb):
-
-  python experiments/2026-11-19-gold-sheet-relations/extract_prompts.py --questions data/raw/VSI-Bench/test.jsonl \
-      --out experiments/2026-11-19-gold-sheet-relations/prompts_full.jsonl
-"""
+"""Each VSI-Bench question's SAM 3 prompts, as the scene-sheet reports take them."""
 import argparse
 import contextlib
 import json

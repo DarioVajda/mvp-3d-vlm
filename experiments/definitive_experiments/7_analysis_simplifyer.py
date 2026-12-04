@@ -1,22 +1,4 @@
-"""Experiment 7: a simplified copy of sheet_statistics.py's report (7.md), without the measures of little interest.
-
-  python experiments/definitive_experiments/7_analysis_simplifyer.py [--input 7.md] [--output 7_simplified.md]
-
-It only takes things out of 7.md and computes nothing. What goes:
-  - whole rows: the measures in DROP (redundant with another row, context, the alignment's internals, checks that
-    passed);
-  - std, everywhere: p10 and p90 show the spread, and most measures are skewed;
-  - shares (%): all but the mean, which is the share (the rest of a yes/no measure is 0 or 100);
-  - ratios: the mean (2x and 0.5x average to 1.25, not 1);
-  - counts that are almost always 0 (SPARSE_COUNTS): all but the mean;
-  - the classes found least often in fewer than MIN_SCENES scenes, and that table's "Rows − gold, mean";
-  - section 8's "Gold: applies"; section 9's "± std" and the columns in DROP_COLUMNS;
-  - the paragraphs in DROP_PARAGRAPHS (they explain rows taken out), and the prose in TEXT that describes them;
-  - the problems list, replaced by a count.
-A number taken out is written "-". A row or a column left with nothing but "-" is taken out, and a table whose rows
-all have the same n gives it once above the table. Medians and percentiles of counts are written as integers when they
-are (3.000 -> 3).
-"""
+"""Experiment 7: a simplified copy of sheet_statistics.py's report (7.md), without the measures of little interest."""
 import argparse
 import re
 import sys

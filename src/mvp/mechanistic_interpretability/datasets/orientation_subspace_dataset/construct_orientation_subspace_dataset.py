@@ -1,18 +1,4 @@
-"""The orientation-subspace dataset: every ReVSI-32 relative-direction question that says "facing the <F>" and has four
-quadrant options (318 questions in 102 rooms), each paired with itself on the video mirrored left-right, where its
-correct quadrant swaps left and right. The pairs are the inputs of the DAS fit of Q (das_method), the RGB x geometry
-2x2 (rgb_geometry_2_by_2) and the cross-attention masks (attention_tests.fusion_attention_masks). The mirroring is done
-at run time (every frame flipped); nothing here is shown to a model.
-
-Built from, in order (both written before any model ran):
-  revsi_labels.py   geometric labels of the ReVSI-32 questions          -> results/explainability/revsi/labels.json, pairs.json, audit.json
-  room_split.py     rooms, and the discovery / confirmation split        -> results/explainability/revsi/split.json
-and the prompt plan of shared.states.plan, which every run of the pipeline reads. Check: the pairs are those of the
-stored runs (results/explainability/revsi/states/<run>/records.jsonl, and the pair list of the 2x2 run).
-
-Output orientation_subspace_dataset.csv next to this file: one row per pair.
-  PYTHONPATH=src .venv/bin/python -m mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.construct_orientation_subspace_dataset
-"""
+"""The orientation-subspace dataset."""
 import csv, json, os
 from mvp.mechanistic_interpretability import ROOT
 from mvp.mechanistic_interpretability.shared.states import plan

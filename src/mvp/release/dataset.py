@@ -1,13 +1,4 @@
-"""Export the SpaceTimeVLM training mix (data/mix/ext_500k.jsonl, mvp.train.mix ext500) as a text-only Hugging Face
-dataset: every question and answer exactly as trained, with a pointer to its media in the source dataset (videos and
-images are not included; they stay under their own terms).
-
-  python -m mvp.release.dataset --out data/release/SpaceTimeVLM-500K   # Slurm CPU job
-
-Writes <out>/data/train-00000-of-00001.parquet and <out>/README.md. Then, with HF_TOKEN set:
-
-  python -m mvp.release.dataset --upload data/release/SpaceTimeVLM-500K
-"""
+"""Export the SpaceTimeVLM training mix."""
 import argparse
 import json
 from collections import Counter

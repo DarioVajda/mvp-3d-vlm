@@ -1,26 +1,4 @@
-"""J-lens readout at the sites the on/off patching study (patch_tokens.py, on2off) found sufficient. No training.
-
-patch_tokens.py showed where the effect of the geometry on the answer sits (share of the margin gap recovered by copying
-the geometry-on states into the fusion-off run): the visual tokens V at layers 3-5, the post-video text T from layer 11,
-the answer position t from layer 15. This script reads those hidden states through the J-lens (jspace.py, the estimator
-of transformer-circuits.pub/2026/workspace), for the same 211 questions and the same two runs:
-
-  h_on   geometry on (VGGT update added after layers 0-2)
-  h_off  fusion off (m._geo None)
-  d      h_on - h_off, what the geometry changed in that state
-
-At every layer in LAYERS and for each of three vectors (h_on, h_off, d):
-  per T position   option margins under the J-lens and the logit lens (below)
-  groups           the same margins and the top tokens of the group mean: V, question, options, tail, T, t
-  jspace           sparse nonnegative decomposition (k = 25) of d, mean over T and at t, over the rows of W_U J_l
-
-Option margins (the answer read from a state), for the correct option against the others:
-  letter   z(gt letter) - logsumexp z(other letters); a letter's score is the max over "A" and " A"
-  word     the same over the options' words: an option's score is the mean over its words ("front-left": front, left)
-           of the max over the single-token forms (w, " w", W, " W")
-
-  python -m mvp.mechanistic_interpretability.activation_patching.jspace_at_patch_sites --run 2B_v10_xa3_qknu_s0
-"""
+"""J-lens readout at the sites the on/off patching study (patch_tokens.py, on2off) found sufficient."""
 import argparse, json, os, time
 
 import numpy as np

@@ -1,28 +1,4 @@
-"""Runs of the follow-up CoT variants (mvp.benchmarks.cot_variants: F1 cot_f1, F2 cot_f2, F3 cot_f3) on the computing
-tasks with the gold sheet, through the eval (python -m mvp.eval.vsibench), resumable and kept apart by configuration.
-
-  subset     nested_subset: k questions per computing task from a pool (default: explore200's 75 computing questions,
-             the development set), in a fixed order per task drawn from SEED, so the questions of k are among those of
-             any larger k and a larger run reuses a smaller one's answers. heldout_pool: the computing questions of
-             --questions whose scenes no development question uses, for the evaluation after the prompts are frozen
-  config     run_config: everything that decides an answer except the question (model, eval settings, the variant's
-             prompt fingerprint and version, the gold sheets' index hash, test.jsonl's hash); its hash names nothing,
-             it is checked: guard() stops a run whose folder holds answers made under another config
-  conditions the variants (cot_f1, cot_f2, cot_f3), and the pilot's direct conditions under the pilot's names
-             (DIRECT: A_video, gold_csv, gold_relations), for running them with another model
-  models     --model other than MODEL (Qwen3.5-2B) writes to <out>/<model's name, lower case>/ (model_dir), so another
-             model's answers never land in the 2B's folders; --device-map auto (not the default) for a model loaded
-             across the GPU by accelerate, which stops if any weight would be offloaded to the CPU; --batch-size 1 for
-             a model run one question at a time (the default, SETTINGS' 8, is the pilot's)
-  layout     <out>/<variant>/config.json, predictions.jsonl (+ the eval's _summary.json), prompts.jsonl (the exact
-             text after the video, question by question), timing.jsonl (one line per call: questions before and after,
-             seconds, GPU), ids_k<k>.txt (the questions of each call)
-
-  PYTHONPATH=src python experiments/2026-11-25-concise-math-cot/followup.py --variants cot_f1 cot_f2 cot_f3 --k 1 \
-      --sheets-root tasks/openvocab_adapter/out_full --out results/zeroshot/vsibench/concise_math_cot/dev
-  PYTHONPATH=src python experiments/2026-11-25-concise-math-cot/followup.py --model Qwen/Qwen3.5-9B --device-map auto \
-      --batch-size 1 --variants gold_csv cot_f1 gold_relations A_video --k 10 --sheets-root ... --out ...  # -> <out>/qwen3.5-9b/
-"""
+"""Runs of the follow-up CoT variants (mvp.benchmarks.cot_variants)."""
 import argparse
 import hashlib
 import json
