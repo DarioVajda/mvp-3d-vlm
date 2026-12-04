@@ -145,9 +145,8 @@ results/revsi/interchange/with_additive/report.json
 # the colour-against-direction study was dropped; its outputs are kept locally only
 results/revsi/colour_v1/
 results/revsi/colour_spread_v1/
-# internal HTML pages: their builders, styles and page data stay local like the pages themselves
-task-results/*/page/
-task-results/*/archive/
+# task outputs stay local
+task-results/
 # smoke tests, quick checks and the local job pool
 results/_smoke/
 results/**/smoke/
@@ -155,5 +154,4 @@ results/**/report_smoke/
 results/**/figs_smoke/
 results/*_smoke/
 results/patch_both_fasttest*/
-task-results/**/*_smoke/
 revsi_pool/

@@ -6,7 +6,7 @@ One panel per geometry model, one row per condition. Every dot is a question: m_
 normalised, so 0 is "the condition changed nothing". The diamond is the mean over the questions, its bar the 95%
 percentile interval when the videos are resampled (10,000 draws, seed 0).
 
-  python3 page/figs_forward.py <results dir> <out dir>
+  python3 src/mvp/mechanistic_interpretability/behaviour/fusion_conditions_figure.py <results dir> <out dir>
 """
 import glob, json, sys
 import numpy as np
