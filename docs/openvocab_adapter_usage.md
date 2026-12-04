@@ -24,7 +24,7 @@ The folder has two uses:
 | Use | Entry point | Output |
 |---|---|---|
 | **A scene sheet for one question** (the main one) | `question_scene_sheet.py <scene> "<question>"` | `objects.csv` and `cameras.csv` for that question |
-| **A test of the VGGT adapter** | `hpc/start.sh` | `tasks/openvocab_adapter/results/SUMMARY.md`: the saved VGGT outputs against OpenVocab-4D's own VGGT, on 10 scenes |
+| **A test of the VGGT adapter** | `hpc/start.sh` | `tasks/openvocab_adapter/results/SUMMARY.md`: the saved VGGT outputs against OpenVocab-4D's own VGGT, on 10 scenes (the 10-scene run's summary is no longer in the repository: `git show 90d3c45^:tasks/openvocab_adapter/results/SUMMARY.md`) |
 
 A scene sheet is made in five steps, each done by one script. `question_scene_sheet.py` runs them in order:
 
@@ -78,7 +78,7 @@ ground-truth boxes, which needs no GPU.
 
 ### Inputs
 
-- **The exported scene**, `tasks/vggt_data/scenes/<dataset>/<scene>/`: frames, cameras, patch points, `meta.json` and
+- **The exported scene**, `tasks/vggt_data/scenes/<dataset>/<scene>/` (local; the export code, `tasks/vggt_data/export.py`, was removed in `90d3c45` and is in git history): frames, cameras, patch points, `meta.json` and
   `questions.jsonl`. The scripts look for it in `tasks/vggt_data/`, then `tasks/vggt_data/out/vggt_vsibench_75/`, then
   `tasks/vggt_data/out/`, then `tasks/openvocab_adapter/out/export/`. `--data-root` gives another folder.
 - **The dense depth**, `data/vggt/<dataset>/<scene>/depth.npy` and `depth_conf.npy`, is only on the cluster.
@@ -100,7 +100,7 @@ out/                                  large intermediate files (gitignored)
     │   ├── masks/<prompts>/          SAM 3 masks of the prompts segmented together
     │   └── sheets/<prompts>/         objects.csv, cameras.csv, question.json   <- the scene sheet
     └── gold/sheets/<prompts>/        objects.csv, sheet.json, question.json (from scene_sheet_report.py --source gold)
-results/                              the adapter test's small files (committed)
+results/                              the adapter test's small files (not tracked)
 ```
 
 `<prompts>` is the prompts joined with `+`, for example `table+chair+door+telephone+fan`.

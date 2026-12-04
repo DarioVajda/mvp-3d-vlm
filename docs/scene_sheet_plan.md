@@ -98,7 +98,7 @@ only for prompts that have no tracks yet.
 The sheet uses the same VGGT-1B pass as the rest of the project: one pass per video over 128 uniformly spaced
 frames. It is stored in two places:
 
-- **The export**, `tasks/vggt_data/scenes/<dataset>/<scene>/`, for 75 scenes: `frames/`, `cameras.npz`,
+- **The export**, `tasks/vggt_data/scenes/<dataset>/<scene>/` (local; its code was removed in `90d3c45`), for 75 scenes: `frames/`, `cameras.npz`,
   `patch_points.npz`, `point_cloud.npz`, `questions.jsonl`, and `meta.json`. `meta.json` holds the frame subsets
   `uniform16`, `uniform32`, `space_aware16` and `space_aware32`.
 - **The dense depth**, `data/vggt/<dataset>/<scene>/depth.npy` and `depth_conf.npy`, which is only on the cluster.
@@ -239,7 +239,7 @@ frame. The experiment reads the metric tasks and relative direction separately f
 
 **The saved VGGT outputs against OpenVocab-4D's own VGGT.** This checks that `adapt_vggt.py` converts the saved
 reconstruction correctly. It ran on 10 scenes with 64 frames each and no re-identification, and both runs used the
-same SAM 3 masks (`src/mvp/openvocab_adapter/README.md`, results in `tasks/openvocab_adapter/results/SUMMARY.md`):
+same SAM 3 masks (`src/mvp/openvocab_adapter/README.md`, results in `git show 90d3c45^:tasks/openvocab_adapter/results/SUMMARY.md`):
 
 - **The 3D positions agree:** the median object error is 0.6–1.8% of the scene's size (pass mark ≤ 5%). Scene-sheet
   positions are off by 0.6–1.3%.

@@ -1,7 +1,7 @@
 # Testing OpenVocab-4D on the saved VGGT outputs
 
 The code is here, in `src/mvp/openvocab_adapter/`. Its outputs go to `tasks/openvocab_adapter/`: `out/` holds the large
-intermediate files (gitignored), and `results/` holds the small files that are committed. Every command below runs
+intermediate files (gitignored), and `results/` holds the small result files (neither is tracked). Every command below runs
 from the repository root.
 
 ## Goal

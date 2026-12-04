@@ -5,7 +5,7 @@ how to run it. This file covers everything else.
 
 The code is in `src/mvp/openvocab_adapter/`, and its outputs go to `tasks/openvocab_adapter/`. Below, `out/` and
 `results/` are the folders there: `tasks/openvocab_adapter/out/` (large intermediate files, gitignored) and
-`tasks/openvocab_adapter/results/` (the small files that are committed). Every command runs from the repository root.
+`tasks/openvocab_adapter/results/` (the small result files; neither folder is tracked). Every command runs from the repository root.
 
 Contents:
 
@@ -501,6 +501,6 @@ an error. Pass `--no-frames --no-cameras` for a pipeline sheet with the same col
 | `common.py` | Paths, frame-selection presets and small helpers |
 | `tests/` | CPU-only tests |
 | `run_tests.sh` | Checks the packages the tests need, then runs them with the repository's `.venv` |
-| `tasks/openvocab_adapter/results/` | The small result files committed from the cluster |
+| `tasks/openvocab_adapter/results/` | The small result files from the cluster (not tracked; the 10-scene run's are in git history before `90d3c45`) |
 | `tasks/openvocab_adapter/out/` | The large intermediate files (gitignored) |
 | `openvocab-4D-main/trackA/saved_masks.py` | Lets milestones 3 and 4 reuse saved masks (`--masks-dir`) instead of running SAM 3 |

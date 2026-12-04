@@ -356,8 +356,8 @@ The eval adds a sheet with `--sheet-source gold|pipeline|gold_relations|pipeline
 
 * `data/scene_sheets_75` (the default) has both sources for the 2,728 questions on 75 scenes. Its pipeline sheets are
   in relative units, so add `--metric-scale priors`.
-* `tasks/openvocab_adapter/out_full` has gold sheets for all 5,130 questions.
-* `tasks/openvocab_adapter/out_v4` has pipeline_v4's sheets and relations for the 5,125 analysed questions. They are
+* `tasks/openvocab_adapter/out_full` (local, not tracked) has gold sheets for all 5,130 questions.
+* `tasks/openvocab_adapter/out_v4` (local, not tracked) has pipeline_v4's sheets and relations for the 5,125 analysed questions. They are
   already in metres (`--metric-scale sheet`).
 
 `--cameras` adds the camera path, and `--no-video` leaves the video out. The design and its history are in
@@ -484,7 +484,7 @@ results/
 ├── explainability/       the interpretability study
 ├── figures/              examples/ and walkthrough/
 └── _scratch/             smoke tests and cancelled runs (gitignored)
-tasks/                    run requests for the cluster, one file per task
+tasks/                    scene sheet pipeline outputs and the shared VGGT export (local, gitignored)
 task-results/<id>/        outputs of each task, same name as its task file (local, gitignored)
 third_party/              reference repos: vggt (a288dd0), Spatial-MLLM (9fc4738), baselines (gitignored)
 logs/                     Slurm logs by area (gitignored)
