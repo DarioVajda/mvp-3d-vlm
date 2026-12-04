@@ -22,10 +22,16 @@ from torch.utils.data import Dataset
 
 from mvp.fusion.inputs import media_frames
 from mvp.paths import DATA, TRAIN_ANN, TRAIN_MEDIA
-from mvp.reporting.train_examples import VLM3R_TASKS
 
 VLM3R = TRAIN_ANN / "merged_qa_scannet_train.json"
 VSI590K = DATA / "raw" / "VSI-590K" / "vsi_590k.jsonl"
+
+# VLM-3R ScanNet QA has no task field; its questions are VSI-Bench templates, so keywords identify the task
+VLM3R_TASKS = [("route_plan", ["route", "navigate"]), ("room_size", ["size of this room"]),
+               ("abs_distance", ["direct distance", "distance between"]),
+               ("rel_distance", ["closest to", "farthest", "closest"]),
+               ("rel_direction", ["to my left", "left or the right", "left, right", "front-left", "quadrant"]),
+               ("counting", ["how many"]), ("obj_size", ["longest dimension"])]
 
 
 def task_of(question):
