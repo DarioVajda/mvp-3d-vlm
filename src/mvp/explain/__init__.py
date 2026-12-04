@@ -1,9 +1,4 @@
-"""Explainability analyses of the fusion arms (saliency, attention, J-lens, object words, attention-swap ablation).
-
-ROOT is the repository root; scripts read results/ and write pages relative to it, so they run from any directory.
-JLENS is a clone of github.com/anthropics/jacobian-lens at the pinned commit (scripts/fetch_jacobian_lens.sh); set
-JLENS_DIR to use another location.
-"""
+"""Explainability analyses of the fusion arms (saliency, attention, J-lens, object words, attention-swap ablation)."""
 import os
 from pathlib import Path
 

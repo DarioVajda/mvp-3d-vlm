@@ -1,34 +1,4 @@
-"""v5's sheets: the revamped tracker's output (revamped-pipeline: SAM 3 on all 128 frames, overlap association, the
-mask depth rule, tracks kept from 4 of 128 frames, sheets in upright axes) with pipeline_v4's post-processing, ported
-from the 16-frame, first-camera sheets it was written for. Runs on a CPU from a finished run folder in that branch's
-layout (<dataset>__<scene>/all/{scene, sheets/<prompts>/question.json}), with that branch's src/ on PYTHONPATH (this
-branch's, since the merge of 2026-11-25):
-
-  1. unmerged rows: scene_sheet_creator.build_scene_sheet on the run's tracks with each question.json's settings (the
-     run's own objects.csv, which is checked; --min-points changes which detections count)
-  2. the point merge (merge_points.merge_tracks: same-class tracks never seen in the same frame, boxes overlapping or
-     centres within 0.5 m, metres by the priors scale of step 1's rows), around the branch's collect_objects. No
-     one-frame score filter: the branch's tracker writes no track scores, and its tracks are seen in at least 4 frames
-  3. trimmed boxes: step 2 again with size_trim 10 (the 10th-90th percentile of each object's points), for relations
-  4. question-conditioned dedup (dedup_sheets.best_row: most frames, then nearness to the other named objects for
-     distance questions, then the larger box; no track-score tie-break, as in step 2)
-  5. the scene's scale, the median of: priors (scene_scale on step 1's rows), room height (ROOM_HEIGHT over the
-     floor-to-ceiling extent of the VLM's 16 frames' confident depth, along the upright z) and door height
-     (DOOR_HEIGHT over the largest merged door row's size_z); v4 measured the last two along the cameras' mean down
-     axis, which the upright frame replaces
-  6. relations (relations_v4.py's sentences): for distance questions the closest-point distances between the shown
-     rows' trimmed boxes in metres, for relative direction the direction the rows imply on the floor (x, y here; v4's
-     direction_word reads x, z of the first camera's axes), only when the sheet has a row for every named object
-
-The output is a sheets root in the same layout: index.csv for the questions (VSI-Bench's ids, gold sheets from
---gold-root), each question's sheet in metres (positions and sizes times the scale), relations_v5.json, scales_v5.json.
-render() writes a question's prompt with the branch's renderer (upright axes, its 128-frame "nearby" visibility), the
-preamble in metres as v4's, and the relations after the sheet.
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/v5_postprocess.py \
-      --run <run root> --questions data/raw/VSI-Bench/test.jsonl --gold-root tasks/openvocab_adapter/out_full \
-      --out <new root> [--min-points N] [--render QUESTION_ID --vggt-root data/vggt]
-"""
+"""v5's sheets: the revamped tracker's output with pipeline_v4's post-processing."""
 import argparse
 import contextlib
 import csv

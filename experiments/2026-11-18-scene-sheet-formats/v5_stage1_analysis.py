@@ -1,29 +1,4 @@
-"""v5's stage 1 (README, "v5 on the dev scenes"): pipeline_v4 and each v5 configuration on dev_scenes_15.txt, against
-gold and VSI-Bench's answers. Exploratory: these are tuning scenes, the questions are few, and nothing here is a test.
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/v5_stage1_analysis.py \
-      --v4 data/rerun_sheets/pipeline_v4_dev50 --v5-root data/rerun_sheets \
-      --out experiments/2026-11-18-scene-sheet-formats/analyses/v5_stage1.md
-
-Each sheets folder is a v5_postprocess.py / relations_v4.py output (index.csv, pipeline and gold sheet folders, the
-relations file), already in metres. Per configuration, over the scenes:
-
-  sheet quality   named objects found, rows per real object (pipeline rows of a class with one gold object, mean),
-                  count = gold, the box's longest side over gold's (median) and the share over 1.5x, the closest-point
-                  gap error between such boxes (pipeline_scorecard.score_root), and the position error after one
-                  similarity alignment per scene (explore_sheets.align: the aligned centre of each class with one gold
-                  object against gold's, median metres; scenes where it finds no fit are counted)
-  relations       on the scenes' distance questions, from the relation text the model is given (it copies it):
-                  absolute distance, VSI-Bench's MRA and the median prediction / truth; relative distance, the share
-                  where the stated closest object is the answer; each over the questions that have a relation, and the
-                  share that have one
-  simulated       the distance questions' score if the model copies the relation where there is one and otherwise
-                  answers as video only does: on the questions with a video-only answer (--video, in order: the
-                  first file that has a question is used)
-
-The go / no-go criteria for stage 2 are in the README and evaluated by go_no_go() below; they were written before any
-stage-1 result.
-"""
+"""v5's stage 1 (README, "v5 on the dev scenes")."""
 import argparse
 import csv
 import json

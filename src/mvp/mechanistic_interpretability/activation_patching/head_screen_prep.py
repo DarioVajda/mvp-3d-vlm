@@ -1,17 +1,4 @@
-"""Splits the 55 broad-scan questions (split.json, one question per discovery video) into the 30 questions of the head
-screen and the 25 questions of its discovery-stage validation. Login node; no model. Run once, before the head screen.
-
-Rule (fixed before any head was patched)
-  1. per dataset d with n_d of the 55 questions, the quota of the screen is 30 * n_d / 55, rounded by largest remainder:
-     every dataset gets the floor, and the questions that are left go to the datasets with the largest remainders; a tie
-     of remainders goes to the dataset with more questions, then to the dataset name;
-  2. within a dataset the questions are ordered by the question hash stored in split.json
-     (sha256("<date>|question|<video id>|<question id>"), ties by question id) and the first `quota` are the screen;
-  3. the other questions of the dataset are the validation part.
-The 37 confirmation videos of split.json are not touched.
-
-  python -m mvp.mechanistic_interpretability.activation_patching.head_screen_prep        writes results/explainability/patch_donor/head_screen.json
-"""
+"""Split the 55 broad-scan questions into the 30 of the head screen and the 25 of its validation."""
 import argparse, hashlib, json, os, sys
 from collections import Counter
 from fractions import Fraction

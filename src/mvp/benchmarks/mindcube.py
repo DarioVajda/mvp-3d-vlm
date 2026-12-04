@@ -1,12 +1,4 @@
-"""MindCube-Tiny (MindCube_tinybench.jsonl: 1,050 questions, settings among 600 / around 250 / rotation 200) data,
-prompts and metrics.
-
-The questions embed their options ("... A. Door B. Two chairs"). Prompt: the images, then "{question}\nAnswer with
-the option's letter from the given choices directly." (MindCube's own raw-QA prompt asks for free text that its
-judge parses; we ask for the letter so that the base model and the trained arms answer in one format). The letter is
-extracted with MMSI-Bench's regex extractor; overall accuracy = mean over all questions, as in the MindCube paper.
-No image or image set of the benchmark is in MindCube's training split (checked).
-"""
+"""MindCube-Tiny (MindCube_tinybench.jsonl)."""
 import json
 
 from PIL import Image

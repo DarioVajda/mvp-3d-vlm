@@ -1,8 +1,4 @@
-"""SpaceTimeVLM configuration: a Qwen3.5 configuration plus the geometry branch (VGGT-1B and the 3D cross-attention).
-
-The dense models (2B, 4B, 9B) extend Qwen3_5Config, the mixture-of-experts model (35B-A3B) Qwen3_5MoeConfig. All
-geometry settings are in one dict, `geometry`; the defaults below are the released models' settings.
-"""
+"""SpaceTimeVLM configuration: a Qwen3.5 configuration plus the geometry branch (VGGT-1B and the 3D cross-attention)."""
 from transformers.models.qwen3_5.configuration_qwen3_5 import Qwen3_5Config
 from transformers.models.qwen3_5_moe.configuration_qwen3_5_moe import Qwen3_5MoeConfig
 

@@ -1,41 +1,4 @@
-"""Qwen3.5 with LoRA and VGGT geometry fusion: one module for training and evaluation (docs/idea.md, "Arms").
-
-Arms:
-  base      the untouched Qwen3.5 (zero-shot arms 0a/0b)
-  lora      LoRA only, no geometry (control 1)
-  additive  SpatialStack's recipe: VGGT layer L_k -> its own AdditiveMerger -> added at the visual-token positions
-            to the output of decoder layer k (control 2)
-  xattn     same inputs and injection points, with the merger replaced by PerceiverResampler(VGGT layer L_k) +
-            a cross-attention block whose output is added to the output of decoder layer k (arm 4)
-  xattn_aligned  the additive arm's mergers (not zero-initialised), read through AlignedXAttn: each visual token
-            attends over all geometry tokens of the video instead of receiving its own one by addition; options
-            rope3 (3-axis RoPE on frame, row, col) and local_bias (learned locality bias, init lam, mu); pe="3d"
-            makes both 3D (RoPE on frame, x, y, z and a 3D-distance bias, init nu) from VGGT's point head, which is
-            then loaded too (mvp.fusion.points)
-  hybrid    additive + xattn_aligned on one merger per injection point: the merger's trunk (RMSNorm, Linear, GELU) is
-            shared, with two output layers on it, the additive one (zero-initialised, added to its own visual token
-            as in the additive arm) and one for AlignedXAttn's keys / values (default init, as in xattn_aligned);
-            h_n += G_add[n] + AlignedXAttn(h_n, G_xa). Same options as xattn_aligned; at init it adds nothing
-  text_queries (xattn_aligned / hybrid): every other (non-padding) token of the sequence (the question, the chat
-            template and, in generation, every decoded token) also reads the geometry through the same AlignedXAttn,
-            with no position signal (AlignedXAttn.text); no new parameters, so the init is the same as without it.
-            In generate() the geometry keys / values of each injection point are computed once per video and reused
-            at every decoding step
-
-Defaults follow the released SpatialStack checkpoint: VGGT layers (11, 17, 23) paired in order with decoder layers
-(0, 1, 2) (their geometry_encoder_layers / geometry_fusion_layers). The fusion runs in a forward hook on those decoder
-layers, so the Qwen module tree, its checkpoint names and its gradient checkpointing are untouched; with checkpointing
-on, the hooks are recomputed in backward too. VGGT is frozen, kept inside the model and run on the fly on the same
-frames Qwen sees, once per video: a forward first computes the geometry of its frames (merged tokens or latents per
-injection point), then the LLM pass reads it through the hooks.
-
-  model = FusionVL("Qwen/Qwen3.5-2B", "xattn").cuda()
-  per_question_loss = model(batch)        # batch from InputBuilder.build(frames, questions, answers)
-  answers = model.generate(batch)         # batch built with padding_side="left", no answers
-
-Pilot checkpoints (24 Oct, one shared merger / resampler, pre-hooks on the softmax layers, tanh gates) still load:
-`load` translates their config and state names (see _upgrade).
-"""
+"""Qwen3.5 with LoRA and VGGT geometry fusion: one module for training and evaluation (docs/idea.md, "Arms")."""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

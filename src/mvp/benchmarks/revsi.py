@@ -1,16 +1,4 @@
-"""ReVSI-32 (3dlg-hcvc/ReVSI, 32_frame config: 6,158 questions on 32-frame videos of 5 scene datasets) data, prompts
-and metrics.
-
-Official protocol (lmms-eval task revsi): the question's own 32-frame video (video.zip: 32_frame/<scene_id>.mp4, all
-of its frames), then "These are frames of a video.\n{question}\nOptions:\n{options}\nAnswer with the option's letter
-from the given choices directly." (multiple choice) or "...\n{question}\nAnswer the question using a single integer or
-decimal number." (numeric); at most 16 new tokens. The answer is the first word of the prediction (trailing "."
-stripped): multiple choice by case-insensitive exact match, numbers by mean relative accuracy (thresholds .50:.05:.95).
-Overall = mean of the 7 task groups (counting, abs. distance, object size, room size, rel. distance, rel. direction,
-route plan), each sub-typed group the mean of its sub-types, as DK-VLM's ReVSI table reports it (its overall is the
-mean of its 7 columns). The lmms-eval aggregate averages per-type and group scores together; we also write it
-("upstream_overall").
-"""
+"""ReVSI-32 (3dlg-hcvc/ReVSI, 32_frame config)."""
 import numpy as np
 
 from mvp.benchmarks.vsibench import exact_match, fuzzy_matching, mean_relative_accuracy

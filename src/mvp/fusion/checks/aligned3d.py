@@ -1,34 +1,4 @@
-"""GPU checks of the 3D position signals of the xattn_aligned arm (pe="3d", mvp.fusion.points) before training.
-The grid path (v5) is covered by mvp.fusion.checks.aligned; check 0 here shows it is unchanged.
-
-  Module (random weights, synthetic point maps, no Qwen):
-  0. pe="grid" matches the committed (v5) AlignedXAttn: same init, bit-identical outputs, gradients within 1e-3
-     relative (the committed module's own run-to-run difference, printed alongside, is ~1e-5: SDPA backward is not
-     bitwise deterministic).
-  1. cell_points against a brute-force reference: 28 x 28 px cell means in Qwen's token order, the low-confidence
-     cells (at VGGT's confidence floor, or in the bottom 10% of the rest), the scale (median 3D gap of horizontally adjacent confident cells; garbage in low cells does not move
-     it), distances (clip at d_max, low-confidence keys at d_max, own cell 0); a frame shifted by two cells over a
-     plane has its corresponding cells at distance 0.
-  2. 3D RoPE against an independent implementation of the plan (8 pairs each for t~, x, y, z; t~ frequencies
-     100^(-j/8); x, y, z frequencies 2 pi / w_j, w_j geometric from 1.5 to 100 cells; NeoX half split); q.k
-     depends only on the (t~, x, y, z) offset (shared translation of the scene leaves it unchanged); equal positions
-     leave q.k unchanged; a shift by one wavelength of a pair turns that pair once around; dims 64-127 untouched.
-  3. 3D bias: mask = -nu_h * dist, against the plan's formula.
-  4. SDPA (bf16, with the 3D mask) against an eager fp32 reference built from the independent RoPE and bias:
-     outputs and gradients of nu, W_q, W_k, W_v, W_o and the inputs; for all three (rope, bias) settings.
-  5. Special cases: zero W_o -> zero update; no content, steep nu -> token n reads geometry token n where no other
-     cell is at distance 0, and the mean of its 3D duplicates where there are; no content, no bias -> the mean;
-     correspondence mass is 0 when no other-frame cell is within 1 cell and 1 when the bias puts all mass there.
-  6. Memory of a 32-frame forward (N = 9600) with the 3D bias, 8 questions, no grad.
-  FusionVL (Qwen3.5 + VGGT point head, a real 8-frame micro-batch), for (rope, bias) in (0, 1), (1, 0), (1, 1):
-  7. Point head output on real frames: shapes, scale, how far apart adjacent cells and other-frame nearest cells are
-     after scaling, low-confidence fraction.
-  8. Init loss == base model's; own-cell / own-frame / correspondence mass at init (nu = 1.5).
-  9. Perturbed W_o changes the loss; gradients reach LoRA, mergers, W_q/W_k/W_v/W_o and nu.
-  10. Generation, save/load round trip (config carries pe), time and peak memory of 8 questions fwd + bwd.
-
-  slurm/submit.sh -J check_aligned3d -t 00:40:00 -- python -m mvp.fusion.checks.aligned3d
-"""
+"""GPU checks of the 3D position signals of the xattn_aligned arm (pe="3d", mvp.fusion.points) before training."""
 import argparse
 import importlib.util
 import math

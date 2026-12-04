@@ -1,22 +1,4 @@
-"""GPU checks of the xattn_aligned arm (AlignedXAttn) before training (one GPU, about 10 minutes):
-
-  Module (random weights, no Qwen):
-  1. RoPE3: q.k after rotation depends only on the (t~, r, c) offset, equal positions leave q.k unchanged, the
-     rotation preserves norms and leaves the non-rotary half of each head untouched.
-  2. Locality bias: mask entries equal -lam*(|dr|+|dc|) - mu*[t != t'].
-  3. SDPA (bf16, with the bias mask) against an eager fp32 reference: outputs and gradients of lam, mu, W_q, W_k,
-     W_v, W_o and the inputs.
-  4. Special cases: zero W_o -> exactly zero update; W_q = W_k = 0 with a steep bias -> each token reads its own
-     geometry token (the additive arm); W_q = W_k = 0 without bias -> every token reads the mean.
-  5. Memory of a 32-frame forward (N = 9600) with the bias, 8 questions, no grad.
-  FusionVL (Qwen3.5, a real 8-frame micro-batch of 3 questions), for the four rope3 x local_bias settings:
-  6. Positions match the merger's token order and count; at init the loss equals the base model's.
-  7. With W_o perturbed the loss changes and gradients reach LoRA, the mergers, W_q/W_k/W_v/W_o and lam/mu.
-  8. Attention diagnostics, generation (left-padded prefill), and save/load round trip.
-  9. Time and peak memory of one micro-batch of 8 questions (fwd + bwd).
-
-  slurm/submit.sh -J check_aligned -t 00:40:00 -- python -m mvp.fusion.checks.aligned
-"""
+"""GPU checks of the xattn_aligned arm (AlignedXAttn) before training (one GPU, about 10 minutes)."""
 import argparse
 import math
 import os

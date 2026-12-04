@@ -1,8 +1,4 @@
-"""Paper-style figures drawn for the mechanistic section but not used in the report: mech_when (single-layer reads of
-the mirrored video at the softmax layers) and mech_what (heading swaps per location, mean of two seeds).
-Output results/explainability/paper_figs/mech_{when,what}.{png,pdf}.
-  PYTHONPATH=src python3 -m mvp.mechanistic_interpretability.misc.unused_paper_figures   (matplotlib, no model)
-"""
+"""Paper-style figures drawn for the mechanistic section but not used in the report."""
 import json
 import matplotlib.pyplot as plt
 import numpy as np

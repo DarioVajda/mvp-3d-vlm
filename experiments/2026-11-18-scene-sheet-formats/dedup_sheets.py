@@ -1,18 +1,4 @@
-"""Question-conditioned dedup of a pipeline sheets folder (pipeline_v3_dedup).
-
-Relative direction, relative distance and absolute distance questions ask about objects the scene has once. For each
-of them, only the best row of each object the question names is kept: the one seen in the most frames; among rows
-tied on that, for distance questions the one nearest the other named objects (best_row; on dev200 this picked the
-right closest candidate more often, while for direction questions it picked the wrong instance), then the one whose
-track has the highest detection score (tracks/<prompt>.scores.json of the run the sheets were made from; a merged row keeps the smallest track id of its
-tracks, so its score is that track's), then the larger box. A question whose
-sheet names an object more than once gets a sheet folder of its own (<sheet folder>__q<id>, next to the original) and
-its index.csv row points to it; every other question, and every row of an object the question does not name, is
-unchanged. Gold sheets and the scale (scene_scale.SCALE_ROWS) are copied as they are.
-
-  python experiments/2026-11-18-scene-sheet-formats/dedup_sheets.py --sheets <pipeline_v3 sheets> \
-      --runs <run folder with the tracks> [<run folder> ...] --out <new sheets folder>
-"""
+"""Question-conditioned dedup of a pipeline sheets folder (pipeline_v3_dedup)."""
 import argparse
 import csv
 import json

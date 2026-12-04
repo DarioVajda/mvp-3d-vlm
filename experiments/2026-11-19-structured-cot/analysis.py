@@ -1,11 +1,4 @@
-"""The structured-CoT pilot's predictions analysed as the README's Metrics and analysis section specifies; writes
-analysis.md next to this file.
-
-  PYTHONPATH=src python experiments/2026-11-19-structured-cot/analysis.py [--root data/scene_sheets_75]
-
-Reads results/zeroshot/vsibench/structured_cot/explore200/ (A_video = A, video_cot = B, gold_csv = C, gold_cot = D,
-gold_relations = E) and, for the reasoning check, the gold sheets in --root (the ids and numbers D's prompt carried).
-"""
+"""The structured-CoT pilot's predictions analysed as the README's Metrics and analysis section specifies."""
 import argparse
 import csv
 import json

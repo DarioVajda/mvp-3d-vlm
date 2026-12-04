@@ -1,22 +1,4 @@
-"""The definitive experiments' analyses (README.md 2.7 and section 3): each reads the shared runs in
-results/zeroshot/vsibench/definitive/ (definitive.RUNS) and writes its Results block.
-
-  PYTHONPATH=src python experiments/definitive_experiments/analysis.py 1          # or 3, 4, 5, 6
-  ... analysis.py 3 --write-file      # also put the block between the experiment file's make_table markers
-
-Writes results/zeroshot/vsibench/definitive/analysis/<n>.md, <n>_conditions.csv and <n>_comparisons.csv (experiment 5
-also errors.csv and the reasoning-check sample). Every run must answer exactly its questions, once each; else it stops.
-
-What every table reports (README.md 2.7): VSI-Bench's overall (the mean of the 8 task scores, relative direction's three
-types one task), without counting, the debiased overall (test_debiased.parquet's questions), per task, per question
-type and per dataset; the parse rate under the final-answer rule; input tokens (n_prompt_tokens: mean, median); reply
-length (median, 90th percentile) and the share at 2,048 tokens; on multiple choice the share of each letter and the
-accuracy where the truth is not B. CoT runs add the cut-off replies that loop, the score with cut-off replies counted
-wrong, and the reasoning check. Each comparison is question by question: better / worse / same, an exact two-sided sign
-test with ties left out, Holm at 0.05 within its family, and a paired bootstrap 95% interval (10,000 resamples of the
-questions within each question type, seed 0). A condition helps (hurts) only if it differs by at least 2 points overall
-(5 on a task or a group of tasks) with Holm p below 0.05; closer than that is "equal"; otherwise "unclear".
-"""
+"""The definitive experiments' analyses (README.md 2.7 and section 3)."""
 import argparse
 import functools
 import importlib.util

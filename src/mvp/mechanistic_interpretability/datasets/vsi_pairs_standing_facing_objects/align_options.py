@@ -1,19 +1,4 @@
-"""The option-aligned prompts of the anchor/facing swap pairs, written before any model runs on them. No GPU, no model.
-
-A swap pair is two questions about one video with the anchor and the facing object exchanged (construct_vsi_pairs_standing_facing_objects.py). The
-benchmark prints the options of the two questions in its own orders, so in most pairs the same letter stands for
-different directions. The reviewed sheet (pairs_sheet_reviewed.csv: column `exclude` = yes) marks those pairs. For each
-of them, question 1 stays as printed and question 2 is presented with the options of question 1, letter for letter;
-its correct letter is the letter that the direction of its benchmark answer has in that order. Nothing else of the
-prompt changes. The pairs without the mark already have equal option lists and are listed as they are.
-
-  pairs_aligned.json   per marked pair: the question to rerun (id_2), its options as printed and as presented, the
-                       correct letter before and after, the letter -> direction mapping, and the SHA-256 of the two
-                       prompts (benchmarks.vsibench.build_prompt). fusion_conditions.py --set aligned reads it, and
-                       fusion_report.py checks every record against it before the pair is admitted.
-
-  python -m mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.align_options --sheet results/explainability/forward_conditions/pairs_sheet_reviewed.csv
-"""
+"""The option-aligned prompts of the anchor/facing swap pairs, written before any model runs on them."""
 import argparse, csv, hashlib, json, sys
 sys.path.insert(0, "src")
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench

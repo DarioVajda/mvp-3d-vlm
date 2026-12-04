@@ -1,13 +1,4 @@
-"""Checks of the scene sheet renderers (mvp.benchmarks.scene_sheet). CPU only; no model is run.
-
-Every format is parsed back and compared with the canonical object list, on small synthetic sheets and, when
-data/scene_sheets_75 and the VGGT meta.json files are there, on every question of both sources. The meta.json files
-are read from SCENE_SHEET_VGGT_ROOT if set, else from data/vggt. build_sheet_prompt's chat template is checked against
-the Qwen3.5-2B tokenizer's when it is in the Hugging Face cache (and transformers and jinja2 are installed), and its
-questions against VSI-Bench's test.jsonl (SCENE_SHEET_VSI_JSONL, else data/raw/VSI-Bench/test.jsonl) when present.
-
-  PYTHONPATH=src python -m unittest discover -s src/mvp/benchmarks/tests -v      (from the repository root)
-"""
+"""Checks of the scene sheet renderers (mvp.benchmarks.scene_sheet)."""
 import ast
 import csv
 import itertools

@@ -1,16 +1,4 @@
-"""Run 2 of the camera pilot (explore_camera_metres.ipynb: every sheet in metres, plus three chain-of-thought
-conditions) analysed as the README's Metrics and analysis section specifies; writes analysis_metres.md next to this
-file.
-
-  PYTHONPATH=src python experiments/2026-11-20-camera/analysis_metres.py
-
-Reads results/zeroshot/vsibench/camera/explore200_metres/ (run 2) and, for metres − relative, run 1's predictions in
-results/zeroshot/vsibench/camera/explore200/. The scores, the CoT reply counts and the bootstrap intervals are
-recomputed from the predictions as the notebook computes them (the same resampling and seed) and checked against the
-notebook's scores.csv, scores_cot.csv, answers.csv and differences_bootstrap.csv. The reasoning check is the
-notebook's own (reasoning_check.csv). The checks on copied numbers and counts render the sheets again, so they need
-data/scene_sheets_75 and data/vggt.
-"""
+"""Run 2 of the camera pilot (explore_camera_metres.ipynb)."""
 import json
 import re
 import zlib

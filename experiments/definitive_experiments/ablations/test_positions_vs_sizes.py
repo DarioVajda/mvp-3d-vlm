@@ -1,15 +1,4 @@
-"""Tests of the ablation positions vs sizes (CPU, no model, no data beyond the repository; made-up roots, boxes and runs):
-
-  positions_vs_sizes.py           the pairing (against brute force), the dissimilarity and which questions are out;
-                                  the rewrite of positions (into the pipeline's frame) and sizes (gold's sides on the
-                                  nearest axes); a whole build on a made-up pipeline_v4 root with gold sheets from
-                                  made-up labelled boxes (the gold build's own code): the subset, the repeats, the roots'
-                                  checks, the null rewrite's prompts, the same build twice; the environment check (only
-                                  experiments/ may differ from R9's)
-  analysis_positions_vs_sizes.py  the per-question scores, their bootstrap and the interaction on made-up runs
-
-  PYTHONPATH=src python -m unittest discover -s experiments/definitive_experiments/ablations -p "test_*.py"
-"""
+"""Tests of the ablation positions vs sizes (CPU, no model, no data beyond the repository)."""
 import contextlib
 import csv
 import io

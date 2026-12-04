@@ -1,9 +1,4 @@
-"""EXPLORATORY: pipeline_v4's sheet without the video on batch2_A (v4_sheet_only.ipynb), beside the two registered runs
-of final_test2 (A_video, pipeline_v4), question by question. Not part of prereg_batch2_A.md: run after its results
-were known, so it tests nothing registered. Writes v4_sheet_only.md next to this file.
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/v4_sheet_only_summary.py
-"""
+"""pipeline_v4's sheet without the video on batch2_A."""
 from pathlib import Path
 
 import pandas as pd

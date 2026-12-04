@@ -1,10 +1,4 @@
-"""Figure 3.1(b) of the report: share of the log-odds margin recovered when one group of positions of the fusion-off
-run receives the geometry-on states after decoder layer l (SpaceTime-VLM seed 0, 211 VSI-Bench relative-direction
-questions; visual tokens V, text tokens T including the answer position t, t alone, and V and T together). Band:
-95% bootstrap interval over videos. Data: task-results/.../page/v10_all/patch_both.json (aggregate_patch_both.py).
-Output results/explainability/paper_figs/mech_where.{png,pdf}.
-  PYTHONPATH=src python3 -m mvp.mechanistic_interpretability.activation_patching.margin_figure   (matplotlib, no model)
-"""
+"""Figure 3.1(b) of the report."""
 import json
 import matplotlib.pyplot as plt
 import numpy as np

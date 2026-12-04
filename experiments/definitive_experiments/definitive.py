@@ -1,41 +1,4 @@
-"""The shared code of the definitive experiments (README.md sections 2 and 4): the shared runs, their checks, and
-running each run once. The per-experiment scripts (run_<n>_*.sh) call it; it can also be run by hand.
-
-  python experiments/definitive_experiments/definitive.py env                    # one commit, one environment
-  python ... inputs --experiment 3        # inputs of the experiment's runs, with their hashes and counts
-  python ... tests --experiment 3         # the unit tests its code needs (none may fail; skips are listed)
-  python ... render-check --experiment 3  # every run's prompt text for every question, without a model
-  python ... prompt-check --experiment 3  # --print-prompt on prompt_check_ids.txt, checked against the renderer
-  python ... smoke --experiment 3         # 20 questions per smoke run (2 per type), then each model's revision
-  python ... run --experiment 3           # the runs, each made once (below)
-  python ... status                       # every run: questions answered, who is running it, measured times
-
---runs R1 R3 ... in place of --experiment picks runs directly.
-
-**The analysed questions** (README.md 2.3): every run answers the questions of analysed_ids.txt (or a subset of them:
-computing_ids.txt, the smoke and prompt-check lists), which is test.jsonl without the scenes of excluded_scenes.json.
-The inputs step checks that; drop_excluded.py takes the excluded questions out of runs made before.
-
-**Runs made once.** Each run of RUNS writes results/zeroshot/vsibench/definitive/<model>_<run>.jsonl, the same file for
-every experiment that uses it. Before a run starts, its file is checked: a run with every question answered is skipped
-without loading the model, and one stopped half-way resumes (the eval answers only the questions its file lacks; a
-last line cut off by a kill is moved aside first). A run is made under a lock (locks/<model>_<run>.lock, a folder with
-its owner), so two jobs never write one file: a job that finds a run locked does its other runs first, then waits for
-the other job to finish it (--no-wait: report and exit). A lock whose owner is gone (the same host and the process is
-dead, or a Slurm job that squeue no longer lists) is taken over.
-
-**One commit, one environment** (README.md 2.1). `env` records, the first time, the commit's code (git's tree ids of
-src/, experiments/ and openvocab-4D-main/), the Python packages and the linear-attention kernels in
-environment.json, and stops if a later job differs, has uncommitted changes in that code, or has no kernels. Committing
-results does not change the code's tree ids. Every run's start and end go to run_log.jsonl: host, GPU, commit,
-questions answered before and after, wall seconds and peak GPU memory.
-
-Paths come from the environment, with these defaults (relative to the repository): DEF_OUT
-(results/zeroshot/vsibench/definitive), DEF_SMOKE (results/_scratch/definitive_smoke), GOLD_ROOT
-(tasks/openvocab_adapter/out_full), PIPE_ROOT (tasks/openvocab_adapter/out_v4), VGGT_ROOT (data/vggt), BATCH_9B (the
-9B's --batch-size, default 8: README.md, TODO C5), DEF_GOLD_TWINS (experiment 2's runs,
-results/zeroshot/vsibench/gold_sheet_relations_full).
-"""
+"""The shared code of the definitive experiments (README.md sections 2 and 4)."""
 import argparse
 import dataclasses
 import datetime

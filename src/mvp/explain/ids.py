@@ -1,14 +1,4 @@
-"""Question-id lists used by the explainability runs (CPU only, light enough for the login node).
-
-  python -m mvp.explain.ids v7       results/explainability/explain_v7/ids_200.txt        200 questions per type (seed 0), v7 ablations
-  python -m mvp.explain.ids swap     results/explainability/ablation_v10/ids.txt          every relative direction / distance / route question
-  python -m mvp.explain.ids screen   results/explainability/detail_v10/screen_ids.json    direction questions (landscape frames) that the
-                                                                           v10 cross-attention arm and the additive control
-                                                                           answer differently at step 5750, seed 0
-  python -m mvp.explain.ids direction results/explainability/detail_v10/direction_ids.json every relative-direction question, with no
-                                                                           screening: the 91 of `screen`, the other
-                                                                           landscape ones, and the portrait ones
-"""
+"""Question-id lists used by the explainability runs (CPU only, light enough for the login node)."""
 import json, os, sys
 
 from mvp.benchmarks.vsibench import load_vsibench

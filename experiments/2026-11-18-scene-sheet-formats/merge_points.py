@@ -1,34 +1,4 @@
-"""Rebuild pipeline sheets with split tracks merged at the point level: same-class tracks are joined before their rows
-are computed, so a merged object's centre and box come from the union of its tracks' 3D points.
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/merge_points.py --sheets data/scene_sheets_75 \
-      --out <new folder> --scenes dev_scenes.txt --code <src tree> [--threshold 0.5] [--cap 3] [--no-merge] \
-      [--min-single-frame-score 0.5]
-
---code is the src/ tree whose scene_sheet_creator.py computes the rows (today's, or one checked out at 50fe543 for the
-sizing every experiment so far used). It is copied to a scratch folder, collect_objects in the copy is wrapped by
-merge_tracks below, and the copy's rebuild_scene_sheets.py rebuilds the listed scenes of a copy of --sheets in --out
-(pipeline sheets only), from their saved tracks and the dense depth (--dense-root). The repository's code is not
-changed.
-
-merge_tracks: within one prompt, two tracks are joined if they were never seen in the same frame (two detections in one
-frame are two objects) and their boxes (the 2nd-98th percentile span of their points, axis-aligned) overlap or their
-centres (the median of their points) are within --threshold metres (with --size-threshold: within the prompt's
-typical longest side, scene_scale.PRIORS, for the prompts that have one), the closest pair first, until none is left. The
-joined track keeps both tracks' frames and points; its row is then computed from all of them as for any track. Metres
-use the scene's priors scale (mvp.benchmarks.scene_scale, no gold) on --sheets' rows. With --cap, a pair is joined only
-if the joined box's longest side stays within cap times the prompt's typical size (scene_scale.PRIORS); prompts with
-no typical size are then not merged.
-
-The merged sheets' scale: merging makes rows larger (a merged row spans several tracks), and the priors scale reads
-each class's largest row, so merged rows would shrink it. The scale (and its CALIBRATION) is defined on unmerged rows,
-so each merged scene gets scene_scale.SCALE_ROWS in its subset-uniform16/ folder, with the longest sides of --sheets'
-rows, which scene_scale.scene_longest then uses.
-
---min-single-frame-score: before merging (or alone, with --no-merge), a track seen in a single frame is dropped if its
-best detection score is below this, from tracks/<prompt>.scores.json (written by the tracker copy of
-rerun_detection.patch_tracker); a scene without that file is not rebuilt.
-"""
+"""Rebuild pipeline sheets with split tracks merged at the point level."""
 import argparse
 import json
 import os

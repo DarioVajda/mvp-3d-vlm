@@ -1,10 +1,4 @@
-"""Figure A.1 of the report: VGGT-1B patch features across encoder depth, in the L344 data-chart style (docs/chart_style.md).
-A: similarity maps of one patch, raw vs centred, at five depths.  B: effective rank and shared mean component by layer.
-Data: results/explainability/vggt_similarity/{metrics.npz, maps_scene0357_01.npz, meta.json} (H100 job 226711),
-written by vggt_layers.py. Output <out dir>/vggt_maps_l344.{png,pdf} and vggt_rank_mean_l344.{png,pdf} (default
-results/explainability/paper_figs).
-  python3 src/mvp/mechanistic_interpretability/vggt/vggt_figures.py [<results dir> [<out dir>]]   (matplotlib, no model)
-"""
+"""Figure A.1 of the report: VGGT-1B patch features across encoder depth, in the L344 data-chart style."""
 import glob, json, os, sys
 import numpy as np
 import matplotlib

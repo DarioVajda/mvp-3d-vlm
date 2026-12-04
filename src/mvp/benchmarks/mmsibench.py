@@ -1,10 +1,4 @@
-"""MMSI-Bench data, prompt and answer extraction.
-
-Prompt and answer extraction follow the official repo (InternRobotics/MMSI-Bench, vlmeval/dataset/mmsi_bench.py):
-images, then "{question}\nAnswer with the option's letter from the given choices directly. Enclose the option's
-letter within ``.", parsed with the regex extractor (``x`` -> `x` -> first standalone A-D). The official
-pipeline falls back to an LLM judge for unparsed answers; we count them as wrong and report the parse rate.
-"""
+"""MMSI-Bench data, prompt and answer extraction."""
 import io
 import re
 

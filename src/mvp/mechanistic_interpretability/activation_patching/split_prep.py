@@ -1,32 +1,4 @@
-"""The frozen split and question draw of the donor-patching study, written before any discovery run. No GPU, no model:
-only the benchmark's metadata and ground-truth labels are read.
-
-Sample: the 211 relative-direction questions of patch_both.sample (70 per difficulty, seed 0, plus 3584), on 92 videos.
-
-Split of the videos (the unit is the source video; every question follows its video):
-  quotas      discovery / confirmation: arkitscenes 23 / 15, scannet 20 / 13, scannetpp 12 / 9 (55 / 37)
-  pilot       the videos of the pilot questions (--pilot) go to discovery first and count against their dataset's quota
-  fill        the rest of each dataset's discovery quota: the videos in ascending order of
-              sha256("<date>|split|<dataset>|<video id>") (UTF-8, hex digest), ties by video id; the remainder is confirmation
-  names       dataset: the benchmark's `dataset` field (arkitscenes, scannet, scannetpp); video id: its `scene_name`
-              (the file name of the video without the extension)
-
-Broad-scan questions: exactly one question per discovery video. Among all such assignments, in this order:
-  1. the smallest sum over the difficulties k of |n_k - 55 c_k / N|, where n_k counts the chosen questions, c_k the
-     questions of the discovery pool (all sampled questions on discovery videos) and N is the size of that pool
-  2. the smallest such sum over the correct answer directions (the text of the correct option: left, right, back,
-     front-left, front-right, back-left, back-right)
-  3. the questions are ordered by sha256("<date>|question|<video id>|<question id>") (ties by question id) and gone
-     through once: a question is taken when its video has none yet and an assignment that is optimal under 1 and 2
-     still exists with it; otherwise it is dropped. The result is the optimal assignment that comes first in that order.
-Both sums are compared as integers (multiplied by N). The search is exact: every reachable vector of counts is kept.
-
-Also written: the question of every extra pilot scene (the first non-pilot discovery video of each dataset in the fill
-order, with its broad-scan question), all questions of the confirmation videos, and where confirmation videos were
-used as geometry donors (donors.json of construct_vsi_pairs_standing_facing_objects.py).
-
-  python -m mvp.mechanistic_interpretability.activation_patching.split_prep --out results/explainability/patch_donor
-"""
+"""The frozen split and question draw of the donor-patching study, written before any discovery run."""
 import argparse, collections, hashlib, json, os, sys
 sys.path.insert(0, "src")
 import numpy as np

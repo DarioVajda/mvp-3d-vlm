@@ -1,13 +1,4 @@
-"""Checks for the README's Runs checklist, run on the cluster before the 11 runs. Each exits non-zero on failure.
-
-  python cluster_checks.py prompts LOG --sheets-root DIR [--vggt-root DIR]   # output of vsibench --print-prompt
-  python cluster_checks.py smoke A.jsonl B.jsonl --n 20                       # smoke runs: video only, with a sheet
-  python cluster_checks.py revision Qwen/Qwen3.5-2B OUT                       # the cached snapshot the runs load
-
-prompts: for each printed question, the video's "<t seconds>" labels must be exactly the sheet's frame timestamps
-(scene_sheet.frame_timestamps, one per pair of frames), every time in the sheet's visible ranges must be one of them, the sheet
-must appear in the prompt as render_sheet writes it, and the whole prompt must be build_sheet_prompt's.
-"""
+"""Checks for the README's Runs checklist, run on the cluster before the 11 runs."""
 import argparse
 import datetime
 import json

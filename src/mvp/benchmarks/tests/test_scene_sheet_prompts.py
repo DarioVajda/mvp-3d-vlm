@@ -1,7 +1,4 @@
-"""Checks of scene_sheet_prompts.py on test_scene_sheet's synthetic sheets (questions 1 and 2, scene s/1). CPU only.
-
-  PYTHONPATH=src python -m unittest discover -s src/mvp/benchmarks/tests -v      (from the repository root)
-"""
+"""Checks of scene_sheet_prompts.py on test_scene_sheet's synthetic sheets (questions 1 and 2, scene s/1)."""
 import contextlib
 import io
 import tempfile

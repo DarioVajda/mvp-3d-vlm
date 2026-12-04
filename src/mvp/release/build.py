@@ -1,16 +1,4 @@
-"""Export one trained xattn_aligned (pe="3d") checkpoint as a self-contained Hugging Face repo, and verify it.
-
-  python -m mvp.release.build --size 2B --out data/release/SpaceTimeVLM-2B
-
-  1. reference: the checkpoint as trained (FusionVL, LoRA unmerged) answers a few VSI-Bench questions per question
-     type (32 frames, one question per batch); answers and first-step logits are kept;
-  2. merge: LoRA folded into Qwen's weights (routed experts exactly as PEFT folds them at run time); one state dict
-     with Qwen's names plus geometry.{vggt, point_head, mergers, aligned};
-  3. write: code (hub/*.py and VGGT's modules, flattened), config, weights (save_pretrained), processor, generation
-     config, licenses, model card;
-  4. verify: reload with the model card's lines (AutoModel, trust_remote_code), every tensor bitwise equal to step 2,
-     the same questions again, through prepare/answer and through chat() on the video file. Report in verify.json.
-"""
+"""Export one trained xattn_aligned (pe="3d") checkpoint as a self-contained Hugging Face repo, and verify it."""
 import argparse
 import gc
 import json

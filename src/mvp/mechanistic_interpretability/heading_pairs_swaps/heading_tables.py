@@ -1,19 +1,4 @@
-"""The heading table of the paper (tab:heading): what swapping a layer-9 representation between the two questions of a
-heading pair does to the answer, per model, mean of two seeds, rooms weighted equally (pairs within room, rooms equally;
-heading_report.nest). Original video; fusion on unless the row says otherwise. Reads the stored logits of heading_swaps
-(results/explainability/revsi/heading_v1/heading/<run>/logits.npy); no model is run.
-
-Columns
-  log-odds shift   side-only pairs: change of S = logsumexp(right options) - logsumexp(left options) toward the other
-                   question's side (eff_S); front/back-only pairs: the same for F (eff_F)
-  switched (pp)    share of answers on the other question's side (side_to_src, fb_to_src) minus that share without an
-                   edit at the same fusion setting (q/identity/target), in percentage points
-Rows: Q at the facing object's name, top principal directions and random subspaces of the same rank there, Q with fusion
-off, Q at the target's name, and the whole hidden state at the facing object's name.
-
-Output results/explainability/paper_figs/heading_table.json, and the table printed (per seed and mean).
-  PYTHONPATH=src .venv/bin/python -m mvp.mechanistic_interpretability.heading_pairs_swaps.heading_tables
-"""
+"""The heading table of the paper (tab:heading)."""
 import json, os
 import numpy as np
 from mvp.mechanistic_interpretability import ROOT

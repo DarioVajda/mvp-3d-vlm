@@ -1,21 +1,4 @@
-"""J-lens / J-space readout on trained v7 checkpoints, at the cells the saliency maps marked as influential. No training.
-
-Follows Anthropic's estimator (transformer-circuits.pub/2026/workspace; github.com/anthropics/jacobian-lens, fitting.py):
-J_l = mean over source positions p of sum_{p' >= p} d h_final[p'] / d h_l[p]; the lens of h is unembed(J_l h).
-
-Two lenses per model, because the paper fits on text only and our question is about visual tokens:
-  text    wikitext prompts, 128 tokens, source = all positions past the first 16
-  visual  VSI videos at 8 frames (the training protocol) with geometry on; source = the visual tokens only
-Readouts, 32 frames (the evaluation protocol), same cells for every model:
-  cells   top-5 cells of additive_s0's saliency map (sum of dest_0..2) and 5 random cells as the control; last 12 text tokens
-  raw       top tokens of the lens at that (layer, position)
-  contrast  top tokens of the lens minus the mean lens over 64 random cells of the video (what is specific to this cell)
-  delta     geometry arms: top tokens of W_U J_l (h_on - h_off), what the injection itself pushes toward
-  jspace    sparse nonnegative decomposition of h - mean(h) over the rows of W_U J_l (greedy, k = 25, NNLS refit)
-  ranks     rank of spatial words, of the question's own words and of the correct answer, for the statistics
-
-  jspace.py [--models lora_s0 additive_s0 xa3_both_s0] [--prompts 100] [--videos 6] [--per-type 2]
-"""
+"""J-lens / J-space readout on trained v7 checkpoints, at the cells the saliency maps marked as influential."""
 import argparse, gzip, json, math, os, re, sys, time
 sys.path.insert(0, "src")
 import numpy as np

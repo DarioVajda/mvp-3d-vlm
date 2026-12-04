@@ -1,8 +1,4 @@
-"""Do trimmed boxes make object sizes and room sizes more accurate? Dev scenes only (the 50 of dev_scenes.txt).
-Object size: the named object's row seen in the most frames (then the larger box), its longest side in cm; room size:
-the largest `room` row's floor area (the two box axes least aligned with gravity) in m^2. Scored by VSI-Bench's MRA
-against the truth. Scales as relation_fixes: (1) priors, (6) median of priors / room height / door height, and the
-oracle (diagnostic, uses gold); every scale is computed from the current (untrimmed) sheets."""
+"""Do trimmed boxes make object sizes and room sizes more accurate?"""
 import csv, runpy, sys
 from pathlib import Path
 import numpy as np, pandas as pd

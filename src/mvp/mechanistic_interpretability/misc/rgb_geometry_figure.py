@@ -1,11 +1,4 @@
-"""What Q looks like. (a) SpaceTime-VLM seed 1, whose Q is a single direction: the coordinate of the layer-9 question
-tokens along Q (mean over the question tokens), per mirror pair, under the four 2x2 inputs; colour = the side the model
-answers on the original video. Sign of Q oriented so that 'right' answers are positive. (b) How similar the single-
-direction Q of every checkpoint is (|cosine|; a random pair of directions in 2,048 dimensions: about 0.02).
-Data: results/explainability/revsi/rgbgeo_v1/<run>/{coords,logits}.npy, results/explainability/revsi/upstream/question/<run>/das_bases.npz.
-Output results/explainability/paper_figs/see_q.{png,pdf}.
-  PYTHONPATH=src python3 src/mvp/mechanistic_interpretability/misc/rgb_geometry_figure.py   (login python3: matplotlib, no model)
-"""
+"""Figure of the direction Q at the layer-9 question tokens under the 2x2 (RGB x geometry) mirror inputs."""
 import os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 sys.path.insert(0, f"{ROOT}/src")

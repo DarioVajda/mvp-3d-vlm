@@ -1,17 +1,4 @@
-"""One-question test of the v10 object-saliency pipeline. No training.
-
-For one VSI-Bench question at 32 frames (the evaluation protocol, the same frames as explain_saliency.py):
-  1. object masks: the question's object phrases (objwords.objects) -> OWLv2 boxes -> SAM 2 masks, per frame, pooled to
-     each frame's own merged-token grid (fraction of each cell covered; portrait frames handled by image_grid_thw)
-  2. saliency for each checkpoint, as explain_saliency.py: grad x input at Qwen's visual embedding (vis) and at the
-     geometry injection of layers 0..2 (dest_k); xattn also returns the attention weights
-  3. metrics: object enrichment (share of a map's mass on an object's cells / share of cells it covers, over the frames
-     where it is detected); xattn: attention mass from object X's cells to object Y's cells, against the same mass
-     under the 3D bias alone, and the size of the learned q.k logits against the bias
-  4. a figure: frames with masks, and the maps of each model
-
-  python -m mvp.explain.one_question --id 3004 --runs 2B_v9_fmix_additive_s0 2B_v10_xa3_qknu_s0 --step 5750
-"""
+"""One-question test of the v10 object-saliency pipeline."""
 import argparse, json, math, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

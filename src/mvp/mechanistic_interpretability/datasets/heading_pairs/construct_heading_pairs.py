@@ -1,38 +1,4 @@
-"""CPU selection check of the ReVSI observer-heading study and the item list its runs read. No model is loaded: the
-tokenizer and image processor of Qwen3.5-2B, the benchmark's 3D annotation and its videos only. A follow-up to the mirror
-study (interchange, das_method): there the source of an edit was the same question on the mirrored video; here
-it is another question about the same video in which the observer faces another object.
-
-The inputs are the frozen manifests of the hand-off archive (copied unchanged to <out>/handoff/, hashes checked against
-its SHA256SUMS). Nothing is filtered here: every disagreement is written to <out>/select/check.json and printed.
-
-Terms
-  heading pair   two generated four-option questions about one video with the same anchor (where the observer stands) and
-                 the same target, and two facing objects. Member 0 and member 1 are heading_index 1 and 2 of the manifest.
-                 Both members show the same option list. side-only: the correct quadrant differs in left/right only;
-                 front/back-only: in front/back only.
-  reflection     the same question on the video with every frame flipped left-right; the correct side is exchanged
-  spans          token ranges [lo, hi) of the anchor, facing and target names, relative to the first token of the question
-                 ("If"), as in the manifest
-  parts          a partition of the question tokens (first token of the question .. "?"), used by every edit:
-                   prefix  "If I am standing by the <anchor>"     identical in both members of a heading pair
-                   facing  the facing name
-                   target  the target name
-                   pre     the other tokens before the target name (" and facing the", ", is the")
-                   post    the tokens after the target name (" to my front-left, ... or back-right?")
-
-Checks (check.json): hashes; the room partition of the packaged split; object ids against names; quadrants and angular
-margins recomputed from the 3D boxes (revsi_labels.coordinates); pair types, option letters and the reflected labels; the
-published question where the manifest names one; videos and their 32 frame indices; and, on the fully rendered input
-(system prompt, 32 frames, chat template), the spans, the alignment of the two members (same tokens outside the facing
-name, facing names of equal length), the option lines (four lines of five tokens, also with permuted letters) and the
-query token of the colour and direction prompts.
-
-Output <out>/select/: items.json (pairs, their members and reflected labels, parts; the colour/direction contexts),
-check.json.
-
-  python -m mvp.mechanistic_interpretability.datasets.heading_pairs.construct_heading_pairs --handoff <extracted archive> [--out results/explainability/revsi/heading_v1]
-"""
+"""CPU selection check of the ReVSI observer-heading study and the item list its runs read."""
 import argparse, collections, csv, hashlib, json, os, shutil, sys
 sys.path.insert(0, "src")
 import numpy as np

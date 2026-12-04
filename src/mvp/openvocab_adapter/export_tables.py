@@ -1,11 +1,4 @@
-"""Collect every scene's results into four flat CSV tables for analysis: tasks/openvocab_adapter/results/data/*.csv.
-
-  python src/mvp/openvocab_adapter/export_tables.py [--results tasks/openvocab_adapter/results]
-
-One row per object, camera, comparison criterion and SAM 3 frame, each tagged with dataset, scene, frame selection
-and run (adapted = the saved VGGT outputs, native = OpenVocab-4D's own VGGT). Needs only the standard library; the
-column meanings are in tasks/openvocab_adapter/results/data/README.md.
-"""
+"""Collect every scene's results into four flat CSV tables for analysis: tasks/openvocab_adapter/results/data/*.csv."""
 import argparse
 import csv
 import json

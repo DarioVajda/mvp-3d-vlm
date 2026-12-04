@@ -1,12 +1,4 @@
-"""Upload the exported repos (mvp.release.build) as Hugging Face model repos and add them to the collection.
-
-  HF_TOKEN=... python -m mvp.release.upload [--only README.md LICENSE "examples/*" --] data/release/SpaceTimeVLM-2B [...]
-
-The token is read from HF_TOKEN by huggingface_hub; it is never printed. New repos are created private; existing
-repos are updated in place and keep their visibility. --only uploads just the files matching those patterns.
-Afterwards the Hub's file list and LFS sha256 are checked against the local files, and the result is written to
-<folder>/../upload_<name>.json.
-"""
+"""Upload the exported repos (mvp.release.build) as Hugging Face model repos and add them to the collection."""
 import hashlib
 import json
 import sys

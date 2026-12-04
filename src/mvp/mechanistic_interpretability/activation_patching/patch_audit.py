@@ -1,31 +1,4 @@
-"""Audit of single patches of patch_modules.py whose effect on the margin is large: is the effect what the patch is
-meant to measure? For each question and each (component, position set), with the clean run (geometry of the video)
-and the mirror run (geometry of the mirrored video, patch_both.set_mirrored_geometry) of one model:
-
-  clean_into_mirror   the mirror run with the component's output at the positions set to the clean run's values
-                      (the patch of patch_modules.py)
-  mirror_into_clean   the reverse: the clean run with the mirror run's values there
-  self_patch          each run patched with its own values at the positions: must reproduce the run
-
-Stored for every run: the logit of every option letter, the margin m = z_gt - logsumexp(z_alt), p_gt, the picked
-letter and the top token of the vocabulary (forward_conditions.read_answer; float32 logits at the last position).
-
-Stored for every patched run, as largest absolute differences of the recorded component values (bf16):
-  site_before_edit_vs_base            the patched component's output as computed, against the unpatched run it is
-                                      patched into: 0 if nothing upstream of it changed
-  upstream_vs_base                    the same for every component that runs before the patched one
-  after_edit_at_positions_vs_source   the value the model continued with, at the patched positions, against the
-                                      run the values come from: 0 if the patch wrote what it should
-  after_edit_elsewhere_vs_base        the same at all other positions, against the unpatched run: 0 if the patch
-                                      wrote nowhere else
-  downstream_changed                  how many of the components after the patched one differ from the unpatched run
-"Before" and "after" are in the order in which the components ran (recorded by the hooks). Every hook must fire once.
-size: norms of the two runs' values at the patched slice and of their difference, and their cosine.
-repeat: the mirror run repeated untouched (largest difference of any component, and of the margin): the numerical floor.
-pilot: the margins stored by patch_modules.py for the same question and patch (--pilot), and the differences.
-
-  python -m mvp.mechanistic_interpretability.activation_patching.patch_audit --run 2B_v10_xa3_qknu_s0 --ids 1107 1252 --patches "mix@10|V" "mix@7|question"
-"""
+"""Audit of single patches of patch_modules.py whose effect on the margin is large."""
 import argparse, glob, json, os, sys, time
 sys.path.insert(0, "src")
 import torch

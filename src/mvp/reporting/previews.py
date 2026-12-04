@@ -1,10 +1,4 @@
-"""Transcode the VSI-Bench videos linked from README.md to VP8 .webm (data/previews/<dataset>/<scene>.webm).
-
-The original videos are H.264, which VS Code's built-in media preview cannot play; VP8 webm plays there.
-
-  slurm/submit.sh -J previews -t 00:30:00 -- python -m mvp.reporting.previews
-  ... python -m mvp.reporting.previews --videos scannetpp/09c1414f1b        # specific videos instead
-"""
+"""Transcode the VSI-Bench videos linked from README.md to VP8 .webm (data/previews/<dataset>/<scene>.webm)."""
 import argparse
 import re
 

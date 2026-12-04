@@ -1,41 +1,4 @@
-"""v5 on the dev scenes (GPU): one SAM 3 run per scene with pipeline_v4's prompts on all 128 frames, then the
-revamped tracker four ways (CONFIGS) on the same masks. The sheets are made afterwards on a CPU (v5_postprocess.py).
-
-v5 is the revamped pipeline (`revamped-pipeline`, CODE_COMMIT: SAM 3 on the 128 VGGT frames, tracks joined by 3D
-overlap, the mask depth rule, tracks kept from 4 of 128 frames, sheets in upright axes) with pipeline_v4's prompts and
-post-processing. Its code is CODE_COMMIT's, which this branch has had since the merge of 2026-11-25 (6ead380): --code
-(default: this repository) must have those files (CODE_FILES, checked before anything runs). For each scene of
---scenes:
-
-  geometry  the branch's question_scene_sheet.ensure_geometry with --frames all: the 128 frames, cameras and dense
-            depth converted into <work>/<dataset>__<scene>/all/scene/, and its upright frame (upright.json). A
-            folder there that already is that conversion (geometry_ready) is used as it is, so a scene's geometry
-            can also come from an earlier run of the branch (its out_smoke/<dataset>__<scene>/all/scene/)
-  SAM 3     every SAM 3 prompt of the scene's questions under pipeline_v4's prompt set (rerun_detection, "fixed_v2":
-            the questions' prompts with multi-word names kept together, plural names, and SYNONYMS_V2), on all 128
-            frames, keeping each detection from rerun_detection.SAVE_MIN_SCORE (0.2) with its score: masks/sam3_raw/
-            (rerun_detection.run_sam3, sam3_infer.py's format). A finished run is reused; prompts it lacks are added
-            (rerun_detection.merge_sam3)
-  pooled    one mask set per object name (rerun_detection.pool_masks: a name's SAM 3 prompts pooled, the lower of two
-            detections from different prompts dropped at IoU >= 0.5): masks/fixed_v2/
-  tracking  for each of CONFIGS, the branch's tracker (milestone4_video.py) on the pooled masks with its settings
-            (association overlap, depth rule mask, the branch's OVERLAP_OPTIONS, re-identification on), the config's
-            detection score and min_points, in a copy given --det-score and per-track scores (patch_tracker):
-            <out>/<config>/<dataset>__<scene>/all/scene/{tracks/, cameras.npz, adapter_report.json, upright.json}
-            and one sheet folder per question, sheets/q<id>/question.json (no objects.csv), then DONE.json
-
-Each (config, scene) with a DONE.json is skipped, and a scene finished in every config is not touched at all (no
-geometry, SAM 3 or pooling; unfinished_scenes), so the run continues after a stop and a later stage with the same
---out reuses an earlier stage's scenes. Masks, frames and depth stay in --work; --out holds only what the sheets are
-made from (with the dense depth of data/vggt, which every dev scene has). In stages (README, "v5 on the dev scenes"):
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/v5_dev.py \
-      --scenes experiments/2026-11-18-scene-sheet-formats/dev_scenes_stage1.txt --work <work> --out <out>  # 16 scenes
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/v5_dev.py \
-      --scenes experiments/2026-11-18-scene-sheet-formats/dev_scenes.txt --work <work> --out <out>  # stage 2: the 34 others
-
-The patched tracker is written next to the branch's (PATCHED_TRACKER, ignored by git).
-"""
+"""v5 on the dev scenes (GPU)."""
 import argparse
 import hashlib
 import json

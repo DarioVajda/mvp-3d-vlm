@@ -1,10 +1,4 @@
-"""Render conditions B (gold, csv) and C (gold_relations, csv) for every question of a sheets root, exactly as the eval
-renders them (scene_sheet.render_sheet), without a model: it fails if any question has no index row or does not
-render, and prints per question type how many questions get relations and the sheets' lengths in characters.
-
-  PYTHONPATH=src python experiments/2026-11-19-gold-sheet-relations/check_sheets.py --sheets-root <root> \
-      --questions data/raw/VSI-Bench/test.jsonl [--ids <question ids>]
-"""
+"""Render conditions B (gold) and C (gold_relations) for every question as the eval does, without a model."""
 import argparse
 import json
 import sys

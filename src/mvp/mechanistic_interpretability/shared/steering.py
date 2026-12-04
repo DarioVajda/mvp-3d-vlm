@@ -1,47 +1,4 @@
-"""Interventions on the ReVSI-32 relative-direction prompts at the frozen end-of-question site (a follow-up to the
-two-site readout test; the site is the one frozen by question_states --select from discovery rooms only).
-
-Terms
-  recipient    a four-option toward prompt (kind "direction"), original or mirrored video; 636 per run
-  quadrant     front-left, front-right, back-left, back-right; every logit array is stored in this order (QUADS)
-  qend, preopt, t   the "?" ending the question, the newline after "Options:", the last prompt position
-  site         res@L at qend, L and the family frozen in question_selection.json ("site"; primary)
-  comparison   res@L' at preopt ("comparison" of the same file)
-  final        mix@15 at t, the second site of the original two-site test (directions.npz, L15_attn_t)
-  scan<l>      res@l at qend for l in SCAN_LAYERS: discovery recipients only, descriptive
-  u_LR, u_FB   unit directions at a site, fitted on discovery direction prompts only: "dom", the difference of the class
-               means (right - left, front - back), and "logistic", the readout direction of question_states --confirm
-  m            mean state of the discovery direction prompts at the site; p_ax(h) = (h - m) . u_ax
-  g_ax         class gap on discovery: mean p_ax of the positive class minus mean p_ax of the negative class
-
-Edits of the state h at one position of one layer output (float32, written back in the model's dtype)
-  steer     h' = h + alpha g_ax u_ax, alpha in ALPHAS (positive: towards right / front)
-  ctrl      h' = h + alpha g_ax v, v a unit control direction (same shift norm as the dom steer of that axis):
-            "perm": dom direction of permuted labels (question_states's rule: labels permuted across the original
-            prompts of discovery, the mirrored prompt keeping the rule of its pair), "cov": v = Xc' z / sqrt(n),
-            z standard normal, i.e. a random direction with the covariance of the discovery states; N_CTRL each
-  transfer  the projections on the named axes are set to those of a source prompt s (from its saved state):
-            h' = h + U' G^-1 (p(s) - p(h)), U the rows u_ax, G = U U'; "full": h' = saved state of s
-            source "mirror": the same question on the mirrored video (side exchanged, front/back kept);
-            source "natural": K_NAT prompts of the diagonally opposite quadrant, original videos, other rooms of the
-            same partition, prompts that all four runs answer correctly first (seeded by question id; same for all runs)
-  remove    the projections are set to 0 (the discovery mean, "mean") or to the midpoint of the class means ("mid")
-Option orders: order 0 is the printed one; in order k the option texts are shifted cyclically by k letters, so that every
-quadrant sits at every letter once. A subset of the conditions is repeated in orders 1..3.
-
-Forward passes. Per recipient one pass over the tokens before qend with the model as evaluated (geometry of the video
-on), keeping the cache; every condition is then a pass over the tokens from qend to t on a copy of that cache, the edit
-applied by a forward hook. No fusion happens in the second pass (it acts on visual tokens only; text queries are off in
-these checkpoints). Checks stored per recipient: the unedited cached pass against the stored full pass of
-states (letter logits, pick) and the state at the three main sites against the saved one; for the first --check
-recipients three edited conditions are also run as full-sequence passes.
-
-Output results/explainability/revsi/steer/<run>/: logits.npy float32 [recipients, conditions, 4] (letter logit of each quadrant, NaN
-where a condition does not apply), mass.npy [recipients, conditions] (probability of the four letters under the full
-vocabulary), checks.npy, conditions.json, recipients.json, meta.json.
-
-  python -m mvp.mechanistic_interpretability.shared.steering --run 2B_v10_xa3_qknu_s0 [--limit 6 --strict]
-"""
+"""Interventions on the ReVSI-32 relative-direction prompts at the frozen end-of-question site."""
 import argparse, collections, copy, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

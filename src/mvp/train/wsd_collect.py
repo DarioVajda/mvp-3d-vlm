@@ -1,14 +1,4 @@
-"""Gather a wsd trunk's decay branches (mvp.train.run --schedule wsd) into one table and into the trunk's W&B run.
-
-  python -m mvp.train.wsd_collect results/train/<trunk> [--no-wandb]
-
-Per branch <trunk>/branches/step<N>/: dev accuracy after the decay (its log.jsonl), and full VSI-Bench at 32 frames
-(eval/vsi_f32_full.jsonl: overall, per task and on the debiased subset). Next to it, the trunk's own dev accuracy at
-step N, before the decay. Writes <trunk>/branches.json. Then reopens the trunk's W&B run (wandb_run.json; the trunk
-has finished, so nothing else writes to it) and logs one row per branch under decay/, against the x-axis
-decay/trunk_step = N: each decay/* metric becomes one curve over the branch points in the trunk's own run.
-Branches that have not finished are skipped and listed.
-"""
+"""Gather a wsd trunk's decay branches (mvp.train.run --schedule wsd) into one table and into the trunk's W&B run."""
 import argparse
 import json
 from pathlib import Path

@@ -1,13 +1,4 @@
-"""Why the log-odds shift says more than the switch rate: the heading swap of Q at the facing object's name, every
-left/right pair and recipient (SpaceTime-VLM, both seeds pooled, fusion on, original video).
-  (a) the shift of the left/right log-odds towards the other question's side, for Q and the two controls
-  (b) each answer's starting confidence in its own side against the shift Q gives it; it switches when the shift is
-      larger than the starting confidence (above the diagonal)
-Data: results/explainability/revsi/heading_v1/heading/<run>/logits.npy via heading_report.Heading (no model is run).
-Output results/explainability/paper_figs/logodds_vs_accuracy.{png,pdf}; the per-answer values in results/explainability/paper_figs/logodds_vs_accuracy.npz.
-  PYTHONPATH=src .venv/bin/python src/mvp/mechanistic_interpretability/misc/logodds_vs_accuracy_figure.py data   (torch)
-  PYTHONPATH=src python3 src/mvp/mechanistic_interpretability/misc/logodds_vs_accuracy_figure.py        (matplotlib)
-"""
+"""Why the log-odds shift says more than the switch rate."""
 import json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 sys.path.insert(0, f"{ROOT}/src")

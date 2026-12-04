@@ -1,36 +1,4 @@
-"""Sheets for explore.ipynb's extra conditions, written next to the original sheets, which stay untouched.
-
-  pipeline_oracle_scale  ORACLE UPPER BOUND: the pipeline sheet in metres, with each scene's scale fitted to its gold
-                         sheet (oracle_scales). Everything else is the pipeline's.
-  pipeline_v2            ALSO USES THE ORACLE SCALE: the pipeline sheet with split objects merged (merge_rows) and
-                         room/wall/floor/ceiling fragments removed (keep_row), in metres with the same oracle scale, so
-                         pipeline_v2 - pipeline_oracle_scale is the gain from merging and filtering alone.
-  gold_relations         the gold sheet plus precomputed relations between the objects the question names
-                         (relations): centre-to-centre distances in metres and, for relative-distance questions, which
-                         candidate is closest to the target. The coordinates stay.
-  gold_relations_v2      the same with closest-point (box-to-box) distances, as VSI-Bench's distance questions measure
-                         them, and the two classes' distance for absolute-distance questions.
-  pipeline_relations     pipeline_v2 (ORACLE scale) plus gold_relations_v2's relations, computed from its own rows.
-  pipeline_v2_intervals  pipeline_v2 (ORACLE scale) with each object's visible time intervals (render_intervals) in
-                         place of first_seen and num_frames, as scene_sheet.py writes them since 980cf00.
-  gold_csv_shuffled      the gold sheet with its rows in a random order fixed per question (render_shuffled), instead
-                         of sorted by label.
-  pipeline_v2_priors     pipeline_v2 with the scale estimated from typical object sizes (mvp.benchmarks.scene_scale,
-                         no gold) instead of the oracle's; pipeline_relations_priors adds the closest-point relations.
-
-As the eval's entry point, `python explore_sheets.py <mvp.eval.vsibench arguments>` runs mvp.eval.vsibench with the
-pipeline preamble replaced by EXPLORE_PREAMBLE (if set) and, with EXPLORE_RELATIONS=1, the relations appended to every
-rendered sheet (EXPLORE_RELATIONS=closest: closest-point distances); EXPLORE_INTERVALS=1 writes pipeline sheets with
-visible intervals and EXPLORE_SHUFFLE=1 shuffles gold sheets' rows. pipeline_v3's fixes (fix_sheet):
-EXPLORE_UNDETECTED=1 adds a line naming the question's objects that have no row in the pipeline sheet, telling
-the model to use the video for them; EXPLORE_NO_SIZE=size_questions leaves the size columns out of an
-object-size question's pipeline sheet. EXPLORE_RELATIONS=v3 (pipeline_v3_dedup_relations, relation_text) appends,
-for relative-direction questions, the direction the sheet's rows imply and, for absolute and relative distance
-questions, the closest-point distances between the named objects. EXPLORE_RELATIONS=v4 (pipeline_v4) appends each
-question's relations from relations_v4.json in the sheets folder (relations_v4.py). Nothing else in the eval changes.
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/explore_sheets.py  # see sheet_quality.py --v2
-"""
+"""Sheets for explore.ipynb's extra conditions, written next to the original sheets, which stay untouched."""
 import csv
 import itertools
 import json

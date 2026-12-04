@@ -1,13 +1,4 @@
-"""Per-pixel VGGT depth maps for the 75 scenes of vggt_vsibench_75 (an add-on to that export).
-
-Per scene, out_depth/scenes/<dataset>/<scene>/depth.npz:
-  depth  float16 [128, H, W]  VGGT depth, same frames, pixels, world frame and scale as cameras.npz of the main export
-  conf   float16 [128, H, W]  VGGT depth confidence (>= 1; higher is better)
-
-Checks each scene: unprojecting this depth with the shared cameras and taking the per-patch median reproduces
-patch_points.npz of the main export. Usage (login node; numpy only, no model):
-  .venv/bin/python tasks/vggt_data/export_depth.py [--out tasks/vggt_data/out_depth]
-"""
+"""Per-pixel VGGT depth maps for the 75 scenes of vggt_vsibench_75 (an add-on to that export)."""
 import argparse
 import csv
 import shutil

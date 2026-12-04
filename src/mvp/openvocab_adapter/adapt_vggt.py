@@ -1,23 +1,4 @@
-"""Convert the saved VGGT reconstruction of one scene into OpenVocab-4D's geometry files.
-
-No model is run and the source data is only read. Output, in --out:
-
-  frames/         byte-identical copies of the selected frames, under their original names
-  cameras.npz     extrinsic [S,3,4] float32, intrinsic [S,3,3] float32, image_paths [S]
-  depth.npz       depth [S,H,W] float16, conf [S,H,W] float16; only with --dense-dir or --patch-depth
-  adapter_report.json   selection, source frame indices, every validation result, where the depth came from
-
-With --dense-dir, depth.npz is VGGT's per-pixel depth, checked against the patch points. Without it, depth.npz is not
-written and the pipeline's track and fuse stages cannot run, unless --patch-depth asks for an approximation: each
-14x14 patch gets the camera depth of its exported patch point (the median of VGGT's points in that patch) and its
-mean confidence. That is coarser than the dense depth, so it comes with a warning and is recorded in
-adapter_report.json ("depth_source": "patch_points"). The comparison in hpc/ always uses the dense depth.
-
-  py src/mvp/openvocab_adapter/adapt_vggt.py --preset smoke5
-  py src/mvp/openvocab_adapter/adapt_vggt.py --preset eval32 --dense-dir <folder with depth.npy, depth_conf.npy>
-  py src/mvp/openvocab_adapter/adapt_vggt.py --preset eval32 --patch-depth
-  py src/mvp/openvocab_adapter/adapt_vggt.py --frames list:0,40,80 --label three_frames
-"""
+"""Convert the saved VGGT reconstruction of one scene into OpenVocab-4D's geometry files."""
 import argparse
 import json
 import shutil

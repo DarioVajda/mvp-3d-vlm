@@ -1,21 +1,4 @@
-"""GPU checks of the hybrid arm (additive + AlignedXAttn on a shared merger trunk) before training, with the v7 options
-of the aligned arm (pe="3d", 3D RoPE, 3D-distance bias). One GPU, about 10 minutes; a real 8-frame micro-batch.
-
-  1. Structure: one merger per injection point with the additive head (mlp.2, zero) and the key / value head (xa,
-     non-zero) on the shared trunk; trainable parameters = the xattn_aligned arm's + one 4096 x D head per point.
-  2. Init loss == base model's (both added terms are zero).
-  3. Additive path: an additive-arm model with non-zero merger output layers and LoRA, its weights copied into the
-     hybrid (shared trunk + mlp.2) with W_o = 0 -> the same per-question loss.
-  4. Cross-attention path: an xattn_aligned model with perturbed W_o, its merger copied into the trunk + xa head and
-     its AlignedXAttn copied, additive head zero -> the same loss.
-  5. Both paths on: the update at each injection point equals the sum of the two single-path updates (hook outputs).
-  6. Gradients: at init they reach LoRA, the additive head and W_o only; the shared trunk, xa and W_q / W_k / W_v get
-     none (both heads that read the trunk are zero, as in the additive arm's merger; W_o = 0, as in xattn_aligned);
-     with both non-zero every new parameter (and nu) gets one.
-  7. Generation, save/load round trip, time and peak memory of 8 questions fwd + bwd.
-
-  slurm/submit.sh -J check_hybrid -t 00:40:00 -- python -m mvp.fusion.checks.hybrid
-"""
+"""GPU checks of the hybrid arm (additive + AlignedXAttn on a shared merger trunk) before training."""
 import argparse
 import os
 import tempfile

@@ -1,10 +1,4 @@
-"""Figure C.2 of the report: mirror pairs from ReVSI-32, discovery rooms, mean of two seeds (band: the two seeds).
-(a) share of answers that move to the mirrored side when only one decoder layer reads the mirrored video
-(vread/L<l>); (b) the same when the states of one group of tokens are replaced after a layer (joint/question, visual,
-joint/tail_not_t). Data: results/explainability/revsi/interchange/report.json (interchange_report.py).
-Output results/explainability/revsi/paper_figs/side_layers.{png,pdf}.
-  PYTHONPATH=src python3 -m mvp.mechanistic_interpretability.mirror_layer_map.mirror_layers_figure   (matplotlib, no model)
-"""
+"""Figure C.2 of the report: mirror pairs from ReVSI-32, discovery rooms, mean of two seeds (band: the two seeds)."""
 import glob, json, os
 import matplotlib
 matplotlib.use("Agg")

@@ -1,19 +1,4 @@
-"""Figures of the heading study (heading_report.py), drawn with PIL after docs/chart_style.md (no GPU). Every dot is
-one room (the unit of the study); a bar is the mean over rooms. Nothing is fitted or selected here.
-
-  results/explainability/revsi/heading_v1/figs/
-    layer9_rooms.png   SpaceTime-VLM, edit after layer 9, original video, fusion on: transfer toward the source by room.
-                       Side-only pairs: the learned subspace at the target name against random subspaces, principal
-                       components and the whole state, then the other locations. Front/back-only pairs: what the same
-                       edit does to front/back (specificity of the left/right subspace).
-                       Exploratory columns: "between names" and "whole question" (not among the pre-specified locations).
-    option_lines.png   the four checkpoints, edit at the option lines, by label shift: side transfer counted by the
-                       direction text of each line and by the letter it showed in the source (label-only control)
-    wording.png        front/back score F on the published confirmation questions, agreements against exceptions of the
-                       wording guess (stored unedited logits)
-
-  python -m mvp.mechanistic_interpretability.misc.heading_figs [--smoke]
-"""
+"""Figures of the heading study (heading_report.py), drawn with PIL after docs/chart_style.md (no GPU)."""
 import argparse, json, math, os, sys
 sys.path.insert(0, "src")
 import numpy as np

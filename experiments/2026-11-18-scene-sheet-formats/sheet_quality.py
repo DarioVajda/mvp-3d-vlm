@@ -1,11 +1,4 @@
-"""Pipeline vs gold scene sheets: are the objects a question names in each sheet, how their counts and relative sizes
-compare, which pipeline sheets are empty. Writes sheet_quality.md (next to this file) in full; reads the sheets only.
-
-  PYTHONPATH=src python experiments/modified_2026-11-18-scene-sheet-formats/sheet_quality.py \
-      [--root data/scene_sheets_75] [--vggt-root data/vggt] [--out experiments/modified_2026-11-18-scene-sheet-formats/sheet_quality.md]
-
---vggt-root is only needed for the example sheets' visible ranges, in seconds (each video's meta.json).
-"""
+"""Pipeline vs gold scene sheets: object presence, counts and relative sizes, and which pipeline sheets are empty."""
 import argparse
 import csv
 import json

@@ -1,33 +1,4 @@
-"""The follow-up CoT variants (F1-F3) against the structured-CoT pilot's conditions A, C, D and E on the same questions;
-writes analysis.md and errors.csv into the results folder.
-
-  PYTHONPATH=src python experiments/2026-11-25-concise-math-cot/analysis.py --results <out> \
-      --sheets-root tasks/openvocab_adapter/out_full [--baselines results/zeroshot/vsibench/structured_cot/explore200]
-
-Scores are VSI-Bench's (score_final, as every condition was scored), x100. The computing score is the mean of the three
-computing tasks' scores (summarize). Comparisons are question by question, on the questions every condition answered:
-better / worse / same, an exact two-sided sign test, Holm within each family (FAMILIES), and a paired bootstrap 95%
-interval of the computing score's difference (questions resampled within each question type, the same resample for
-every condition, as 2026-11-19-structured-cot/analysis.py). With fewer than FULL questions per task the report says it
-is exploratory.
-
-errors.csv has one row per (condition, question) for the CoT conditions with what can be measured automatically (cut
-off, no answer line, the number or letter read, whether it equals the centre-distance or closest-point rule computed
-from the gold sheet, a metres-for-centimetres slip, whether the gold sheet's own rule disagrees with the ground truth)
-and empty columns for what needs reading the reply (object identification, attribute extraction, operation, arithmetic,
-unit, notes). A reply that contains the sheet's numbers or ids is not counted as correct reasoning. Two flags check
-whether a reply took F3's worked example for its own: its answer is the example's (1.059 m, 183 cm), or it quotes two or
-more of the example's numbers that the question's own sheet does not have; F1 and F2, which never see the example, are
-the control.
-
---model-size (exploratory, README "Model size"): Qwen3.5-9B against Qwen3.5-2B on the same questions
-(model_size_ids.txt) and prompts: a table per model and condition, and one Holm family of contrasts (9B F1 - 9B C,
-2B F1 - 2B C, their difference, 9B C - 2B C, 9B E - 2B E), each a per-question contrast of scores with its sign test and
-paired bootstrap interval. Writes model_size.md into the results folder.
-
-  PYTHONPATH=src python experiments/2026-11-25-concise-math-cot/analysis.py --results <out> --sheets-root <out_full> \
-      --model-size
-"""
+"""The follow-up CoT variants (F1-F3) against the structured-CoT pilot's conditions on the same questions."""
 import argparse
 import csv
 import functools

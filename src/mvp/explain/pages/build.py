@@ -1,14 +1,4 @@
-"""Build the static pages in results/explainability/pages/ from the saved results (CPU only; light enough for the login node).
-
-  python -m mvp.explain.pages.build objsal     object_saliency_v10/single_question_3004/   (results/explainability/objsal_test*, detail_v10_3004)
-  python -m mvp.explain.pages.build two        object_saliency_v10/two_direction_questions/ (results/explainability/detail_v10)
-  python -m mvp.explain.pages.build final      final_results_v10_v11/                       (branch evals, results/explainability/ablation_v10)
-  python -m mvp.explain.pages.build jspace     jspace_v7/                                   (results/explainability/jspace_v7; mvp.explain.jspace.build_page)
-  python -m mvp.explain.pages.build all
-
-Each page is a template in pages/templates with its data inlined at /*DATA*/ (and /*EXAMPLE*/). Frames are the
-evaluation's 32 uniform frames, saved at 320x240; mask sheets outline the cells a mask covers by more than 25%.
-"""
+"""Build the static pages in results/explainability/pages/ from the saved results (CPU only)."""
 import json, os, runpy, sys
 
 import numpy as np

@@ -1,15 +1,4 @@
-"""SITE-Bench (franky-veteran/SITE-Bench: 8,068 multiple-choice questions, 4,449 on single images or image sets and
-3,619 on videos, gathered from 30-odd existing benchmarks, in 6 spatial categories) data, prompts and metrics.
-
-Prompt and scoring follow GeoThinker's lmms-eval task (tasks/SITE), whose settings DK-VLM uses: the images (or 32
-uniform frames of the video, as for the other video benchmarks), then "These are frames of a video.\n{question}\n
-Options:\nA. ...\nB. ...\nAnswer with the option's letter from the given choices directly." (options that are images
-appear as "<image>", the images in the order given); at most 16 new tokens; the first word of the prediction
-(trailing "." stripped) must equal the answer letter, case-insensitively. Overall = SITE's official chance-adjusted
-accuracy over all questions, 100 * sum(acc - 1/K) / sum(1 - 1/K) with K options (SITE-Bench eval_scripts/aggregate.py;
-GeoThinker's SITE_CAA); "category_mean" = mean raw accuracy of the 6 categories (GeoThinker's SITE_score).
-1,121 of the video questions are on VSI-Bench videos.
-"""
+"""SITE-Bench (franky-veteran/SITE-Bench)."""
 import json
 import pathlib
 import string

@@ -1,16 +1,4 @@
-"""Tests of the definitive experiments' code (CPU, no model, no data beyond the repository):
-
-  definitive.py           the runs table against README.md section 4 and the eval's own option checks; the excluded
-                          scenes and the analysed questions (README.md 2.3) and the checks that use them; locks; a run
-                          made once, resumed, and skipped when done; a cut-off last line
-  drop_excluded.py        the excluded questions taken out of a run made before, byte for byte, and its summary
-  build_pipeline_v4.py    the upright cameras (the same pixels for the same points), the upright direction rule (the
-                          registered rule in camera 0's axes, turned), and heights along z (the registered room height
-                          when the cameras' down is -z)
-  analysis.py             the macro score, the paired bootstrap and the comparison table on made-up runs
-
-  PYTHONPATH=src python -m unittest discover -s experiments/definitive_experiments -p "test_*.py"
-"""
+"""Tests of the definitive experiments' code (CPU, no model, no data beyond the repository)."""
 import contextlib
 import io
 import json

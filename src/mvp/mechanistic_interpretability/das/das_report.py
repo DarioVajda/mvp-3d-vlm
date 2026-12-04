@@ -1,24 +1,4 @@
-"""Report of the learned subspaces at the upstream sites of das_method.py (no GPU; reads
-results/explainability/revsi/upstream/<site>/<run>/). A follow-up to the interchange map and the final-site subspaces
-(interchange_report.py), whose terms and outcomes are used here.
-
-Terms (those of das_method.py and interchange_report.py, plus)
-  baseline      the unedited pass from the start of the site in the condition's option order ("base", "o<j>/base")
-  direction     to_src: side-only mirror pairs (baselines of the condition's order), the pick becomes the source's baseline
-                pick; apart/to_dir: natural sources, the pick becomes the source's pick
-  letter        to_letter: the pick becomes the quadrant that the recipient's prompt (in the condition's order) prints next to
-                the letter of the source's pick in the source's printed order. For a mirror source in order 0 it equals
-                to_src; for orders 1..3 and natural sources the two differ (natural: apart/* keep the pairs where they do)
-  keep_fb       all recipients: the pick keeps the front/back half of the baseline pick
-  unchanged / lr / fb / diag   natural sources, pairs whose two baseline picks are both correct (diagonally opposite)
-Families: <head>/<source>[/<align>] as in das_method; "natural" pools the up to K_NAT sources of a recipient; "o123/"
-pools the three re-ordered prompts; "rand" pools the random subspaces; "star" is k* of the run and site (das.json).
-Estimates: [point, lower, upper, recipients with a value, denominator]; 95% intervals from 2,000 room-bootstrap resamples.
-Subsets: disc, conf (confirmation rooms are held out from subspace fitting, the choice of k and the choice of the site
-layer); /joint, /front, /back, /<dataset>.
-
-  python -m mvp.mechanistic_interpretability.das.das_report [--out results/explainability/revsi/upstream] [--runs ...]
-"""
+"""Report of the learned subspaces at the upstream sites of das_method.py (no GPU)."""
 import argparse, json, os, re, sys
 sys.path.insert(0, "src")
 import numpy as np

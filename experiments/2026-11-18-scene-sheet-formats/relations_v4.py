@@ -1,28 +1,4 @@
-"""pipeline_v4's sheets: pipeline_v3_dedup's sheets in metres with the median scale, and the relations of each question
-in relations_v4.json (explore_sheets.relation_text, mode "v4", appends them).
-
-The scale of a scene (metres per sheet unit) is the median of three estimates, none fitted to gold:
-  priors        scene_scale's scale from typical object sizes of the unmerged rows (CALIBRATION x prior_ratio, or
-                FALLBACK), as pipeline_v3 used it
-  room height   ROOM_HEIGHT / the scene's floor-to-ceiling extent: the depth of the 16 frames (pixels with confidence at
-                least the frames' 55th percentile, every 4th pixel), unprojected with the cameras, measured along
-                gravity (the mean of the cameras' down axes), from the 1st to the 99th percentile
-  door height   DOOR_HEIGHT / the extent along gravity of the scene's largest door row, if the scene has one
-(with no door row, the median of two is their mean). Every pipeline sheet's positions and sizes are multiplied by it
-(explore_sheets.write_sheets, "oracle"), for every question of the scene, object-size questions included.
-
-The relations, the same sentences as pipeline_v3_dedup_relations (mode "v3"), only when the shown sheet has a row
-for every object the question names:
-  relative direction            the direction the shown sheet's rows imply (explore_sheets.direction_relation)
-  absolute / relative distance  the closest-point distances (explore_sheets.relations, "closest") between the shown
-                                sheet's rows with their boxes from --trimmed (trimmed_sheets.py): the same tracks,
-                                frames and centres, boxes from the 10th-90th percentile of each object's points
-                                instead of their full extent, scaled by the same scale
-The sheet shown keeps the full-extent boxes. scales_v4.json records each scene's three estimates and the median.
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/relations_v4.py --sheets <pipeline_v3_dedup sheets> \
-      --trimmed <trimmed_sheets.py's sheets> --runs <run folder> [...] --scenes <scene list> --out <new folder>
-"""
+"""pipeline_v4's sheets: pipeline_v3_dedup's sheets in metres with the median scale."""
 import argparse
 import csv
 import json

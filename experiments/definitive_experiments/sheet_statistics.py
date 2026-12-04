@@ -1,30 +1,4 @@
-"""Experiment 7: pipeline_v4's scene sheets against their gold counterparts, without a model (7_sheet_statistics.md).
-
-Reads pipeline_v4's sheets root (build_pipeline_v4.py: each question's pipeline sheet and its gold sheet, with the same
-object names), the trimmed boxes its relations use (the build's work folder), and VSI-Bench's questions; runs on a CPU.
-
-  PYTHONPATH=src python experiments/definitive_experiments/sheet_statistics.py [--root R] [--trimmed T] [--write-file]
-
-Writes <DEF_OUT>/sheet_statistics/: 7.md (the Results block; --write-file also puts it in 7_sheet_statistics.md) and one
-CSV per unit: questions.csv, classes.csv (scene x named class), objects.csv (pipeline rows matched to gold objects),
-pairs.csv (pairs of single-object classes), scenes.csv. Every measure is summarised by n, mean, std, median, 10th and
-90th percentile. The units and rules (7_sheet_statistics.md, Design):
-
-  classes        a scene's named classes (the questions' prompts without `room`, scorecard.named) less room fragments.
-                 Their rows come from the undeduplicated sheet folders (a class's rows are the same in each); gold's
-                 from the scene's gold sheets
-  alignment      per scene, gold ~ s R_z(yaw) p + t (z up in both) from every row and gold object of the named classes:
-                 RANSAC over pairs of same-class candidates from two classes, scored by one-to-one matches within
-                 INLIER m, refitted on them (align_scene); aligned with MIN_INLIERS matches from two classes or more.
-                 Its scale is gold's metres per pipeline metre (v4's scale error); a full 3D similarity on the matches
-                 gives the tilt between the two ups (MIN_TILT or more)
-  matching       under the scene's alignment: a row is near a gold object of its class when its centre is within MARGIN
-                 m of the gold box; each row goes to its nearest one. A gold object with no row near is missed, with two
-                 or more split; a row near none is a false row; a row whose box holds two or more gold centres is a
-                 merge. One-to-one pairs (closest centres first, among near pairs) give the size and position errors;
-                 a pair's position error is measured under a rigid least-squares fit (the sheet's own metres) on the
-                 alignment's matches of the other classes (leave one class out)
-"""
+"""Experiment 7: pipeline_v4's scene sheets against their gold counterparts, without a model (7_sheet_statistics.md)."""
 import argparse
 import itertools
 import json

@@ -1,16 +1,4 @@
-"""Offline evaluation of relation fixes: since the model copies precomputed relations, each fix is scored by its
-relation values against the truth (absolute distance: VSI-Bench MRA; relative distance: closest-object accuracy), on the
-final test's distance questions and on dev200's. Scales are metres per sheet unit:
-  priors        scene_scale (CALIBRATION 0.8417, the unmerged rows' typical sizes): the scale the final test used
-  oracle        fitted to the gold sheet (explore_sheets.oracle_scales): a diagnostic upper bound, uses gold
-  room height   2.5 m / the floor-to-ceiling extent of the scene's points (16 frames, confident depth), measured along
-                gravity, estimated as the mean of the cameras' down axes
-  door height   2.0 m / the largest door row's extent along gravity, where the scene has a door row; else priors
-  per-dataset   (a) the priors scale with one calibration constant per dataset, (b) one fixed scale per dataset:
-                both FITTED ON DEV SCENES (those with a reliable oracle fit); dev results are in-sample
-  median        the median of priors, room height and door height (where there is a door)
-  >=2 frames    relations only when every named object's row is seen in at least 2 frames (priors scale)
-Nothing is fitted on the final test's scenes except the oracle (diagnostic)."""
+"""Offline evaluation of relation fixes: each fix's relation values scored against the truth."""
 import csv, json, math, re, sys
 from collections import defaultdict
 from pathlib import Path

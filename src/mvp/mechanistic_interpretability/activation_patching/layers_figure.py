@@ -1,12 +1,4 @@
-"""Figure C.1 of the report: share of the geometry on/off margin gap recovered by patching geometry-on hidden states into the
-fusion-off run, per decoder layer and position set (SpaceTime-VLM seed 0, 211 relative-direction questions).
-L344 data-chart style (docs/chart_style.md) with the report exceptions: no chart title and no source line.
-Data: results/explainability/patch_both_v10/by_gpu/patch_both_gpu.json, "all211" -> "recovered" (mean and 95% interval over videos),
-from the records of src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py (on2off).
-
-Output <out dir>/onoff_layer_profile.{png,pdf} (default results/explainability/paper_figs).
-  python3 src/mvp/mechanistic_interpretability/activation_patching/layers_figure.py [<patch_both_gpu.json> [<out dir>]]   (matplotlib)
-"""
+"""Figure C.1 of the report: share of the geometry on/off margin gap recovered by patching, per decoder layer."""
 import glob, json, os, sys
 import matplotlib
 matplotlib.use("Agg")
