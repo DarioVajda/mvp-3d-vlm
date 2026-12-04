@@ -32,12 +32,12 @@ Download the checkpoints from [Hugging Face](https://huggingface.co/collections/
 
 Each checkpoint is a complete model (LoRA merged, VGGT-1B included); the base models are listed for reference:
 
-| SpaceTimeVLM checkpoint | Base model | VSI-Bench |
-| --- | --- | ---: |
-| [SpaceTimeVLM-2B](https://huggingface.co/DarioVajda/SpaceTimeVLM-2B) | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) + [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) | 69.22 |
-| [SpaceTimeVLM-4B](https://huggingface.co/DarioVajda/SpaceTimeVLM-4B) | [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) + [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) | 71.97 |
-| [SpaceTimeVLM-9B](https://huggingface.co/DarioVajda/SpaceTimeVLM-9B) | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) + [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) | 73.29 |
-| [SpaceTimeVLM-35B-A3B](https://huggingface.co/DarioVajda/SpaceTimeVLM-35B-A3B) | [Qwen3.5-35B-A3B](https://huggingface.co/Qwen/Qwen3.5-35B-A3B) + [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) | 73.22 |
+| SpaceTimeVLM checkpoint | Base model | VSI-Bench | Overall (spatial benchmarks) |
+| --- | --- | ---: | ---: |
+| [SpaceTimeVLM-2B](https://huggingface.co/DarioVajda/SpaceTimeVLM-2B) | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) + [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) | 69.22 | 57.85 |
+| [SpaceTimeVLM-4B](https://huggingface.co/DarioVajda/SpaceTimeVLM-4B) | [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) + [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) | 71.97 | 61.94 |
+| [SpaceTimeVLM-9B](https://huggingface.co/DarioVajda/SpaceTimeVLM-9B) | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) + [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) | 73.29 | 64.50 |
+| [SpaceTimeVLM-35B-A3B](https://huggingface.co/DarioVajda/SpaceTimeVLM-35B-A3B) | [Qwen3.5-35B-A3B](https://huggingface.co/Qwen/Qwen3.5-35B-A3B) + [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) | 73.22 | 66.95 |
 
 The 500k question-answer pairs they were trained on are the [SpaceTimeVLM-500K](https://huggingface.co/datasets/DarioVajda/SpaceTimeVLM-500K) dataset.
 
