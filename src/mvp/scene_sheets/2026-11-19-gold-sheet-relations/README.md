@@ -69,7 +69,7 @@ paper backs as an assumption. -->
 
   The model uses relations it is given but does not compute them from the coordinates. **40 questions is noisy**: one
   question moves a task's score by 20 points and the overall by about 2.5. The pilot's predictions are on Google Drive
-  (`MyDrive/mvp/ssf_explore_results/`), not in the repository, and it ran the code at `b381205` with the relations
+  (`MyDrive/mvp/ssf_explore_results/`), not in the repository, and it ran the code at `b93f34f` with the relations
   added by `explore_sheets.py`.
 - **Closest points:** all 428 absolute-distance and 379 relative-distance questions of the 2,728 say "Measuring from
   the closest point of each object". On the pilot's 5 absolute-distance questions, closest-point distances between gold
@@ -141,11 +141,11 @@ paper backs as an assumption. -->
 | Format | csv | Among the best and the shortest in the format experiment; the pilot's format |
 | Relations | Closest-point distances (`--sheet-source gold_relations`, the same text as the pilot's `gold_relations_v2`) | VSI-Bench's distance questions measure between closest points (Background) |
 | Which questions get relations | As `gold_relations_v2`, unchanged: the table of distances between every two objects of different named classes for every question whose gold sheet has at least two of them (3,210 of 5,130; 1,992 of the 2,728); the closest-point answer line only for absolute- and relative-distance questions | The pilot's and structured-cot's condition; distance types and the other types with relations are reported apart (Metrics) |
-| Gold sheets | Built again for all 288 scenes with the current code (`build_gold_sheets.py`, into `tasks/openvocab_adapter/out_full`), the 75 scenes included; not the 75-scene sheets of `run_sheets.sh` | One build, from one commit, for every question keeps the full run and the fallback the same, whichever copy of the 75-scene sheets a machine has. Since `980cf00` a gold box is turned to fit its object; `scene_sheets_75.zip` (Drive, 18 Nov, and its local copies) was built before it, with larger axis-aligned extents (2,643 of its 2,728 `objects.csv` differ in the sizes, none in the positions). Which sheets structured-cot read is not recorded; its answers fit the rebuilt sheets and not that zip (Log, the explore200 preview) |
+| Gold sheets | Built again for all 288 scenes with the current code (`build_gold_sheets.py`, into `tasks/openvocab_adapter/out_full`), the 75 scenes included; not the 75-scene sheets of `run_sheets.sh` | One build, from one commit, for every question keeps the full run and the fallback the same, whichever copy of the 75-scene sheets a machine has. Since `1313b0c` a gold box is turned to fit its object; `scene_sheets_75.zip` (Drive, 18 Nov, and its local copies) was built before it, with larger axis-aligned extents (2,643 of its 2,728 `objects.csv` differ in the sizes, none in the positions). Which sheets structured-cot read is not recorded; its answers fit the rebuilt sheets and not that zip (Log, the explore200 preview) |
 | Prompts | `prompts_full.jsonl`: each question's SAM 3 prompts, extracted once with spaCy 3.8 / `en_core_web_md` 3.8.0 (`extract_prompts.py`, on Colab, `prompts_full.ipynb`) | The gold sheets are then built with numpy only, the same on any machine; the prompts of the 2,728 questions are identical to the 75-scene sheets' |
 | Decoding | 2,048 new tokens, final answer scored (`--final-answer`) | The format experiment's and the pilot's settings: replies were bare answers, and the same rule scores every condition |
-| Sheet only (D, E) | `--no-video`: the same prompt as B and C without the video and without its sentence ("These are frames of a video."), so it starts with the sheet; same model, decoding and answer rule | The proposal's success criteria ask for frames only, sheet only and both, with their token cost. Added before any run; A–C's prompts are unchanged (checked for all 5,130 questions against `f3fdf2f`) |
-| Runs | All five at one commit, none reused | The renderer has changed since the format experiment (`980cf00`, `080acf4`, `6642c48`) |
+| Sheet only (D, E) | `--no-video`: the same prompt as B and C without the video and without its sentence ("These are frames of a video."), so it starts with the sheet; same model, decoding and answer rule | The proposal's success criteria ask for frames only, sheet only and both, with their token cost. Added before any run; A–C's prompts are unchanged (checked for all 5,130 questions against `4da42c6`) |
+| Runs | All five at one commit, none reused | The renderer has changed since the format experiment (`1313b0c`, `196a53a`, `cd7fb45`) |
 
 ## Configuration
 
@@ -233,8 +233,8 @@ training: none
 <!-- One row per run. Output: the folder with the predictions (.jsonl), the summaries and the run's freeze.txt or
 environment.txt. -->
 
-All commands run from the repository root on the cluster, on `scene_sheet_formats` at `b0ed3c1` or later (D and E need
-`1abeca4`'s `--no-video` fix, and B and C `b0ed3c1`'s frame check; the commits in between stop B and C), in the project's environment, with `PYTHONPATH=src` where shown. Nothing here needs spaCy or a
+All commands run from the repository root on the cluster, on `scene_sheet_formats` at `a016cca` or later (D and E need
+`216e302`'s `--no-video` fix, and B and C `a016cca`'s frame check; the commits in between stop B and C), in the project's environment, with `PYTHONPATH=src` where shown. Nothing here needs spaCy or a
 GPU except the eval.
 
 **1. Inputs (CPU, about a minute).** VSI-Bench's questions must be the version the prompts were taken from, and every
@@ -312,11 +312,11 @@ made at (`git rev-parse HEAD`) in the Log.
 
 | Run | Conditions | Task or command | Output | Commit |
 |---|---|---|---|---|
-| A | A | the first command above | `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/qwen3_5_2B_A_video.jsonl` | `0f7c5f2` |
-| B | B | the second | `.../qwen3_5_2B_B_gold_csv.jsonl` | `0f7c5f2` |
-| C | C | the third | `.../qwen3_5_2B_C_gold_relations_csv.jsonl` | `0f7c5f2` |
-| D | D | the fourth | `.../qwen3_5_2B_D_gold_csv_no_video.jsonl` | `0f7c5f2` |
-| E | E | the fifth | `.../qwen3_5_2B_E_gold_relations_csv_no_video.jsonl` | `0f7c5f2` |
+| A | A | the first command above | `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/qwen3_5_2B_A_video.jsonl` | `fcecda6` |
+| B | B | the second | `.../qwen3_5_2B_B_gold_csv.jsonl` | `fcecda6` |
+| C | C | the third | `.../qwen3_5_2B_C_gold_relations_csv.jsonl` | `fcecda6` |
+| D | D | the fourth | `.../qwen3_5_2B_D_gold_csv_no_video.jsonl` | `fcecda6` |
+| E | E | the fifth | `.../qwen3_5_2B_E_gold_relations_csv_no_video.jsonl` | `fcecda6` |
 
 **Cost:** about 20–30 GPU minutes on one B200 for A–C (15,390 answers) and the checks, estimated from the format
 experiment, whose checks and eleven runs of the same model and frames (30,008 answers) took 31 minutes there. D and E
@@ -446,7 +446,7 @@ tokens), and every D and E prediction has `"n_frames": 0`.
   - Gold sheets and relations are an upper bound: the 2B copies given distances whether right or wrong (pipeline
     tests), so with a pipeline sheet the distance gain is only as good as the pipeline's distances.
   - B − A without counting and C − A are descriptive, outside the two Holm families.
-  - The runs were made at `0f7c5f2`, before `b0ed3c1`; that commit changes only a frame check that gold sheets skip,
+  - The runs were made at `fcecda6`, before `a016cca`; that commit changes only a frame check that gold sheets skip,
     and the prompts of A–E for all 5,130 questions are the same at both (Log, 2026-11-25).
 - **Next:**
   - Give the relations only to the questions whose answer they state (absolute and relative distance); on appearance
@@ -474,7 +474,7 @@ tokens), and every D and E prediction has `"n_frames": 0`.
   named classes in the sheet, not only distance questions), so that the results compare with the pilot's and
   structured-cot's. An optional run on the full VSI-Bench is described, with what it needs (gold sheets for 213 more
   scenes and a gold-only index) and its cost. The checks now use the format experiment's `cluster_checks.py`, into
-  which the broad-exploration copy was merged (`6011ba7`); it checks the sheets' `visible` field. No condition,
+  which the broad-exploration copy was merged (`29214cf`); it checks the sheets' `visible` field. No condition,
   setting or question of the 75-scene plan changed.
 - 2026-11-24, before any run: the plan moves to the full VSI-Bench (5,130 questions, 288 scenes), with the 75 scenes
   kept as a fallback. Gold sheets need only VSI-Bench's labels, so every scene can have them:
@@ -486,11 +486,11 @@ tokens), and every D and E prediction has `"n_frames": 0`.
   - `build_gold_sheets.py` builds all 288 scenes' gold sheets and the index with numpy only. It ran locally twice with
     the same hashes (Runs), with no failed sheet, and `check_sheets.py` rendered B and C for all 5,130 questions.
   - Building the 75 scenes again and comparing with a local copy of their sheets (`data/scene_sheets_75`) showed
-    that this copy predates `980cf00`, which fitted the gold boxes to their objects: the positions are the same, the
+    that this copy predates `1313b0c`, which fitted the gold boxes to their objects: the positions are the same, the
     extents differ in 2,643 of 2,728 sheets. The runs use the new build for every question, the fallback included.
     (The next entry: structured-cot's answers do not fit this copy.)
 - 2026-11-24, a preview, not a result of this experiment: `preview_explore200.ipynb` (Colab, one L4) ran B and C on
-  structured-cot's 200 explore200 questions with the gold sheets rebuilt at `87f3685` (the README's hashes), reusing
+  structured-cot's 200 explore200 questions with the gold sheets rebuilt at `8549544` (the README's hashes), reusing
   structured-cot's video-only run after checking that its frames and input lengths are this code's.
   - The runs started from empty files (the eval reported 0 of 200 done; `.started` markers with the commit and the
     sheets' hash) and took 3.7 and 3.8 minutes. B scored 52.1 and C 62.7 overall.
@@ -498,7 +498,7 @@ tokens), and every D and E prediction has `"n_frames": 0`.
     lengths and frames.
   - Which sheets structured-cot read is not recorded (its notebook takes a sheets zip by name; `run_info.json` does not
     list it). The zip of that name on Drive, `scene_sheets_75.zip` (18 Nov, 68.6 MB; compared through a download of the same
-    date and size), predates `980cf00`: for these
+    date and size), predates `1313b0c`: for these
     200 questions 28 of its gold `objects.csv` equal the rebuild and 172 differ in the sizes, and B's and C's prompts
     rendered from it differ in the same 172. structured-cot's answers fit the rebuilt sheets, not that zip: 25 of 25
     absolute-distance answers in C equal the rebuilt closest-point distance (1 of 25 the zip's; question 783: 1.174,
@@ -511,26 +511,26 @@ tokens), and every D and E prediction has `"n_frames": 0`.
   are added, because the proposal's success criteria ask for frames only, sheet only and both, with their token cost.
   The eval's new `--no-video` sends the sheet and the question as text (the prompt of B or C less the video and its
   sentence; tested in `test_scene_sheet.NoVideo`). A–C are unchanged: their prompts for all 5,130 questions equal
-  those at `f3fdf2f`. D and E's comparisons are a second Holm family, so the A–C analysis is as planned, and input
+  those at `4da42c6`. D and E's comparisons are a second Holm family, so the A–C analysis is as planned, and input
   tokens per condition are reported as the token cost.
 - 2026-11-24, before any run: each prediction now also records `n_prompt_tokens`, the question's own input length
   (`n_input_tokens` is the padded length of its batch of up to 8 questions, so it overstates short prompts). Nothing
   sent to the model changes; it is for the token cost of A–E.
 - 2026-11-25, before any run: `--no-video` stopped with a TypeError after its first video's questions (the progress
   line read the frame size, which a run without the video doesn't have); found by an exploratory sheet-only run of
-  pipeline_v4 (`src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/v4_sheet_only.md`), and fixed in `1abeca4` with an
+  pipeline_v4 (`src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/v4_sheet_only.md`), and fixed in `216e302` with an
   end-to-end test (`test_scene_sheet.NoVideo.test_run_without_video`). D and E, and E's smoke test, need that commit or
   later. Nothing sent to the model changes.
-- 2026-11-25, before any run: the revamped pipeline was merged into this branch (`6ead380`). Its eval checks each
+- 2026-11-25, before any run: the revamped pipeline was merged into this branch (`6610d7d`). Its eval checks each
   video's frames against the question's pipeline sheet, which an index of gold sheets only (`build_gold_sheets.py`'s)
-  does not have, so B and C stopped on their first video; `b0ed3c1` runs that check only for sheets that refer to
-  frames (pipeline sheets, cameras), with a test of B and C's setting. Rechecked at `b0ed3c1`: the gold build gives the
-  hashes above, and the prompts of A–E for all 5,130 questions are those at `0f7c5f2`. The runs need `b0ed3c1` or
+  does not have, so B and C stopped on their first video; `a016cca` runs that check only for sheets that refer to
+  frames (pipeline sheets, cameras), with a test of B and C's setting. Rechecked at `a016cca`: the gold build gives the
+  hashes above, and the prompts of A–E for all 5,130 questions are those at `fcecda6`. The runs need `a016cca` or
   later.
-- 2026-11-25: the five full-benchmark runs (A–E, 5,130 questions each) were made at `0f7c5f2`, which has
-  `1abeca4`'s `--no-video` fix and predates the merge (`6ead380`) whose frame check `b0ed3c1` fixes, so B and C ran
+- 2026-11-25: the five full-benchmark runs (A–E, 5,130 questions each) were made at `fcecda6`, which has
+  `216e302`'s `--no-video` fix and predates the merge (`6610d7d`) whose frame check `a016cca` fixes, so B and C ran
   without it. Qwen/Qwen3.5-2B at revision `15852e8c16360a2fea060d615a32b45270f8a8fc` (`model_revision.txt`). The
-  predictions and summaries are in `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/` (`c4d74df`).
+  predictions and summaries are in `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/` (`7873a54`).
 - 2026-11-27: results written with `make_table.py --results experiments/results/zeroshot/vsibench/gold_sheet_relations_full
   --sheets-root tasks/openvocab_adapter/out_full` and `--ids` all 5,130 question ids (the full run has no ids file;
   the script checks that each of A–E answered exactly them), into Results and `results.csv`. The Holm families are the

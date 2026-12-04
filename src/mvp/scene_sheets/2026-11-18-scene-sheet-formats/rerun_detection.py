@@ -44,7 +44,7 @@ RUNS = {
 # (merge_points.py, merge_threshold metres), the scale from the unmerged rows (scene_scale.SCALE_ROWS), sizes as
 # scene_sheet_creator.py at sizing_commit. Chosen on the 14 scenes of dev_scenes_15.txt that every run has
 # (pipeline_scorecard_rerun_fixed2_s040_min050_point_merge.md).
-FROZEN = {"pipeline_v3": dict(min_single_frame_score=0.5, merge_threshold=0.5, sizing_commit="50fe543")}
+FROZEN = {"pipeline_v3": dict(min_single_frame_score=0.5, merge_threshold=0.5, sizing_commit="1a519df")}
 # other common names of an object, chosen as plain English, never two names that are separate gold classes in the
 # same dev scene ("trash bin" is ScanNet's name and "trash can" ScanNet++'s; no dev scene has both)
 SYNONYMS = {

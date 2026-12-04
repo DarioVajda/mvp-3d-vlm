@@ -629,7 +629,7 @@ FRAME_TOKENS = re.compile(r"<\|video_pad\|> x (\d+)")
 
 
 def cot_steps():
-    """The CoT steps quoted in src/mvp/scene_sheets/2026-11-19-structured-cot/cot_prompt.md (generated at 6642c48)."""
+    """The CoT steps quoted in src/mvp/scene_sheets/2026-11-19-structured-cot/cot_prompt.md (generated at cd7fb45)."""
     text = (REPO / "src/mvp/scene_sheets/2026-11-19-structured-cot/cot_prompt.md").read_text()
     return [line[2:].strip() for line in text.splitlines() if line.startswith("> ")]
 

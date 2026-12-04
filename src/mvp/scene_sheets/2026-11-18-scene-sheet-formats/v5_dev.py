@@ -13,7 +13,7 @@ REPO = HERE.parents[3]
 sys.path.insert(0, str(HERE))
 import rerun_detection as rd  # noqa: E402
 
-CODE_COMMIT = "119e6035225f4cad9b82872f9ba900ea6ab0afc3"  # revamped-pipeline, the tree v5_postprocess.py was ported on
+CODE_COMMIT = "2cda3012317e4548ef1c02c19394ceeaa5482016"  # revamped-pipeline, the tree v5_postprocess.py was ported on
 CODE_FILES = {  # sha256 of the files of CODE_COMMIT the run uses
     "openvocab-4D-main/trackA/milestone4_video.py": "7531d411bdc1c7d70a85f7a148cdb9cc2f7d4e0bf984fdb87cbb5b778df0ed10",
     "src/mvp/openvocab_adapter/scene_sheet_creator.py": "a11bb8d20df773ba739d7371b58fc5850b737846a8dc80a8a8d1acb1c37304cc",

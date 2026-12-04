@@ -467,11 +467,11 @@ work (SAM 3, the tracker, Qwen) runs on Colab or the cluster.
 | 1 | local | `batch_inputs.py geometry --export <vggt zip> --depth <depth zip> --scenes <scene list> --dense-root data/vggt --out <inputs>` | a VGGT export and its dense-depth add-on (`vggt_vsibench_batch2.zip`, `depth_vsibench_batch2.zip`) | `data/vggt/<dataset>/<scene>/depth.npy`, `depth_conf.npy`, `frame_indices.npy`; `<inputs>/<dataset>__<scene>/subset-uniform16/scene/` (adapted cameras, frames, depth) and `questions.jsonl`; zipped as `rerun_inputs_<set>_geometry.zip` |
 | 2 | Colab CPU | `batch2_A_inputs.ipynb` (`batch_inputs.py questions`: the SAM 3 prompts, which need spaCy) | the code zip (`mvp-3d-vlm-rerun-batch2.zip`) and step 1's zip | `rerun_inputs_<set>.zip` |
 | 3 | Colab GPU | `rerun_detection_batch2_A.ipynb` (`rerun_detection.py` with `track_many.py`: SAM 3 at `3c879f3` and the tracker, settings `rerun_detection.RUNS["pipeline_v3"]`) | the code zip and step 2's zip | `runs/pipeline_v3/` on Drive, one `DONE.json` per finished scene (it resumes after a disconnect); unzip to `data/rerun/pipeline_v3_<set>` |
-| 4 | local | `pipeline_v3.py --run data/rerun/pipeline_v3_<set> --out data/rerun_sheets/pipeline_v3_<set> --scenes <scene list>` (settings `rerun_detection.FROZEN`) | step 3's tracks, `data/vggt`, VSI-Bench's gold metadata (downloaded if missing); without `--code` it builds the `src/` tree of the sizing commit `50fe543` itself | the sheets, and `<out>_unmerged` |
+| 4 | local | `pipeline_v3.py --run data/rerun/pipeline_v3_<set> --out data/rerun_sheets/pipeline_v3_<set> --scenes <scene list>` (settings `rerun_detection.FROZEN`) | step 3's tracks, `data/vggt`, VSI-Bench's gold metadata (downloaded if missing); without `--code` it builds the `src/` tree of the sizing commit `1a519df` itself | the sheets, and `<out>_unmerged` |
 | 5 | local | `dedup_sheets.py --sheets data/rerun_sheets/pipeline_v3_<set> --runs data/rerun/pipeline_v3_<set> --out data/rerun_sheets/pipeline_v3_dedup2_<set>` | step 4's sheets, step 3's track scores | the deduplicated sheets |
-| 6 | local | `trimmed_sheets.py --run data/rerun/pipeline_v3_<set> --unmerged data/rerun_sheets/pipeline_v3_<set>_unmerged --scenes <scene list> --code <src tree at 50fe543> --out data/rerun_sheets/pipeline_v3_trim10_<set>` | steps 3 and 4, `data/vggt` | the same rows with 10th–90th percentile boxes |
+| 6 | local | `trimmed_sheets.py --run data/rerun/pipeline_v3_<set> --unmerged data/rerun_sheets/pipeline_v3_<set>_unmerged --scenes <scene list> --code <src tree at 1a519df> --out data/rerun_sheets/pipeline_v3_trim10_<set>` | steps 3 and 4, `data/vggt` | the same rows with 10th–90th percentile boxes |
 | 7 | local | `relations_v4.py --sheets data/rerun_sheets/pipeline_v3_dedup2_<set> --trimmed data/rerun_sheets/pipeline_v3_trim10_<set> --runs data/rerun/pipeline_v3_<set> --scenes <scene list> --out data/rerun_sheets/pipeline_v4_<set>` | steps 3, 5 and 6, `data/vggt` | pipeline_v4's sheets in metres, `relations_v4.json`, `scales_v4.json`; zipped as `scene_sheets_pipeline_v4_<set>.zip` |
-| 8 | Colab GPU | `final_test2.ipynb` (A_video and pipeline_v4; it checks its inputs' hashes before running) | `mvp-3d-vlm.zip` (`git archive b381205`), the question ids, `explore_sheets.py`, `src/mvp/benchmarks/scene_scale.py`, step 7's zip; VSI-Bench's videos from Hugging Face | `ssf_final2_results/` (predictions, summaries, `preregistered_test.csv`) |
+| 8 | Colab GPU | `final_test2.ipynb` (A_video and pipeline_v4; it checks its inputs' hashes before running) | `mvp-3d-vlm.zip` (`git archive b93f34f`), the question ids, `explore_sheets.py`, `src/mvp/benchmarks/scene_scale.py`, step 7's zip; VSI-Bench's videos from Hugging Face | `ssf_final2_results/` (predictions, summaries, `preregistered_test.csv`) |
 | 9 | local | `analyses/analyse_final2.py <results> <this folder> data/rerun_sheets/pipeline_v4_<set>` | step 8's results, step 7's sheets | the registered results recomputed, and the exploratory analyses |
 
 Run every local step from the repository root with `PYTHONPATH=src`. The notebooks are written for batch2_A; for
@@ -483,7 +483,7 @@ and the dev200 notebooks.
 
 ## v5 on the dev scenes (revamped tracker with pipeline_v4's prompts and post-processing)
 
-v5 combines the revamped tracker (`revamped-pipeline` at `119e603`: SAM 3 on all 128 VGGT frames, tracks joined by 3D
+v5 combines the revamped tracker (`revamped-pipeline` at `2cda301`: SAM 3 on all 128 VGGT frames, tracks joined by 3D
 voxel overlap, the mask depth rule, tracks kept from 4 of 128 frames, sheets in upright axes) with pipeline_v4's
 prompts (`fixed_v2`, synonyms pooled) and post-processing (point merge, question-conditioned dedup, median scale,
 trimmed-box relations). The plan, what the smoke scene showed and the dev comparison are in `v5_dev_plan.md`. Every
@@ -496,8 +496,8 @@ step is on the 50 dev scenes, to choose one of four tracking configurations; not
 | `v5-pts` | 0.55 | 300 |
 | `v5-ours` | 0.4 | 300 |
 
-**1. GPU (the cluster): `v5_dev.py`, in two stages.** The revamped code is `119e603`'s, merged into this branch on
-2026-11-25 (`6ead380`); `v5_dev.py` checks its files' SHA-256 before anything runs. Per scene, once: the 128-frame
+**1. GPU (the cluster): `v5_dev.py`, in two stages.** The revamped code is `2cda301`'s, merged into this branch on
+2026-11-25 (`6610d7d`); `v5_dev.py` checks its files' SHA-256 before anything runs. Per scene, once: the 128-frame
 geometry (the branch's `ensure_geometry`) and its upright frame, SAM 3 on every `fixed_v2` prompt and synonym of the
 scene's questions with each detection kept from 0.2, and the pooled masks. Then the four configurations' tracks on
 those masks, with a copy of the branch's tracker given `--det-score` and per-track scores (`v5_dev.patch_tracker`),
@@ -617,9 +617,9 @@ Step C of `v5_dev_plan.md` (dev200 with the VLM) needs all 50 scenes.
 
 **Agent prompt** for whoever runs step 1:
 
-> Pull `scene_sheet_formats` to `86a54bd` (or later) and follow `src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/README.md`,
+> Pull `scene_sheet_formats` to `9441887` (or later) and follow `src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/README.md`,
 > section "v5 on the dev scenes", step 1, **stage 1 only**, on one GPU. (1) Run `test_v5.py` (19 tests, 1 skipped;
-> any failure stops); `v5_dev.py` itself stops if the revamped code's files are not `119e603`'s. (2) Run the smoke
+> any failure stops); `v5_dev.py` itself stops if the revamped code's files are not `2cda301`'s. (2) Run the smoke
 > scene and check what the README lists for it: 1 of 1 scenes for each of the four configurations, `DONE.json`,
 > `summary.json` with association overlap, `min_track_frames` 4 and the configuration's `det_score`, a `scores.json`
 > per tracked name, 38 `question.json` folders, and the SAM 3 manifest with 128 frames and `min_score` 0.2. (3) Run
@@ -697,7 +697,7 @@ Step C of `v5_dev_plan.md` (dev200 with the VLM) needs all 50 scenes.
   more, and score lower for that reason alone. The parse rate now uses the same final-answer rule (`parsed(...,
   final=True)`, chosen by `compare_runs.parse_rate` and `cluster_checks.py smoke` when a run has `score_first`); the
   lmms-eval first-word score stays in each record as `score_first`.
-- 2026-11-19, the runs: Slurm job 228061, one B200 (ixb3), 31 minutes, at commit 07bad18 plus the uncommitted
+- 2026-11-19, the runs: Slurm job 228061, one B200 (ixb3), 31 minutes, at commit ca0ddc6 plus the uncommitted
   2,048-token fix (its diff is saved as `uncommitted.diff` next to the outputs). The checks passed: the prompts and
   timestamps matched, and the smoke test answered and parsed 20 of 20 for A and B (mean input 2,599 and 3,076
   tokens). The eleven runs ran side by side on the one GPU, then `make_table.py` wrote the Results. Results,
@@ -722,7 +722,7 @@ Step C of `v5_dev_plan.md` (dev200 with the VLM) needs all 50 scenes.
 - 2026-11-24: `pipeline_scorecard.py` changes, so that it can compare sheets made on all 128 frames (the pipeline's
   new default, `tasks/2026-11-24-dense-tracking.md`) with 16-frame ones:
   - "rows seen in only one frame" now counts the VLM's 16 frames as the prompt counts them (`mvp.benchmarks.scene_sheet`,
-    visibility `auto`), and on 16-frame sheets every number is unchanged (checked against the script at `87f3685` on
+    visibility `auto`), and on 16-frame sheets every number is unchanged (checked against the script at `8549544` on
     the 50 dev scenes)
   - new measures: rows per unique object, and the share of unique objects with two or more rows
   - new option `--scale oracle`: the priors scale's calibration was fitted on fragmented 16-frame rows, so it does not

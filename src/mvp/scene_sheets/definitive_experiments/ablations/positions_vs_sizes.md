@@ -90,12 +90,12 @@ once. On the questions where the pipeline finds every object the question names:
 
 | ID | Condition | Rows | `scene_sheet.repeats` | `scene_sheet.positions` | `scene_sheet.sizes` | Role | Run |
 |---|---|---|---|---|---|---|---|
-| A | Pipeline sheet as built | pipeline | kept | pipeline | pipeline | baseline (as built) | R9 (experiment 3, made at dcc25af), read on the subset |
+| A | Pipeline sheet as built | pipeline | kept | pipeline | pipeline | baseline (as built) | R9 (experiment 3, made at 290a093), read on the subset |
 | B | Pipeline sheet, repeats removed | pipeline | removed | pipeline | pipeline | baseline (the swaps' rows) | R23 |
 | C | Gold positions | pipeline | removed | gold | pipeline | treatment | R24 |
 | D | Gold sizes | pipeline | removed | pipeline | gold | treatment | R25 |
 | E | Gold positions and sizes | pipeline | removed | gold | gold | treatment | R26 |
-| F | Gold sheet | gold | – | gold | gold | upper bound | R3 (experiment 1, made at 3e8fe19), read on the subset |
+| F | Gold sheet | gold | – | gold | gold | upper bound | R3 (experiment 1, made at deb0a39), read on the subset |
 
 B–E answer only the subset's questions. A and F are the full runs, read on the same questions.
 
@@ -251,7 +251,7 @@ prompt:
 | The subset is the questions where the pipeline finds every named object, in aligned scenes: little relative distance or route planning, no room size | the subset's counts per type (Background) | the answer holds for these questions. It says nothing about missed objects |
 | A and F are full runs; B–E answer the subset alone, in other batches and at a later commit. Batches alone can change answers | on the subset's questions without repeats, A's and B's prompts are identical: the share of their answers that differ, and the score difference there, measure this noise | the swap comparisons (primary, first family) are among subset runs. Comparisons with A and F are read against that noise |
 | The later commit | the environment check (Runs and cost) | it stops unless the eval's code, the packages and the GPU type are R9's. Stated as a deviation from `../README.md` 2.1 |
-| R3 was made at 3e8fe19, before `run_log.jsonl` and `environment.json` existed, so its GPU and packages are not recorded | – | stated. Its prompt text is the same at 3e8fe19 as at dcc25af on all 5,125 analysed questions (checked 2026-11-30, although `scene_sheet.py` and the eval changed between them); the render check repeats this on the subset |
+| R3 was made at deb0a39, before `run_log.jsonl` and `environment.json` existed, so its GPU and packages are not recorded | – | stated. Its prompt text is the same at deb0a39 as at 290a093 on all 5,125 analysed questions (checked 2026-11-30, although `scene_sheet.py` and the eval changed between them); the render check repeats this on the subset |
 | A wrong alignment pairs rows with the wrong objects, and places gold positions wrongly | per scene, the pairs' median position term; in E, the distances between paired rows must equal gold's (render check) | list the scenes whose median position term is over 1 m; read the results without them as a check |
 | In C and E, the room rows keep pipeline positions while the named rows move to gold's, so they may no longer surround them | – | no subset question is about the room (room size is out) |
 | The subset differs from the estimate (from per-class counts only) | the build's counts | the subset is built from the root R9 reads, before any run |
@@ -351,7 +351,7 @@ Not run yet.
     are built on the cluster, and a file added here would change the code's tree between the ablation's jobs.
   - The pairing uses a Hungarian algorithm of its own: scipy is not in the eval's environment, which must stay R9's.
   - R3's environment was never recorded (experiment 1 predates `run_log.jsonl`), so its prompts are checked instead:
-    the same text at 3e8fe19 and now, on all 5,125 analysed questions.
+    the same text at deb0a39 and now, on all 5,125 analysed questions.
 
   Checked here, not on the real root (which only the cluster has): the tests (11, on made-up roots built with the gold
   build's own code), every gold row of the gold build against its labelled box (20,552 rows), and the analysis on R9,

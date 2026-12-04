@@ -501,6 +501,6 @@ an error. Pass `--no-frames --no-cameras` for a pipeline sheet with the same col
 | `common.py` | Paths, frame-selection presets and small helpers |
 | `tests/` | CPU-only tests |
 | `run_tests.sh` | Checks the packages the tests need, then runs them with the repository's `.venv` |
-| `tasks/openvocab_adapter/results/` | The small result files from the cluster (not tracked; the 10-scene run's are in git history before `90d3c45`) |
+| `tasks/openvocab_adapter/results/` | The small result files from the cluster (not tracked; the 10-scene run's are in git history before `d87d23d`) |
 | `tasks/openvocab_adapter/out/` | The large intermediate files (gitignored) |
 | `src/mvp/scene_sheets/openvocab-4D-main/trackA/saved_masks.py` | Lets milestones 3 and 4 reuse saved masks (`--masks-dir`) instead of running SAM 3 |

@@ -32,7 +32,7 @@ TASK_NAMES = {"object_counting": "Count", "object_abs_distance": "Abs. dist.", "
               "object_rel_direction": "Rel. dir.", "route_planning": "Route", "obj_appearance_order": "Order"}
 FRAME_TIME = re.compile(r"(?<![\d:])\d{1,2}:\d{2}(?![\d:])")  # mm:ss (the structured-cot pilot's loop rule)
 NARRATES, REPEATS = 10, 0.25
-GOLD_TWINS = d.GOLD_TWINS  # experiment 2's runs, at 0f7c5f2
+GOLD_TWINS = d.GOLD_TWINS  # experiment 2's runs, at fcecda6
 GOLD_TWIN_FILES = d.GOLD_TWIN_FILES
 START, END = "<!-- make_table:start -->", "<!-- make_table:end -->"
 
@@ -417,7 +417,7 @@ def experiment_3(debiased):
                              **{f"{c} − gold {c}": 100 * float(runs[c].loc[m, "score"].mean()
                                                                - twins[c].loc[m, "score"].mean()) for c in "BCDE"}})
         text += ["", "Third family (Holm over the four): pipeline − gold, against experiment 2's runs "
-                 f"({rel(GOLD_TWINS)}, made at 0f7c5f2: another commit and environment, stated as a "
+                 f"({rel(GOLD_TWINS)}, made at fcecda6: another commit and environment, stated as a "
                  "caveat).", "", comparison_table(third), "", "Per question type:", "",
                  md_table(per_type, ["Question type", "n"] + [f"{c} − gold {c}" for c in "BCDE"],
                           {f"{c} − gold {c}": (lambda v: f"{v:+.1f}") for c in "BCDE"})]

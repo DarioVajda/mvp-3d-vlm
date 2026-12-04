@@ -71,7 +71,7 @@ planning), with Holm within each family and score.
 | Decision | Choice | Why |
 |---|---|---|
 | Table format | csv | the csv rule (`README.md` 2.6). The 2026-11-25 redesign had chosen the markdown table (pilot: 44.6 against 38.4 with cameras) |
-| Camera format | the objects' format | the code's rule since `080acf4`; one control per format |
+| Camera format | the objects' format | the code's rule since `196a53a`; one control per format |
 | Text options | the defaults: timestamps in seconds, bridged visibility, move-then-turn steps, object directions along the floor | the pilot's variants of them stayed within a few points |
 | Relations | none | pipeline_v4's direction relation would state the answer the cameras could help with |
 | Reasoning | direct only | the pilot's CoT lowered every camera form; CoT is experiment 5 |

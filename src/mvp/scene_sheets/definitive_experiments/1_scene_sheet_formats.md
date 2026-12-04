@@ -34,7 +34,7 @@ The sheet's content is the same in every format.
 ## Background
 
 - **The 2026-11-19 gold runs** (`src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/README.md`, Results, G–K): Qwen3.5-2B on
-  2,728 questions, with gold sheets built before `980cf00` (boxes not yet fitted to their objects). Video only scored
+  2,728 questions, with gold sheets built before `1313b0c` (boxes not yet fitted to their objects). Video only scored
   43.2.
 
   | Format | Overall | Mean sheet tokens |

@@ -140,7 +140,7 @@ the model use the camera's path when answering at once does not?
 ### Conditions (run 2)
 
 Every sheet is the pipeline's (VGGT + SAM 3 + tracking), in metres (`--metric-scale priors`). The cameras are always
-written in the objects' format (the code's rule since `080acf4`), so each camera table has its objects-only control in
+written in the objects' format (the code's rule since `196a53a`), so each camera table has its objects-only control in
 the same format. The defaults are timestamps in seconds, bridged visibility, move then turn, and object directions
 along the floor. A blank cell is the default.
 
@@ -213,7 +213,7 @@ Each comparison is the first condition minus the second, with a bootstrap 95% in
 | Answer rule | `score_final` (`--final-answer`) in every condition | One rule for all, as the earlier pilots; parse rate with `parsed(..., final=True)` |
 | Batches | up to 8 questions of one video (`--batch-size 8`, `--token-budget 120000`, the eval's defaults) | As run 1, explore200 and the CoT pilot, which the reuse check needs |
 | Formats | csv, markdown table and text, plus the narrative; json and markdown key-value dropped | They were the worst object formats in the format experiment (31.3 and 25.5, against 34.9 and 35.1 for the tables), and their camera sheets are the longest (2,893 and 2,687 tokens on average), so they would cost the most and are the least likely to be used |
-| Camera format | the objects' format | The code's rule (`080acf4`); one control per format separates the camera effect from the format effect |
+| Camera format | the objects' format | The code's rule (`196a53a`); one control per format separates the camera effect from the format effect |
 
 ## Configuration
 
@@ -393,7 +393,7 @@ The full tables are in [`analysis_metres.md`](analysis_metres.md), written by `a
   sheet's count;
 - three CoT replies.
 
-All 200 questions ran in every condition, the CoT ones too, on a Colab L4. The code was `4bd6b39` plus the
+All 200 questions ran in every condition, the CoT ones too, on a Colab L4. The code was `098c12d` plus the
 uncommitted metre conversion. `video` was again the structured-CoT pilot's run, which passed the reuse check. The CoT
 table format is the markdown table: its direct `cam_markdown_table` scored 44.6 overall, against 38.4 for `cam_csv`
 (`cot_table.json`).
@@ -485,7 +485,7 @@ table format is the markdown table: its direct `cam_markdown_table` scored 44.6 
 The full tables are in [`analysis.md`](analysis.md), written by `analysis.py` from
 `experiments/results/zeroshot/vsibench/camera/explore200/`: scores per task and question type, every comparison with its interval,
 the answer letters, and the numeric answers. `video` was copied from the structured-CoT pilot's run, which passed the
-reuse check. All 200 questions ran in every condition, at commit `8f027cb`, in about 70 minutes on a Colab L4.
+reuse check. All 200 questions ran in every condition, at commit `ccf87fe`, in about 70 minutes on a Colab L4.
 
 | Condition | Overall | Direction and route | Without metric tasks | Right on direction and route, answer not B (31) | Answers B, multiple choice | Sheet tokens |
 |---|---:|---:|---:|---:|---:|---:|
@@ -582,7 +582,7 @@ conditions are worse than video only and the objects-only tables. Its caveats:
 - 2026-11-20: plan confirmed, with json and markdown key-value dropped (Decisions), leaving 14 conditions to run.
   Cameras stay in the objects' format. Status: planned.
 - 2026-11-21: `explore_camera.ipynb` written, from explore200.ipynb and the CoT pilot's notebook. Tested locally (RTX
-  3060 Laptop, a stand-in Drive folder, the same code zip), at commit `8f027cb`:
+  3060 Laptop, a stand-in Drive folder, the same code zip), at commit `ccf87fe`:
   - the data, fps and frame checks;
   - both prompt checks, in all 15 conditions;
   - the input lengths;
@@ -595,7 +595,7 @@ conditions are worse than video only and the objects-only tables. Its caveats:
   - The input lengths now come from the tokenizer, checked against the processor on one video (4 minutes down to 1).
   - The reuse check now compares batches as well as prompts. With batches of 2, `video` answered 1 of the 10
     questions differently from the batch-8 predictions.
-- 2026-11-21: run 1, on a Colab L4 on 2026-11-20, at commit `8f027cb`: all 200 questions in all 14 conditions, in
+- 2026-11-21: run 1, on a Colab L4 on 2026-11-20, at commit `ccf87fe`: all 200 questions in all 14 conditions, in
   about 70 minutes. `video` was copied from the structured-CoT pilot's `A_video` (reused.json), as the reuse check
   allowed. The notebook's results zip was unpacked into `experiments/results/zeroshot/vsibench/camera/explore200/`.
   `analysis.py` recomputes the scores and intervals from the predictions; they match the notebook's tables. It adds a
@@ -620,7 +620,7 @@ conditions are worse than video only and the objects-only tables. Its caveats:
     - the answer letters and the metres − relative comparison, now planned;
     - the CoT diagnostics of the structured-CoT pilot.
   - **The notebook:** `explore_camera_metres.ipynb`. Run 1's notebook stays as it ran. Status: planned.
-- 2026-11-21: run 2, on a Colab L4. The code zip was `4bd6b39` plus the uncommitted metre conversion (`git stash
+- 2026-11-21: run 2, on a Colab L4. The code zip was `098c12d` plus the uncommitted metre conversion (`git stash
   create` commit `ec85068`).
   - All 15 direct conditions and the 3 CoT ones ran on all 200 questions, in about 4.3 hours. `video` was copied again
     from the CoT pilot's `A_video`.

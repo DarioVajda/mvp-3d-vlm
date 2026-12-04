@@ -35,7 +35,7 @@ scenes); they are reported apart (below).
   sizes of its unmerged rows; no "Not detected" line and no other fix.
 
 Both: Qwen/Qwen3.5-2B, thinking off, 16 frames sampled `uniform128`, up to 2,048 new tokens, the final answer scored as
-VSI-Bench scores it; the code at `b381205` with `explore_sheets.py` and `scene_scale.py` as below, as in
+VSI-Bench scores it; the code at `b93f34f` with `explore_sheets.py` and `scene_scale.py` as below, as in
 `explore200_v3.ipynb`.
 
 ## Inputs (SHA-256)

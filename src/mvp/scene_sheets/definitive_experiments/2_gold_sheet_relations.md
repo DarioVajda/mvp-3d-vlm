@@ -16,7 +16,7 @@ Holm p 8e-157), all of it on absolute and relative distance (+55.9), where they 
 with relations C − B is −4.2. The gold sheet adds +5.6 over video only (43.3), all of it from counting.
 
 This file describes the experiment as it was registered in `src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/README.md`
-(the design as it stood at `0f7c5f2`, the commit the runs were made at) and as it was run (results in `c4d74df`).
+(the design as it stood at `fcecda6`, the commit the runs were made at) and as it was run (results in `7873a54`).
 Where this folder's `README.md` section 2 differs (the model, the statistics, the outputs folder), this file holds:
 these are the settings the runs used. Everything added after the runs is in "Post-hoc", below the Conclusion.
 
@@ -113,10 +113,10 @@ As registered, before any run:
 | Format | csv | Among the best and the shortest in the format experiment; the pilot's format |
 | Relations | Closest-point distances (`--sheet-source gold_relations`, the same text as the pilot's `gold_relations_v2`) | VSI-Bench's distance questions measure between closest points |
 | Which questions get relations | As `gold_relations_v2`, unchanged: the distance table between every two objects of different named classes for every question whose gold sheet has at least two of them (3,210 of 5,130); the closest-point answer line only for absolute- and relative-distance questions | The pilot's and structured-cot's condition; distance types and the other types with relations reported apart |
-| Gold sheets | Built for all 288 scenes with `build_gold_sheets.py` into `tasks/openvocab_adapter/out_full` (index.csv `22e0ee1e…`, objects.csv `bc0214c9…`) | One build, from one commit, for every question; boxes fitted to their objects since `980cf00` |
+| Gold sheets | Built for all 288 scenes with `build_gold_sheets.py` into `tasks/openvocab_adapter/out_full` (index.csv `22e0ee1e…`, objects.csv `bc0214c9…`) | One build, from one commit, for every question; boxes fitted to their objects since `1313b0c` |
 | Prompts | `prompts_full.jsonl`, extracted once with spaCy 3.8 / `en_core_web_md` 3.8.0 | The gold sheets are then built with numpy only, the same on any machine |
 | Decoding | 2,048 new tokens, final answer scored (`--final-answer`) | The format experiment's and the pilot's settings |
-| Sheet only (D, E) | `--no-video`: the prompt of B or C without the video and its sentence ("These are frames of a video."); same model, decoding and answer rule | The proposal asks for frames only, sheet only and both, with their token cost. A–C's prompts unchanged (checked for all 5,130 questions against `f3fdf2f`) |
+| Sheet only (D, E) | `--no-video`: the prompt of B or C without the video and its sentence ("These are frames of a video."); same model, decoding and answer rule | The proposal asks for frames only, sheet only and both, with their token cost. A–C's prompts unchanged (checked for all 5,130 questions against `4da42c6`) |
 | Runs | All five at one commit, none reused | The renderer had changed since the format experiment |
 
 ## Configuration
@@ -195,7 +195,7 @@ As registered:
 
 ## Runs and cost
 
-As run, on the cluster, from the repository root at `0f7c5f2`, with `PYTHONPATH=src` where shown:
+As run, on the cluster, from the repository root at `fcecda6`, with `PYTHONPATH=src` where shown:
 
 ```bash
 G=src/mvp/scene_sheets/2026-11-19-gold-sheet-relations
@@ -225,11 +225,11 @@ python -m mvp.eval.vsibench $COMMON --sheet-source gold_relations --sheet-format
 
 | Run | Conditions | Output | Commit |
 |---|---|---|---|
-| A | A | `$OUT/qwen3_5_2B_A_video.jsonl` | `0f7c5f2` |
-| B | B | `$OUT/qwen3_5_2B_B_gold_csv.jsonl` | `0f7c5f2` |
-| C | C | `$OUT/qwen3_5_2B_C_gold_relations_csv.jsonl` | `0f7c5f2` |
-| D | D | `$OUT/qwen3_5_2B_D_gold_csv_no_video.jsonl` | `0f7c5f2` |
-| E | E | `$OUT/qwen3_5_2B_E_gold_relations_csv_no_video.jsonl` | `0f7c5f2` |
+| A | A | `$OUT/qwen3_5_2B_A_video.jsonl` | `fcecda6` |
+| B | B | `$OUT/qwen3_5_2B_B_gold_csv.jsonl` | `fcecda6` |
+| C | C | `$OUT/qwen3_5_2B_C_gold_relations_csv.jsonl` | `fcecda6` |
+| D | D | `$OUT/qwen3_5_2B_D_gold_csv_no_video.jsonl` | `fcecda6` |
+| E | E | `$OUT/qwen3_5_2B_E_gold_relations_csv_no_video.jsonl` | `fcecda6` |
 
 **Analysis:** `$G/make_table.py --results $OUT --sheets-root $SHEETS`, with `--ids` all 5,130 question ids, wrote the
 Results below (and `$G/results.csv`).
@@ -341,7 +341,7 @@ On the registered comparisons:
   So the relations help where they state the answer and nowhere else: the registered "Next" for that case applies.
 - **Caveats:** one model (the 2B), one run with greedy decoding, direct answers. Gold sheets and relations are an upper
   bound: the model copies given distances, so with a pipeline sheet the distance gain is only as good as the pipeline's
-  distances. B − A without counting and C − A are descriptive. The runs were made at `0f7c5f2`, before `b0ed3c1`,
+  distances. B − A without counting and C − A are descriptive. The runs were made at `fcecda6`, before `a016cca`,
   which changes only a frame check that gold sheets skip; the prompts of A–E for all 5,130 questions are the same at
   both.
 - **Next** (the registered branch for "help only where they state the answer"): precompute the quantity each question
@@ -370,10 +370,10 @@ Nothing in this section was registered before the runs; it is exploratory.
 
 - 2026-11-19 to 2026-11-25, before any run: designed and registered in
   `src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/README.md` (its Log has each change and its reason). The design as run
-  is the README at `0f7c5f2`; `d508cf7` later changed only its run requirements (`b0ed3c1` or later for B and C).
-- 2026-11-25: the five full-benchmark runs (A–E, 5,130 questions each) were made at `0f7c5f2`, with Qwen/Qwen3.5-2B at
+  is the README at `fcecda6`; `ba551d6` later changed only its run requirements (`a016cca` or later for B and C).
+- 2026-11-25: the five full-benchmark runs (A–E, 5,130 questions each) were made at `fcecda6`, with Qwen/Qwen3.5-2B at
   revision `15852e8c16360a2fea060d615a32b45270f8a8fc`; predictions and summaries in
-  `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/` (`c4d74df`).
-- 2026-11-27: Results written with `make_table.py` into the gold-sheet README (committed 2026-11-28, `a00f631`).
+  `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/` (`7873a54`).
+- 2026-11-27: Results written with `make_table.py` into the gold-sheet README (committed 2026-11-28, `3c73596`).
 - 2026-11-28: this file rewritten to describe the experiment as registered and run, with the 2B; the criterion and
   model of the 2026-11-27 draft moved to Post-hoc.

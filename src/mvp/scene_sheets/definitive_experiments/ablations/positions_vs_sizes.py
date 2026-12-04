@@ -50,8 +50,8 @@ VARIANTS = {  # root: (repeats removed, gold positions, gold sizes)
 UNCHANGED = (False, False, False)  # the render check's null rewrite
 SIZE_COLUMNS = ["size_x", "size_y", "size_z", "size"]
 # Where R9 and R3 were made: run_log.jsonl's done events, else (experiment 1's runs predate run_log.jsonl) the commit
-# their results' commit names (f1ecb88: "runs made at 3e8fe19")
-MADE_AT = {"R3": "3e8fe19"}
+# their results' commit names (21cb0f7: "runs made at deb0a39")
+MADE_AT = {"R3": "deb0a39"}
 
 
 @dataclasses.dataclass(frozen=True)

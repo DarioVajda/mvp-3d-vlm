@@ -18,8 +18,8 @@ REPO = HERE.parents[3]
 FORMATS_DIR = REPO / "src/mvp/scene_sheets/2026-11-18-scene-sheet-formats"  # the registered pipeline_v4 code
 ADAPTER = REPO / "src/mvp/openvocab_adapter"
 
-TRACK_COMMIT = "b4135e7"  # "Add the code that makes pipeline_v3 and pipeline_v4's sheets, as pre-registered"
-SIZING_COMMIT = "50fe543"  # rerun_detection.FROZEN["pipeline_v3"]["sizing_commit"]
+TRACK_COMMIT = "3113b34"  # "Add the code that makes pipeline_v3 and pipeline_v4's sheets, as pre-registered"
+SIZING_COMMIT = "1a519df"  # rerun_detection.FROZEN["pipeline_v3"]["sizing_commit"]
 CREATOR = "src/mvp/openvocab_adapter/scene_sheet_creator.py"
 RUN = "pipeline_v3"  # rerun_detection.RUNS' frozen run: fixed_v2 prompts, tracking from score 0.4, track scores
 LABEL = "subset-uniform16"

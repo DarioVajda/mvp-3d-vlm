@@ -146,7 +146,7 @@ their numbers with the code of the precomputed relations.
   All 710 relative-distance questions ask for the closest object (none for the farthest), so F2 says "smallest". 7
   object-size questions have more than one gold row of the class; F2 says to take the largest.
 - **Not verified, and stated:** the boxes are treated as aligned with the sheet's axes. Gold boxes are fitted to each
-  object and their sides matched to the nearest axes (`980cf00`), which is why the closest-point rule scores 91.4 and
+  object and their sides matched to the nearest axes (`1313b0c`), which is why the closest-point rule scores 91.4 and
   not 100; VSI-Bench's own distances come from its annotations, not from these boxes. The formula makes no use of an
   axis convention (it is symmetric in x, y, z).
 
@@ -167,7 +167,7 @@ their numbers with the code of the precomputed relations.
   instruction text after the question differs (`test_cot_variants.test_each_condition_has_only_its_intervention`
   checks F2 is F1 plus `MATH` and F3 is F2 plus the example, nothing else).
 - **A–E unchanged:** their code paths are not touched (the prompts of A–E for all 5,130 questions are byte-identical to
-  `9c29b23`, checked 2026-11-25), and their predictions are reused, not rerun (`test_followup.Preservation` pins the
+  `1e676f3`, checked 2026-11-25), and their predictions are reused, not rerun (`test_followup.Preservation` pins the
   files' hashes).
 - **No mixing:** each condition's folder holds a `config.json` with the prompt fingerprint and version, model,
   settings, gold sheets' index hash, test.jsonl's hash, seed and pool; a run under anything else stops.

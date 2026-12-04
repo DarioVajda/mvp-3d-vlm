@@ -52,7 +52,7 @@ row for every named object and therefore get relations; the other 131 get the de
 
 Both: Qwen/Qwen3.5-2B (the Hugging Face model as served when the notebook runs; no revision is pinned), thinking off, 16
 frames sampled `uniform128`, up to 2,048 new tokens, the final answer scored as VSI-Bench scores it; the code at
-`b381205` (`b3812055a0265528b738162847db8bb2e06642a2`) with `explore_sheets.py` and `scene_scale.py` as below. Both
+`b93f34f` (`b93f34f86aa2526f670733c9583ca6bcf76d4381`) with `explore_sheets.py` and `scene_scale.py` as below. Both
 conditions answer all 538 questions; the full method is assembled from their answers as above.
 
 ## Hypotheses
@@ -117,7 +117,7 @@ The notebook and what the sheets were made from:
 | `track_many.py` | `aa57e0e906df8b16cd4b7e61dea661a160ad380121ab6ee1a43c083b899f738c` |
 
 The sheets are reproducible from those files: `pipeline_v3.py --run <the pipeline_v3 run> --scenes
-explore200_scenes.txt` (with the sizing of `50fe543e72dfe5c13b8e472ff1dc418a17f0677c`) and then `dedup_sheets.py`
+explore200_scenes.txt` (with the sizing of `1a519dfc189e1e615174105fbabbc827f3388365`) and then `dedup_sheets.py`
 rebuild every file of the registered sheets byte for byte, checked before this was written.
 
 ## Addendum (2026-11-22, before any of the questions was run)

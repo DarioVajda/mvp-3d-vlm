@@ -146,7 +146,7 @@ tokens, the first-word answer.
   `src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/build_gold_sheets.py` from `prompts_full.jsonl`.
   - Hashes: index.csv `22e0ee1e…`, objects.csv `bc0214c9…` (that README's Runs, step 1); `check_sheets.py` must end
     with OK.
-  - The boxes are VSI-Bench's labelled boxes, each turned to fit its object (since `980cf00`).
+  - The boxes are VSI-Bench's labelled boxes, each turned to fit its object (since `1313b0c`).
 - **Units and fields:** metres, in the dataset's frame, z up. Fields: `id, label, x, y, z, size_x, size_y, size_z`. Gold
   sheets have no per-frame field, so appearance order cannot be read from them.
 - **Axes:** z points up, as in the pipeline's sheets. The horizontal axes and the origin are the dataset's, not the
@@ -177,7 +177,7 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
 | SAM 3 | `facebook/sam3` at `3c879f3`, transformers backend, detections kept from score 0.2, tracked from 0.4 | |
 | Tracking | the registered tracker (`rerun_detection.RUNS["pipeline_v3"]`, through `track_many.py`; `milestone4_video.py` unchanged): centroid association (within 5% of the first frame's diagonal), the global depth filter (the sequence's 55th percentile of confidence, at least 300 points), re-identification on (`reid_sim` 0.6, `reid_radius_frac` 0.15), a track kept if seen in 1 of the 16 frames | |
 | Rows | rows of tracks seen in one frame dropped below score 0.5; the point merge at 0.5 m (`rerun_detection.FROZEN`) | |
-| Sizes | full-extent boxes by v4's sizing rule (`scene_sheet_creator.py` at `50fe543`), along the upright axes | along the first camera's axes |
+| Sizes | full-extent boxes by v4's sizing rule (`scene_sheet_creator.py` at `1a519df`), along the upright axes | along the first camera's axes |
 | Dedup | for distance and direction questions, one row per named object (`dedup_sheets.py`'s rule) | |
 | Axes | upright (`src/mvp/openvocab_adapter/upright.py`): z up from the fitted floor, the floor at z = 0, the origin on the floor below the first camera, y the way that camera faces. A scene without a floor plane falls back to the cameras' up; the build lists those scenes | the first camera's: x right, y down, z forward |
 | Scale | metres. Per scene, the median of three estimates (`relations_v4.py`): the priors scale (`scene_scale.py`), the room-height scale (2.5 m) and the door-height scale (2.0 m), with heights measured along z. Every sheet and camera of the scene is multiplied by it. Nothing is fitted to gold | heights along the cameras' mean down axis |
@@ -194,8 +194,8 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
   - each scene's three scale estimates and their median.
 - **Registered files stay as they are.** The files hash-registered in `prereg_batch2_A.md` are not edited; the upright
   axes, the `visible` field and the new preamble go in new files. To run v4's registered code at HEAD, pass a `--code`
-  tree made from `git archive b4135e7 src` plus `50fe543`'s `scene_sheet_creator.py`. `pipeline_v3.py`'s default tree
-  crashes since the revamp (`72b9a2d`).
+  tree made from `git archive 3113b34 src` plus `1a519df`'s `scene_sheet_creator.py`. `pipeline_v3.py`'s default tree
+  crashes since the revamp (`059ea15`).
 - **One registered file changed: the adapter's patch check** (2026-11-29, `src/mvp/openvocab_adapter/adapt_vggt.py`,
   `7342060c…` as registered, `f6159f0f…` now; `build_pipeline_v4.REGISTERED` has the new hash). The check that each
   patch point projects into its own patch now reads the frames the adapter writes (a scene's 16) instead of all 128.
@@ -253,7 +253,7 @@ own detection, tracking and post-processing, at 16 frames. Only how its sheet is
     numbers.
 - **Earlier runs.** No earlier run is reused for experiments 1 and 3–6. Every earlier run differs from these settings
   in at least one way: relative units or first-camera axes, `first_seen` fields, 256 tokens, a subset of the questions,
-  or another commit and environment. Earlier results are background only. Experiment 2 has its own runs (2B, `0f7c5f2`,
+  or another commit and environment. Earlier results are background only. Experiment 2 has its own runs (2B, `fcecda6`,
   `experiments/results/zeroshot/vsibench/gold_sheet_relations_full/`); experiment 3 reads them as its gold twins.
 
 ### 2.8 Running
@@ -305,7 +305,7 @@ hypothesis.
 
 ### 3.2 Gold sheet and relations (done)
 
-Registered in `src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/README.md` and run with Qwen3.5-2B at `0f7c5f2`, on all
+Registered in `src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/README.md` and run with Qwen3.5-2B at `fcecda6`, on all
 5,130 questions. `2_gold_sheet_relations.md` holds its design, results and conclusion, and wins over this file where
 they differ. Like every experiment, it is analysed on the 5,125 analysed questions (2.3): `drop_excluded.py` writes
 that analysis to `experiments/results/zeroshot/vsibench/definitive/analysis/2.md`; the one on all 5,130 stays in its README. Its
@@ -337,7 +337,7 @@ are the gold twins of experiment 3, on the same 5,125 questions.
   - the full method raises the overall (H3).
 - **Would prove it wrong:** C − A ≤ 0 on the distance questions. That is what registered pipeline_v4 gave on batch2_A,
   with first-camera axes: 53 questions helped against 89 hurt, p = 0.0032.
-- **The gold twins' runs** come from another commit and environment (`0f7c5f2`); their prompts are the same as at later
+- **The gold twins' runs** come from another commit and environment (`fcecda6`); their prompts are the same as at later
   commits (experiment 2's Conclusion). Stated as a caveat on pipeline − gold.
 
 ### 3.4 Camera path
@@ -355,7 +355,7 @@ are the gold twins of experiment 3, on the same 5,125 questions.
   text, or merged with the objects into one narrative?
 - **Comparisons:** C − B, E − D and F − D form the primary family. F − E and every condition − A form a secondary one.
 - **Settings:**
-  - the cameras in the objects' format (the code's rule since `080acf4`);
+  - the cameras in the objects' format (the code's rule since `196a53a`);
   - camera positions and move lengths in metres, on the sheet's own scale;
   - upright axes ("up is perpendicular to the floor");
   - timestamps in seconds, bridged visibility, move-then-turn steps, object directions along the floor;
@@ -480,12 +480,12 @@ reads the build alone.
 2. **The pipeline_v4 build:** `build_pipeline_v4.py` (run by `build_pipeline_v4.sh`), on any scene list, the 287
    analysed scenes by default (2.3):
    - SAM 3 and the registered tracking on one GPU: `rerun_detection.py`'s frozen run `pipeline_v3` through
-     `track_many.py`, with the tracker as registered (`git archive b4135e7`: `milestone4_video.py` has changed since),
+     `track_many.py`, with the tracker as registered (`git archive 3113b34`: `milestone4_video.py` has changed since),
      as `rerun_detection_batch2_A.ipynb` ran them on Colab;
    - the upright frame of each scene (`upright.py` on its 16 frames' cameras and dense depth) and a copy of the run
      with every camera in that frame. Tracking is per pixel, so it is unchanged, and every row, box and camera the
      sheets compute from those cameras comes out in upright axes;
-   - the registered post-processing on that copy, unchanged: `pipeline_v3.py` with a `b4135e7` + `50fe543` `--code`
+   - the registered post-processing on that copy, unchanged: `pipeline_v3.py` with a `3113b34` + `1a519df` `--code`
      tree, `dedup_sheets.py`, `trimmed_sheets.py`; then `relations_v4.py`'s build with the two substitutions of 2.5:
      heights along z for the room- and door-height scales, and the relative direction on the (x, y) floor;
    - the sheet folders no question points to (each of their questions got a deduplicated copy) scaled to metres with
@@ -581,7 +581,7 @@ are built (6.4).
      torch.hub.load('facebookresearch/dinov2', 'dinov2_vits14')"` once where there is network.
 5. **Experiments 3 and 4:** run `bash src/mvp/scene_sheets/definitive_experiments/build_pipeline_v4.sh trees` on the login node.
    It needs git, which the job containers may lack, and makes the two code trees the build runs: the registered
-   tracker (`b4135e7`) and the registered sizing (`50fe543`).
+   tracker (`3113b34`) and the registered sizing (`1a519df`).
 
 ### 6.2 Running an experiment
 

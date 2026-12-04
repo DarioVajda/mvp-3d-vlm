@@ -54,7 +54,7 @@ As written before the pilot (structured-cot README):
 ## Background
 
 - **The prompt:** `--reasoning cot` (`vsibench.cot_prompt`, text in the structured-cot folder's `cot_prompt.md`,
-  generated at `6642c48`). It asks the model to say which objects the question is about, write down the facts it
+  generated at `cd7fb45`). It asks the model to say which objects the question is about, write down the facts it
   needs, work out the answer one step at a time showing the arithmetic, check the result against the video, and end
   on "Answer: X". Each task adds one hint (`vsibench.COT_HINTS`).
 - **Prior work:** `src/mvp/scene_sheets/2026-11-25-concise-math-cot/README.md`, Background.
@@ -152,7 +152,7 @@ bootstrap intervals are reported beside the sign tests.
 
 ## Runs and cost
 
-`explore_cot.ipynb` on Colab, one NVIDIA L4, 2026-11-20, at commit `7d39234` (`abde60f` plus `metric_scale=None` in
+`explore_cot.ipynb` on Colab, one NVIDIA L4, 2026-11-20, at commit `7d39234` (`f868d18` plus `metric_scale=None` in
 the notebook's `namespace()`). The five conditions ran in one session; `reused.json` is empty.
 
 **Cost:** 53 ms per decoding step; the CoT runs took 63,773 (B) and 51,641 (D) decoding steps, about 1.7 hours

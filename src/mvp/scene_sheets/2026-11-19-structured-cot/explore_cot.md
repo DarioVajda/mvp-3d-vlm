@@ -12,8 +12,8 @@ VSI-Bench measures between their closest points. On top of that, the prompt's "c
 ## What was run
 
 - **Notebook:** `explore_cot.ipynb` on Colab, one NVIDIA L4, 2026-11-20.
-- **Code:** commit `7d39234`, made by `git stash create` on `abde60f`. It differs from `abde60f` only by
-  `metric_scale=None` in the notebook's `namespace()`, which the eval's `--metric-scale` option (`109018f`) needs.
+- **Code:** commit `7d39234`, made by `git stash create` on `f868d18`. It differs from `f868d18` only by
+  `metric_scale=None` in the notebook's `namespace()`, which the eval's `--metric-scale` option (`124cc2a`) needs.
 - **Questions:** `explore200_ids.txt` in the format experiment's folder: 200 questions, 25 per task (relative direction
   8 easy / 8 medium / 9 hard), from 25 scenes.
 - **Settings:** the structured-CoT plan's conditions A–E (README, Conditions). Qwen3.5-2B with thinking off, 16

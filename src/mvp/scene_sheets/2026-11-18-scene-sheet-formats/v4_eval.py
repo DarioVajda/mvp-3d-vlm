@@ -12,13 +12,13 @@ from mvp.benchmarks import scene_sheet as ss  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("scene_sheet_b381205", HERE / "scene_sheet_b381205.py")
 b381205 = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(b381205)
+_spec.loader.exec_module(b93f34f)
 B381205_PREAMBLE = b381205.PREAMBLES["pipeline"]
 
 
 def v4_sheet(question_id, root, vggt_root):
     """pipeline_v4's sheet for the question, as final_test2 rendered it."""
-    text = b381205.render_sheet(question_id, "pipeline", "csv", Path(root), vggt_root=Path(vggt_root))
+    text = b93f34f.render_sheet(question_id, "pipeline", "csv", Path(root), vggt_root=Path(vggt_root))
     rel = es.relation_text(ss.load_index(Path(root))[int(question_id)], root, "pipeline", "v4")
     return text + ("\n" + rel if rel else "")
 

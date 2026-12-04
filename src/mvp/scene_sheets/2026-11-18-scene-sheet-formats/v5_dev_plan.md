@@ -1,6 +1,6 @@
 # v5 on the 50 dev scenes: plan (draft)
 
-**v5** = the revamped tracker (`revamped-pipeline`, `72b9a2d`: SAM 3 on all 128 frames, overlap association, the
+**v5** = the revamped tracker (`revamped-pipeline`, `059ea15`: SAM 3 on all 128 frames, overlap association, the
 mask depth rule, tracks kept from 4 of 128 frames, upright axes) with pipeline_v4's prompts (`fixed_v2`: synonyms
 pooled, a mask dropped if it overlaps a higher-scoring one of another prompt at IoU ≥ 0.5) and v4's post-processing
 ported by `v5_postprocess.py` (point merge, question-conditioned dedup, median scale, trimmed-box relations). Every
@@ -49,7 +49,7 @@ Run it as the README's section "v5 on the dev scenes" says (`v5_dev.py`, with it
 ### Step A as run (2026-11-25)
 
 - **All 50 dev scenes at once, before the split into stages:** `v5_dev.zip` (sha256 `2d019519…2296b6`), run at
-  `9c27ec3` with the tracking code at `119e603`; `4d7ed0a`, committed after, fixes how `v5_dev.py` passes the dense
+  `0c605ec` with the tracking code at `2cda301`; `56aeace`, committed after, fixes how `v5_dev.py` passes the dense
   depth (per scene). Each configuration has 50 scenes, 50 `DONE.json` and 1,813 `question.json`, 593 of them on the 16
   scenes of `dev_scenes_stage1.txt` (counted from the zip's file names).
 - **The 34 stage-2 scenes were kept unopened:** only the 16 stage-1 scenes were extracted, post-processed

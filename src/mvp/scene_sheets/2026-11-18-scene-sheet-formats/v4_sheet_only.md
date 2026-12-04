@@ -2,7 +2,7 @@
 
 **Exploratory, not pre-registered.** `prereg_batch2_A.md` registered `A_video` and `pipeline_v4` on these 798 questions (`results/final2/`); `pipeline_v4_no_video` was added after their results were known, so nothing here tests a registered hypothesis, and the p-values are not corrected for multiple comparisons.
 
-- **`pipeline_v4_no_video`**: pipeline_v4's sheet, as final2 gave it (`v4_eval.py`, b381205's renderer and the v4 relations), and the question, without the video (`--no-video`): final2's prompt less the video and its first line. Same model (Qwen3.5-2B, revision `15852e8`), thinking off, up to 2,048 new tokens, final answer scored. Code `e60f467` (the commit that fixed `--no-video`'s progress line), Colab, one Tesla T4; final2's GPU is not recorded. `results/v4_sheet_only/`, `v4_sheet_only.ipynb`.
+- **`pipeline_v4_no_video`**: pipeline_v4's sheet, as final2 gave it (`v4_eval.py`, b93f34f's renderer and the v4 relations), and the question, without the video (`--no-video`): final2's prompt less the video and its first line. Same model (Qwen3.5-2B, revision `15852e8`), thinking off, up to 2,048 new tokens, final answer scored. Code `e60f467` (the commit that fixed `--no-video`'s progress line), Colab, one Tesla T4; final2's GPU is not recorded. `results/v4_sheet_only/`, `v4_sheet_only.ipynb`.
 
 ## Scores
 

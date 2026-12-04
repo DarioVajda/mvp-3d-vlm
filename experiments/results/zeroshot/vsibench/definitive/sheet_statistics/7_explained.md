@@ -1,7 +1,7 @@
 # Experiment 7: what the sheet statistics mean
 
 An explanation of `7_simplified.md` in this folder: pipeline_v4's sheets against gold (287 scenes, 5,125 questions),
-as `sheet_statistics.py` wrote them at `dcc25af` (`7.md`) and `7_analysis_simplifyer.py` simplified them. Each table
+as `sheet_statistics.py` wrote them at `290a093` (`7.md`) and `7_analysis_simplifyer.py` simplified them. Each table
 gets a short explanation of what it measures, then one line per row on what the result suggests, then an overall
 reading. Every number here is in `7_simplified.md`, or is worked out from its numbers.
 

@@ -6,7 +6,7 @@ first, exactly as each pre-registration defines them, and then the exploratory a
 hypothesis. The analyses are in `analyses/` and the predictions in `experiments/results/` (`analyses/README.md`).
 
 Every run: Qwen/Qwen3.5-2B at revision `15852e8c16360a2fea060d615a32b45270f8a8fc`, thinking off, 16 frames sampled
-`uniform128`, up to 2,048 new tokens, the final answer scored as VSI-Bench scores it, the code at `b381205` with the
+`uniform128`, up to 2,048 new tokens, the final answer scored as VSI-Bench scores it, the code at `b93f34f` with the
 files each pre-registration lists. A question is *helped* if the sheet condition scores higher than video only and
 *hurt* if lower.
 

@@ -896,7 +896,7 @@ class Integration(unittest.TestCase):
         self.assertEqual(compare.verdict(report)["verdict"], "INCOMPLETE")
 
 
-LEGACY_COMMIT = "9be239b"  # the last commit before --association and --depth-rule existed
+LEGACY_COMMIT = "48b0445"  # the last commit before --association and --depth-rule existed
 EXPERIMENT = common.REPO / "src/mvp/scene_sheets/2026-11-18-scene-sheet-formats"
 
 
@@ -1335,7 +1335,7 @@ class TrackingSettings(unittest.TestCase):
         def before_the_rule(scene, prompts, relative_positions=False, include_size=False, out_dir=None,
                             conf_percentile=55.0, min_points=300, size_trim=0.0, max_frame_points=5000,
                             frame_columns=True, cameras=True):
-            """build_scene_sheet's signature before the depth rule (as pipeline_v3.py runs it, from 50fe543)."""
+            """build_scene_sheet's signature before the depth rule (as pipeline_v3.py runs it, from 1a519df)."""
 
         with mock.patch.object(rebuild.sheet, "build_scene_sheet", before_the_rule):
             self.assertEqual(rebuild.depth_options({}), {})

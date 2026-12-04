@@ -8,9 +8,9 @@ scored by `pipeline_scorecard.py` against gold.
 
 ## What was compared
 
-- **Current:** `data/scene_sheets_75`, made before `980cf00`. Its boxes are what each object's points span along the
+- **Current:** `data/scene_sheets_75`, made before `1313b0c`. Its boxes are what each object's points span along the
   world axes (the first camera's), between the 2nd and 98th percentiles (`size_trim` 0.02). Rebuilding the dev scenes
-  from the saved tracks and the dense depth with `scene_sheet_creator.py` as of `50fe543` (`rebuild_scene_sheets.py`)
+  from the saved tracks and the dense depth with `scene_sheet_creator.py` as of `1a519df` (`rebuild_scene_sheets.py`)
   gives all 1,665 sheets byte for byte, so the rebuild is exact.
 - **Box merge:** split rows of one class joined on the finished sheets, from their boxes: rows never seen in the same
   frame, whose centres are within 0.5 m (the priors scale, `mvp.benchmarks.scene_scale`) or whose boxes overlap, the
@@ -20,7 +20,7 @@ scored by `pipeline_scorecard.py` against gold.
 - **Point merge** (`merge_points.py`): the same joining rule applied to the tracks before their rows are computed, so a
   merged object's centre and box are computed from the union of its tracks' 3D points. Every class at 0.5 m, and with
   the 3× cap.
-- **Oriented sizing:** today's `scene_sheet_creator.py` (since `980cf00`), whose box is the smallest one around the
+- **Oriented sizing:** today's `scene_sheet_creator.py` (since `1313b0c`), whose box is the smallest one around the
   points in any orientation (`fit_box`), its sides reported along the axes nearest x, y and z. Rows and centres are the
   same as the current sheets'; only sizes change. Alone, and with the point merge.
 
@@ -80,9 +80,9 @@ The oriented columns use the refitted constant. Rebuild times for the 50 scenes 
 
 ```bash
 E=src/mvp/scene_sheets/2026-11-18-scene-sheet-formats
-# the sizing every experiment so far used: a src/ tree with scene_sheet_creator.py from 50fe543
+# the sizing every experiment so far used: a src/ tree with scene_sheet_creator.py from 1a519df
 mkdir -p old && git archive HEAD src | tar -x -C old
-git show 50fe543:src/mvp/openvocab_adapter/scene_sheet_creator.py > old/src/mvp/openvocab_adapter/scene_sheet_creator.py
+git show 1a519df:src/mvp/openvocab_adapter/scene_sheet_creator.py > old/src/mvp/openvocab_adapter/scene_sheet_creator.py
 PYTHONPATH=src python $E/merge_points.py --sheets data/scene_sheets_75 --out sheets_point_merge \
     --scenes $E/dev_scenes.txt --code old/src                       # current sizing + point merge
 PYTHONPATH=src python $E/merge_points.py --sheets data/scene_sheets_75 --out sheets_oriented_point_merge \

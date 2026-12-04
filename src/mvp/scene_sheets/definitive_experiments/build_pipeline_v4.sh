@@ -27,7 +27,7 @@ take_lock "$PIPE_WORK/build.lock"
 for s in "${stages[@]}"; do
     case $s in
         trees)
-            step "code trees (b4135e7's tracker, 50fe543's sizing)"
+            step "code trees (3113b34's tracker, 1a519df's sizing)"
             if [[ -f $PIPE_WORK/code/TREES.json ]]; then echo "made already"
             else need_python "$PY" PY; "$PY" "$B" trees "${ARGS[@]}"; fi ;;
         inputs)

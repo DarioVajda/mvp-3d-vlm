@@ -48,7 +48,7 @@ video, and how far is each condition from its gold twin in experiment 2?
 - **The model copies the relations it is given,** even wrong ones (same file). So C on the distance questions mostly
   measures how accurate the relations are.
 - **The gold twins** (experiment 2, `2_gold_sheet_relations.md`), all 5,130 questions: A 43.3, B 48.9, C 61.3,
-  D 39.9, E 55.0 (`experiments/results/zeroshot/vsibench/gold_sheet_relations_full/`, at `0f7c5f2`).
+  D 39.9, E 55.0 (`experiments/results/zeroshot/vsibench/gold_sheet_relations_full/`, at `fcecda6`).
 
 ## Design
 
@@ -99,7 +99,7 @@ gold. For distance questions with a relation, its error against VSI-Bench's answ
 |---|---|---|
 | The relations cover fewer questions than gold's | pipeline − gold largest where gold has relations and the pipeline none | break pipeline − gold down by whether each has a relation |
 | Without the video, appearance order and route planning have little to go on | D and E near chance there | expected; read B − D per task |
-| The gold twins ran at another commit (`0f7c5f2`), possibly in another environment | — | stated; their prompts are the same as at later commits (experiment 2) |
+| The gold twins ran at another commit (`fcecda6`), possibly in another environment | — | stated; their prompts are the same as at later commits (experiment 2) |
 
 ## Runs and cost
 

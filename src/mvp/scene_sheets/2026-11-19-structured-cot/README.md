@@ -75,7 +75,7 @@ paper backs as an assumption. -->
   direct answers, every reply was a bare letter or number, and the gold sheet's gain over video only came from
   counting alone. Gold coordinates in metres did not help on absolute or relative distance or relative direction.
 - **The chain-of-thought prompt exists:** `--reasoning cot` in `src/mvp/eval/vsibench.py` and `cot_prompt` in
-  `src/mvp/benchmarks/vsibench.py` (commit `50fe543`, on `scene_sheet_formats`). It asks for the objects, the facts
+  `src/mvp/benchmarks/vsibench.py` (commit `1a519df`, on `scene_sheet_formats`). It asks for the objects, the facts
   (positions, distances, sizes), the computation one step at a time and an "Answer: X" line, with one hint per task;
   it implies `--final-answer` and 2,048 new tokens. The exact text is in `cot_prompt.md`.
 - **Assumption:** that 2,048 new tokens are enough for the reasoning. The smoke test measures reply lengths and
@@ -132,14 +132,14 @@ decoding, the final answer scored by one rule (`score_final`), the same question
 
 | Decision | Choice | Why |
 |---|---|---|
-| CoT prompt | The eval's `--reasoning cot` (`50fe543`), unchanged | It already has the four steps and an "Answer: X" line that `score_final` reads; a second prompt would duplicate it. An explicit "copy the objects' rows from the sheet" step is considered only if the reasoning check shows D ignoring the sheet, and then as an option of `cot_prompt` (TODO 4) |
+| CoT prompt | The eval's `--reasoning cot` (`1a519df`), unchanged | It already has the four steps and an "Answer: X" line that `score_final` reads; a second prompt would duplicate it. An explicit "copy the objects' rows from the sheet" step is considered only if the reasoning check shows D ignoring the sheet, and then as an option of `cot_prompt` (TODO 4) |
 | Sheet | Gold only | The pilot shows the direct model does not compute from correct coordinates; gold isolates the reasoning from detection errors. The pipeline sheet is the follow-up if CoT helps |
 | Format | csv | Among the best and the shortest in the format experiment |
 | Relations | Closest-point distances (`gold_relations_v2`) | VSI-Bench measures distance between closest points ("Measuring from the closest point of each object", all 428 absolute- and 379 relative-distance questions); centre distances were 0.5–1.6 m off on the pilot's 5 absolute-distance questions |
 | Token limits | 2,048 new tokens in every condition | `--reasoning cot`'s default; the direct runs of the format experiment used the same limit with `--final-answer`, so the limit is not a difference between conditions. Raised for CoT if the smoke test shows more than 5% of replies cut off |
 | Answer extraction | `score_final` in every condition (`--final-answer`) | One rule for all; a bare letter or number scores the same under it as under lmms-eval's first-word rule (format experiment: identical in every run) |
 | Questions | All 2,728 (`question_ids.txt`), or the 933 of `subset_100_per_type.txt` if the CoT runs would take more than 4 GPU hours | CoT replies are hundreds of tokens against one; the subset keeps up to 100 per question type (all 75 room-size and 58 route-planning questions), drawn with seed 0. Neither overlaps the choice of anything in this experiment |
-| Commit | All conditions at one commit, none reused | The eval and the sheets have changed since the format experiment (`980cf00`, `080acf4`, `6642c48`), so its runs are not the same configuration |
+| Commit | All conditions at one commit, none reused | The eval and the sheets have changed since the format experiment (`1313b0c`, `196a53a`, `cd7fb45`), so its runs are not the same configuration |
 
 ## Configuration
 
@@ -325,10 +325,10 @@ Not run yet.
 
 - 2026-11-19: plan written (draft). It replaces an earlier, uncommitted chain-of-thought draft (a 3 × 3 design of
   reasoning mode by sheet), and with the explore pilot's results narrows the design to the gold sheet, uses structured
-  CoT through the eval's existing `--reasoning cot` (`50fe543`) instead of a new prompt, and adds the relations
+  CoT through the eval's existing `--reasoning cot` (`1a519df`) instead of a new prompt, and adds the relations
   condition (E) that the pilot showed to be the largest gain. `question_ids.txt`, `subset_100_per_type.txt`,
   `smoke_ids.txt` and `prompt_check_ids.txt` come from that draft (the subset: up to 100 per question type, seed 0);
-  `cot_prompt.md` is generated from `cot_prompt` at `6642c48`.
+  `cot_prompt.md` is generated from `cot_prompt` at `cd7fb45`.
 - 2026-11-19: E now runs through the normal eval as `--sheet-source gold_relations`, whose relations are identical to
   the pilot's for all 2,728 questions, so the TODO to port the relations is closed and the Runs section gives the exact
   command for each condition. The prompt and smoke checks use the broad-exploration folder's `cluster_checks.py`,
@@ -338,7 +338,7 @@ Not run yet.
   by structured CoT through the prompt (B, D) without it. The CoT prompt stays as `cot_prompt` writes it; a "copy the
   objects' rows from the sheet" step is decided only if the reasoning check shows D ignoring the sheet.
 - 2026-11-20, the pilot: `explore_cot.ipynb` ran A–E on explore200's 200 questions on Colab (one L4). The code was
-  commit `7d39234`: `abde60f` plus `metric_scale=None` in the notebook, which the eval's `--metric-scale` option
+  commit `7d39234`: `f868d18` plus `metric_scale=None` in the notebook, which the eval's `--metric-scale` option
   needs. All five conditions ran at that commit; none of explore200's predictions was reused. The predictions are in
   `experiments/results/zeroshot/vsibench/structured_cot/explore200/` and the write-up is `explore_cot.md`. Its tables come from
   `make_table.py --explore`, which now also takes the reply lengths the eval records, adds a table of what fixed

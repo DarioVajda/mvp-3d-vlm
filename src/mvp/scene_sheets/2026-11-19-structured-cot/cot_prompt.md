@@ -1,8 +1,8 @@
 # The structured chain-of-thought prompt
 
-<!-- Generated from src/mvp/benchmarks/vsibench.py (cot_prompt, COT_STEPS, COT_HINTS, COT_ANSWER) at commit 6642c48 on scene_sheet_formats, added in 50fe543. The code is the source; regenerate this file rather than editing it. -->
+<!-- Generated from src/mvp/benchmarks/vsibench.py (cot_prompt, COT_STEPS, COT_HINTS, COT_ANSWER) at commit cd7fb45 on scene_sheet_formats, added in 1a519df. The code is the source; regenerate this file rather than editing it. -->
 
-Conditions B and D use the eval's `--reasoning cot` (src/mvp/benchmarks/vsibench.py, `cot_prompt`), added in commit `50fe543`. The instructions replace lmms-eval's last line ("Answer with the option's letter from the given choices directly." / "Please answer the question using a single word or phrase."). They are the general steps, then one hint for the question's task, then the answer line that `score_final` reads. With a sheet, the first step adds "and in the scene information above". Gold sheets add nothing else; the pipeline-only notes (`COT_PIPELINE`, `COT_SCALE`) are not used in this experiment.
+Conditions B and D use the eval's `--reasoning cot` (src/mvp/benchmarks/vsibench.py, `cot_prompt`), added in commit `1a519df`. The instructions replace lmms-eval's last line ("Answer with the option's letter from the given choices directly." / "Please answer the question using a single word or phrase."). They are the general steps, then one hint for the question's task, then the answer line that `score_final` reads. With a sheet, the first step adds "and in the scene information above". Gold sheets add nothing else; the pipeline-only notes (`COT_PIPELINE`, `COT_SCALE`) are not used in this experiment.
 
 ## Steps, without a sheet (B)
 

@@ -1,6 +1,6 @@
 # Ablation positions vs sizes: the build
 
-From pipeline_v4's root (index.csv `a48e7c49011854a67222ec0f7d57b7384945d22ec9769d260ef825583397d2c8`), at `b9ee1ee1f6`.
+From pipeline_v4's root (index.csv `a48e7c49011854a67222ec0f7d57b7384945d22ec9769d260ef825583397d2c8`), at `16cbe438df`.
 
 - subset: 2112 of 5125 analysed questions (SHA-256 `70902174ec8a40138b0a026596d8a52cde6b2824bcb1cf2ba3d01c0a6da5e2c2`), 211 of 287 scenes aligned
 - tasks with 30 subset questions or more: obj_appearance_order, object_abs_distance, object_counting, object_rel_direction, object_size_estimation

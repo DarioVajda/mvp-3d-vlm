@@ -35,7 +35,7 @@ nothing was changed after it.
 - **Detection and tracking**: pipeline_v3's, unchanged (`rerun_detection.FROZEN["pipeline_v3"]`): SAM 3
   (`facebook/sam3` at `3c879f3`) with the fixed prompts, tracking from score 0.4, the point merge at 0.5 m, rows of
   tracks seen in one frame dropped below score 0.5, sizes as `scene_sheet_creator.py` at
-  `50fe543e72dfe5c13b8e472ff1dc418a17f0677c`.
+  `1a519dfc189e1e615174105fbabbc827f3388365`.
 - **Sheet**: pipeline_v3's sheets (`pipeline_v3.py`) deduplicated by `dedup_sheets.py` (for direction and distance
   questions, one row per named object: the one seen in the most frames, ties broken for distance questions by nearness
   to the other named objects, then track score, then the larger box), as before.
@@ -82,7 +82,7 @@ of its questions was run: within each dataset, a random permutation of the sorte
 
 Both: Qwen/Qwen3.5-2B (the Hugging Face model as served when the notebook runs; the revision is recorded in
 `model_revision.json`), thinking off, 16 frames sampled `uniform128`, up to 2,048 new tokens, the final answer scored as
-VSI-Bench scores it; the eval code at `b381205` with `explore_sheets.py` and `scene_scale.py` as below. Both conditions
+VSI-Bench scores it; the eval code at `b93f34f` with `explore_sheets.py` and `scene_scale.py` as below. Both conditions
 answer all 798 questions; the full method is assembled from their answers as above.
 
 ## Hypotheses

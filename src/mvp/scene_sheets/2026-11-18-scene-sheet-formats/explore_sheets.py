@@ -348,8 +348,8 @@ def relations(question, root, source="gold", mode="centre"):
 
 # ---- pipeline_v2_intervals: visible intervals instead of first_seen and num_frames ----
 
-# The wording and rules of scene_sheet.py since 980cf00 (VISIBLE["seconds"], BRIDGED_NOTE, visible_frames with
-# visibility "bridged" and MAX_GAP 1, runs), which the explore notebooks' code (b381205) predates.
+# The wording and rules of scene_sheet.py since 1313b0c (VISIBLE["seconds"], BRIDGED_NOTE, visible_frames with
+# visibility "bridged" and MAX_GAP 1, runs), which the explore notebooks' code (b93f34f) predates.
 FIRST_SEEN_SENTENCE = ("first_seen is the video timestamp, in seconds, at which the object first appears, as the video's "
                        "timestamps show it, and num_frames is how many of the 16 video frames it appears in.")
 VISIBLE_SENTENCES = ("visible gives the stretches of consecutive video frames in which the object is seen, each from its "
