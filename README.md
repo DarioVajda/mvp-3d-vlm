@@ -71,7 +71,8 @@ print(model.chat(video, "How many chairs are in this room?"))  # 6
 
 For the other sizes, replace `2B` with `4B`, `9B` or `35B-A3B`. `chat` also accepts a directory of frames or a list of
 images, and a list of questions. To evaluate the checkpoints on the benchmarks, see the
-[evaluation instructions](src/mvp/eval/README.md).
+[evaluation instructions](src/mvp/eval/README.md). To train them yourself, see the
+[training instructions](src/mvp/train/README.md).
 
 ---
 
