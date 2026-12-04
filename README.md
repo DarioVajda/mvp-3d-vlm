@@ -5,6 +5,7 @@
   <a href="https://vtwoptwo.github.io/mvp-3d-vlm/"><img src="https://img.shields.io/badge/Project-Page-133844" alt="Project Page"></a>
   <a href="https://huggingface.co/collections/DarioVajda/spacetimevlm-6b0c4bc86e3219e3f333b3d4"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-SpaceTimeVLM-yellow" alt="Models on Hugging Face"></a>
   <a href="https://huggingface.co/datasets/DarioVajda/SpaceTimeVLM-500K"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-SpaceTimeVLM--500K-yellow" alt="Dataset on Hugging Face"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"></a>
 </p>
 
 <p align="center">
@@ -105,3 +106,12 @@ See the [scene sheet experiments](src/mvp/scene_sheets/definitive_experiments/RE
   note={Paper coming soon},
 }
 ```
+
+---
+
+## 📄 License
+
+The code in this repository is released under the [MIT License](LICENSE). The released SpaceTimeVLM checkpoints are
+licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), because they include the VGGT-1B weights
+(non-commercial use). The copy of OpenVocab-4D in `src/mvp/scene_sheets/openvocab-4D-main/` keeps its own MIT license,
+and the project page's fonts are under the SIL Open Font License.
