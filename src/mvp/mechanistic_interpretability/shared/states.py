@@ -183,7 +183,7 @@ def main():
     from mvp.fusion.inputs import uniform_frames
     from mvp.fusion.model import FusionVL
     from mvp.explain.patch_donor import Hooks
-    from mvp.explain.patch_modules import component_sites
+    from mvp.mechanistic_interpretability.activation_patching.patch_modules import component_sites
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--step", type=int, default=5750)

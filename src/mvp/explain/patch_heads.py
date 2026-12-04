@@ -52,7 +52,7 @@ from mvp.fusion.inputs import uniform_frames
 from mvp.explain import ROOT
 from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample
 from mvp.explain.patch_donor import ALL, BROAD_MASKS, CHECK_LAYERS, CODE, FRAMES, TOL, Checks, Question, file_sha, tdiff
-from mvp.explain.patch_modules import component_sites
+from mvp.mechanistic_interpretability.activation_patching.patch_modules import component_sites
 
 TOL_PARENT = 1e-3                       # logits; all heads of a module against the module, within one scan
 TOLS = {**TOL, "parent": TOL_PARENT}

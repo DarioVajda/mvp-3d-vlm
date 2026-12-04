@@ -36,7 +36,7 @@ Checks, stored per question under "checks" as differences that must be about zer
   heads_sum    all heads of a layer patched at t, minus the mix@l patch at t (needs both parts)
 Every hook must fire exactly once per patched run (asserted).
 
-  python -m mvp.explain.patch_modules --run 2B_v10_xa3_qknu_s0 --corrupt mirror --out results/patch_modules_mirror
+  python -m mvp.mechanistic_interpretability.activation_patching.patch_modules --run 2B_v10_xa3_qknu_s0 --corrupt mirror --out results/patch_modules_mirror
 """
 import argparse, json, os, re, sys, time
 sys.path.insert(0, "src")

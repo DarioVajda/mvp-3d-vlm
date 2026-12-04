@@ -72,7 +72,7 @@ from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.explain import ROOT
 from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample
-from mvp.explain.patch_modules import component_sites, position_masks
+from mvp.mechanistic_interpretability.activation_patching.patch_modules import component_sites, position_masks
 
 FRAMES = 32
 LANDMARKS = [3, 7, 9, 11, 13, 15, 19]
@@ -81,7 +81,7 @@ CHECK_LAYERS = [10, 11]                 # one DeltaNet and one softmax layer
 TOL_LOGIT, TOL_TENSOR = 0.05, 0.02
 TOL = {"hard": 0.0, "logit": TOL_LOGIT, "tensor": TOL_TENSOR, "info": float("inf")}   # "info" is reported and never fails
 ALL = slice(None)
-CODE = ["src/mvp/explain/patch_donor.py", "src/mvp/explain/patch_modules.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py",
+CODE = ["src/mvp/explain/patch_donor.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_modules.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py",
         "src/mvp/explain/split_prep.py", "src/mvp/fusion/model.py", "src/mvp/fusion/inputs.py", "src/mvp/benchmarks/vsibench.py"]
 
 

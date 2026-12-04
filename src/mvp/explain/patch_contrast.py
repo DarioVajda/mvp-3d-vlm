@@ -88,7 +88,7 @@ from mvp.fusion.inputs import uniform_frames
 from mvp.explain import ROOT
 from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample
 from mvp.explain.patch_donor import ALL, FRAMES, TOL_LOGIT, TOL_TENSOR, Hooks, file_sha, tdiff
-from mvp.explain.patch_modules import component_sites, position_masks
+from mvp.mechanistic_interpretability.activation_patching.patch_modules import component_sites, position_masks
 
 BEFORE = ["V", "M", "video_boundary", "anchor", "facing", "target", "question_rest", "options_header"]
 AFTER = ["option_other", "tail_wo_last", "last"]
@@ -97,7 +97,7 @@ SLOTS = ["anchor", "facing"]                # rows whose tokens differ between t
 STATE = 11                                  # the layer of the whole-state check
 OBJECT_ROWS = ["V_target", "V_random", "V_rest"]
 VISUAL = ["V", "V_mirror"] + OBJECT_ROWS
-CODE = ["src/mvp/explain/patch_contrast.py", "src/mvp/explain/patch_donor.py", "src/mvp/explain/patch_modules.py",
+CODE = ["src/mvp/explain/patch_contrast.py", "src/mvp/explain/patch_donor.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_modules.py",
         "src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py", "src/mvp/explain/contrast_prep.py", "src/mvp/explain/split_prep.py",
         "src/mvp/fusion/model.py", "src/mvp/fusion/inputs.py", "src/mvp/benchmarks/vsibench.py"]
 sha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()

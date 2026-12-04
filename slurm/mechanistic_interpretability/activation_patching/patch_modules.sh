@@ -1,5 +1,5 @@
 #!/bin/bash
-# Module-wise and head-wise patching (src/mvp/explain/patch_modules.py) for our model and the additive baseline,
+# Module-wise and head-wise patching (src/mvp/mechanistic_interpretability/activation_patching/patch_modules.py) for our model and the additive baseline,
 # clean -> mirrored geometry.
 #   test   questions 3584 (hard), 1107 (medium), 1252 (easy) per model, 2 processes on one GPU:
 #            slurm/submit.sh -J patch_mod_test -t 02:00:00 -- bash <this file> test
@@ -12,12 +12,12 @@ mkdir -p logs/pool
 g=0
 for run in $runs; do
     if [ "$mode" = test ]; then
-        CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python -m mvp.explain.patch_modules --run $run --corrupt mirror \
+        CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python -m mvp.mechanistic_interpretability.activation_patching.patch_modules --run $run --corrupt mirror \
             --ids 3584 1107 1252 --out results/patch_modules_mirror_test \
             > logs/pool/patch_modules_test_${run}.log 2>&1 &
     else
         for s in 0 4 8 12; do
-            CUDA_VISIBLE_DEVICES=$g PYTHONPATH=src python -m mvp.explain.patch_modules --run $run --corrupt mirror \
+            CUDA_VISIBLE_DEVICES=$g PYTHONPATH=src python -m mvp.mechanistic_interpretability.activation_patching.patch_modules --run $run --corrupt mirror \
                 --shard $s/16 --out results/patch_modules_mirror > logs/pool/patch_modules_${run}_shard${s}of16.log 2>&1 &
         done
         g=$((g + 1))

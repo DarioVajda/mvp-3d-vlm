@@ -34,7 +34,7 @@ from mvp.fusion.inputs import uniform_frames
 from mvp.mechanistic_interpretability import ROOT
 from mvp.mechanistic_interpretability.behaviour.fusion_conditions import read_answer
 from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample, set_mirrored_geometry
-from mvp.explain.patch_modules import Sites, component_sites, position_masks
+from mvp.mechanistic_interpretability.activation_patching.patch_modules import Sites, component_sites, position_masks
 
 ALL = slice(None)
 
