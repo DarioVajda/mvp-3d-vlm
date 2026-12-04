@@ -51,7 +51,7 @@ else
     echo ".venv-ov4d exists"
 fi
 
-OV=openvocab-4D-main
+OV=src/mvp/scene_sheets/openvocab-4D-main
 clone() {  # clone <url> <dir> <commit>: the commits pinned in hpc/setup_env.sh
     [[ -d $2 ]] || git clone -q "$1" "$2"
     git -C "$2" checkout -q "$3"

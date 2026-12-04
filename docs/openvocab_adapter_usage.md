@@ -33,7 +33,7 @@ A scene sheet is made in five steps, each done by one script. `question_scene_sh
 | 1. Prompts | `prompt_object_extractor.py` | Picks the SAM 3 prompts: the physical objects the question names |
 | 2. Geometry | `adapt_vggt.py` | Checks the saved VGGT cameras and depth, and converts them to OpenVocab-4D's format |
 | 3. Masks | `sam3_infer.py` | Runs SAM 3 on every frame for each prompt, and saves the masks |
-| 4. Tracks | `openvocab-4D-main/trackA/milestone4_video.py` | Links the masks across frames into objects, in 3D |
+| 4. Tracks | `src/mvp/scene_sheets/openvocab-4D-main/trackA/milestone4_video.py` | Links the masks across frames into objects, in 3D |
 | 5. Sheet | `scene_sheet_creator.py` | Writes `objects.csv` and `cameras.csv` from the tracks |
 
 `scene_sheet_creator.py --source gold` skips all five steps. It writes the **perfect sheet** from VSI-Bench's
@@ -60,14 +60,14 @@ ground-truth boxes, which needs no GPU.
   /usr/bin/python3 -m venv .venv-ov4d          # on the login node
   slurm/submit.sh -J ov4d_setup -t 00:45:00 -- bash src/mvp/openvocab_adapter/hpc/setup_env.sh
   ```
-  The setup clones SAM 3 and VGGT at OpenVocab-4D's pinned commits, into `openvocab-4D-main/sam3` and
-  `openvocab-4D-main/vggt`. It installs PyTorch for CUDA 13.0, `numpy<2`, spaCy, `en_core_web_md` and NLTK. Its log
+  The setup clones SAM 3 and VGGT at OpenVocab-4D's pinned commits, into `src/mvp/scene_sheets/openvocab-4D-main/sam3` and
+  `src/mvp/scene_sheets/openvocab-4D-main/vggt`. It installs PyTorch for CUDA 13.0, `numpy<2`, spaCy, `en_core_web_md` and NLTK. Its log
   should end with `setup done`.
 - **Locally:** use the project's `.venv`. `requirements.txt` has spaCy, `en_core_web_md`, NLTK, `rerun-sdk` and OpenCV.
   The VGGT code comes from the clone, installed without its dependencies:
   ```bash
   uv pip install --python .venv -r requirements.txt
-  uv pip install --python .venv --no-deps -e openvocab-4D-main/vggt
+  uv pip install --python .venv --no-deps -e src/mvp/scene_sheets/openvocab-4D-main/vggt
   ```
   WordNet is downloaded through NLTK the first time the prompt extractor runs.
 - **SAM 3's weights:** on the cluster, `sam3_infer.py` loads them from the group's cached snapshot of
@@ -380,7 +380,7 @@ If a check fails, nothing is written. It runs no model.
 | `--out` | `tasks/openvocab_adapter/out/<dataset>__<scene>/<label>/adapted` | The output folder |
 | `--overwrite` | off | Replace an earlier run's files |
 
-### `openvocab-4D-main/trackA/milestone4_video.py`: tracking (OpenVocab-4D)
+### `src/mvp/scene_sheets/openvocab-4D-main/trackA/milestone4_video.py`: tracking (OpenVocab-4D)
 
 This is OpenVocab-4D's own script, not part of this folder. Its `track` stage links per-frame detections into objects
 by their 3D centres, with DINOv2 re-identification, and writes `tracks/<prompt>.npz`. Its `vggt` stage runs VGGT

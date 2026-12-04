@@ -34,7 +34,7 @@ REID_FLAG=--no-reid
 
 A=src/mvp/openvocab_adapter  # the code
 T=tasks/openvocab_adapter     # its outputs: out/ (gitignored) and results/ (committed)
-OV=openvocab-4D-main
+OV=src/mvp/scene_sheets/openvocab-4D-main
 NAME=${SCENE/\//__}
 WORK=${WORK:-$T/out/$NAME}
 MASKS=$WORK/masks

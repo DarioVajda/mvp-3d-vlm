@@ -10,7 +10,7 @@ from mvp.benchmarks import scene_sheet as ss
 from mvp.benchmarks.vsibench import REASONING
 from mvp.paths import SCENE_SHEETS, VGGT_DIR
 
-DEFAULT_QUESTION = 706  # experiments/2026-11-18-scene-sheet-formats/examples
+DEFAULT_QUESTION = 706  # src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/examples
 BASELINE = {"source": "pipeline", "fmt": "csv", "cameras": False, "time_unit": "seconds", "reasoning": "direct",
             "visibility": "auto", "step_order": "move-turn", "object_directions": "floor"}
 VIDEO_ONLY = {"source": None, "fmt": None}

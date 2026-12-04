@@ -109,7 +109,7 @@ results/explainability/*_undecayed_trunk/
 # tasks/: local pipeline outputs and the shared VGGT export, written by src/mvp/openvocab_adapter (not tracked)
 tasks/
 # v5_dev.py: the revamped tracker with --det-score and per-track scores, made at run time
-openvocab-4D-main/trackA/milestone4_video_v5.py
+src/mvp/scene_sheets/openvocab-4D-main/trackA/milestone4_video_v5.py
 
 # HTML pages and reports are internal docs, kept locally only
 *.html

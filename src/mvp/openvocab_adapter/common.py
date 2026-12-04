@@ -7,7 +7,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent  # src/mvp/openvocab_adapter: the code
 REPO = HERE.parents[2]
 TASK_DIR = REPO / "tasks" / "openvocab_adapter"  # the outputs: out/ (gitignored) and results/ (committed)
-TRACK_A = REPO / "openvocab-4D-main" / "trackA"
+TRACK_A = REPO / "src/mvp/scene_sheets/openvocab-4D-main" / "trackA"
 DATA_ROOT = REPO / "tasks" / "vggt_data" / "out" / "vggt_vsibench_75"
 OUT_ROOT = TASK_DIR / "out"
 RESULTS_ROOT = TASK_DIR / "results"

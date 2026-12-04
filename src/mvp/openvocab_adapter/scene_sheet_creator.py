@@ -19,9 +19,9 @@ import upright  # noqa: E402
 PIPELINE = common.TRACK_A / "milestone4_video.py"
 IMAGE_EXTS = common.IMAGE_EXTS  # same as the pipeline
 
-# Which pixels of a mask have usable depth: the same rules as openvocab-4D-main/trackA/depth_rule.py, which the tracker
+# Which pixels of a mask have usable depth: the same rules as src/mvp/scene_sheets/openvocab-4D-main/trackA/depth_rule.py, which the tracker
 # uses (tests/test_openvocab_adapter.py checks that the two agree). They are written out here because this file also
-# runs from copies of src/ outside the repository (experiments/2026-11-18-scene-sheet-formats/merge_points.py), where
+# runs from copies of src/ outside the repository (src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/merge_points.py), where
 # trackA/ is not there to import from.
 DEPTH_RULES = ("mask", "global")  # the default first
 MIN_POINTS = {"global": 300, "mask": 50}  # pixels a detection needs under each rule (trackA/depth_rule.py)

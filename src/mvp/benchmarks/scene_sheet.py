@@ -83,7 +83,7 @@ PIPELINE_AXES_PRIORS = ("Positions x, y, z are object centres, approximately in 
                         "as seen from that camera. size_x, size_y and size_z are each object's extent along x, y and z, "
                         "approximately in metres.")
 # metric_scale "sheet": the sheet is in metres already, by pipeline_v4's scale (per scene, the median of the scales
-# from typical object sizes, the room's height and the doors' height; experiments/definitive_experiments/README.md
+# from typical object sizes, the room's height and the doors' height; src/mvp/scene_sheets/definitive_experiments/README.md
 # 2.5). Each "priors" text, with this in place of PRIORS_ESTIMATE.
 PRIORS_ESTIMATE = "estimated from typical object sizes"
 SHEET_ESTIMATE = "estimated from typical object sizes, the room's height and its doors"
@@ -937,7 +937,7 @@ def relations_file(root):
     path = Path(root) / PIPELINE_RELATIONS_FILE
     if not path.is_file():
         raise FileNotFoundError(f"{path}: pipeline_relations needs the relations file of pipeline_v4's build "
-                                f"(experiments/definitive_experiments/build_pipeline_v4.py)")
+                                f"(src/mvp/scene_sheets/definitive_experiments/build_pipeline_v4.py)")
     return {int(q): text for q, text in json.loads(path.read_text()).items()}
 
 

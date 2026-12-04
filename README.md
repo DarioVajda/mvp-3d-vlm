@@ -4,7 +4,7 @@
 [Models (Hugging Face collection)](https://huggingface.co/collections/DarioVajda/spacetimevlm) ·
 [Project idea](docs/idea.md) ·
 [Zero-shot baselines](docs/zeroshot_baselines.md) ·
-[Definitive scene sheet experiments](experiments/definitive_experiments/README.md)
+[Definitive scene sheet experiments](src/mvp/scene_sheets/definitive_experiments/README.md)
 
 <!-- TODO: paper link (arXiv) once there is one. -->
 
@@ -164,7 +164,7 @@ With this repository, one VSI-Bench condition on 20 questions (2 per question ty
 ```bash
 .venv/bin/python -m mvp.eval.vsibench --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 \
     --max-new-tokens 2048 --final-answer --sheet-source gold --sheet-format csv \
-    --ids experiments/2026-11-19-gold-sheet-relations/smoke_ids.txt --out results/_scratch/smoke_gold_csv.jsonl
+    --ids src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/smoke_ids.txt --out results/_scratch/smoke_gold_csv.jsonl
 # the pipeline sheet instead: --sheet-source pipeline --metric-scale priors
 ```
 
@@ -225,7 +225,7 @@ in about 9 / 10 min at 8 frames and 24 / 34 min at 32 frames, and MMSI-Bench in 
 VSI-Bench at 16 frames takes about 18 min on one H100 (22 min without the kernels below), and MMSI-Bench about
 2 h 10 min because of the long answers (measured without the kernels).
 
-**Kernel speed-ups.** On one 32-frame VSI-Bench video (5k tokens, `experiments/linear_attn_kernels/`), compared with
+**Kernel speed-ups.** On one 32-frame VSI-Bench video (5k tokens, `src/mvp/models/linear_attn_kernels/`), compared with
 the PyTorch fallback:
 
 | GPU | prefill, batch 1 | prefill, batch 8 | greedy decoding | train step (fwd + bwd, frozen model) |
@@ -321,7 +321,7 @@ Optional **relations** add the closest-point distances between the named objects
 includes a line that states the answer. Pipeline sheets can also add the camera's path.
 
 The pipeline is pipeline_v4 ([`src/mvp/openvocab_adapter/`](src/mvp/openvocab_adapter),
-`experiments/definitive_experiments/build_pipeline_v4.py`). It works on the 16 frames the VLM sees, in five steps:
+`src/mvp/scene_sheets/definitive_experiments/build_pipeline_v4.py`). It works on the 16 frames the VLM sees, in five steps:
 1. It extracts the object names from the question.
 2. SAM 3 segments those objects in each frame.
 3. OpenVocab-4D's tracker links the masks across frames into 3D objects, using VGGT's cameras and dense depth.
@@ -362,7 +362,7 @@ The eval adds a sheet with `--sheet-source gold|pipeline|gold_relations|pipeline
 
 `--cameras` adds the camera path, and `--no-video` leaves the video out. The design and its history are in
 [docs/scene_sheet_plan.md](docs/scene_sheet_plan.md). The final experiments and their methodology are in
-[experiments/definitive_experiments/README.md](experiments/definitive_experiments/README.md).
+[src/mvp/scene_sheets/definitive_experiments/README.md](src/mvp/scene_sheets/definitive_experiments/README.md).
 
 ### Look at the prompts (no GPU needed)
 
@@ -376,13 +376,13 @@ These use the 75-scene sheets:
 .venv/bin/python -m mvp.benchmarks.scene_sheet --tokens Qwen/Qwen3.5-2B
 # the eval's own prompts for 4 questions, video labels included (loads the videos, not the weights)
 .venv/bin/python -m mvp.eval.vsibench --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 \
-    --sheet-source gold --ids experiments/2026-11-19-gold-sheet-relations/prompt_check_ids.txt --print-prompt 4
+    --sheet-source gold --ids src/mvp/scene_sheets/2026-11-19-gold-sheet-relations/prompt_check_ids.txt --print-prompt 4
 ```
 
 ### Run one condition on a GPU
 
 The 20-question command is under [Quick start](#quick-start).
-`experiments/2026-11-18-scene-sheet-formats/explore200_ids.txt` is a 200-question development set on the same scenes.
+`src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/explore200_ids.txt` is a 200-question development set on the same scenes.
 The eval resumes from its `--out` file. Use the same `--batch-size` for every condition you compare. On a 6 GB GPU,
 `--batch-size 2` fits Qwen3.5-2B at 16 frames.
 
@@ -390,9 +390,9 @@ The eval resumes from its `--out` file. Use the same `--batch-size` for every co
 
 They run on the cluster, one script per experiment, each submitted as a one-GPU job from the repository root.
 `slurm/submit.sh` was written for the earlier cluster, so use the current cluster's own scheduler. Before the first
-job (section 6.1 of [that README](experiments/definitive_experiments/README.md)):
+job (section 6.1 of [that README](src/mvp/scene_sheets/definitive_experiments/README.md)):
 
-1. Check out the commit to run. Change nothing in `src/`, `experiments/` or `openvocab-4D-main/` until every run is
+1. Check out the commit to run. Change nothing in `src/` until every run is
    done: the first job records them in `environment.json`, and every later job stops if they differ.
 2. Set up `.venv` with Qwen3.5's linear-attention kernels (`slurm/setup_venv.sh`). The pipeline_v4 build also needs
    `.venv-ov4d`, with SAM 3 and the tracker (`src/mvp/openvocab_adapter/hpc/setup_env.sh`).
@@ -402,10 +402,10 @@ job (section 6.1 of [that README](experiments/definitive_experiments/README.md))
 4. Put the models in the Hugging Face cache, since the jobs run offline: `Qwen/Qwen3.5-2B`, plus `-4B` and `-9B` for
    experiment 6. The build also needs `facebook/sam3` at `3c879f3` (gated: accept its licence) and DINOv2, fetched
    once with `torch.hub.load('facebookresearch/dinov2', 'dinov2_vits14')`.
-5. For the build, run `bash experiments/definitive_experiments/build_pipeline_v4.sh trees` on the login node (it needs
+5. For the build, run `bash src/mvp/scene_sheets/definitive_experiments/build_pipeline_v4.sh trees` on the login node (it needs
    git).
 
-| Script (`experiments/definitive_experiments/`) | Experiment | Runs |
+| Script (`src/mvp/scene_sheets/definitive_experiments/`) | Experiment | Runs |
 |---|---|---|
 | `run_1_formats.sh` | 1, sheet formats | R1, R3, R6–R8 |
 | `run_3_pipeline_vs_video.sh` | 3, pipeline sheet vs video | R1, R9, R11–R13 |
@@ -419,11 +419,11 @@ Experiment 2 (gold sheet and relations) is finished and has no script. Its runs 
 `results/zeroshot/vsibench/gold_sheet_relations_full/`.
 
 ```bash
-bash experiments/definitive_experiments/run_1_formats.sh                  # every step
-bash experiments/definitive_experiments/run_1_formats.sh runs analysis    # only the steps named
-bash experiments/definitive_experiments/build_pipeline_v4.sh              # pipeline_v4's sheets (3, 4 and 7 build them if missing)
-.venv/bin/python experiments/definitive_experiments/definitive.py list    # every run's full eval command
-.venv/bin/python experiments/definitive_experiments/definitive.py status  # questions answered, wall time, GPU, peak memory
+bash src/mvp/scene_sheets/definitive_experiments/run_1_formats.sh                  # every step
+bash src/mvp/scene_sheets/definitive_experiments/run_1_formats.sh runs analysis    # only the steps named
+bash src/mvp/scene_sheets/definitive_experiments/build_pipeline_v4.sh              # pipeline_v4's sheets (3, 4 and 7 build them if missing)
+.venv/bin/python src/mvp/scene_sheets/definitive_experiments/definitive.py list    # every run's full eval command
+.venv/bin/python src/mvp/scene_sheets/definitive_experiments/definitive.py status  # questions answered, wall time, GPU, peak memory
 ```
 
 * **Steps:** `env`, `inputs`, `tests`, `render`, `prompts`, `smoke`, `runs`, `analysis`. Each step stops on a failed
@@ -460,9 +460,13 @@ src/mvp/                  the Python package (installed into .venv, run as pytho
 ├── benchmarks/           VSI-Bench and MMSI-Bench: loading, prompts, answer extraction, metrics; scene_sheet.py
 │                         writes a scene sheet into the prompt
 ├── openvocab_adapter/    scene sheet pipeline: object prompts, VGGT adapter, SAM 3, sheets (its README.md)
-├── models/               Qwen3-VL wrapper
+├── models/               Qwen3-VL wrapper; linear_attn_kernels/ times Qwen3.5 with and without its kernels
 ├── eval/                 evaluation scripts, one per benchmark
-├── vggt_outputs/         VGGT extraction, check figures, space-aware frame sampling
+├── vggt_outputs/         VGGT extraction, check figures, space-aware frame sampling; portrait_rotation/ compares
+│                         upright and rotated portrait videos
+├── scene_sheets/         the scene sheet experiments, one folder each (definitive_experiments/ holds the final runs),
+│                         and openvocab-4D-main/, OpenVocab-4D (a cloned and edited copy, see below): the tracker
+│                         (trackA/) that links SAM 3 masks into 3D objects
 ├── reporting/            tables, run comparisons, example figures, video previews, walkthrough figures
 ├── fusion/               geometry fusion modules (cross-attention, additive) and their checks
 ├── train/                training of one arm, training mixes, checkpoint selection
@@ -470,9 +474,7 @@ src/mvp/                  the Python package (installed into .venv, run as pytho
 ├── explain/              explainability runs and pages
 └── mechanistic_interpretability/   mechanistic interpretability studies
 slurm/                    submit.sh (sbatch wrapper), venv and VGGT install scripts, training, eval and release jobs
-experiments/              one folder per experiment (TEMPLATE.md); definitive_experiments/ holds the scene sheet runs
-openvocab-4D-main/        OpenVocab-4D (a cloned and edited copy, see below): the tracker (trackA/) that links SAM 3
-                          masks into 3D objects
+experiments/              TEMPLATE.md, the template for an experiment's write-up
 baselines/<method>/       Spatial-MLLM, SpatialStack, VG-LLM: env/ (setup, freezes), eval/ (wrappers), checks/
 docs/                     idea, baselines plan and results, stage 1 details (zeroshot_baselines.md), walkthrough of
                           one question, training data examples, scene sheet plan and the 75-scene sheets
@@ -491,7 +493,7 @@ logs/                     Slurm logs by area (gitignored)
 website/                  the project page (static, served by GitHub Pages)
 ```
 
-`openvocab-4D-main/` is a copy of [muhammadmahadazher/openvocab-4D](https://github.com/muhammadmahadazher/openvocab-4D)
+`src/mvp/scene_sheets/openvocab-4D-main/` is a copy of [muhammadmahadazher/openvocab-4D](https://github.com/muhammadmahadazher/openvocab-4D)
 at commit `e810f27` (6 July 2026, still its latest), committed here and then edited. Our changes: `pyproject.toml` pins
 `pyarrow<26` (to keep numpy below 2); `trackA/milestone3_fuse.py` and `trackA/milestone4_video.py` can reuse saved
 SAM 3 masks (new `trackA/saved_masks.py`); `milestone4_video.py` also gained voxel-overlap matching of detections across
@@ -508,7 +510,7 @@ TODO: citation.
 ## Acknowledgements
 
 This project builds on [VGGT](https://github.com/facebookresearch/vggt) (Meta), Qwen3-VL and Qwen3.5 (Qwen team),
-SAM 3, OpenVocab-4D's tracker ([`openvocab-4D-main/`](openvocab-4D-main)) and the baselines Spatial-MLLM,
+SAM 3, OpenVocab-4D's tracker ([`src/mvp/scene_sheets/openvocab-4D-main/`](src/mvp/scene_sheets/openvocab-4D-main)) and the baselines Spatial-MLLM,
 SpatialStack and VG-LLM ([`baselines/`](baselines)).
 
 ## License

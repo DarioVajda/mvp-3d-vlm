@@ -50,8 +50,8 @@ the group's shared Hugging Face cache, which `slurm/submit.sh` sets up.
    login node, because the container has no `ensurepip`.
 3. **Submits the setup job**, unless an earlier one finished (`SETUP=1` forces it):
    `slurm/submit.sh -J ov4d_setup -t 00:45:00 -- bash src/mvp/openvocab_adapter/hpc/setup_env.sh`. The setup:
-   - clones SAM 3 and VGGT at the commits OpenVocab-4D pins, into `openvocab-4D-main/sam3` and
-     `openvocab-4D-main/vggt` (both gitignored);
+   - clones SAM 3 and VGGT at the commits OpenVocab-4D pins, into `src/mvp/scene_sheets/openvocab-4D-main/sam3` and
+     `src/mvp/scene_sheets/openvocab-4D-main/vggt` (both gitignored);
    - installs PyTorch 2.14.1 for CUDA 13.0, the same build as the project's `.venv`. OpenVocab-4D's own
      `install.sh` uses CUDA 12.6, which doesn't run on the B200/B300 GPUs;
    - installs `numpy<2`, which SAM 3 and VGGT need, and the pipeline's other packages;
@@ -273,12 +273,12 @@ $frames  = 'tasks/vggt_data/out/vggt_vsibench_75/scenes/scannet/scene0025_01/fra
    `--frames window:START:COUNT[:STRIDE]`, or `--frames subset:<name from meta.json>`.
 3. **Track and fuse on the adapted geometry (CPU is enough with saved masks):**
    ```powershell
-   py openvocab-4D-main/trackA/milestone4_video.py --images "$scene/half/adapted/frames" --out "$scene/half/adapted" `
+   py src/mvp/scene_sheets/openvocab-4D-main/trackA/milestone4_video.py --images "$scene/half/adapted/frames" --out "$scene/half/adapted" `
       --prompts $prompts --step 1 --stages track,fuse --masks-dir "$scene/masks" --no-reid
    ```
 4. **The native run (GPU, for VGGT).** These are the same frames, written to `native/`, with the `vggt` stage added:
    ```powershell
-   py openvocab-4D-main/trackA/milestone4_video.py --images "$scene/half/adapted/frames" --out "$scene/half/native" `
+   py src/mvp/scene_sheets/openvocab-4D-main/trackA/milestone4_video.py --images "$scene/half/adapted/frames" --out "$scene/half/native" `
       --prompts $prompts --step 1 --stages vggt,track,fuse --masks-dir "$scene/masks" --no-reid
    ```
 5. **Scene sheets:**
@@ -293,7 +293,7 @@ $frames  = 'tasks/vggt_data/out/vggt_vsibench_75/scenes/scannet/scene0025_01/fra
    py src/mvp/openvocab_adapter/compare.py --run-dir "$scene/half" --masks "$scene/masks"
    ```
 
-Steps 3 to 5 need `opencv-python`, `rerun-sdk`, `numpy<2` and the VGGT repository code in `openvocab-4D-main/vggt`.
+Steps 3 to 5 need `opencv-python`, `rerun-sdk`, `numpy<2` and the VGGT repository code in `src/mvp/scene_sheets/openvocab-4D-main/vggt`.
 Use a separate environment, not your system Python. Use the same `--no-reid` setting in both runs.
 
 ## A scene sheet for one question
@@ -345,7 +345,7 @@ The question is one string and doesn't have to be one of the scene's `questions.
 The original pipeline, which made every sheet before 2026-11-24 (`docs/scene_sheets_75.md`), is
 `--frames subset:uniform16 --association centroid --depth-rule global --axes camera0`. Its tracks are identical to the code's before
 the options existed. `milestone4_video.py` itself still defaults to the original rules, because the frozen runs of
-`experiments/2026-11-18-scene-sheet-formats/` call it without these options. The overlap settings are provisional,
+`src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/` call it without these options. The overlap settings are provisional,
 to be tuned on the dev scenes.
 
 **Compared with the comparison:** that one uses 64 frames (`--frames half`) and `--no-reid`. So a sheet from this
@@ -456,7 +456,7 @@ log, its `question.json` (`"floor"`) and the scene's report then say `WARNING: n
 - **Upright boxes are as good as free ones.** Their longest sides are a median 0.997 of the free boxes', and size_z is
   the object's height.
 
-**Use `--axes camera0` for the frozen post-processing** of `experiments/2026-11-18-scene-sheet-formats`
+**Use `--axes camera0` for the frozen post-processing** of `src/mvp/scene_sheets/2026-11-18-scene-sheet-formats`
 (`explore_sheets.direction_word`, which `relations_v4.py` uses). It assumes the first camera's axes and reads the
 floor plane as x–z.
 
@@ -503,4 +503,4 @@ an error. Pass `--no-frames --no-cameras` for a pipeline sheet with the same col
 | `run_tests.sh` | Checks the packages the tests need, then runs them with the repository's `.venv` |
 | `tasks/openvocab_adapter/results/` | The small result files from the cluster (not tracked; the 10-scene run's are in git history before `90d3c45`) |
 | `tasks/openvocab_adapter/out/` | The large intermediate files (gitignored) |
-| `openvocab-4D-main/trackA/saved_masks.py` | Lets milestones 3 and 4 reuse saved masks (`--masks-dir`) instead of running SAM 3 |
+| `src/mvp/scene_sheets/openvocab-4D-main/trackA/saved_masks.py` | Lets milestones 3 and 4 reuse saved masks (`--masks-dir`) instead of running SAM 3 |

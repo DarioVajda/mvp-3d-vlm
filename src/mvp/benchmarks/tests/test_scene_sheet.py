@@ -995,7 +995,7 @@ class MetricScale(unittest.TestCase):
 
 
 class SheetInMetres(unittest.TestCase):
-    """pipeline_v4's definitive sheets (experiments/definitive_experiments/build_pipeline_v4.py): upright, in metres
+    """pipeline_v4's definitive sheets (src/mvp/scene_sheets/definitive_experiments/build_pipeline_v4.py): upright, in metres
     already (question.json "units": "metres"), with relations in the root's relations_v4.json. metric_scale "sheet"
     says metres estimated from the scene and rescales nothing; pipeline_relations appends the file's relations."""
 

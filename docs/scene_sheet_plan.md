@@ -2,7 +2,7 @@
 
 **Status (2026-11-18):** the pipeline that builds scene sheets is implemented in `src/mvp/openvocab_adapter/`
 ([how to run it](openvocab_adapter_usage.md)). The VLM experiments haven't run yet, and their design is in
-[`experiments/scene_sheet_vs_video.md`](../experiments/scene_sheet_vs_video.md) (a draft). The sheet was first
+[`src/mvp/scene_sheets/scene_sheet_vs_video.md`](../src/mvp/scene_sheets/scene_sheet_vs_video.md) (a draft). The sheet was first
 proposed here on 2026-10-26. This page now describes what was built, and
 [What changed from the proposal](#what-changed-from-the-proposal) lists where the two differ.
 
@@ -66,7 +66,7 @@ flowchart LR
    fails, nothing is written.
 3. **Segment.** `sam3_infer.py` runs SAM 3 on every selected frame, once per prompt, and saves the masks with a
    score of at least 0.5.
-4. **Track.** OpenVocab-4D's track stage (`openvocab-4D-main/trackA/milestone4_video.py --stages track`) reads the
+4. **Track.** OpenVocab-4D's track stage (`src/mvp/scene_sheets/openvocab-4D-main/trackA/milestone4_video.py --stages track`) reads the
    saved masks. This step replaces the proposal's merge rule. *Since 2026-11-24 the pipeline's defaults differ from
    the rules below, which are kept as `--association centroid --depth-rule global`.* The centroid radius came from
    the first frame alone, about 0.15 m, while the same object's visible centre moves about 0.65 m between the 16
@@ -261,11 +261,11 @@ and prompts. With `--source gold`, it runs on a CPU for any of the 288 VSI-Bench
 
 **The perfect sheet as an answer key.** Fixed rules that read only the gold boxes score 97–100 on every task except
 route planning (most waypoints aren't in the labels) and appearance order (nothing per frame), according to
-[`experiments/scene_sheet_vs_video.md`](../experiments/scene_sheet_vs_video.md).
+[`src/mvp/scene_sheets/scene_sheet_vs_video.md`](../src/mvp/scene_sheets/scene_sheet_vs_video.md).
 
 ## Experiments
 
-The design is in [`experiments/scene_sheet_vs_video.md`](../experiments/scene_sheet_vs_video.md) (a draft). It uses
+The design is in [`src/mvp/scene_sheets/scene_sheet_vs_video.md`](../src/mvp/scene_sheets/scene_sheet_vs_video.md) (a draft). It uses
 the same VSI-Bench eval, models, prompt and scoring as the baselines. Only the prompt input changes. Each condition is
 scored per task and overall, on the same frames.
 

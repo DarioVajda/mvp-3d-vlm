@@ -33,7 +33,7 @@ def pipeline_labels(scene_dir, label=None):
 def depth_options(tracking):
     """build_scene_sheet's depth rule for a question.json's tracking settings, or None when that
     scene_sheet_creator.py can't make it. Settings that name no rule were made with the original one ("global"). A
-    scene_sheet_creator.py from before the rule existed (as experiments/2026-11-18-scene-sheet-formats/pipeline_v3.py
+    scene_sheet_creator.py from before the rule existed (as src/mvp/scene_sheets/2026-11-18-scene-sheet-formats/pipeline_v3.py
     runs it) gets no option: it only has the original rule."""
     rule = tracking.get("depth_rule", "global")
     if "depth_rule" in inspect.signature(sheet.build_scene_sheet).parameters:

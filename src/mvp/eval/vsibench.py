@@ -127,7 +127,7 @@ def main():
                     help="priors: the pipeline sheet approximately in metres (its objects, and with --cameras or the "
                          "narrative its cameras), the scale estimated per question from typical object sizes "
                          "(mvp.benchmarks.scene_scale); sheet: a pipeline sheet in metres already (pipeline_v4's "
-                         "build, experiments/definitive_experiments): the texts say so and nothing is rescaled")
+                         "build, src/mvp/scene_sheets/definitive_experiments): the texts say so and nothing is rescaled")
     ap.add_argument("--time-unit", default="seconds", choices=TIME_UNITS,
                     help="how the sheets write frames: as the video timestamps the model sees, or as frame numbers "
                          "1-16 (the video's own labels are always seconds)")

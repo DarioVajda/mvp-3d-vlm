@@ -14,7 +14,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../../.."
 PY=.venv-ov4d/bin/python
-OV=openvocab-4D-main
+OV=src/mvp/scene_sheets/openvocab-4D-main
 NUMPY_SPEC=${NUMPY_SPEC:-"numpy>=1.26,<2"}
 
 [[ -x $PY ]] || { echo "no $PY: create it on the login node with /usr/bin/python3 -m venv .venv-ov4d" >&2; exit 1; }
@@ -31,7 +31,7 @@ clone() {  # clone <url> <dir> <commit>
     fi
     git -C "$2" checkout -q "$3"
 }
-# the commits pinned in openvocab-4D-main/install.sh; milestone 4 imports VGGT from openvocab-4D-main/vggt
+# the commits pinned in $OV/install.sh; milestone 4 imports VGGT from $OV/vggt
 clone https://github.com/facebookresearch/vggt $OV/vggt a288dd0f14786c93483e45524328726ab7b1b4ce
 clone https://github.com/facebookresearch/sam3 $OV/sam3 5dd401d1c5c1d5c3eedff06d41b77af824517619
 

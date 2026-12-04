@@ -897,7 +897,7 @@ class Integration(unittest.TestCase):
 
 
 LEGACY_COMMIT = "9be239b"  # the last commit before --association and --depth-rule existed
-EXPERIMENT = common.REPO / "experiments" / "2026-11-18-scene-sheet-formats"
+EXPERIMENT = common.REPO / "src/mvp/scene_sheets/2026-11-18-scene-sheet-formats"
 
 
 def file_at(commit, path):
