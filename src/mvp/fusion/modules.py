@@ -19,6 +19,7 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
 
 
 class Attention(nn.Module):
@@ -177,7 +178,7 @@ class AlignedXAttn(nn.Module):
     AXES = (10, 11, 11)   # rotary pairs for (t~, r, c)
     AXES_3D = (8, 8, 8, 8)  # rotary pairs for (t~, x, y, z)
     W3D = (1.5, 100.0)    # shortest and longest wavelength of the x, y, z pairs, in cells
-    QUERY_CHUNK = 4096    # query rows per attention call at inference (forward)
+    QUERY_CHUNK = 4096    # query rows per attention call on long videos (forward)
 
     def __init__(self, dim, heads, rope=True, local_bias=True, lam=1.5, mu=3.0, train_frames=8, theta=100.0, pe="grid",
                  nu=1.5):
@@ -276,13 +277,16 @@ class AlignedXAttn(nn.Module):
     def forward(self, y, g, pos, pts=None, kv=None):  # y [B, N, D] visual tokens; g [N, D] geometry; pos [N, 3]; pts: ScenePoints
         B, N, D = y.shape
         q, k, v = self.project(y, g, pos, pts, kv)
-        if self.local_bias and not torch.is_grad_enabled() and N > self.QUERY_CHUNK:
-            # inference on long videos: the [H, N, N] mask (tens of GB at 128 frames) is built QUERY_CHUNK rows at a
-            # time; the same attention, row by row
-            out = torch.cat([F.scaled_dot_product_attention(q[:, :, i:i + self.QUERY_CHUNK], k, v,
-                                                            attn_mask=self.bias(pos, q.dtype, pts,
-                                                                                slice(i, i + self.QUERY_CHUNK)))
-                             for i in range(0, N, self.QUERY_CHUNK)], 2)
+        if self.local_bias and N > self.QUERY_CHUNK:
+            # long videos: the [B, H, N, N] mask and attention weights (tens of GB at 32 frames for 9B, which has 32
+            # heads, and at 128 frames in eval) are built QUERY_CHUNK rows at a time; the same attention, row by row.
+            # In training each block is recomputed in the backward pass (activation checkpointing), so only one
+            # block's weights are held at a time (a 9B run ran out of memory on a 32-frame video otherwise, 2026-11-22).
+            def rows(qi, i):
+                return F.scaled_dot_product_attention(qi, k, v, attn_mask=self.bias(pos, q.dtype, pts,
+                                                                                     slice(i, i + self.QUERY_CHUNK)))
+            block = (lambda qi, i: checkpoint(rows, qi, i, use_reentrant=False)) if torch.is_grad_enabled() else rows
+            out = torch.cat([block(q[:, :, i:i + self.QUERY_CHUNK], i) for i in range(0, N, self.QUERY_CHUNK)], 2)
         else:
             mask = self.bias(pos, q.dtype, pts) if self.local_bias else None
             out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)

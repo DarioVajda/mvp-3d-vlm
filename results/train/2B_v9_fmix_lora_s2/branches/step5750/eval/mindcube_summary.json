@@ -1,0 +1,13 @@
+{
+ "bench": "mindcube",
+ "model": "Qwen/Qwen3.5-2B",
+ "fusion_ckpt": "results/train/2B_v9_fmix_lora_s2/branches/step5750/final.pt",
+ "arm": "lora",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 1050,
+ "overall": 41.523809523809526,
+ "among": 37.833333333333336,
+ "around": 57.199999999999996,
+ "rotation": 33.0
+}

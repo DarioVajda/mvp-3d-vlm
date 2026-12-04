@@ -1,0 +1,40 @@
+{
+  "metrics": {
+    "overall": 0.742210679865508,
+    "overall_score_percent": 74.2210679865508,
+    "object_rel_distance_accuracy": 0.7535211267605634,
+    "obj_appearance_order_accuracy": 0.8236245954692557,
+    "route_planning_accuracy": 0.5979381443298969,
+    "object_counting_MRA:.5:.95:.05": 0.7575221238938054,
+    "object_size_estimation_MRA:.5:.95:.05": 0.7785939139559287,
+    "room_size_estimation_MRA:.5:.95:.05": 0.7284722222222223,
+    "object_abs_distance_MRA:.5:.95:.05": 0.5941247002398081,
+    "object_rel_direction_accuracy": 0.9038886120525834
+  },
+  "evaluation_status": "complete",
+  "evaluation_complete": true,
+  "full_dataset_evaluated": true,
+  "score_scope": "full_dataset",
+  "num_scored": 5130,
+  "num_failed": 0,
+  "num_requested": 5130,
+  "dataset_total": 5130,
+  "world_size": 2,
+  "config": {
+    "checkpoint_dir": "/shared/workspace/povejmo/huggingface_cache/hub/models--HITshan--DK-VLM-Model/snapshots/06f2806c9869b584e02980482cafb9aaea150716/DKVLM_Qwen3_8B",
+    "base_model_path": "/shared/workspace/povejmo/huggingface_cache/hub/models--Qwen--Qwen3-VL-8B-Instruct/snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "nframes": 32,
+    "max_new_tokens": 128,
+    "attn_implementation": "flash_attention_2",
+    "geo_attention_backend": "sdpa",
+    "scene_cache_size": 32,
+    "scene_cache_hits": 1434,
+    "scene_cache_misses": 1131,
+    "elapsed_sec": 4789.612827150151,
+    "geometry": "on",
+    "merge_lora": true,
+    "vggt_aggregator_dtype": "bfloat16",
+    "compile_geometry": false,
+    "question_type": null
+  }
+}

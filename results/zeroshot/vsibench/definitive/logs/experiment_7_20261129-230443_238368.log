@@ -1,0 +1,264 @@
+log: /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/logs/experiment_7_20261129-230443_238368.log
+host ixb5, commit dcc25af7225ef641bf97c6d1466cd7f5d4be122d, job 238368
+
+=== 2026-11-29 23:04:43 pipeline_v4's sheets ===
+pipeline_v4's sheets are built: /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4
+
+=== 2026-11-29 23:04:43 tests ===
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.011s
+
+OK
+
+=== 2026-11-29 23:04:44 sheet statistics (CPU) ===
+[definitive 23:04:45] pipeline_v4 sheets /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4: index.csv a48e7c490118…, relations 49d18a742174…, 298 empty sheets, 6 scenes without a floor plane
+[definitive 23:04:45] pipeline_v4's sheets: OK
+[sheet_statistics] 25/287 scenes
+[sheet_statistics] 50/287 scenes
+[sheet_statistics] 75/287 scenes
+[sheet_statistics] 100/287 scenes
+[sheet_statistics] 125/287 scenes
+[sheet_statistics] 150/287 scenes
+[sheet_statistics] 175/287 scenes
+[sheet_statistics] 200/287 scenes
+[sheet_statistics] 225/287 scenes
+[sheet_statistics] 250/287 scenes
+[sheet_statistics] 275/287 scenes
+[sheet_statistics] 287/287 scenes
+Written by `sheet_statistics.py` at `dcc25af722` (CSVs in `/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/sheet_statistics`).
+
+Sheets root `/shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4`: 287 scenes, 5125 questions, 1984 scene × class pairs, 1974 pipeline rows matched one to one to gold objects. Every measure: n, mean, std, median, 10th and 90th percentile; shares in %.
+
+### 1. The sheets as the model sees them (per question)
+
+| Measure | n | mean | std | median | p10 | p90 |
+|---|---:|---:|---:|---:|---:|---:|
+| pipeline rows | 5125 | 3.759 | 4.046 | 3.000 | 1.000 | 8.000 |
+| pipeline rows of named objects | 5125 | 3.337 | 3.831 | 2.000 | 0.000 | 7.000 |
+| gold rows | 5125 | 4.217 | 6.187 | 3.000 | 1.000 | 9.000 |
+| rows − gold rows (signed) | 5125 | -0.458 | 6.494 | 0.000 | -4.000 | 4.000 |
+| |rows − gold rows| | 5125 | 2.978 | 5.789 | 1.000 | 0.000 | 7.000 |
+| empty sheet (%) | 5125 | 5.8 | 23.4 | 0.0 | 0.0 | 0.0 |
+| with relations (%) | 5125 | 23.3 | 42.3 | 0.0 | 0.0 | 100.0 |
+
+### 2. Object sizes (matched objects; pipeline over gold)
+
+Heights are along z in both sheets; the horizontal sides are sorted, since gold boxes are turned to fit their objects and the pipeline's follow the axes.
+
+| Measure | n | mean | std | median | p10 | p90 |
+|---|---:|---:|---:|---:|---:|---:|
+| gold longest side (m) | 1974 | 1.098 | 0.662 | 0.912 | 0.460 | 2.064 |
+| longest side difference (m) | 1974 | -0.033 | 0.603 | -0.013 | -0.690 | 0.561 |
+| longest side ratio | 1974 | 1.089 | 0.654 | 0.983 | 0.486 | 1.795 |
+| height ratio | 1974 | 1.225 | 3.488 | 0.950 | 0.279 | 1.790 |
+| longer horizontal ratio | 1974 | 1.151 | 0.744 | 1.017 | 0.474 | 1.910 |
+| shorter horizontal ratio | 1974 | 1.791 | 2.746 | 1.173 | 0.401 | 3.242 |
+| volume ratio | 1974 | 21.756 | 809.364 | 1.188 | 0.059 | 7.061 |
+| over 1.5x (longest side) (%) | 1974 | 15.1 | 35.8 | 0.0 | 0.0 | 100.0 |
+
+The relations' trimmed boxes (10th-90th percentile of each object's points) against gold:
+
+| Measure | n | mean | std | median | p10 | p90 |
+|---|---:|---:|---:|---:|---:|---:|
+| trimmed: longest side ratio | 1974 | 0.686 | 0.406 | 0.626 | 0.281 | 1.105 |
+| trimmed: height ratio | 1974 | 0.699 | 2.184 | 0.544 | 0.058 | 1.094 |
+| trimmed: longer horizontal ratio | 1974 | 0.702 | 0.440 | 0.644 | 0.260 | 1.131 |
+| trimmed: shorter horizontal ratio | 1974 | 1.010 | 1.736 | 0.647 | 0.167 | 1.779 |
+| trimmed: volume ratio | 1974 | 5.047 | 193.722 | 0.207 | 0.006 | 1.379 |
+| trimmed: over 1.5x (longest side) (%) | 1974 | 4.0 | 19.6 | 0.0 | 0.0 | 0.0 |
+
+### 3. Detection (per question and named class)
+
+| Measure | n | mean | std | median | p10 | p90 |
+|---|---:|---:|---:|---:|---:|---:|
+| named classes | 4838 | 2.653 | 1.448 | 3.000 | 1.000 | 5.000 |
+| named found | 4838 | 2.071 | 1.313 | 2.000 | 1.000 | 4.000 |
+| every named object found (%) | 4838 | 59.2 | 49.2 | 100.0 | 0.0 | 100.0 |
+| missed, gold has the class | 4838 | 0.565 | 0.823 | 0.000 | 0.000 | 2.000 |
+| missed, gold lacks the class | 4838 | 0.017 | 0.157 | 0.000 | 0.000 | 0.000 |
+
+Named objects found: 78.1% of 12837 (question, named class) pairs.
+
+The classes found least often (scenes with the class in gold, at least 3):
+
+| Class | Scenes | Found in (%) | Rows − gold, mean |
+|---|---:|---:|---:|
+| coat rack | 3.0 | 0.0 | -1.33 |
+| ceiling light | 29.0 | 10.3 | -3.90 |
+| exhaust fan | 6.0 | 16.7 | -1.50 |
+| basket | 4.0 | 25.0 | -1.50 |
+| clock | 9.0 | 33.3 | -0.67 |
+| pan | 3.0 | 33.3 | +0.00 |
+| kettle | 5.0 | 40.0 | -0.20 |
+| dishwasher | 7.0 | 42.9 | -0.29 |
+| stove | 28.0 | 46.4 | -0.32 |
+| suitcase | 4.0 | 50.0 | -1.00 |
+| cutting board | 4.0 | 50.0 | +0.00 |
+| computer mouse | 16.0 | 50.0 | -1.31 |
+| shoes | 4.0 | 50.0 | -2.75 |
+| telephone | 23.0 | 56.5 | -0.43 |
+| cup | 10.0 | 60.0 | -0.50 |
+
+### 4. Counts and matching (per scene × named class with gold objects)
+
+Counts are the undeduplicated sheets' rows. Matching needs the scene's alignment (section 5): a row is near a gold object of its class when its centre is within 0.5 m of the gold box.
+
+| Measure | n | mean | std | median | p10 | p90 |
+|---|---:|---:|---:|---:|---:|---:|
+| gold objects | 1528 | 2.120 | 3.303 | 1.000 | 1.000 | 4.000 |
+| pipeline rows | 1528 | 2.418 | 2.845 | 2.000 | 0.000 | 5.000 |
+| rows − gold (signed) | 1528 | 0.297 | 2.797 | 0.000 | -1.000 | 3.000 |
+| |rows − gold| | 1528 | 1.457 | 2.406 | 1.000 | 0.000 | 3.000 |
+| count equal (%) | 1528 | 33.2 | 47.1 | 0.0 | 0.0 | 100.0 |
+| gold missed | 1352 | 0.791 | 2.156 | 0.000 | 0.000 | 2.000 |
+| gold split | 1352 | 0.251 | 0.519 | 0.000 | 0.000 | 1.000 |
+| false rows | 1352 | 0.745 | 1.565 | 0.000 | 0.000 | 2.000 |
+| merged rows | 1352 | 0.087 | 0.565 | 0.000 | 0.000 | 0.000 |
+| centre spread across the scene's sheets (m) | 1266 | 0.004 | 0.009 | 0.001 | 0.000 | 0.011 |
+
+The centre spread: a class's rows are the same tracks in every sheet of its scene, but the sheet creator subsamples each sheet's points, so the same row's centre moves a little from one question's sheet to another's.
+
+Rows of named classes gold has no object of: 1081.
+
+### 5. Alignment, scale and the upright frame (per scene)
+
+Yaw, translation and scale (z up in both), from every row and gold object of the named classes (RANSAC, one-to-one matches within 0.6 m); 211 of 287 scenes aligned (at least 3 matches from two classes or more). Its scale is gold's metres per pipeline metre (1: right); each of v4's estimates is over the scale gold implies.
+
+| Measure | n | mean | std | median | p10 | p90 |
+|---|---:|---:|---:|---:|---:|---:|
+| candidate pairs | 287 | 57.031 | 140.061 | 17.000 | 3.000 | 94.200 |
+| alignment matches | 287 | 6.474 | 6.800 | 5.000 | 0.000 | 15.000 |
+| alignment classes | 287 | 3.578 | 2.966 | 3.000 | 0.000 | 8.000 |
+| fitted scale (gold m per pipeline m) | 211 | 0.933 | 0.224 | 0.925 | 0.641 | 1.231 |
+| median (used) estimate / gold-fitted | 211 | 1.139 | 0.296 | 1.081 | 0.812 | 1.560 |
+| priors estimate / gold-fitted | 211 | 1.001 | 0.361 | 0.922 | 0.644 | 1.507 |
+| room height estimate / gold-fitted | 211 | 1.189 | 0.363 | 1.101 | 0.830 | 1.722 |
+| door height estimate / gold-fitted | 121 | 1.494 | 1.131 | 1.218 | 0.940 | 2.022 |
+| tilt between the ups (deg) | 178 | 6.609 | 7.243 | 4.541 | 1.337 | 13.270 |
+| floor normal vs cameras' up (deg) | 287 | 1.994 | 1.388 | 1.662 | 0.568 | 3.847 |
+| camera height (m) | 287 | 1.594 | 0.434 | 1.521 | 1.169 | 2.052 |
+| floor found (%) | 287 | 97.9 | 14.3 | 100.0 | 100.0 | 100.0 |
+
+### 6. Positions
+
+Matched objects, under a rigid least-squares fit (the sheet's own metres) on the alignment's matches of the other classes (held out), or of all classes, or held out with a scale fitted too (the layout's error alone):
+
+| Measure | n | mean | std | median | p10 | p90 |
+|---|---:|---:|---:|---:|---:|---:|
+| held out: position error (m) | 1950 | 0.590 | 0.470 | 0.467 | 0.184 | 1.094 |
+| held out: horizontal error (m) | 1950 | 0.523 | 0.478 | 0.387 | 0.121 | 1.041 |
+| held out: vertical error (m) | 1950 | 0.195 | 0.169 | 0.155 | 0.030 | 0.425 |
+| position error (m) | 1974 | 0.491 | 0.396 | 0.380 | 0.146 | 0.963 |
+| horizontal error (m) | 1974 | 0.433 | 0.401 | 0.316 | 0.097 | 0.924 |
+| vertical error (m) | 1974 | 0.162 | 0.150 | 0.120 | 0.023 | 0.354 |
+| held out, scale fitted: position error (m) | 1950 | 0.369 | 0.224 | 0.327 | 0.132 | 0.661 |
+
+Without any alignment: distances between pairs of classes with one gold object (the rows seen in the most frames), pipeline against gold:
+
+| Measure | n | mean | std | median | p10 | p90 |
+|---|---:|---:|---:|---:|---:|---:|
+| gold distance (m) | 1064 | 2.543 | 1.495 | 2.276 | 0.883 | 4.525 |
+| centre distance error (m) | 1064 | 0.945 | 1.215 | 0.506 | 0.074 | 2.423 |
+| centre distance relative error | 1064 | 0.456 | 0.793 | 0.233 | 0.037 | 0.947 |
+| closest-point gap error (m) | 1064 | 0.906 | 1.203 | 0.460 | 0.037 | 2.367 |
+
+### 7. The relations (questions that get them)
+
+| Measure | n | mean | std | median | p10 | p90 |
+|---|---:|---:|---:|---:|---:|---:|
+| MRA of the stated distance (%) | 507 | 37.1 | 37.8 | 30.0 | 0.0 | 90.0 |
+| relative error | 507 | 0.552 | 0.643 | 0.378 | 0.064 | 1.000 |
+| stated − gold closest-point (m) | 507 | 0.033 | 1.444 | 0.165 | -1.768 | 1.408 |
+| closest object right (%) | 198 | 49.5 | 50.1 | 0.0 | 0.0 | 100.0 |
+| direction right (%) | 491 | 79.8 | 40.2 | 100.0 | 0.0 | 100.0 |
+| agrees with gold's rule (%) | 675 | 71.7 | 45.1 | 100.0 | 0.0 | 100.0 |
+
+### 8. Fixed rules reading only the sheet (VSI-Bench's score ×100; 0 where the rule does not apply)
+
+counting: the asked class's rows; object size: its largest row's longest side; absolute distance: the smallest closest-point gap between the two classes; relative distance: the candidate closest to the target; relative direction: the direction the rows imply (each object once); appearance order: the order of each class's first detection (pipeline only).
+
+| Question type | n | Pipeline: applies | Pipeline: score | Gold: applies | Gold: score |
+|---|---:|---:|---:|---:|---:|
+| obj_appearance_order | 618 | 47.7 | 31.2 | – | – |
+| object_abs_distance | 833 | 60.9 | 22.3 | 100.0 | 91.5 |
+| object_counting | 565 | 89.4 | 31.0 | 100.0 | 99.0 |
+| object_rel_direction_easy | 217 | 50.7 | 41.5 | 97.2 | 97.2 |
+| object_rel_direction_hard | 373 | 49.3 | 37.5 | 98.1 | 98.1 |
+| object_rel_direction_medium | 378 | 52.1 | 42.9 | 98.4 | 98.4 |
+| object_rel_distance | 710 | 66.9 | 33.9 | 100.0 | 98.3 |
+| object_size_estimation | 951 | 78.9 | 40.8 | 100.0 | 100.0 |
+
+### 9. Breakdowns
+
+Mean ± std (n), by dataset:
+
+| Measure | all | arkitscenes | scannet | scannetpp |
+|---|---:|---:|---:|---:|
+| pipeline rows | 3.759 ± 4.046 (5125) | 2.977 ± 3.195 (1596) | 4.609 ± 4.677 (2071) | 3.408 ± 3.674 (1458) |
+| every named object found (%) | 59.2 ± 49.2 (4838) | 56.8 ± 49.6 (1447) | 74.3 ± 43.7 (1983) | 40.3 ± 49.1 (1408) |
+| empty sheet (%) | 5.8 ± 23.4 (5125) | 7.0 ± 25.6 (1596) | 2.9 ± 16.9 (2071) | 8.6 ± 28.0 (1458) |
+
+| Measure | all | arkitscenes | scannet | scannetpp |
+|---|---:|---:|---:|---:|
+| |rows − gold| | 1.457 ± 2.406 (1528) | 1.004 ± 1.177 (528) | 1.508 ± 2.267 (585) | 1.961 ± 3.438 (415) |
+| count equal (%) | 33.2 ± 47.1 (1528) | 37.5 ± 48.5 (528) | 34.7 ± 47.6 (585) | 25.8 ± 43.8 (415) |
+| gold missed | 0.791 ± 2.156 (1352) | 0.513 ± 0.997 (386) | 0.495 ± 1.317 (572) | 1.495 ± 3.433 (394) |
+| gold split | 0.251 ± 0.519 (1352) | 0.241 ± 0.480 (386) | 0.318 ± 0.543 (572) | 0.165 ± 0.510 (394) |
+| false rows | 0.745 ± 1.565 (1352) | 0.505 ± 0.883 (386) | 0.939 ± 1.851 (572) | 0.698 ± 1.599 (394) |
+
+| Measure | all | arkitscenes | scannet | scannetpp |
+|---|---:|---:|---:|---:|
+| longest side ratio | 1.089 ± 0.654 (1974) | 0.918 ± 0.414 (480) | 1.284 ± 0.777 (961) | 0.890 ± 0.456 (533) |
+| height ratio | 1.225 ± 3.488 (1974) | 0.967 ± 2.068 (480) | 1.561 ± 4.727 (961) | 0.851 ± 0.740 (533) |
+| over 1.5x (longest side) (%) | 15.1 ± 35.8 (1974) | 5.2 ± 22.2 (480) | 24.7 ± 43.1 (961) | 6.8 ± 25.1 (533) |
+| held out: position error (m) | 0.590 ± 0.470 (1950) | 0.558 ± 0.339 (459) | 0.624 ± 0.551 (961) | 0.556 ± 0.400 (530) |
+
+By the gold object's size:
+
+| Measure | all | small (< 0.5 m) | medium (0.5-1.5 m) | large (>= 1.5 m) |
+|---|---:|---:|---:|---:|
+| longest side ratio | 1.089 ± 0.654 (1974) | 1.329 ± 0.914 (263) | 1.145 ± 0.647 (1240) | 0.806 ± 0.329 (471) |
+| height ratio | 1.225 ± 3.488 (1974) | 1.987 ± 8.706 (263) | 1.187 ± 1.639 (1240) | 0.898 ± 1.146 (471) |
+| over 1.5x (longest side) (%) | 15.1 ± 35.8 (1974) | 26.2 ± 44.1 (263) | 17.6 ± 38.1 (1240) | 2.3 ± 15.1 (471) |
+| held out: position error (m) | 0.590 ± 0.470 (1950) | 0.418 ± 0.381 (263) | 0.585 ± 0.481 (1224) | 0.700 ± 0.455 (463) |
+
+By the frames the row was detected in:
+
+| Measure | all | 1 frame | 2-3 frames | 4-7 frames | 8-16 frames |
+|---|---:|---:|---:|---:|---:|
+| longest side ratio | 1.089 ± 0.654 (1974) | 0.802 ± 0.481 (717) | 1.179 ± 0.621 (806) | 1.379 ± 0.762 (409) | 1.415 ± 0.808 (42) |
+| height ratio | 1.225 ± 3.488 (1974) | 0.788 ± 1.106 (717) | 1.502 ± 5.227 (806) | 1.435 ± 1.455 (409) | 1.321 ± 1.105 (42) |
+| over 1.5x (longest side) (%) | 15.1 ± 35.8 (1974) | 5.7 ± 23.2 (717) | 17.4 ± 37.9 (806) | 25.7 ± 43.7 (409) | 28.6 ± 45.7 (42) |
+| held out: position error (m) | 0.590 ± 0.470 (1950) | 0.638 ± 0.499 (706) | 0.569 ± 0.452 (800) | 0.558 ± 0.462 (402) | 0.490 ± 0.277 (42) |
+
+Problems found while reading the sheets:
+
+- arkitscenes/42446049 pipeline stove: arkitscenes__42446049/subset-uniform16/sheets/stove has other tracks or frames than another folder
+- arkitscenes/42446049 pipeline stove: arkitscenes__42446049/subset-uniform16/sheets/stove+washer has other tracks or frames than another folder
+- arkitscenes/42898849 pipeline room: arkitscenes__42898849/subset-uniform16/sheets/room has other tracks or frames than another folder
+- arkitscenes/42898849 pipeline room: arkitscenes__42898849/subset-uniform16/sheets/table+room has other tracks or frames than another folder
+- arkitscenes/42899612 pipeline room: arkitscenes__42899612/subset-uniform16/sheets/stairs+room+nightstand+window+bed+wall has other tracks or frames than another folder
+- arkitscenes/47115469 pipeline bathtub: arkitscenes__47115469/subset-uniform16/sheets/door+room+window+bathtub+shower_stall has other tracks or frames than another folder
+- arkitscenes/47204607 pipeline room: arkitscenes__47204607/subset-uniform16/sheets/table+room has other tracks or frames than another folder
+- arkitscenes/47331970 pipeline room: arkitscenes__47331970/subset-uniform16/sheets/room has other tracks or frames than another folder
+- arkitscenes/47331970 pipeline room: arkitscenes__47331970/subset-uniform16/sheets/sofa+room has other tracks or frames than another folder
+- scannet/scene0030_02 pipeline room: scannet__scene0030_02/subset-uniform16/sheets/room has other tracks or frames than another folder
+- scannet/scene0207_02 pipeline door: scannet__scene0207_02/subset-uniform16/sheets/door+room has other tracks or frames than another folder
+- scannet/scene0663_00 pipeline door: scannet__scene0663_00/subset-uniform16/sheets/door has other tracks or frames than another folder
+- scannet/scene0663_00 pipeline door: scannet__scene0663_00/subset-uniform16/sheets/door+keyboard+telephone+monitor+window has other tracks or frames than another folder
+- scannet/scene0663_00 pipeline door: scannet__scene0663_00/subset-uniform16/sheets/door+window has other tracks or frames than another folder
+- scannet/scene0663_00 pipeline door: scannet__scene0663_00/subset-uniform16/sheets/trash_bin+telephone+monitor+door+window has other tracks or frames than another folder
+- scannet/scene0663_00 pipeline door: scannet__scene0663_00/subset-uniform16/sheets/window+trash_bin+telephone+chair+door has other tracks or frames than another folder
+- scannet/scene0671_01 pipeline chair: scannet__scene0671_01/subset-uniform16/sheets/chair+room has other tracks or frames than another folder
+- scannetpp/5942004064 pipeline room: scannetpp__5942004064/subset-uniform16/sheets/heater+room has other tracks or frames than another folder
+- scannetpp/5942004064 pipeline room: scannetpp__5942004064/subset-uniform16/sheets/pillow+room has other tracks or frames than another folder
+- scannetpp/5942004064 pipeline room: scannetpp__5942004064/subset-uniform16/sheets/plant+room has other tracks or frames than another folder
+- scannetpp/5942004064 pipeline room: scannetpp__5942004064/subset-uniform16/sheets/room has other tracks or frames than another folder
+- scannetpp/5942004064 pipeline room: scannetpp__5942004064/subset-uniform16/sheets/table+room has other tracks or frames than another folder
+- scannetpp/acd95847c5 pipeline computer tower: scannetpp__acd95847c5/subset-uniform16/sheets/laptop+power_strip+computer_tower+heater+door has other tracks or frames than another folder
+- scannetpp/e7af285f7d pipeline room: scannetpp__e7af285f7d/subset-uniform16/sheets/room has other tracks or frames than another folder
+
+wrote /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/zeroshot/vsibench/definitive/sheet_statistics/7.md and 6 CSVs
+
+=== 2026-11-29 23:06:08 experiment 7: done ===

@@ -1,0 +1,20 @@
+{
+ "bench": "sitebench",
+ "model": "Qwen/Qwen3.5-9B",
+ "fusion_ckpt": "results/train/9B_ext500_xa3_nu_s0/branches/step16451/final.pt",
+ "arm": "xattn_aligned",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 8068,
+ "overall": 50.56375440134372,
+ "category_mean": 65.30437022701142,
+ "accuracy": 65.28259791769956,
+ "image_caa": 41.17286188338306,
+ "video_caa": 61.04526666998654,
+ "3d information understanding": 69.62962962962963,
+ "counting & existence": 70.97532314923619,
+ "movement prediction & navigation": 59.47416137805984,
+ "multi-view & cross-image reasoning": 46.997549019607845,
+ "object localization & positioning": 67.87564766839378,
+ "spatial relationship reasoning": 76.8739105171412
+}

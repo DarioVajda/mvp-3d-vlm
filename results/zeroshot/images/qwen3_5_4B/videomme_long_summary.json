@@ -1,0 +1,13 @@
+{
+ "bench": "videomme",
+ "model": "Qwen/Qwen3.5-4B",
+ "fusion_ckpt": null,
+ "arm": "base",
+ "limit": null,
+ "max_new_tokens": 2048,
+ "n": 2700,
+ "overall": 58.18518518518518,
+ "long": 47.44444444444444,
+ "medium": 55.222222222222214,
+ "short": 71.88888888888889
+}

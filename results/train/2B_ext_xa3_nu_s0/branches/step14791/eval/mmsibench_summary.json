@@ -1,0 +1,20 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "protocol": "images",
+ "fusion_ckpt": "results/train/2B_ext_xa3_nu_s0/branches/step14791/final.pt",
+ "arm": "xattn_aligned",
+ "n": 1000,
+ "Attribute (Appr.)": 28.8,
+ "Attribute (Meas.)": 29.7,
+ "MSR": 23.2,
+ "Motion (Cam.)": 10.8,
+ "Motion (Obj.)": 27.6,
+ "Positional Relationship (Cam.\u2013Cam.)": 21.5,
+ "Positional Relationship (Cam.\u2013Obj.)": 44.2,
+ "Positional Relationship (Cam.\u2013Reg.)": 38.6,
+ "Positional Relationship (Obj.\u2013Obj.)": 27.7,
+ "Positional Relationship (Obj.\u2013Reg.)": 30.6,
+ "Positional Relationship (Reg.\u2013Reg.)": 33.3,
+ "overall": 28.2,
+ "parse_rate": 100.0
+}

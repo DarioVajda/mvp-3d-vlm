@@ -1,0 +1,17 @@
+{
+ "fusion_ckpt": "results/train/2B_ext500_lora_s0/branches/step16451/final.pt",
+ "arm": "lora",
+ "drop_after": 3,
+ "nframes": 32,
+ "max_new_tokens": 16,
+ "n": 5130,
+ "object_counting": 61.66371681415929,
+ "object_abs_distance": 25.41966426858513,
+ "object_size_estimation": 57.70199370409234,
+ "room_size_estimation": 27.222222222222225,
+ "object_rel_distance": 39.436619718309856,
+ "object_rel_direction": 45.665696748172465,
+ "route_planning": 30.412371134020617,
+ "obj_appearance_order": 56.47249190938511,
+ "overall": 42.999347064868374
+}

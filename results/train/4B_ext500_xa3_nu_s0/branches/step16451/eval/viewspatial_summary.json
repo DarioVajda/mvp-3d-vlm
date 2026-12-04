@@ -1,0 +1,17 @@
+{
+ "bench": "viewspatial",
+ "model": "Qwen/Qwen3.5-4B",
+ "fusion_ckpt": "results/train/4B_ext500_xa3_nu_s0/branches/step16451/final.pt",
+ "arm": "xattn_aligned",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 5712,
+ "overall": 47.22529090479381,
+ "micro_overall": 50.43767507002801,
+ "person": 50.978777878106364,
+ "Camera perspective - Object View Orientation": 17.369477911646587,
+ "Camera perspective - Relative Direction": 65.82064297800339,
+ "Person perspective - Object View Orientation": 56.12449799196787,
+ "Person perspective - Relative Direction": 33.3729216152019,
+ "Person perspective - Scene Simulation Relative Direction": 63.438914027149316
+}

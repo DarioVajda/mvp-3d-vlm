@@ -1,0 +1,17 @@
+{
+ "bench": "cvbench",
+ "model": "Qwen/Qwen3.5-4B",
+ "fusion_ckpt": "results/train/4B_ext500_lora_s0/branches/step16451/final.pt",
+ "arm": "lora",
+ "limit": null,
+ "max_new_tokens": 16,
+ "n": 2638,
+ "overall": 86.72490727862774,
+ "2D": 83.86648122392212,
+ "3D": 89.58333333333334,
+ "cambrian_overall": 86.48124503252774,
+ "Count": 75.0,
+ "Depth": 92.66666666666666,
+ "Distance": 86.5,
+ "Relation": 94.61538461538461
+}

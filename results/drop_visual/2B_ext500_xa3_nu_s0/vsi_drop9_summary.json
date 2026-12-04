@@ -1,0 +1,17 @@
+{
+ "fusion_ckpt": "results/train/2B_ext500_xa3_nu_s0/branches/step16451/final.pt",
+ "arm": "xattn_aligned",
+ "drop_after": 9,
+ "nframes": 32,
+ "max_new_tokens": 16,
+ "n": 5130,
+ "object_counting": 67.00884955752213,
+ "object_abs_distance": 43.201438848920866,
+ "object_size_estimation": 65.07869884575027,
+ "room_size_estimation": 36.80555555555556,
+ "object_rel_distance": 61.54929577464788,
+ "object_rel_direction": 61.87186185456531,
+ "route_planning": 29.381443298969074,
+ "obj_appearance_order": 83.81877022653723,
+ "overall": 56.08948924530854
+}

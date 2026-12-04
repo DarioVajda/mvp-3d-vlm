@@ -23,6 +23,8 @@ def main():
     ap.add_argument("--per-type", type=int, default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-new-tokens", type=int, default=32)
+    ap.add_argument("--shard", type=int, default=0, help="process only questions with row index %% num_shards == shard")
+    ap.add_argument("--num-shards", type=int, default=1)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     args.images = args.images or args.fusion_ckpt is not None
@@ -32,6 +34,8 @@ def main():
     if args.per_type:
         df = df.groupby("question_type", group_keys=False).apply(
             lambda g: g.sample(min(len(g), args.per_type), random_state=args.seed))
+    if args.num_shards > 1:
+        df = df.iloc[args.shard::args.num_shards]
     done = set()
     if os.path.exists(args.out):
         with open(args.out) as f:

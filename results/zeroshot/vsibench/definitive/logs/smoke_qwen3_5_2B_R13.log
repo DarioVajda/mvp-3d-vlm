@@ -1,0 +1,26 @@
+===== 2026-11-29T23:14:56 /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/.venv/bin/python /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/definitive_experiments/definitive.py _eval --peak-file /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/_scratch/definitive_smoke/qwen3_5_2B_R13.peak.json -- --model Qwen/Qwen3.5-2B --nframes 16 --sampling uniform128 --max-new-tokens 2048 --final-answer --sheet-source pipeline_relations --sheet-format csv --sheets-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/tasks/openvocab_adapter/out_v4 --metric-scale sheet --no-video --ids /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/experiments/2026-11-18-scene-sheet-formats/smoke_ids.txt --vggt-root /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/data/vggt --out /shared/workspace/povejmo/math/projects/mvp/.worktrees/formats/results/_scratch/definitive_smoke/qwen3_5_2B_R13.jsonl
+scene sheets (objects pipeline_relations, csv; cameras False; seconds; visibility auto; steps move-turn; object directions floor; metric scale sheet): 20 of 20 questions have one; only those are evaluated
+20 questions, 0 done, 20 to go, 6 videos
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/617 [00:00<01:08,  8.94it/s]
+Loading weights:  10%|▉         | 61/617 [00:00<00:01, 333.63it/s]
+Loading weights:  19%|█▉        | 116/617 [00:00<00:01, 403.52it/s]
+Loading weights:  30%|██▉       | 184/617 [00:00<00:00, 498.20it/s]
+Loading weights:  39%|███▊      | 239/617 [00:00<00:00, 501.98it/s]
+Loading weights:  49%|████▉     | 302/617 [00:00<00:00, 540.38it/s]
+Loading weights:  72%|███████▏  | 443/617 [00:00<00:00, 813.07it/s]
+Loading weights: 100%|██████████| 617/617 [00:00<00:00, 745.36it/s]
+[1 videos, 13 qs, 5s] 41069025.mp4 no video tokens=430
+{
+ "object_counting": 35.0,
+ "object_abs_distance": 0.0,
+ "object_size_estimation": 50.0,
+ "room_size_estimation": 0.0,
+ "object_rel_distance": 100.0,
+ "object_rel_direction": 33.3,
+ "route_planning": 100.0,
+ "obj_appearance_order": 50.0,
+ "overall": 46.0
+}
