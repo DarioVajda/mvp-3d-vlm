@@ -6,7 +6,7 @@
   <title>SpaceTimeVLM: Enhancing 3D Spatial Reasoning in Vision-Language Models</title>
   <meta name="description" content="SpaceTimeVLM gives a video language model explicit 3D cues from a frozen VGGT encoder, through aligned cross-attention or through a scene sheet in the prompt.">
   <link rel="icon" href="static/images/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/css/style.css?v=3">
+  <link rel="stylesheet" href="static/css/style.css?v=4">
   <script src="static/js/main.js?v=2" defer></script>
 </head>
 <body>
@@ -277,21 +277,56 @@ Please answer the question using a single word or phrase.</pre>
     <div class="container">
       <p class="sec-num">3</p>
       <h2>How does the model use the geometry?</h2>
-      <p class="lead">A mechanistic analysis of SpaceTimeVLM-2B on left/right and front/back questions: where in the network the orientation is decided, and which part of the hidden state carries it.</p>
-      <div class="three-col">
-        <figure class="framed">
-          <img src="static/images/mech_where.png" width="1020" height="750" loading="lazy" alt="Line chart over layers 3 to 19 of the fraction of the effect recovered by patching visual tokens, text tokens, the answer token, or their interaction.">
-          <figcaption><b>Where.</b> Activation patching on 211 questions. The effect sits in the visual tokens up to layer 5, passes through their interaction with the text around layers 7&ndash;10, is carried by the text tokens from layer 11, and reaches the answer token from layer 15.</figcaption>
-        </figure>
-        <figure class="framed">
-          <img src="static/images/mech_when.png" width="1020" height="750" loading="lazy" alt="Bar chart of flip rate per layer reading a mirrored video, for SpaceTimeVLM and a LoRA-only control.">
-          <figcaption><b>When.</b> Flip rate when a single layer reads a mirrored copy of the video. With fusion, 90% of answers flip when layer 7 reads the mirrored video; in the LoRA-only control, 97% flip at layer 11. Mean of two seeds.</figcaption>
-        </figure>
-        <figure class="framed">
-          <img src="static/images/mech_what.png" width="1080" height="750" loading="lazy" alt="Horizontal bar chart of the change in logit toward the swapped heading for five interventions, for left/right and front/back pairs.">
-          <figcaption><b>What.</b> Swapping a fitted subspace <i>Q</i> at the token naming the facing object moves the answer toward the swapped heading (+2.36 left/right, +1.30 front/back). A random subspace, the same subspace with fusion off, or <i>Q</i> at the target token do almost nothing.</figcaption>
-        </figure>
+      <p class="lead">A mechanistic analysis of SpaceTimeVLM-2B on relative-direction questions, where it gains most over the LoRA-only control (+8.7 points on VSI-Bench: 88.3% vs. 79.6%). Means of two seeds unless noted.</p>
+      <div class="stats compact">
+        <div class="stat">
+          <div class="num">88.6% <span class="vs">vs.</span> 71.0%</div>
+          <div class="what">Both questions of a pair right</div>
+          <div class="sub">105 VSI-Bench pairs that swap only the standing and facing objects; SpaceTimeVLM vs. LoRA-only</div>
+        </div>
+        <div class="stat">
+          <div class="num">91% &rarr; 65.7%</div>
+          <div class="what">Fusion switched off</div>
+          <div class="sub">211 relative-direction questions; about 53% with another video&rsquo;s geometry</div>
+        </div>
+        <div class="stat">
+          <div class="num">4.2% <span class="vs">vs.</span> 95.8%</div>
+          <div class="what">Answers flipped: geometry vs. RGB mirrored alone</div>
+          <div class="sub">318 ReVSI mirror pairs; mirroring the geometry alone still moves <i>Q</i> 97% of the way</div>
+        </div>
       </div>
+
+      <figure>
+        <img src="static/images/patching_layers.png" width="1780" height="610" loading="lazy" alt="Two line charts over decoder layers 3 to 19: accuracy of the patched run (left) and log-odds margin recovered (right) when patching visual tokens, text tokens, the answer token, or visual and text tokens together from the geometry-on run into the fusion-off run.">
+        <figcaption><b>Where the geometry goes.</b> Activation patching from the geometry-on run into the fusion-off run (211 questions; left: accuracy, right: log-odds margin recovered). The signal stays on the visual tokens through layers 3&ndash;5, is handed from visual to text tokens across layers 7&ndash;10, sits entirely on the text by layer 11, and reaches the answer position from layer 15. Accuracy and margin agree.</figcaption>
+      </figure>
+
+      <h3>What carries the orientation</h3>
+      <p>On 318 ReVSI mirror pairs (original and left&ndash;right mirrored video, opposite left/right answers), distributed alignment search finds a low-dimensional subspace <i>Q</i> of the layer-9 question tokens that mediates the left/right inversion. It is fitted on 56 rooms and tested on 46 held-out rooms. Swapping only <i>Q</i> between the two runs of an orientation pair moves the answer towards the other orientation; a random subspace does nothing.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col" rowspan="2">Swap at layer 9</th><th scope="colgroup" colspan="2">Log-odds shift</th><th scope="colgroup" colspan="2">Answers switched (pp)</th></tr>
+            <tr><th scope="col">L&harr;R</th><th scope="col">F&harr;B</th><th scope="col">L&harr;R</th><th scope="col">F&harr;B</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th scope="rowgroup" colspan="5">At the facing object&rsquo;s name</th></tr>
+            <tr class="ours"><th scope="row">Orientation subspace <i>Q</i></th><td class="best">+2.36</td><td class="best">+1.30</td><td class="best">+20</td><td class="best">+27</td></tr>
+            <tr><th scope="row">Principal directions</th><td>+1.46</td><td>+0.35</td><td>+17</td><td>+10</td></tr>
+            <tr><th scope="row">Random subspace</th><td>+0.01</td><td>+0.00</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row"><i>Q</i>, fusion off</th><td>+0.02</td><td>+0.08</td><td>0</td><td>+4</td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="5">At the target&rsquo;s name</th></tr>
+            <tr><th scope="row">Orientation subspace <i>Q</i></th><td>+0.09</td><td>&minus;0.03</td><td>0</td><td>&minus;1</td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="5">Reference (not a subspace swap)</th></tr>
+            <tr><th scope="row">Whole token state</th><td>+5.74</td><td>+3.04</td><td>+69</td><td>+63</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Shift of the logits and of the answers towards the other orientation&rsquo;s answer when swapping layer-9 representations in SpaceTimeVLM (means of two seeds). L&harr;R: the other answer has left and right switched; F&harr;B: front and back switched. The additive arm shows the same left/right shift at the faced object&rsquo;s name (+3.21).</p>
+      <ul class="dots">
+        <li><strong>Geometry moves the question state, RGB sets the answer.</strong> Mirroring only the geometry moves <i>Q</i> 97% of the way to its fully mirrored value, yet flips 4.2% of answers; mirroring only the RGB frames barely moves <i>Q</i> (3%) but flips 95.8%. The additive arm behaves the same, so the mechanism comes from injecting 3D geometry, not from cross-attention itself.</li>
+        <li><strong>Cross-attention barely fuses across frames.</strong> 78% of its attention goes to other frames, yet the model hardly uses it; VGGT has already placed every patch in one shared 3D frame, so there is little left to fuse.</li>
+      </ul>
     </div>
   </section>
 
