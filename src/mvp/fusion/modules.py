@@ -1,19 +1,4 @@
-"""New trainable modules for geometry fusion (docs/idea.md, "Architecture details"; sizes in docs/param_budget.md).
-
-  PerceiverResampler  VGGT tokens of all frames -> a fixed set of latents (Flamingo Sec. 2.1, without the separate
-                      latent self-attention: K/V are [media; latents]).
-  GatedXAttnDense     Flamingo-style cross-attention + FFW block added to the residual stream after a frozen decoder
-                      layer; a no-op at init either through tanh gates (a = 0) or zero-initialised output projections.
-  AdditiveMerger      SpatialStack's language-side merger (2603.27437 App. A.2; their deepstack_language_add):
-                      RMSNorm per VGGT patch, 2x2 window concat, MLP 8192 -> 4096 -> D, last linear zero-initialised
-                      (their reset_residual_branches_to_noop), so it is also a no-op at init.
-  AlignedXAttn        Qwen's visual tokens (queries) attend over the AdditiveMerger's geometry tokens of the same video
-                      (keys / values), which are aligned one-to-one with them; optional 3-axis RoPE on (frame, row,
-                      col) and an optional learned locality bias; output projection zero-initialised, visual tokens
-                      only, no FFW (the aligned cross-attention arm). pe="3d" swaps both position signals for their 3D
-                      versions from VGGT's point head (mvp.fusion.points): RoPE on (frame, x, y, z) and a 3D-distance
-                      bias.
-"""
+"""New trainable modules for geometry fusion (docs/idea.md, "Architecture details"; sizes in docs/param_budget.md)."""
 import math
 
 import torch

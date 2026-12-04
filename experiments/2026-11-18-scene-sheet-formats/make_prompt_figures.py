@@ -1,24 +1,4 @@
-"""The report's two example-prompt figures: one VSI-Bench question as Qwen3.5-2B receives it after the video, with
-pipeline_v4's scene sheet and with the gold sheet and its relations, condition C of 2026-11-19-gold-sheet-relations.
-The video is one marker line, and long parts are cut where a grey marker says so. Each figure is written three ways,
-from the same lines:
-
-- prompt_example_pipeline_v4.tex, prompt_example_gold.tex: a figure with a framed listing (needs listings, xcolor);
-- figures/prompt_example_*.pdf (vector) and .png (300 dpi), drawn with matplotlib in DejaVu Sans Mono (embedded),
-  as wide as a single-column A4 text block with 2 cm margins (17 cm);
-- figures/prompt_figures.tex: the \\includegraphics figures with their captions and labels.
-
-The text is the eval's own: pipeline_v4's sheet as final_test2 gave it (v4_eval.v4_sheet: b381205's renderer and the
-v4 relations), the gold sheet as --sheet-source gold_relations renders it, both through
-mvp.benchmarks.vsibench.build_prompt_parts. Every line shown is checked against the eval's whole prompt
-(scene_sheet.CHAT), in order. The pipeline sheet's first_seen is in the video's seconds, so --vggt-root needs the
-scene's meta.json with its video_fps (question 3159's video, scannet/scene0088_01: 1,066 frames at exactly 24 fps,
-from its MP4 header).
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/make_prompt_figures.py \
-      --v4-root data/scene_sheets_pipeline_v4 --gold-root tasks/openvocab_adapter/out_full \
-      --vggt-root data/vggt --questions data/raw/VSI-Bench/test.jsonl [--question 3159]
-"""
+"""The report's two example-prompt figures."""
 import argparse
 import json
 import sys

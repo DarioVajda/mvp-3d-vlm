@@ -1,11 +1,4 @@
-"""Collect a few VSI-Bench / MMSI-Bench examples with model predictions for inspection.
-
-Writes results/figures/examples/{vsi_<id>.jpg, mmsi_<id>_<k>.jpg, examples.json}. Light enough for the login node
-(decodes 8 frames from each of 8 videos with decord).
-
-  python -m mvp.reporting.examples --vsi results/zeroshot/vsibench/qwen_sampling/{2B,4B}_f32.jsonl \
-      --mmsi results/zeroshot/mmsibench/{2B,4B}.jsonl [--failures-of 4B_f32]
-"""
+"""Collect a few VSI-Bench / MMSI-Bench examples with model predictions for inspection."""
 import argparse
 import json
 from pathlib import Path

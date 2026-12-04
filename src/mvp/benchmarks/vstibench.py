@@ -1,15 +1,4 @@
-"""VSTI-Bench (Journey9ni/vstibench: 5,736 questions on 88 ScanNet val videos, the erratum-corrected test.json) data,
-prompts and metrics.
-
-Prompts and scoring mirror the official lmms-eval task (VITA-Group/VLM-3R, thinking-in-space/lmms_eval/tasks/
-vstibench/utils.py), which reuses VSI-Bench's prompts:
-  * MCA: "These are frames of a video.\n{question}\nOptions:\n{options}\nAnswer with the option's letter ...", scored by
-    exact match of the first word of the answer against mc_answer;
-  * NA (camera_obj_abs_dist, camera_displacement): "...\n{question}\nPlease answer the question using a single word
-    or phrase.", scored by MRA on float(first word), 0 when that is not a number;
-  * overall = mean over the question types; 32 uniform frames (the questions name "frame i of 32").
-scene0217_00 is excluded: 49 questions of our SFT mix (SPAR, RC) use that scene.
-"""
+"""VSTI-Bench (Journey9ni/vstibench)."""
 import json
 
 import numpy as np

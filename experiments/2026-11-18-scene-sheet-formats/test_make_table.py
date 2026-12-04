@@ -1,7 +1,4 @@
-"""Checks of make_table.py on fake prediction files, and of cluster_checks.py's prompt check on a synthetic sheet.
-
-  PYTHONPATH=src python -m unittest discover -s experiments/modified_2026-11-18-scene-sheet-formats -v
-"""
+"""Checks of make_table.py on fake prediction files, and of cluster_checks.py's prompt check on a synthetic sheet."""
 import json
 import tempfile
 import unittest

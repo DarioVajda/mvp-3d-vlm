@@ -1,14 +1,4 @@
-"""Run milestone4_video.py's track stage for several scenes in one process: Python, PyTorch and DINOv2 start once.
-
-  python track_many.py <milestone4_video.py or its copy> <jobs.json> <results.json>
-
-jobs.json is a list of argument lists, each as the tracker takes them, with --stages track. The tracker is imported
-once (which parses the first job's arguments, as running it would). For each job, its module-level ARGS and OUT_DIR,
-the only module state the track stage reads, are set from the job's arguments, and stage_track runs on frame_list(), as
-main() runs it. torch.hub.load returns the model it loaded first for the same arguments instead of loading it again
-(DINOv2, used in eval mode under no_grad, so never changed). A job's output goes to <out>/track.log; results.json gets
-ok, error and seconds per job, written after each one, so the jobs done before a crash are known.
-"""
+"""Run milestone4_video.py's track stage for several scenes in one process: Python, PyTorch and DINOv2 start once."""
 import contextlib
 import importlib.util
 import json

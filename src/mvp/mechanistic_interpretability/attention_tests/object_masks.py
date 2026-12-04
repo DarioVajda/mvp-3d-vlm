@@ -1,11 +1,4 @@
-"""SAM 3 object masks for VSI-Bench questions, pooled to visual token positions, in the format detail.py writes
-(<id>_masks.npz: one array per object phrase with the mask coverage of each of the N visual token positions, plus
-frame_of_cell), so that lm_attention.py can compute object enrichment without running the full detail analysis.
-Masks depend only on the question's frames, not on the checkpoint; the same file is written for every run in --runs.
-Existing mask files (e.g. from detail.py) are left as they are. No model other than SAM 3 is loaded.
-
-  python -m mvp.mechanistic_interpretability.attention_tests.object_masks --ids 3581 2480 --runs 2B_v10_xa3_qknu_s0 2B_v9_fmix_additive_s0 --out results/explainability/detail_v10
-"""
+"""SAM 3 object masks for VSI-Bench questions, pooled to visual token positions, in the format detail.py writes."""
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

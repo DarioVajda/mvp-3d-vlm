@@ -1,34 +1,4 @@
-"""Report of the interventions of steering.py (no GPU; reads results/explainability/revsi/steer/<run>/).
-
-Terms (those of steering.py, plus)
-  p            softmax of the four letter logits of a pass, in quadrant order (the four options only)
-  P(right)     p_FR + p_BR; P(front) = p_FL + p_FR
-  LO_LR, LO_FB log P(right) - log P(left); log P(front) - log P(back)
-  pick         the quadrant of largest p; its side and its front/back half
-  baseline     the unedited cached pass of the same option order
-  away         steering of strength a > 0 against the baseline pick: alpha = +a for a baseline pick on the left (LR axis)
-               or at the back (FB axis), -a otherwise; "with" is the opposite sign
-Per-recipient outcomes (means over recipients; ratios are ratios of sums)
-  switch       the pick changes half on the steered axis            keep   it keeps its half on the other axis
-  sel          switch and keep: the selective outcome               with   the pick changes under steering "with"
-  shift        change of LO on the steered axis in the steered direction (nats)
-  cross        absolute change of LO on the other axis (nats)
-  slope d>m    (LO_m(alpha = +1) - LO_m(alpha = -1)) / 2 when steering along u_d: nats per class gap
-  frac_ax      transfer: change of LO_ax towards the source's baseline LO_ax, as a share of the distance to it
-  to_src       mirror transfer, pairs whose two baseline picks differ in side only: the pick becomes the source's pick
-  unchanged / lr / fb / diag   natural transfer from a source of the diagonally opposite quadrant, pairs whose two
-               baseline picks are both correct ("nat": in this run; "natj": recipient and source correct in all four
-               runs): the pick stays, changes side only, changes front/back only, changes both
-  side_acc, fb_acc, shrink_ax  removal: accuracy of the pick's half against the label; LO_ax after removal in the
-               direction of the baseline LO_ax as a share of |baseline LO_ax| (1: no effect, 0: gone, < 0: reversed)
-Strength a* (per run, site, method and axis): the a of largest sel on discovery recipients, smallest a on ties; every
-confirmation headline is at a*. Intervals: 95%, 2,000 bootstrap resamples of rooms; differences between the two models of
-a seed use the same resamples (identical recipients).
-Subsets: disc, conf (partition); /joint: recipients all four runs answer correctly; /front, /back: half of the
-baseline pick; /<dataset>.
-
-  python -m mvp.mechanistic_interpretability.shared.steering_report [--out results/explainability/revsi/steer]
-"""
+"""Report of the interventions of steering.py (no GPU; reads results/explainability/revsi/steer/<run>/)."""
 import argparse, collections, json, os, sys, warnings
 sys.path.insert(0, "src")
 import numpy as np

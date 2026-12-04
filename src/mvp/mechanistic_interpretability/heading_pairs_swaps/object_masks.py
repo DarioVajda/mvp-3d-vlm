@@ -1,22 +1,4 @@
-"""SAM 3 object masks for the videos of the heading study (GPU; no model other than SAM 3). For every video of
-select/items.json and every object name that a heading pair or a colour context of that video uses (anchor, facing
-object, target), the masks of the 32 frames the decoder sees, pooled to the merged visual grid.
-
-The masks come from segmentation by a text prompt (the object's category name), not from the datasets' annotated
-boxes, and are not verified by hand: a frame can hold another instance of the category, a wrong object or miss the
-object. The contact sheets (sheets/<scene>/<name>.png) are for looking at them; every number that uses the masks
-carries this caveat. The object ids of the questions are not used (the questions name an object by its category).
-
-Output <out>/ (results/explainability/revsi/masks_v1):
-  <scene>.npz    one array per name: coverage of each visual token (fraction of its area inside the mask, frame by
-                 frame, each frame row by row over its merged grid), plus frame_of_cell, row_of_cell, col_of_cell
-  masks.json     per scene: frame indices, grid, and per name and frame whether detected, the number of instances
-                 united (at most 3), their scores, the area fraction of the frame and the mask centre (x, y in 0..1,
-                 x from the left edge of the original, unreflected frame)
-  sheets/<scene>/<name>.png   up to eight frames with the mask outlined, evenly spaced among the frames with a detection
-
-  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.object_masks [--out results/explainability/revsi/masks_v1]
-"""
+"""SAM 3 object masks for the videos of the heading study (GPU; no model other than SAM 3)."""
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

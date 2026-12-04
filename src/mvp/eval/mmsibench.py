@@ -1,9 +1,4 @@
-"""Zero-shot MMSI-Bench evaluation of a Qwen3-VL model (prompt and parsing: mvp.benchmarks.mmsibench).
-
-  python -m mvp.eval.mmsibench --model Qwen/Qwen3-VL-2B-Instruct --out results/zeroshot/mmsibench/2b.jsonl [--per-type 5]
-  python -m mvp.eval.mmsibench --fusion-ckpt results/train/2B_xattn/final.pt --max-new-tokens 2048 --out ...  # trained arm
-  python -m mvp.eval.mmsibench --model Qwen/Qwen3.5-4B --images ...  # base model through mvp.fusion (same inputs as the arms)
-"""
+"""Zero-shot MMSI-Bench evaluation of a Qwen3-VL model (prompt and parsing: mvp.benchmarks.mmsibench)."""
 import argparse
 import json
 import os

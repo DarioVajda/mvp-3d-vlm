@@ -1,8 +1,4 @@
-"""Thin Qwen3-VL / Qwen3.5 wrapper, following lmms-eval's `qwen3_vl` model (lmms_eval/models/simple/qwen3_vl.py):
-qwen_vl_utils frame sampling/resizing with image_patch_size=16, processor called with do_resize=False,
-system prompt "You are a helpful assistant.", greedy decoding. Qwen3.5 (same processor as Qwen3-VL) thinks by
-default; thinking is turned off, as in SpatialStack's lmms-eval `qwen3_5` model (disable_thinking=true).
-"""
+"""Thin Qwen3-VL / Qwen3.5 wrapper, following lmms-eval's `qwen3_vl` model (lmms_eval/models/simple/qwen3_vl.py)."""
 import re
 
 import torch

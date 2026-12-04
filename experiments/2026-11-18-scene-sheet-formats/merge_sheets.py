@@ -1,22 +1,4 @@
-"""Merge split objects in pipeline sheets after the fact, on a CPU, into a new sheets folder that pipeline_scorecard.py
-can score against the old one.
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/merge_sheets.py \
-      --root data/scene_sheets_75 --out <new folder> --scenes <scene list> [--threshold 0.5] [--cap 2] [--uncapped merge]
-
-Tracking itself (associating SAM 3's detections across frames by their 3D centres) and box fitting (fit_box on a
-track's 3D points) need the dense VGGT depth, which the sheets zip leaves out. This works on what the sheets keep: each
-row's box and the frames it was seen in. In every pipeline sheet of the listed scenes, rows of one class are joined
-repeatedly, the closest pair first, if their centres are within --threshold metres or their boxes overlap, and never
-two rows seen in the same frame (two detections in one frame are two objects). Two rows whose boxes overlap become the
-larger of the two boxes (by volume), seen in both rows' frames; two that don't become the box around both. With --cap,
-a pair is joined only if that joined box's longest side stays within cap times the class's typical longest side
-(scene_scale.PRIORS); a class with no typical size is then not merged at all, unless --uncapped merge. Without --cap,
-every class is merged with the box around both, as explore_sheets.merge_rows does for pipeline_v2. Distances are in
-metres with the priors scale (mvp.benchmarks.scene_scale, no gold); the merged sheet is written back in the sheet's own
-units, so the old and new folders are scored alike. Unlike pipeline_v2, room fragments are kept, so the folder differs
-from the old one by the merge alone. The new folder holds index.csv and the listed scenes; gold sheets are copied.
-"""
+"""Merge split objects in pipeline sheets after the fact."""
 import argparse
 import itertools
 import shutil

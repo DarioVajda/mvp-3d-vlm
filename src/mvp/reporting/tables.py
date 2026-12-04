@@ -1,7 +1,4 @@
-"""Per-task results tables for the main zero-shot VSI-Bench / MMSI-Bench runs in results/zeroshot/ (shards merged).
-
-  python -m mvp.reporting.tables            # prints markdown tables, writes results/zeroshot/summary.json
-"""
+"""Per-task results tables for the main zero-shot VSI-Bench / MMSI-Bench runs in results/zeroshot/ (shards merged)."""
 import json
 import re
 from collections import defaultdict

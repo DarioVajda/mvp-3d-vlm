@@ -1,14 +1,4 @@
-"""VSI-Bench through the unchanged evaluation (mvp.eval.vsibench) with the geometry path of a trained checkpoint edited.
-
-  zero       no injection (additive: last merger linear; xattn: W_o), the LoRA trained with geometry stays
-  shuffle    geometry tokens permuted among the cells of their frame (right content, wrong place)
-  self       xattn: each token reads only its own cell, i.e. the additive wiring inside the trained xattn
-  nonself    xattn: everything except its own cell
-  frame      xattn: own frame only
-  otherframe xattn: other frames only
-
-  explain_ablate.py <mode> --fusion-ckpt ... --ids ... --nframes 32 --out ...   (other arguments go to mvp.eval.vsibench)
-"""
+"""VSI-Bench through the unchanged evaluation with the geometry path of a trained checkpoint edited."""
 import sys
 sys.path.insert(0, "src")
 import torch

@@ -1,7 +1,4 @@
-"""Tests of experiment 7's sheet statistics (sheet_statistics.py) and the build's scaling of unused folders. CPU only.
-
-  PYTHONPATH=src python -m unittest discover -s experiments/definitive_experiments -p "test_*.py"
-"""
+"""Tests of experiment 7's sheet statistics (sheet_statistics.py) and the build's scaling of unused folders."""
 import csv
 import math
 import sys

@@ -1,20 +1,4 @@
-"""An index of the scene sheets made by hpc/run_sheets.sh, and a check of the pipeline's object counts.
-
-Reads the per-scene reports in out/reports/ (scene_sheet_report.py's output) and writes out/index.csv, one row per
-question: its VSI-Bench id, scene, type, text, options and answer, the prompts taken from it, and the folders of its
-pipeline and gold sheets (relative to out/) with whether each was made.
-
-Then, for each object-counting question ("How many <class>(s) are in this room?"), compares the rows of that class in
-the pipeline sheet, and in the gold sheet, with the true answer. The gold sheets should almost always be exact, which
-checks the comparison itself. Standard library only, so it runs anywhere:
-
-  python src/mvp/openvocab_adapter/sheet_index.py --data-root <the exported scenes>
-  python src/mvp/openvocab_adapter/sheet_index.py --gold-only --questions data/raw/VSI-Bench/test.jsonl --out <root>
-
---gold-only indexes gold reports alone (<dataset>__<scene>_gold.txt), for scenes with no pipeline sheets and no export:
-the questions come from --questions (VSI-Bench's format), the prompts from the gold report, and the pipeline columns
-are empty (pipeline_sheet "", pipeline_ok False). Every question of a reported scene gets a row.
-"""
+"""An index of the scene sheets made by hpc/run_sheets.sh, and a check of the pipeline's object counts."""
 import argparse
 import csv
 import json

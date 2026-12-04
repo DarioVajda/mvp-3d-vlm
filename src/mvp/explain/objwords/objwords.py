@@ -1,17 +1,4 @@
-"""Object-word study on v7 checkpoints: record hidden states at the question's object words (geometry on / off), answers and
-margins; and a small activation-patching pilot. No training.
-
-Positions per question (text region only): the last subword of each object mention (role: start / facing / target / ref / cand_k /
-a / b / landmark_k), each "[please fill in]" in route questions (fill_k), the final prompt token (answer), and 5 random non-object
-text tokens (rand_k). Stored layers: LAYERS (output of decoder layer k, after the fusion hook).
-
-Patching pilot (--patch N per task, --patch-layers): geometry-off forward with the hidden state at layer l overwritten, at chosen
-positions, by the geometry-on values of the same question, measured by margin and generated answer. Conditions: obj (object words),
-rand (as many random text tokens), donor (object words from the previous question of the same task, geometry on), allvis (every
-visual token: re-inserts geometry at its source).
-
-  objwords.py --models lora_s0 additive_s0 xa3_both_s0 --cap 200 --patch 50 --patch-layers 3 11 19 --out results/explainability/objwords_v7
-"""
+"""Object-word study on v7 checkpoints."""
 import argparse, json, os, re, sys, time
 from collections import defaultdict
 sys.path.insert(0, "src")

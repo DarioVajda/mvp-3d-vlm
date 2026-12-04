@@ -1,11 +1,4 @@
-"""Pick a run's checkpoint with the highest dev accuracy (mvp.train.run --dev-videos > 0).
-
-  python -m mvp.train.select_best results/train/<run>   -> prints the checkpoint path, writes <run>/best_epoch.json
-
-Dev rows in log.jsonl carry dev_acc (mean over the six VLM-3R tasks) at step 0 (untrained) and at every checkpoint.
-Newer runs name the checkpoint in the row ("ckpt", with "epoch_frac" for half-epoch points); older runs saved
-ckpt_epoch<k>.pt after epoch index k-1. Step 0 is excluded and ties go to the later checkpoint.
-"""
+"""Pick a run's checkpoint with the highest dev accuracy (mvp.train.run --dev-videos > 0)."""
 import json
 import sys
 from pathlib import Path

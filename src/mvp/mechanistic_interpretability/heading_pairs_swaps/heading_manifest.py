@@ -1,17 +1,4 @@
-"""Provenance manifest of the heading study (CPU; hashes files, loads no model).
-
-Lists every file the study read and every file they wrote, with its size and sha256, the code as it was run
-(git revision plus the hash of every source file, since the modules were not committed when it ran), the Slurm job and the exact
-commands. Nothing is recomputed: a second run with the same files gives the same manifest apart from its date.
-
-Output <out>/ (results/explainability/revsi/heading_v1/provenance):
-  manifest.json   groups of files {path: {bytes, sha256}}, the job, the checkpoints, the commands, flags
-  SHA256SUMS      the same hashes as lines of `sha256sum`; check with `sha256sum -c --quiet <out>/SHA256SUMS` from the
-                  root of the checkout
-  REPRODUCE.md    the commands in order
-
-  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.heading_manifest [--job <slurm job id>]
-"""
+"""Provenance manifest of the heading study (CPU; hashes files, loads no model)."""
 import argparse, glob, hashlib, json, os, subprocess, sys, time
 sys.path.insert(0, "src")
 from mvp.mechanistic_interpretability import ROOT

@@ -1,37 +1,4 @@
-"""Patch-token similarity inside VGGT at every aggregator layer. SpatialStack (arXiv 2603.27437, Fig. 2 and App. F.1)
-shows the cosine similarity between one patch and all others for a few layers of one image; this script computes the
-same maps for all 24 layers and 32 frames, and statistics of them over many videos.
-
-VGGT's aggregator is one residual stream that alternates a frame block (attention inside a frame) and a global block
-(attention over all frames). The token it caches for layer l is the stream after frame block l concatenated with the
-stream after global block l (2 x 1024). Views of a layer: "frame", "global", and "concat" (what SpatialStack and the
-fusion arms read). Layer index 0 of the saved arrays is the DINOv2 patch embedding that enters block 0 (the same in all
-three views); index l + 1 is aggregator layer l.
-
-Per video (32 uniform frames, prepared as in fusion/inputs.py), layer, view, and for raw and centred tokens (centred =
-minus the mean patch token of the video at that layer and view), with u the unit-normalised tokens:
-
-  cos_frame   mean of u_i . u_j over pairs of patches of the same frame            (how alike the patches of a frame are)
-  cos_cross   the same over pairs from different frames
-  curve2d     mean u_i . u_j of same-frame pairs, by grid distance (G2 bins, in patches)
-  curve3s/3c  mean u_i . u_j of same-frame / cross-frame pairs, by 3D distance (G3 bins)
-  rho3s/3c    Spearman correlation between u_i . u_j and 3D distance, same-frame / cross-frame pairs
-  nn_hit      share of anchors whose most similar patch in another frame lies within R3 of them in 3D, over the anchors
-              that have such a patch; nn_chance is the share of other-frame patches within R3 (the rate of a random pick)
-  obj_same    per SAM 3 object: P(u_i . u_j > u_i . u_k), i and j on the object, k off it, all in one frame   (AUC)
-  obj_cross   the same with j and k in another frame than i
-and, for the raw tokens only:
-  mean_share  |mean token|^2 / mean |token|^2      (share of the token energy in the offset common to all patches)
-  eff_rank    (sum of eigenvalues)^2 / sum of squared eigenvalues of the token covariance (participation ratio)
-
-Pairs are (anchor, any patch) for A anchors drawn among the patches with a confident 3D point. 3D points are VGGT's own
-point-head output averaged per patch, in units of the median distance between horizontally adjacent patches (as in
-fusion/points.py, at patch instead of cell resolution); low-confidence patches are left out of everything that uses 3D.
-Object masks are the per-cell SAM 3 coverages of detail.py / object_masks.py; a patch is on the object when its cell's
-coverage is >= 0.5 and off it when the coverage is 0.
-
-  python -m mvp.mechanistic_interpretability.vggt.vggt_layers --masks results/explainability/detail_v10/2B_v10_xa3_qknu_s0 --out results/explainability/vggt_similarity
-"""
+"""Patch-token similarity inside VGGT at every aggregator layer."""
 import argparse, glob, json, os, sys, time, zlib
 sys.path.insert(0, "src")
 import numpy as np

@@ -1,16 +1,4 @@
-"""The report's two scene-sheet tables, in the style of its VSI-Bench table (booktabs, \\small, one decimal; relative
-direction as VSI-Bench's mean of its easy, medium and hard types, mvp.benchmarks.vsibench.summarize):
-
-- figures/table_explore200_gold.tex: explore200's 200 questions, video only (structured-cot's A_video) and the gold
-  sheet without and with relations (the gold preview of 2026-11-19-gold-sheet-relations, --preview-dir).
-- figures/table_batch2A_v4.tex: batch2_A's 798 questions, final2's video only and video + pipeline_v4 sheet, the full
-  method assembled from them as prereg_batch2_A.md defines it (pipeline_v4's answer for ROUTED, video's for the rest),
-  and pipeline_v4's sheet without the video (v4_sheet_only, exploratory).
-
-Within each table the best value per column is bold (ties all bold, after rounding).
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/make_report_tables.py --preview-dir <gold_preview_results>
-"""
+"""The report's two scene-sheet tables, in the style of its VSI-Bench table."""
 import argparse
 from pathlib import Path
 

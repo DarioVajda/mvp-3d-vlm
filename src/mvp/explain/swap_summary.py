@@ -1,9 +1,4 @@
-"""Summarise the attention-swap ablation (mvp.explain.swap_eval): accuracy per question type for the learned
-cross-attention (the ordinary step eval), each swap mode and the additive control, with paired differences against
-learned (bootstrap 95% CI over questions) and the flip counts. CPU only.
-
-  python -m mvp.explain.swap_summary --run 2B_v10_xa3_qknu_s0 --control 2B_v9_fmix_additive_s0 --step 5750
-"""
+"""Summarise the attention-swap ablation (mvp.explain.swap_eval)."""
 import argparse, json, os
 import numpy as np
 

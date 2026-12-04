@@ -1,31 +1,4 @@
-"""Tables of the forward-only study, from the records of fusion_conditions.py. Login node, no model.
-
-  Test 1  accuracy of every model on the sampled questions (clean), and the paired differences between models:
-          questions that only one of the two models answers correctly, and the accuracy difference
-  Test 2  per geometry model and condition: the change of the margin against the clean run, m_condition - m_clean
-          (signed, not normalised), and the answers that change from correct to wrong and from wrong to correct
-  Test 3  the anchor/facing swap pairs (pairs.json): the share of pairs with both questions answered correctly.
-          Pairs with an entry in the column "exclude" of the pair sheet (--sheet, default pairs_sheet.csv) are left
-          out; --all-pairs ignores the column, which reproduces the table of all pairs from a reviewed sheet.
-          Aligned pairs: when the records of fusion_conditions.py --set aligned exist, every one of them is checked
-          against pairs_aligned.json (prompt hash, options as presented, correct letter, letter -> direction mapping,
-          same video, frames and number of input tokens as the printed question). Only if all of them pass, the pairs
-          marked for option reordering are admitted: the sheet pairs_sheet_aligned_v1.csv is written with their mark
-          cleared, and the table of all pairs with a common option order is reported next to the table as printed.
-  Checks  clean and off against the phase 1 records (patch_tokens.py), and the picks against the benchmark predictions
-          of the evaluation (generate) of the same checkpoint
-
-Intervals: 95% percentile bootstrap over videos (--draws resamples of the videos with replacement, seed 0), since the
-questions about one video are not independent.
-
-The report records how it was made under "provenance": the command, the commit, and the SHA-256 of this script, of
-the fixed inputs (donors, pairs, pair sheet), of the manifest that the job wrote before it ran (manifest/) and of
-every record file read. Two reports are the same analysis of the same records when these agree.
-
-  python -m mvp.mechanistic_interpretability.behaviour.fusion_report --out results/explainability/forward_conditions
-  python -m mvp.mechanistic_interpretability.behaviour.fusion_report --sheet pairs_sheet_reviewed.csv --report report_reviewed.json     # after the review
-  python -m mvp.mechanistic_interpretability.behaviour.fusion_report --runs 2B_v10_xa3_qknu_s1 2B_v9_fmix_additive_s1 2B_v9_fmix_lora_s1 --report report_s1.json
-"""
+"""Tables of the forward-only study, from the records of fusion_conditions.py."""
 import argparse, csv, glob, hashlib, json, os, re, subprocess, sys
 sys.path.insert(0, "src")
 import numpy as np

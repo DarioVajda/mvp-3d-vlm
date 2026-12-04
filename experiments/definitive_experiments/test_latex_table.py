@@ -1,11 +1,4 @@
-"""Tests of latex_table.py on made-up analysis files (no data beyond the repository):
-
-  the marks (bold best, underlined second, ties share or the first row only, none when all equal; one of each per
-  column over the table, experiment 5's Overall left out; or per experiment), experiment 2's results.csv under the
-  conditions' names, experiment 5's two rows per ID merged, experiment 6's labels, and every row's cell count.
-
-  python -m unittest discover -s experiments/definitive_experiments -p "test_latex_table.py"
-"""
+"""Tests of latex_table.py on made-up analysis files (no data beyond the repository)."""
 import csv
 import sys
 import tempfile

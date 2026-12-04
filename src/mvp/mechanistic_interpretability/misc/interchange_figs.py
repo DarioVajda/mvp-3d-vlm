@@ -1,18 +1,4 @@
-"""Figures of the interchange map and the learned subspaces of interchange.py, drawn with PIL after
-docs/chart_style.md (no GPU). Reads results/explainability/revsi/interchange/report.json (interchange_report.py, whose terms are
-used here) and writes PNGs (1920x1080) to results/explainability/revsi/interchange/figs/. Every number is an estimate on the
-confirmation rooms; intervals are 95% room-bootstrap intervals.
-
-  map_s<seed>.png        to_src by tokens (rows) and layer (columns) of the replaced state, both models
-  positions_s<seed>.png  the same for each of the 46 tokens from the question mark to the last prompt position
-  subspace_k.png         to_src at the final site against the dimension k of the replaced subspace: learned left/right
-                         subspace, principal components, random subspaces, and the whole state
-  letter.png             final site: whether the answer takes the source's direction or the direction printed next to
-                         the source's letter when the whole state or the learned subspace of an axis (at its k*) is
-                         replaced, with mirror and natural sources
-
-  python -m mvp.mechanistic_interpretability.misc.interchange_figs [--out results/explainability/revsi/interchange]
-"""
+"""Figures of the interchange map and the learned subspaces of interchange.py."""
 import argparse, json, os, sys
 sys.path.insert(0, "src")
 import numpy as np

@@ -1,42 +1,4 @@
-"""Make every scene sheet of a finished sheet run (data/scene_sheets_75/) again from scratch, from the files saved in it.
-
-For every scene folder <dataset>__<scene>/ of the run, both of its sheets/ folders are deleted and written again with
-the current scene_sheet_creator.py, one sheet folder for each one that was there:
-
-  <frames>/sheets/<prompts>/   pipeline: objects.csv, cameras.csv, question.json
-  gold/sheets/<prompts>/       gold: objects.csv, sheet.json, question.json
-
-<frames> is the run's pipeline frames folder: subset-uniform16 (the VLM's 16 frames, every run before 2026-11-24) or
-all (the 128), read from index.csv's pipeline sheets, else from the scene folders, or given with --label.
-
-Each sheet is made from what the run saved, without SAM 3 or a GPU:
-
-  pipeline  scene_sheet_creator.build_scene_sheet on <frames>/scene/ (tracks/<prompt>.npz, cameras.npz,
-            depth.npz, adapter_report.json), with the prompts and settings of the sheet's question.json. If
-            depth.npz is missing (the shared zip leaves it out), it is made again from the dense VGGT depth
-            (--dense-root), as rebuild_scene_sheets.py does.
-  gold      scene_sheet_creator.build_gold_scene_sheet with the prompts of the sheet's question.json and the size
-            columns. VSI-Bench's gold labels are the one input outside the run's folder: data/raw/VSI-Bench/meta_info/
-            (--gold-dir), downloaded and checked against their SHA-256 if missing.
-
-question.json is the record of the sheet's question, prompts and settings, so it is copied into the new folder as it
-was; every other file is computed again, and nothing else of the old folder is kept. Each new sheet is then checked as
-scene_sheet_report.py checks it. index.csv is read first: every sheet folder it names must be there, so none can be
-lost. The run's other files (masks/, scene/, reports/, index.csv) are left as they are.
-
-rebuild_scene_sheets.py instead writes the sheets' files again in place, keeping whatever else their folders hold.
-
-The new sheets/ is built next to the old one, as sheets.new/, and replaces it only once every sheet in it is made and
-passes its checks. Otherwise the old sheets/ is kept as it was and the failures are reported, so neither a failure nor
-an interrupted run loses a sheet (the next run cleans up after an interrupted one). A sheet whose prompt has no saved
-track can't be made without SAM 3 (scene_sheet_report.py on the cluster), so it fails that way. Needs numpy only.
-
-  .venv/bin/python src/mvp/openvocab_adapter/reconstruct_pipeline.py
-  .venv/bin/python src/mvp/openvocab_adapter/reconstruct_pipeline.py path/to/scene_sheets_75 --workers 4
-  .venv/bin/python src/mvp/openvocab_adapter/reconstruct_pipeline.py --scenes arkitscenes__41069025
-
-The steps' logs go to stderr, one summary line per scene and the totals to stdout. Exit status 1 if any sheet failed.
-"""
+"""Make every scene sheet of a finished sheet run."""
 import argparse
 import csv
 import json

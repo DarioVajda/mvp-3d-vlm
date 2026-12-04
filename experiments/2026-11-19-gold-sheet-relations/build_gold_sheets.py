@@ -1,18 +1,4 @@
-"""The gold sheets of every VSI-Bench question (288 scenes, 5,130 questions), and their index, on a CPU with numpy only.
-
-For each scene of --questions, scene_sheet_report.py --source gold with the prompts of --prompts (extract_prompts.py's
-output, so no spaCy here): VSI-Bench's labelled boxes, in metres, into <out>/<dataset>__<scene>/gold/sheets/<prompts>/,
-the report into <out>/reports/<dataset>__<scene>_gold.txt. Then sheet_index.py --gold-only writes <out>/index.csv,
-which mvp.eval.vsibench --sheets-root <out> reads. The layout is the 75-scene sheets' (hpc/run_sheets.sh) without
-the pipeline sheets.
-
-At the end it prints the counts, and two SHA-256: of index.csv and of every objects.csv (their relative paths and
-contents, in sorted order), so that a build elsewhere can be checked against this one (the README gives the values).
-
-  PYTHONPATH=src python experiments/2026-11-19-gold-sheet-relations/build_gold_sheets.py \
-      --questions data/raw/VSI-Bench/test.jsonl --prompts experiments/2026-11-19-gold-sheet-relations/prompts_full.jsonl \
-      --out tasks/openvocab_adapter/out_full [--gold-dir data/raw/VSI-Bench/meta_info]
-"""
+"""The gold sheets of every VSI-Bench question."""
 import argparse
 import contextlib
 import csv

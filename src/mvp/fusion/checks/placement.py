@@ -1,17 +1,4 @@
-"""GPU checks of the v8 injection placements of xattn_aligned (slurm/launch_v8_placement.sh) before training, with the v7
-3D options (pe="3d", 3D RoPE, 3D-distance bias). One GPU, about 10 minutes; a real 8-frame micro-batch. Per placement:
-
-  1. Structure: one merger + AlignedXAttn per injection point, keyed by the decoder layer, fed by the intended VGGT
-     layer; hooks on exactly those layers; trainable parameters = LoRA + n_points x the v7 arm's per-point count.
-  2. Init loss == base model's (W_o = 0 at every point).
-  3. Location: W_o perturbed at one point k only -> the outputs of layers < k are bit-identical to the all-zero model,
-     layer k changes on visual tokens only (text untouched there), the loss changes.
-  4. Gradients: at init they reach LoRA and every point's W_o only; with every W_o perturbed, every point's merger,
-     W_q / W_k / W_v, W_o and nu get one.
-  5. Save/load round trip keeps the placement and the loss.
-
-  slurm/submit.sh -J check_placement -t 00:40:00 -- python -m mvp.fusion.checks.placement
-"""
+"""GPU checks of the v8 injection placements of xattn_aligned."""
 import argparse
 import os
 import tempfile

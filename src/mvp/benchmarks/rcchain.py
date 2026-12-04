@@ -1,28 +1,4 @@
-"""DK-VLM's RC chain evaluation (arXiv 2610.22356, Appendix A.8, Table 4), rebuilt on our data: data, prompts, metrics.
-
-DK-VLM did not release its evaluation set, so `build` makes one with the paper's procedure from the released RC data
-(HITshan/DK-VLM-RCdata, the same chains our mixes sample their RC questions from):
-  * four target types: SPAR local yaw increments (rc_spar_delta) and cumulative headings (rc_spar_heading), VSI turn
-    angles (rc_composition_angle) and discrete actions (rc_composition_action, straight/right/back/left), the VSI types
-    on videos only (the hypersim image rows have no media here);
-  * chain lengths 2, 3 and 4; every training mix has the 2- and 3-step chains only, so 4 steps are unseen;
-  * up to 80 questions per type and length, picked round-robin over groups: SPAR by source x the 30-degree bin of the
-    largest folded turn of the chain (min(t, 360 - t) of each step's turn), VSI angles by that bin, actions by their
-    full action sequence;
-  * no overlap with training samples (the paper's criterion), as far apart as possible: first questions on rooms that
-    are in none of our training mixes (sft_500k, ext_450k, ext_500k: VSI-Bench and dev rooms, and the ablation's RL
-    rooms); where a cell has fewer than 80 of those, then questions on media (video or image tuple) that no training
-    mix uses; then questions that are in no training mix, on trained media (in practice: 4-step chains on training
-    videos). Each question records which ("split": room / media / question). Every mix has all the 2- and 3-step
-    video chains of its rooms, so those come from held-out rooms only and some cells have fewer than 80.
-Metrics: a step is correct if its circular difference from the target is at most 10 degrees (actions: exact label);
-Answers are read as the first JSON array, else the numbers (or action words) in the text, in order (see parse).
-Progress = 100 k / n for the first k correct steps of an n-step target; Chain Acc = 100 if the prediction has n steps,
-all correct. Both are pooled over the four types per chain length, as in the paper.
-
-  python -m mvp.benchmarks.rcchain build   # Slurm CPU job: data/rcchain/eval.jsonl and stats.json
-  python -m mvp.eval.bench --bench rcchain --fusion-ckpt ... --out ...
-"""
+"""DK-VLM's RC chain evaluation (arXiv 2610.22356, Appendix A.8, Table 4), rebuilt on our data."""
 import json
 import random
 import re

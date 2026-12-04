@@ -1,19 +1,4 @@
-"""A looping animation of the example orientation pair of room_figure.py, for the presentation: the observer stands by
-the printer and turns from facing the tv to facing the microwave and back; the four egocentric quadrants turn with
-them (the two front ones; the target is in front in both), and the one that holds the refrigerator is filled. Facing the tv the refrigerator is front-left, facing the
-microwave front-right (items.json, pair 3). Same scan, boxes, plan frame and colours as the paper figure. No model.
-
-Then the experiment that this pair belongs to: the same question run twice (facing the tv / the microwave), each with
-its bird's-eye view, and the layer-9 subspace Q at the faced word copied from the microwave run into the tv run, which
-moves the left/right score S = LSE(z_FR, z_BR) - LSE(z_FL, z_BL) and flips the answer; and the control, a random
-subspace of the same size, which does not. All scores are this pair's own (results/explainability/revsi/heading_v1/heading/<run>/
-logits.npy, fusion on, original video; SpaceTimeVLM seed 0). The state column is a schematic of the 2,048-d state.
-
-Output (16:9, 1920x1080, looping; MP4, GIF and a still for PDF):
-  results/explainability/revsi/heading_v1/figs/video1_turn, video2_q_swap, video3_random_swap
-
-  .venv/bin/python -m mvp.mechanistic_interpretability.misc.room_animation          # needs the scan under data/raw/ARKitScenes-3dod (see room_figure)
-"""
+"""A looping animation of the example orientation pair of room_figure.py, for the presentation."""
 import json, os, sys
 sys.path.insert(0, "src")
 import numpy as np

@@ -1,12 +1,4 @@
-"""The camera pilot's predictions analysed as the README's Metrics and analysis section specifies, plus the answer-
-letter check the results called for; writes analysis.md next to this file.
-
-  PYTHONPATH=src python experiments/2026-11-20-camera/analysis.py
-
-Reads results/zeroshot/vsibench/camera/explore200/ (explore_camera.ipynb's predictions and tables). The scores and
-bootstrap intervals are recomputed from the predictions, as the notebook computes them (the same resampling and seed),
-and checked against the notebook's scores.csv and differences_bootstrap.csv.
-"""
+"""The camera pilot's predictions analysed as the README's Metrics and analysis section specifies."""
 import json
 from pathlib import Path
 

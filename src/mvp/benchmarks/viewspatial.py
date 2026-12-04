@@ -1,13 +1,4 @@
-"""ViewSpatial-Bench (lidingm/ViewSpatial-Bench: 5,712 single-image questions on ScanNet val and COCO val2017, camera-
-and person-perspective tasks) data, prompts and metrics.
-
-Prompt and scoring follow GeoThinker's lmms-eval task (tasks/ViewSpatial), whose settings DK-VLM uses: the image, then
-"These are frames of a video.\n{question}\nOptions:\n{choices}\nAnswer with the option's letter from the given choices
-directly." (the choices come lettered, "A. right\nB. ..."); at most 16 new tokens; the first word of the prediction
-(trailing "." stripped) must equal the answer letter, case-insensitively. Overall = mean of the 5 question types
-(GeoThinker); "micro_overall" = mean over all questions (the official evaluate.py); "person" = mean of the 3
-person-perspective types (DK-VLM, Table 3).
-"""
+"""ViewSpatial-Bench (lidingm/ViewSpatial-Bench)."""
 import json
 
 from PIL import Image

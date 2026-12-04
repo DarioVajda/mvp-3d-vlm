@@ -1,24 +1,4 @@
-"""Causal-trace figure of the geometry's effect, laid out after Meng et al. (2022, Fig. 1): a schematic of the two runs
-and the patch on top, heatmaps of the patching results below. Paper-figure exceptions of docs/chart_style.md as in
-shared/figure_style.py (no chart title, no source line; the LaTeX caption says what is shown). Nothing is fitted or
-selected here; every number is read from stored results.
-
-  (a)-(d)  schematic: the geometry-on run, the geometry-off run, the copy of one group's hidden states after layer l
-           from the first into the second, and the margin read at the answer position t.
-  (e)      recovered(S, l): geometry-on states at S copied into the geometry-off run, the rest left off.
-  (f)      disrupted(S, l): geometry-off states at S copied into the geometry-on run, the rest left on.
-           Rows of (e) and (f): the visual tokens V, the frame markers M, the text after the video without t, and t;
-           together with the system positions they cover the prompt once.
-  (g)      recovered(S, l) for the parts of the text after the video, at the five layers where they were patched.
-  Every cell: sum_i sign(g_i) (patched margin change)_i / sum_i |g_i|, g_i = m_on - m_off, SpaceTime-VLM seed 0,
-  211 VSI-Bench relative-direction questions (aggregate_patch_both.py). Colour clipped to [0, 1]; the printed
-  values are not clipped.
-
-  Data: task-results/2026-11-15-lm-attention-weights-3584/page/v10_all/patch_both.json
-
-Needs matplotlib, which the project venv does not have; run with the login node's python3 (light, no model):
-  python3 src/mvp/mechanistic_interpretability/misc/causal_trace_figure.py
-"""
+"""Causal-trace figure of the geometry's effect, laid out after Meng et al."""
 import glob, json, os
 import matplotlib
 matplotlib.use("Agg")

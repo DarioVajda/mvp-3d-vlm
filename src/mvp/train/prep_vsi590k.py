@@ -1,15 +1,4 @@
-"""Unpack VSI-590K's video archives and check that every video the training loader may use decodes.
-
-  python -m mvp.train.prep_vsi590k extract scannetppv2 procthor      # data/raw/VSI-590K/media_tar/<src>.tar.gz
-  python -m mvp.train.prep_vsi590k validate --workers 16             # writes data/train_media/vsi590k/manifest.json
-
-extract: each archive holds one top-level <src>/ directory; it is unpacked into data/train_media/vsi590k/, keeping
-files that are already there (the appearance-order subsets of ScanNet++ v2 and ProcTHOR were unpacked for v4).
-validate: every video of the VSI-590K annotations (video rows only) is opened with decord and 8 uniform frames are
-decoded, as the training loader does. The manifest maps each media path (relative to data/train_media, as the samples
-store it) to {"ok", "frames", "hw"} or {"ok": false, "error"}; data.load_vsi590k trains only on ok videos. ScanNet
-videos are the VLM-3R copies under data/train_media/scannet/videos.
-"""
+"""Unpack VSI-590K's video archives and check that every video the training loader may use decodes."""
 import argparse
 import json
 import subprocess

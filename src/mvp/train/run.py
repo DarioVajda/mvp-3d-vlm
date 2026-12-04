@@ -1,44 +1,4 @@
-"""Train one arm (docs/idea.md, "Arms") on VLM-3R ScanNet QA: LoRA on Qwen3.5 plus the arm's new modules.
-
-  # one GPU
-  slurm/submit.sh -J train_2B_xattn -t 12:00:00 -- python -m mvp.train.run --model Qwen/Qwen3.5-2B --arm xattn \
-      --out results/train/2B_xattn
-  # four GPUs: same steps as one GPU (each GPU runs mb_per_step / 4 micro-batches per step instead of all of them)
-  slurm/submit.sh -J train_4B_xattn -t 12:00:00 --gres gpu:4 -c 64 --mem 512G -- \
-      torchrun --standalone --nproc_per_node 4 -m mvp.train.run --model Qwen/Qwen3.5-4B --arm xattn --out ...
-  # smoke test: --max-steps 50
-
-Dev: --dev-videos whole videos are held out (never trained on); dev loss every --dev-every steps, dev loss and
-VSI-style accuracy per task at step 0 and --evals-per-epoch times per epoch (each with a checkpoint), as rows with
-dev_* keys in log.jsonl (no "loss" key). dev_acc (what select_best uses) is the mean over the six VLM-3R tasks only;
-dev_acc/all also includes appearance order. --appearance adds VSI-590K's appearance-order questions to training
-(data.load_appearance), with their own held-out dev videos.
-Schedule: linear warmup over --warmup of all steps, then one cosine from --lr down to --min-lr * --lr at the last step.
---schedule wsd (warmup-stable-decay, for training-length studies): a trunk warms up linearly over --warmup-steps and
-then stays at the peak lr for --stable-steps; it never decays. At every --branch-steps step it logs dev accuracy and
-saves the full training state (state_step<N>.pt: trainable weights, optimizer, lr schedule, step, RNG). A branch,
-  python -m mvp.train.run --branch-of results/train/<trunk> --branch-step N [--decay-steps 750]
-reruns the trunk's arguments (its args.json) from that state, continuing the trunk's data order exactly, with the lr
-decaying linearly to 0 over --decay-steps, then logs dev accuracy and saves final.pt into <trunk>/branches/step<N>/.
-Branches never log to W&B (mvp.train.wsd_collect adds them to the trunk's run once everything has finished).
-A finished trunk can be continued (longer training without rerunning it) from one of its branch states,
-  python -m mvp.train.run --continue-from results/train/<trunk> --continue-step N --stable-steps S --branch-steps ...
-with the trunk's arguments except a new --stable-steps and more --branch-steps (added to its own): it resumes the state
-at the stable lr, in the trunk's directory (log.jsonl and the W&B run go on; the old args.json and final.pt are kept as
-args_step<N>.json and final_step<N>.pt), so its branches and mvp.train.wsd_collect see one trunk.
---mix trains on a prebuilt mix (mvp.train.mix) instead; --pack-tokens then packs questions about different media into
-one micro-batch, grouped by length (data.pack_plan; the token estimates come from the mix); with --fit-epoch the wsd trunk lasts one epoch minus
---decay-steps, and --n-branches puts that many equally spaced branch states on it, the last at its end.
---vsi590k adds VSI-590K's questions of the six VSI-Bench tasks on all its video sources (data.load_vsi590k); --cap
-then applies per task to the pooled VLM-3R + VSI-590K questions.
-Loss: each question's mean answer-token loss, averaged over the questions of the step (all GPUs), so every question
-counts once whatever its answer length or micro-batch. Writes to --out: args.json, freeze.txt, log.jsonl (one line per
-step: loss, lr, gates, grad norm, time, memory), ckpt_epoch<k>.pt and final.pt (config + trainable weights only).
-The same per-step records go to Weights & Biases (rank 0 only; --wandb-entity, --wandb-project, --no-wandb).
-The entity is the slolama team: the W&B account belongs only to that team and has no personal entity (wandb.init with
-entity=vajdadario fails with "entity not found", tested 2026-10-26). wandb authenticates
-from ~/.netrc (Slurm jobs forward HOME); no key is ever passed on the command line or written to the run directory.
-"""
+"""Train one arm (docs/idea.md, "Arms") on VLM-3R ScanNet QA: LoRA on Qwen3.5 plus the arm's new modules."""
 import argparse
 import json
 import math

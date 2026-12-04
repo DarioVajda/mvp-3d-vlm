@@ -1,27 +1,4 @@
-"""The ablation's analysis (positions_vs_sizes.md, Metrics and analysis): A (R9) and F (R3), definitive.py's runs read on
-the subset's questions, and B-E (R23-R26), with the build's records (positions_vs_sizes.py build), into the Results
-block.
-
-  PYTHONPATH=src python experiments/definitive_experiments/ablations/analysis_positions_vs_sizes.py [--write-file]
-
-Writes results/zeroshot/vsibench/definitive/analysis/ablation_positions_vs_sizes.md, ..._conditions.csv and
-..._comparisons.csv; --write-file also puts the block between positions_vs_sizes.md's make_table markers. Every run must
-answer exactly its questions, once each (R9 and R3 the 5,125 analysed ones, R23-R26 the subset); else it stops.
-
-Scores, ×100, on the subset's questions:
-  per question (primary)     the mean of every question's score (accuracy, MRA), every question weighing the same,
-                             counting included
-  without object size        the same without object size, whose answer only the sizes can change
-  without counting           the same without counting
-  tasks with 30 or more      VSI-Bench's overall (the mean of the task scores, relative direction one task) over the
-                             tasks with at least 30 subset questions (the build's record)
-Comparisons, each question by question (analysis.py's: the sign test with ties left out, Holm, the paired bootstrap of
-10,000 resamples within question type, seed 0): the primary D - C (one test); the first family (Holm) C - B, D - B,
-E - B, F - E and the second (Holm) B - A, C - A, D - A, E - A, on each score; descriptive: the interaction E - C - D + B,
-every comparison per task, B - A where repeats were removed and on counting, A and B where their prompts are the same
-(the noise of other batches and another commit), D - C without the scenes listed as far off, F - A against R3 - R9 on
-the 5,125. A difference matters from 2 points on a score (5 on a task) with its (Holm) p below 0.05 (analysis.verdict).
-"""
+"""The ablation's analysis (positions_vs_sizes.md, Metrics and analysis)."""
 import argparse
 import json
 import sys

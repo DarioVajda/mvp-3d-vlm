@@ -1,19 +1,4 @@
-"""pipeline_v3's sheets again with each row's box from the 10th-90th percentile of its points (size_trim 10) instead
-of their full extent, and nothing else changed: the same tracks, the same rows and centres. relations_v4.py measures
-distances between these boxes.
-
-  1. a copy of the run folder with size_trim 10 in every sheet's question.json
-  2. merge_points.py --no-merge --min-single-frame-score, as pipeline_v3.py step 1
-  3. each scene's scale_rows.json written from --unmerged (pipeline_v3's own unmerged sheets): the point merge converts
-     its threshold to sheet units with the priors scale of the rows it is given, and trimmed rows would change it, and
-     with it which tracks merge
-  4. the point merge (merge_points.py --threshold), as pipeline_v3.py step 3, with --code's tree given this
-     repository's mvp/benchmarks/scene_scale.py (the same constants; the sizing commit's predates SCALE_ROWS, so it
-     would ignore step 3)
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/trimmed_sheets.py --run <run folder> \
-      --unmerged <pipeline_v3's _unmerged sheets> --scenes <scene list> --code <src tree at the sizing commit> --out <new folder>
-"""
+"""pipeline_v3's sheets again with each row's box from the 10th-90th percentile of its points."""
 import argparse
 import json
 import shutil

@@ -1,8 +1,4 @@
-"""Heading pairs by room (not used in the report): original video, edit after layer 9, one dot per room (mean of two
-seeds), bar: mean over rooms. Data: results/explainability/revsi/seedavg_v1/report.json (seed_average.py).
-Output results/explainability/revsi/paper_figs/heading_rooms.{png,pdf}.
-  PYTHONPATH=src python3 -m mvp.mechanistic_interpretability.misc.heading_rooms_figure   (matplotlib, no model)
-"""
+"""Heading pairs by room (not used in the report)."""
 import glob, json, os
 import matplotlib
 matplotlib.use("Agg")

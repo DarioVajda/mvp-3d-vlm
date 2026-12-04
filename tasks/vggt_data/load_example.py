@@ -1,9 +1,4 @@
-"""Load one exported scene and draw a top-down view: point cloud, camera path, and the patch points of one frame.
-
-Needs only numpy, pillow and matplotlib.
-
-  python load_example.py scenes/scannet/scene0025_01 [--frame 40] [--out example.png]
-"""
+"""Load one exported scene and draw a top-down view: point cloud, camera path, and the patch points of one frame."""
 import argparse
 import json
 from pathlib import Path

@@ -1,10 +1,4 @@
-"""Tests of v5's code that need no GPU: the tracker patch (on the revamped tracker, read from git), the dev run's
-records, the ported post-processing, and the scorecard's box measures.
-
-  PYTHONPATH=src python -m unittest discover -s experiments/2026-11-18-scene-sheet-formats -p "test_v5.py"
-
-With V5_SMOKE_RUN (the smoke run's root, <dataset>__<scene>/all/), the post-processing also runs end to end on that
-run (TestSmoke), with this repository's src/."""
+"""Tests of v5's code that need no GPU."""
 import ast
 import csv
 import json

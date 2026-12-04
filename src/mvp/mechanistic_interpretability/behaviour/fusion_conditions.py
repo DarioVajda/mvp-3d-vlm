@@ -1,34 +1,5 @@
-"""Forward passes only: the answer of one model to relative-direction questions of VSI-Bench under several geometry
-conditions. 32 frames, the evaluation protocol (frames, prompt and scoring of mvp.eval.vsibench). No training, no
-patching, no hooks beyond the model's own.
-
-Conditions (--conditions), one whole forward pass each:
-  clean    the model as it is evaluated: the geometry (VGGT features and 3D points) of the video itself.
-           A model without geometry (arm lora or base) has this condition only.
-  off      the fusion switched off: the decoder runs as if no geometry had been added
-  mirror   the geometry of the left-right mirrored video, flipped back onto the cells of the video
-           (patch_both.set_mirrored_geometry)
-  donor1, donor2, donor3
-           the geometry of another video; the three donors of every video are fixed in a file written before any
-           model ran (construct_vsi_pairs_standing_facing_objects.py: seed 42, same dataset, another scene, same frames and token grid; the grid and
-           the VGGT input shape are asserted to be equal here)
-Every pass reads, at the last prompt position t (float32 logits),
-  logits   z of every option letter
-  margin   m = z_gt - logsumexp(z_alt) over the other option letters (the margin of patch_tokens.py)
-  p_gt     softmax(z)[gt] over the vocabulary
-  pick     the option letter with the largest logit
-  top      the token with the largest logit over the vocabulary
-
-Questions (--set): "sample", the 211 questions of patch_both.sample (70 per difficulty, seed 0, plus 3584), or
-"partners", the questions outside the sample that form an anchor/facing swap pair with one of them (pairs.json of
-construct_vsi_pairs_standing_facing_objects.py), or "aligned", the second questions of the swap pairs whose options the benchmark prints in another
-order than their partner's, presented with the partner's option list (pairs_aligned.json of align_options.py: only the
-option lines and the correct letter differ from the printed question; the SHA-256 of the prompt is asserted).
-A shard (--shard k/n) is every n-th video, so a video is loaded once. Every record keeps the options as presented and
-the SHA-256 of the prompt text.
-
-  python -m mvp.mechanistic_interpretability.behaviour.fusion_conditions --run 2B_v10_xa3_qknu_s0 --conditions clean off mirror donor1 donor2 donor3
-"""
+"""Answers of one model to VSI-Bench relative-direction questions under several geometry conditions (forward passes
+only)."""
 import argparse, hashlib, json, os, sys, time
 sys.path.insert(0, "src")
 import torch

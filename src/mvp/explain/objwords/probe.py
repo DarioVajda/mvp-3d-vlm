@@ -1,12 +1,4 @@
-"""Probes on the recorded object-word activations (CPU). Fit on half the videos, test on the other half; shuffled-label control.
-
-  rel_direction: multiclass direction word from the target / facing / start / answer token
-  rel_distance:  per-candidate binary "is the closest" from each cand_k token (and from the ref token: index of the closest)
-  route:         per-fill-in turn (L/R/B) from the fill_k token, and the cumulative heading (product of turns so far)
-  abs_distance:  ridge regression to log distance from a, b and the answer token
-
-  probe.py --dir results/explainability/objwords_v7
-"""
+"""Probes on the recorded object-word activations (CPU)."""
 import argparse, glob, json, os, re
 from collections import defaultdict
 import numpy as np

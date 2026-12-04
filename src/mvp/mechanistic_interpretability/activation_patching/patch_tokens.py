@@ -1,44 +1,4 @@
-"""Activation patching between the geometry-on and geometry-off runs of one model, in both directions, at the same
-layers and positions. VSI-Bench relative-direction questions, 32 frames, the evaluation protocol. No training.
-
-For each question the model runs with its geometry on and off, and the hidden state after every tested decoder layer is
-kept for the whole sequence in both runs. Then, for a layer l and a set of positions S:
-  on2off   run with geometry off and overwrite h_l at S with the geometry-on values: does S recover the on behaviour?
-  off2on   run with geometry on and overwrite h_l at S with the geometry-off values: does S disrupt it?
-Each run reads m = z_gt - logsumexp(z_alt) at the last prompt position t (option letters; float32 logits).
-Hidden states are only ever moved between two runs of the same weights, never between separately trained models.
-
-A patch after layer l cannot change anything up to layer l, and the geometry enters before every tested layer. So a
-patched run does not repeat layers 0..l (nor VGGT): it takes the stored output of layer l of the destination run,
-overwrites S with the source run's values, and runs the layers above. This gives the same margins as running the whole
-model with the patch (--full-forward, the first implementation; compared on three questions before use), about four
-times faster. Each record names the method it was computed with.
-
-The prompt is split into four groups that are disjoint and cover every position (asserted for every question):
-  system   every position before the first visual token (system prompt, user header, the first <|vision_start|>)
-  V        the visual token positions
-  M        the non-visual positions between the first and the last visual token (frame markers)
-  T        every position after the last visual token (question, options, instruction, chat template; t included)
-Sets tested at every layer of --layers: V, M, T, their unions VM, VT, MT, VMT, and last (t alone) and T_wo_last (T
-without t). With m_S for all seven, the difference m_on - m_off splits exactly into three single terms and four
-interaction terms (aggregate_patch_both.py), e.g. I_VT = m_VT - m_V - m_T + m_off.
-Sets tested at --fine-layers (parts of T, from patch_text.spans): question, options, opt_end, letters, tail, rand4.
-At one layer only: system (the system positions come before every image, so in a causal decoder their hidden states
-must be the same with geometry on and off, and patching them must change nothing) and all (every position: must
-reproduce the other run exactly). The largest and the relative difference between the two runs' hidden states is
-recorded per group and layer; for system it must be zero.
-
---corrupt chooses the second run. The model was trained with its geometry always on, so the geometry-off run (the
-default, "off") gives it an input it never saw. The two others keep the fusion on and give it wrong geometry instead:
-  other    the geometry (VGGT features and 3D points) of another video of the sample: the next one, in the order of the
-           video paths, of a different scene with the same frame grid
-  mirror   the geometry of the left-right mirrored video, flipped back so that every cell keeps the geometry of its own
-           content, in a mirrored scene
-The records keep the names of the default: "off", m_off, on2off and off2on then stand for this second run ("corrupt"
-names it, "donor" the other video).
-
-  python -m mvp.mechanistic_interpretability.activation_patching.patch_tokens --run 2B_v10_xa3_nu_s0 --out results/explainability/patch_both_v10
-"""
+"""Activation patching between the geometry-on and geometry-off runs of one model."""
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

@@ -1,20 +1,4 @@
-"""Attribution for one v7 checkpoint on a stratified VSI-Bench sample (32 frames, the evaluation protocol). No training.
-
-Target m, the same for every arm: log-odds of the correct answer's first token among its alternatives (option letters
-for multiple choice, the ten digits for numeric answers, so numeric targets only explain the leading digit).
-
-Maps, one value per visual token (L2 norm of grad x input over the token's dimensions):
-  dest[k]  injection Delta_n at decoder layer k: comparable across arms; the signed sum is the first-order effect of
-           removing the injection (additive: Delta_n = g_n; xattn: Delta_n = W_o sum_m a_nm v_m)
-  src[k]   merger input u_n (after RMSNorm, before the MLP). Not g_n or the VGGT tokens: LN and RMSNorm are scale
-           invariant, so grad x input at those points sums to zero by construction
-  vis      Qwen's merged visual embedding
-xattn only, flow[k]: Delta_n is linear in the attention weights, so the signed first-order attribution splits exactly by
-where the mass came from: own cell, rest of own frame, other frames within 1 cell in 3D, other frames further away.
-Faithfulness: m after zeroing Delta at the top 5% of cells by dest, at a random 5%, and everywhere.
-
-  explain_saliency.py <run name> <final.pt> [--per-type 30] [--limit N]
-"""
+"""Attribution for one v7 checkpoint on a stratified VSI-Bench sample (32 frames, the evaluation protocol)."""
 import argparse, json, math, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

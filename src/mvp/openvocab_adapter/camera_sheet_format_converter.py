@@ -1,34 +1,4 @@
-"""Camera sheet in words: one instruction per frame, saying where the camera moves and how it turns.
-
-Reads a scene sheet's cameras.csv (its columns are described in scene_sheet_creator.py) and gives a paragraph like
-
-  Start facing north, looking 30° down. Go a little north-east and turn 47° to the right and 15° up.
-  Go north-east and turn 70° to the right. ...
-
-The first sentence is frame 0's view. Each later one says how the camera got to its frame from the frame before:
-first where it moved, then how it turned (or, with turn_first, the other way round: the words for each change the same,
-since compass directions don't depend on where the camera faces).
-
-Conventions. The sheet has no gravity, no compass and no metric scale, so these are assumptions:
-  - Up: the direction that makes the camera's horizon most level over the whole trajectory, i.e. the one most
-    perpendicular to every frame's camera x axis (scans are filmed with little roll). It does not depend on frame 0,
-    whose camera gives the sheet's world axes and often looks 20-30° down. If the camera barely turns, every direction
-    perpendicular to its x axis fits equally well, and the frames' mean camera up (OpenCV -y) in that plane is taken.
-  - North: where frame 0 looks, projected onto the floor (the plane perpendicular to up). East is 90° to its right.
-    Directions are rounded to the 8 compass points.
-  - Moves: the step from one camera centre to the next, compared with the trajectory's median step (the sheet's units
-    are VGGT's arbitrary scale). Under 0.1 median steps, no move is mentioned. Under 0.5 it is "a little", over 2 "far";
-    with units=True, the step's length in the sheet's units is given instead ("Go 0.812 units north-east").
-    A step climbing or dropping more than 30° adds "and up" / "and down", and over 70° it is only "up" / "down".
-  - Turns: the change in heading (left/right) and in pitch (up/down), both measured against up, in whole degrees.
-    Changes under 2° are left out, and roll is never mentioned. A frame with no move and no turn is "Stay still."
-
-From Python, describe_cameras(path) returns the paragraph and frame_instructions(path) the list of sentences, where
-path is a cameras.csv or the sheet folder that holds it. From the command line, the paragraph is printed:
-
-  python src/mvp/openvocab_adapter/camera_sheet_format_converter.py \
-      tasks/openvocab_adapter/out/scannet__scene0025_01/subset-uniform16/sheets/door/cameras.csv
-"""
+"""Camera sheet in words: one instruction per frame, saying where the camera moves and how it turns."""
 import argparse
 import csv
 import math

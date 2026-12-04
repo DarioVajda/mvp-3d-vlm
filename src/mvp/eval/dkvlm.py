@@ -1,15 +1,4 @@
-"""DK-VLM-8B (arXiv 2610.22356, the released HITshan/DK-VLM-Model checkpoint) on our RC chain set (mvp.benchmarks.rcchain).
-
-The model is loaded and run with DK-VLM's own inference code (third_party/DK-VLM/inference, `load_dkvlm`), in its
-pinned environment (.venv-dkvlm, slurm/dkvlm_env.sh): VGGT-Omega 512 geometry, 32 uniformly sampled frames for videos,
-the image tuple as given for SPAR, greedy decoding. The questions, media and scoring are exactly those of our models.
-The prompt is the RC question as it appears in the RC data (what our models see, and the form DK-VLM trained on);
---prompt dkvlm instead wraps it in DK-VLM's VSI-Bench template (`build_prompt`: a "frames of a video" preamble and
-"answer with a single word or phrase"), as a check that the result does not hinge on the wording.
-
-  .venv-dkvlm/bin/python -m mvp.eval.dkvlm --out results/baselines/dkvlm/rcchain.jsonl [--limit 2]
-Resumes: questions already in --out are skipped.
-"""
+"""DK-VLM-8B (arXiv 2610.22356)."""
 import argparse
 import json
 import os

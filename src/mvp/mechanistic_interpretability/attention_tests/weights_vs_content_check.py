@@ -1,8 +1,4 @@
-"""Sanity check for weights_vs_content.py: do the values / weights stored from the on run differ from the off run's, per layer?
-For the first N questions: relative change of the values at V keys and at T keys, of the attention rows of T, and the size
-of the two terms of the attention output of T: content a_off (v_on - v_off) and weights (a_on - a_off) v_off, relative
-to the off output a_off v_off.    python -m mvp.mechanistic_interpretability.attention_tests.weights_vs_content_check 2B_v10_xa3_qknu_s0 20
-"""
+"""Sanity check for weights_vs_content.py."""
 import json, sys
 import torch
 import mvp.mechanistic_interpretability.attention_tests.weights_vs_content as AD

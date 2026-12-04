@@ -1,13 +1,4 @@
-"""Video-MME (lmms-eval/Video-MME: 2,700 questions on 900 YouTube videos, 300 each short / medium / long) data,
-prompts and metrics, without subtitles.
-
-The prompt is lmms-eval's videomme default: "Select the best answer to the following multiple-choice question based on
-the video and the subtitles. Respond with only the letter (A, B, C, or D) of the correct option.\n{question}\n{options}
-\nAnswer with the option's letter from the given choices directly.", scored by exact letter match. The letter is
-extracted as Video-MME's own eval script does (strip "The best answer is" etc., then the first A-D), which is simpler
-than lmms-eval's current extract_mcq_answer; for answers that start with the letter, as ours do, they agree.
-32 uniform frames.
-"""
+"""Video-MME (lmms-eval/Video-MME)."""
 import re
 
 import numpy as np

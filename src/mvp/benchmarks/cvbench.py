@@ -1,13 +1,4 @@
-"""CV-Bench (nyu-visionx/CV-Bench: 2,638 single-image questions, 2D count / relation from ADE20K and COCO, 3D depth /
-distance from Omni3D) data, prompts and metrics.
-
-Prompt and scoring follow GeoThinker's lmms-eval task (tasks/CV_Bench), whose settings DK-VLM uses: the image, then
-"These are frames of a video.\n{question}\nOptions:\nA. ...\nB. ...\nAnswer with the option's letter from the given
-choices directly." (the task's empty pre-prompt falls back to the video sentence, also for images; SpatialStack's and
-VG-LLM's cvbench tasks do the same); at most 16 new tokens; the first word of the prediction (trailing "." stripped)
-must equal the answer letter, case-insensitively. Overall = mean of the 2D and 3D accuracies (GeoThinker);
-"cambrian_overall" is Cambrian-1's official score (2D = mean of ADE20K and COCO, then the mean with 3D).
-"""
+"""CV-Bench (nyu-visionx/CV-Bench)."""
 import io
 import string
 

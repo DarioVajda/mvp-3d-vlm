@@ -1,8 +1,4 @@
-"""CPU tests of the follow-up's runs and analysis (no GPU, no model: a stand-in answers). They test the code, not whether
-the model can reason as the prompts ask.
-
-  PYTHONPATH=src python -m unittest discover -s experiments/2026-11-25-concise-math-cot -p "test_*.py"
-"""
+"""CPU tests of the follow-up's runs and analysis (no GPU, no model: a stand-in answers)."""
 import contextlib
 import csv
 import hashlib

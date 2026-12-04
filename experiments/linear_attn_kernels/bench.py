@@ -1,13 +1,4 @@
-"""Speed and numerics of Qwen3.5's linear-attention layers with and without the optimised kernels
-(flash-linear-attention for the gated delta rule, causal-conv1d for the short convolution).
-
-  python experiments/linear_attn_kernels/bench.py --model Qwen/Qwen3.5-4B --out <dir>/kernels.json
-  python experiments/linear_attn_kernels/bench.py --model Qwen/Qwen3.5-4B --no-kernels --out <dir>/torch.json
-
-On one real 32-frame VSI-Bench video it times: prefill (batch 1 and 8), greedy decoding of 256 tokens, and a
-training step (forward + backward through the frozen model, gradient checkpointing on, as with adapters). It also
-saves the prefill logits so two runs can be compared (compare.py).
-"""
+"""Speed and numerics of Qwen3.5's linear-attention layers with and without the optimised kernels."""
 import argparse
 import inspect
 import json

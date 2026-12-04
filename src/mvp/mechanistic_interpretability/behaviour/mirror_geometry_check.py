@@ -1,39 +1,4 @@
-"""How close the "mirror" geometry condition of fusion_conditions.py is to a true mirror image of the clean geometry.
-
-The mirror condition (patch_both.set_mirrored_geometry) runs VGGT on the left-right mirrored frames and flips its
-outputs back onto the cells of the video. VGGT is not built to be reflection-equivariant, so this measures, per video,
-what the model then receives. No decoder pass; VGGT, its point head and the fusion mergers only.
-
-Notation (per video, camera-0 frame of VGGT): X = clean points, Y = points of the mirrored frames flipped back onto
-the same pixels, S = diag(-1, 1, 1) (the reflection x -> -x). For an exactly equivariant VGGT and a centred principal
-point, Y = s S X for a scale s.
-
-  points (pixel level; the checkpoint with VGGT's point head, pe="3d"), on pixels confident in both runs
-    fit_S, fit_I       Y ~ s S X and Y ~ s X, s by least squares; residual RMS / RMS of centred Y
-    fit_improper,      best similarity transform Y ~ s R X + t with det R = -1 (a reflection) or +1 (a rotation)
-    fit_proper         (Umeyama), same residual; angle_deg: rotation angle of R S for the best reflection R
-    err_cells_S        |Y - s S X| in cell units (VGGT units / the clean video's ScenePoints.scale): median, p90
-  cells (what SpaceTime-VLM receives: ScenePoints of the merged cells, cell units)
-    xyz_S, xyz_I       median |xyz_mirror - S xyz_clean| and |xyz_mirror - xyz_clean| (no fit)
-    dist               mean |dist_mirror - dist_clean| over pairs of cells confident in both, (as the 3D-distance
-                       bias sees them, clipped at d_max); the same for each donor against clean, as the reference
-    low_jaccard        agreement of the low-confidence cells
-  features (VGGT aggregator patch tokens at the layers the fusion reads)
-    cos_mirror         mean cosine over patches of the flipped-back mirrored features and the clean features
-    cos_unflipped      the same without the flip back (positions misaligned), cos_donor: each donor against clean
-  merged geometry tokens (m._geo after set_geometry / set_mirrored_geometry, per fusion site and checkpoint)
-    rel_mirror, rel_donor   |g - g_clean|_F / |g_clean|_F;  ratio = rel_mirror / mean of rel_donor
-
-VGGT is frozen and the same in every checkpoint: features, points and cells are measured once, with the checkpoint
-that loads the point head (SpaceTime-VLM); the merged geometry tokens are measured for every checkpoint.
-Bootstrap intervals over videos (10,000 draws, seed 0), as aggregate.py.
-Checks: the ScenePoints rebuilt here equal those of the model's own set_geometry and set_mirrored_geometry (exact);
-the geometry tokens rebuilt from the features here match the model's within 1e-2 of their largest magnitude (bf16);
-a repeated clean VGGT pass (reported).
-Videos: those of the 211-question sample of fusion_conditions.py (patch_both.sample, 70 per difficulty, seed 0, + 3584).
-
-  python -m mvp.mechanistic_interpretability.behaviour.mirror_geometry_check --runs 2B_v10_xa3_qknu_s0 2B_v9_fmix_additive_s0
-"""
+"""How close the "mirror" geometry condition of fusion_conditions.py is to a true mirror image of the clean geometry."""
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

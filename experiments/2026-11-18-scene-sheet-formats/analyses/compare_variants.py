@@ -1,7 +1,4 @@
-"""Score every sheets variant on the dev scenes with pipeline_scorecard.py's measures, in one table.
-
-  PYTHONPATH=src python experiments/2026-11-18-scene-sheet-formats/analyses/compare_variants.py <work folder> <scene_sheets_75>
-"""
+"""Score every sheets variant on the dev scenes with pipeline_scorecard.py's measures, in one table."""
 import sys
 from pathlib import Path
 

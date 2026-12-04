@@ -1,16 +1,4 @@
-"""Figures of the learned subspaces at the upstream sites (das_method.py) next to the final site (interchange.py),
-drawn with PIL after docs/chart_style.md (no GPU). Reads results/explainability/revsi/upstream/report.json and
-results/explainability/revsi/interchange/report.json (the terms of das_report.py) and writes PNGs (1920x1080) to
-results/explainability/revsi/upstream/figs/. Every number is an estimate on the confirmation rooms.
-
-  sites.png       by site, model and seed: where the answer goes when the whole state or the learned left/right subspace
-                  (at k*) is replaced: the source's answer on the same prompt, the source's direction or its letter
-                  with the recipient's options re-ordered, and a side-only change with another question as source
-  subspace_k.png  mirror sources, printed order: share of pairs whose answer becomes the source's against k, learned
-                  subspace and top principal components, by site
-
-  python -m mvp.mechanistic_interpretability.misc.das_figs [--out results/explainability/revsi/upstream]
-"""
+"""Figures of the learned subspaces at the upstream sites."""
 import argparse, json, os, sys
 sys.path.insert(0, "src")
 import numpy as np

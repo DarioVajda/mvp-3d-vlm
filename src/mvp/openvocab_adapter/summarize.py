@@ -1,10 +1,4 @@
-"""One table of every scene's comparison, in tasks/openvocab_adapter/:
-results/<dataset>__<scene>/<selection>/comparison.json -> results/SUMMARY.md.
-
-  python src/mvp/openvocab_adapter/summarize.py [--results tasks/openvocab_adapter/results]
-
-A scene whose job failed before comparing shows as "no result", with the end of its run.log to say why.
-"""
+"""One table of every scene's comparison, in tasks/openvocab_adapter/."""
 import argparse
 import json
 import sys

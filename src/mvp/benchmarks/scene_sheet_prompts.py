@@ -1,25 +1,4 @@
-"""Many prompts for one VSI-Bench question: the same question with its scene information written in different ways, to
-compare them side by side. Each prompt is scene_sheet.build_sheet_prompt's, the whole text input the eval sends
-(mvp.eval.vsibench --sampling uniform128 --nframes 16), with each pair of frames' video tokens shown as one
-<|video_pad|> (--frame-tokens N shows "<|video_pad|> x N", as --print-prompt does).
-
-By default the CURATED configurations are printed: about 20, each differing from BASELINE in a way worth seeing, so that
-together they show every option (every format, gold objects, the objects with their cameras as tables and as text, the
-narrative and its settings, frame numbers, exact visibility, chain of thought). The cameras are always in the objects'
-format, and only come with the pipeline's objects. Giving any option list below prints every combination
-of the given values instead, the other options staying at BASELINE. Contradictory combinations (scene_sheet.
-check_options) are skipped and listed at the end, and a prompt identical to an earlier one is not printed again.
-
-The question is --question, or the first question of --scene in index.csv, or by default DEFAULT_QUESTION (the format
-experiment's example question) when the index has it, else the index's first question.
-
-  python -m mvp.benchmarks.scene_sheet_prompts                               # the curated set for question 706
-  python -m mvp.benchmarks.scene_sheet_prompts --question 1203
-  python -m mvp.benchmarks.scene_sheet_prompts --scene scannet/scene0025_01   # that scene's first question
-  python -m mvp.benchmarks.scene_sheet_prompts --list [--scene ...]          # the scenes, or one scene's questions
-  python -m mvp.benchmarks.scene_sheet_prompts --format csv text narrative --reasoning direct cot --cameras off on
-  python -m mvp.benchmarks.scene_sheet_prompts --out-dir prompts_706          # one file per prompt, not printed
-"""
+"""Many prompts for one VSI-Bench question."""
 import argparse
 import itertools
 import re

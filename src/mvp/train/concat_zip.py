@@ -1,10 +1,4 @@
-"""Read a zip archive that was split into byte-level parts (`cat part_* > all.zip` style) without joining them.
-
-  python -m mvp.train.concat_zip list data/raw/PhysGame-40K/PhysInstruct_part_*
-  python -m mvp.train.concat_zip extract --to data/train_media/physgame data/raw/PhysGame-40K/PhysInstruct_part_*
-
-The parts are opened as one seekable file, so zipfile reads the central directory at the end and each member in place.
-"""
+"""Read a zip archive that was split into byte-level parts (`cat part_* > all.zip` style) without joining them."""
 import argparse
 import bisect
 import io

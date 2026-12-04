@@ -1,17 +1,4 @@
-"""Detailed per-question analysis of one checkpoint on a few VSI-Bench questions (32 frames). No training.
-
-Per question:
-  masks     SAM 3, one text prompt per object named in the question (one_question.object_masks_sam3), pooled to cells
-  saliency  vis and dest_0..2 (one_question.saliency); enrichment per object and map
-  attention cross-attention only, per layer: object -> object mass (learned, 3D bias alone, uniform), and for each object
-            the mean attention row of its cells over all keys (where it reads from), learned and bias-only
-  J-lens    the paper's text lens and our visual lens (jspace.py, unchanged), fitted on this checkpoint, read at layers
-            jspace.SOURCES at: the model's own top-5 saliency cells ("top"), 5 random cells ("rand"), up to 3 cells per
-            object ("own": the cells its SAM 3 mask covers most), and the last 12 text tokens; with the geometry delta
-            (h with geometry - h without) at every visual cell read
-
-  python -m mvp.explain.detail --run 2B_v10_xa3_qknu_s0 --ids 1221 1525 --out results/explainability/detail_v10
-"""
+"""Detailed per-question analysis of one checkpoint on a few VSI-Bench questions (32 frames)."""
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

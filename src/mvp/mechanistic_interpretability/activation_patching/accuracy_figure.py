@@ -1,11 +1,4 @@
-"""Panel (a) of the activation-patching figure (fig:mech-summary): the panel of margin_figure.py with accuracy
-instead of the log-odds margin: accuracy of the fusion-off run when one group of tokens
-receives the normal run's hidden states after layer l. SpaceTime-VLM seed 0, 211 relative-direction questions.
-Band: 95% bootstrap interval over videos (2000 draws). Data: results/explainability/patch_both_v10/2B_v10_xa3_qknu_s0/patch_shard*.jsonl
-(records of activation_patching/patch_tokens.py, on2off cells "<set>@<layer>" = [margin, pick]).
-Output results/explainability/paper_figs/mech_where_accuracy.{png,pdf}.
-  PYTHONPATH=src python3 src/mvp/mechanistic_interpretability/activation_patching/accuracy_figure.py   (login python3: matplotlib, no model)
-"""
+"""Panel (a) of the activation-patching figure (fig:mech-summary)."""
 import glob, json, os, sys
 import numpy as np
 

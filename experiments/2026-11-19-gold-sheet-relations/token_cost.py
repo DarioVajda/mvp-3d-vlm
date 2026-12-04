@@ -1,13 +1,4 @@
-"""Input tokens per condition in the runs already in the repository (Qwen3.5-2B, thinking off, 16 frames uniform128,
-direct answers): video only, video + gold sheet, video + gold sheet + relations, video + pipeline v4 sheet. Each sheet
-condition is set beside the video-only run of the same questions, which shows the same frames, so the per-question
-difference is what the sheet (and its relations) cost. These runs recorded only n_input_tokens, the padded length of
-each question's batch (up to 8 questions of one video), so a question's count is its batch's longest prompt: the
-means overstate, the sheet's cost most. Runs that record n_prompt_tokens (each question's own length) use it.
-Writes token_cost.md next to this file.
-
-  python experiments/2026-11-19-gold-sheet-relations/token_cost.py
-"""
+"""Input tokens per condition in the runs already in the repository."""
 import json
 import statistics
 from pathlib import Path

@@ -1,16 +1,4 @@
-"""VLM-3R ScanNet QA training data, grouped so that every micro-batch holds questions about one video.
-
-  * Samples: data/raw/SpatialStackData/merged_qa_scannet_train.json (51,779 VSI-Bench-template questions on 1,201
-    ScanNet videos, none of them in VSI-Bench). The file has no task field; the question template gives it.
-  * Cap: at most `cap` questions per task (seeded); room size has one question per video and keeps all 1,201.
-  * Micro-batch: up to `max_q` questions of one video, so VGGT and Qwen's vision encoder run once per micro-batch.
-    A video's questions are split into ceil(n / max_q) near-equal chunks, re-drawn every epoch.
-  * Step: `mb_per_step` micro-batches in total, spread over the GPUs: each rank runs mb_per_step / world_size of them
-    one after the other (gradient accumulation). Different ranks and accumulation steps get different videos.
-    The plan is the same for any world size, so a run on 1 GPU and on 4 GPUs sees the same steps.
-  * Frames: one count per step (step_frames), so every micro-batch of a step, on every rank, decodes the same number
-    of frames: no padding between sequences of different lengths and no rank waiting for a longer one.
-"""
+"""VLM-3R ScanNet QA training data, grouped so that every micro-batch holds questions about one video."""
 import json
 import math
 import random

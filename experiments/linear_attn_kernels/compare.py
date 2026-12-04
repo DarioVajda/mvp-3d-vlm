@@ -1,7 +1,4 @@
-"""Table of bench.py runs: speed-ups of the kernel runs over the PyTorch reference, and how far their logits are apart.
-
-  python experiments/linear_attn_kernels/compare.py results/_scratch/linear_attn_kernels
-"""
+"""Table of bench.py runs: speed-ups of the kernel runs over the PyTorch reference."""
 import json
 import sys
 from pathlib import Path

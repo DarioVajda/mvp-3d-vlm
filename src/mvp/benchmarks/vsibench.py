@@ -1,12 +1,4 @@
-"""VSI-Bench data loading, prompts and metrics.
-
-Prompts and scoring mirror lmms-eval's `vsibench` task (lmms_eval/tasks/vsibench/utils.py), which is also
-the prompt format given in the Qwen3-VL technical report (Appendix B.6):
-  * MCA: "These are frames of a video.\n{question}\nOptions:\n{options}\nAnswer with the option's letter ..."
-  * NA:  "These are frames of a video.\n{question}\nPlease answer the question using a single word or phrase."
-  * MCA scored by exact match on the first token of the answer, NA by Mean Relative Accuracy (MRA).
-  * Overall = macro average over the 8 task types, with rel_direction easy/medium/hard averaged into one.
-"""
+"""VSI-Bench data loading, prompts and metrics."""
 import json
 import re
 import numpy as np

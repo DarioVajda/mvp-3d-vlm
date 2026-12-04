@@ -1,21 +1,4 @@
-"""Attention weights of the language model from the last prompt position t (where the answer letter is predicted) to
-every key position, at each softmax attention layer, for one checkpoint on a few VSI-Bench questions (32 frames, the
-evaluation protocol). No training; no change to the model's output.
-
-Qwen3.5-2B has 24 decoder layers; only layers 3, 7, 11, 15, 19, 23 (from 0; config.full_attention_interval = 4) use
-softmax attention, with 8 query heads and 2 key / value heads. The other layers are Gated DeltaNet and have no attention
-weights. The weights are taken after the q / k norms and RoPE, as the model computes them:
-    a_l,h = softmax(q_t,h K_h^T * head_dim^-1/2)      (K_h: the key / value head shared by query head h)
-The forward pass itself still runs SDPA unchanged.
-
-Per question, saved to <out>/<run>/:
-  <id>_attn.npz     a_<layer>: [8 heads, T] attention weights; visual: [T] bool; frame_of_cell: [N_visual]
-  <id>_attn.json    logit difference, answer, and per layer (per head and mean over heads): visual share, per-frame
-                    mass, object enrichment (SAM 3 cells from the detail run), Spearman rank correlation with the saved
-                    gradient-based saliency maps
-
-  python -m mvp.mechanistic_interpretability.attention_tests.lm_attention --run 2B_v10_xa3_qknu_s0 --ids 3584 --device mps
-"""
+"""Attention weights of the language model from the last prompt position t."""
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np

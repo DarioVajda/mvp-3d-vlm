@@ -1,20 +1,4 @@
-"""Run the SAM 3 prompt extractor on real VSI-Bench questions and print every decision.
-
-Loads the questions of a few scenes from each dataset of the VGGT export (tasks/vggt_data/scenes/
-<dataset>/<scene>/questions.jsonl) and prints, for each question, the question, every candidate
-noun phrase with the reason it was kept or dropped, and the final SAM 3 prompts. A summary at the
-end counts the kept prompts and the dropped phrases over all questions, which is the quickest way
-to spot a word that is wrongly kept or dropped.
-
-Scenes are taken in name order; --seed picks them at random instead.
-
-Usage (from the repo root, in an environment with spacy and nltk, see prompt_object_extractor.py):
-  python src/mvp/openvocab_adapter/prompt_extractor_report.py
-  python src/mvp/openvocab_adapter/prompt_extractor_report.py --per-dataset 2 --types route_planning
-  python src/mvp/openvocab_adapter/prompt_extractor_report.py --seed 0 > prompts_report.txt
-
-This is a report to read, not a unit test: those are in tests/.
-"""
+"""Run the SAM 3 prompt extractor on real VSI-Bench questions and print every decision."""
 
 import argparse
 import json

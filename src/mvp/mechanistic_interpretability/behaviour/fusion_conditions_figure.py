@@ -1,13 +1,4 @@
-"""Signed change of the answer margin under changed geometry (forward-only study), in the L344 data-chart style
-(docs/chart_style.md: title, axis labels, legend inside, source line).
-Data: <results>/<run>/sample_shard*.jsonl from src/mvp/mechanistic_interpretability/behaviour/fusion_conditions.py.
-
-One panel per geometry model, one row per condition. Every dot is a question: m_condition - m_clean, signed and not
-normalised, so 0 is "the condition changed nothing". The diamond is the mean over the questions, its bar the 95%
-percentile interval when the videos are resampled (10,000 draws, seed 0).
-
-  python3 src/mvp/mechanistic_interpretability/behaviour/fusion_conditions_figure.py <results dir> <out dir>
-"""
+"""Signed change of the answer margin under changed geometry."""
 import glob, json, sys
 import numpy as np
 import matplotlib

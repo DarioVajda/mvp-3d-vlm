@@ -1,17 +1,4 @@
-"""Follow-up structured chain-of-thought variants for the computing tasks with the gold sheet
-(experiments/2026-11-25-concise-math-cot). Each takes the place of the "answer directly" line, as reasoning="cot"
-(condition D of 2026-11-19-structured-cot) does, and each adds one intervention to the one before:
-
-  cot_f1  concise: brief instructions without the compulsory check against the video, the video only where needed,
-          the task's hint (vsibench.COT_HINTS, unchanged) and a fixed output structure
-  cot_f2  F1 + the geometric operation and formula for the task (MATH)
-  cot_f3  F2 + one synthetic worked example for the task (EXAMPLES)
-
-The output structure (FORMAT) and the answer line (vsibench.COT_ANSWER, which score_final reads) are the same in all
-three. The pieces are module constants so that a variant can be changed or a new one added in one place; fingerprint()
-hashes what a variant's prompts are made of, so that predictions made with other text are never mixed with new ones.
-Only the computing tasks with the gold sheet are defined: anything else raises ValueError.
-"""
+"""Follow-up structured chain-of-thought variants for the computing tasks with the gold sheet."""
 import hashlib
 import json
 
