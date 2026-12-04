@@ -7,32 +7,33 @@ experiments' full write-ups are in `src/mvp/scene_sheets/`.
 ## Index
 
 Training runs are Qwen3.5-2B unless the row says otherwise. `Result` is VSI-Bench overall (5,130 questions, 32
-frames) at the step-5,750 decay branch, ± the standard deviation over seeds; n is the number of seeds. An empty cell has not been filled in yet.
+frames) at the step-5,750 decay branch, ± the standard deviation over seeds; n is the number of seeds. Details links
+to the study's launch script or results folder. An empty cell has not been filled in yet.
 
 | Dates | Question | Changed | Runs | Result | Decision | Details |
 |---|---|---|---|---|---|---|
-| Oct 20–24 | How good are plain Qwen3-VL and Qwen3.5, and do released 3D-aware models reproduce their reported scores? | model, frames, frame sampling | many | README table | baseline set | `docs/zeroshot_baselines.md` |
-| Oct 21–24 | Do Qwen3.5's linear-attention kernels change speed or scores? | kernels on/off | 4 GPU types | 1.8–8.8× faster; VSI 48.4 vs 48.3 | adopt | `src/mvp/models/linear_attn_kernels/` |
-| Oct 24–28 | Pilot (v1, v2): does any arm train at all? | arm; 3 → 10 epochs | 6, 1 seed | | | `docs/idea.md`, "Revision after the 2B pilot" |
-| Oct 28 | v3: shorter schedule, larger data cap, first 4B | epochs, cap | | | | |
-| Oct 28 | v4: add VSI-590K appearance order; fusion lr 1e-5 vs 3e-5; cross-attention at 2 vs 8 layers | data, fusion lr, layers | 7, 1 seed | | | `slurm/experiment_launchers/launch_v4.sh` |
-| Oct 28–31 | v5/v6: aligned cross-attention, RoPE × locality bias (2 × 2), then both made 3D from VGGT's points | RoPE, bias, 3D signals | 4 + 3, + 2 second seeds | | | `slurm/experiment_launchers/launch_xa.sh`, `slurm/experiment_launchers/launch_xa3.sh` |
-| Nov 1–2 | v7: how long to train, under a warmup-stable-decay schedule with VSI-590K data | training length; arm | 4 arms × 2 | at step 5,750: LoRA 65.3 ± 0.1, additive 68.8 ± 0.7, cross-attention 68.7 ± 0.5, hybrid 67.8 ± 0.9 | | `slurm/experiment_launchers/launch_v7.sh`, `slurm/experiment_launchers/launch_v7_hybrid.sh` |
-| Nov 2 | v8: where the geometry enters (deep vs late layers) | injection points | 2 × 2 | deep 68.5 ± 0.0, late 67.6 ± 0.4 | | `slurm/experiment_launchers/launch_v8_placement.sh` |
-| Nov 3 | v9: train on 8/16/32 frames (60/30/10 % of steps) | frames per step | 3 arms × 3 | LoRA 67.0 ± 0.7, additive 69.8 ± 0.2, cross-attention 69.3 ± 0.5 | | `slurm/experiment_launchers/launch_v9_frames.sh` |
-| Nov 5 | v10: can cross-attention learn where to look? W_q, W_k lr × spread of the distance slopes ν (2 × 2) | qk lr, ν init | 3 variants × 2–3; additive with its own lr × 2 | ν spread 70.1 ± 0.8 (n=3), both 70.4 ± 0.5, qk lr 69.3 ± 0.7; additive 67.1 ± 0.7 | ν spread became the ablation's base | `slurm/experiment_launchers/launch_v10_xa_lr.sh`, `slurm/experiment_launchers/launch_v10_xa_nu.sh` |
+| Oct 20–24 | How good are plain Qwen3-VL and Qwen3.5, and do released 3D-aware models reproduce their reported scores? | model, frames, frame sampling | many | README table | baseline set | [`README.md`](../README.md), "Zero-shot baselines" |
+| Oct 21–24 | Do Qwen3.5's linear-attention kernels change speed or scores? | kernels on/off | 4 GPU types | 1.8–8.8× faster; VSI 48.4 vs 48.3 | adopt | [`linear_attn_kernels/`](../src/mvp/models/linear_attn_kernels/) |
+| Oct 24–28 | Pilot (v1, v2): does any arm train at all? | arm; 3 → 10 epochs | 6, 1 seed | | | |
+| Oct 28 | v3: shorter schedule, larger data cap, first 4B | epochs, cap | | | | |
+| Oct 28 | v4: add VSI-590K appearance order; fusion lr 1e-5 vs 3e-5; cross-attention at 2 vs 8 layers | data, fusion lr, layers | 7, 1 seed | | | [`launch_v4.sh`](../slurm/experiment_launchers/launch_v4.sh) |
+| Oct 28–31 | v5/v6: aligned cross-attention, RoPE × locality bias (2 × 2), then both made 3D from VGGT's points | RoPE, bias, 3D signals | 4 + 3, + 2 second seeds | | | [`launch_xa.sh`](../slurm/experiment_launchers/launch_xa.sh), [`launch_xa3.sh`](../slurm/experiment_launchers/launch_xa3.sh) |
+| Nov 1–2 | v7: how long to train, under a warmup-stable-decay schedule with VSI-590K data | training length; arm | 4 arms × 2 | at step 5,750: LoRA 65.3 ± 0.1, additive 68.8 ± 0.7, cross-attention 68.7 ± 0.5, hybrid 67.8 ± 0.9 | | [`launch_v7.sh`](../slurm/experiment_launchers/launch_v7.sh), [`launch_v7_hybrid.sh`](../slurm/experiment_launchers/launch_v7_hybrid.sh) |
+| Nov 2 | v8: where the geometry enters (deep vs late layers) | injection points | 2 × 2 | deep 68.5 ± 0.0, late 67.6 ± 0.4 | | [`launch_v8_placement.sh`](../slurm/experiment_launchers/launch_v8_placement.sh) |
+| Nov 3 | v9: train on 8/16/32 frames (60/30/10 % of steps) | frames per step | 3 arms × 3 | LoRA 67.0 ± 0.7, additive 69.8 ± 0.2, cross-attention 69.3 ± 0.5 | | [`launch_v9_frames.sh`](../slurm/experiment_launchers/launch_v9_frames.sh) |
+| Nov 5 | v10: can cross-attention learn where to look? W_q, W_k lr × spread of the distance slopes ν (2 × 2) | qk lr, ν init | 3 variants × 2–3; additive with its own lr × 2 | ν spread 70.1 ± 0.8 (n=3), both 70.4 ± 0.5, qk lr 69.3 ± 0.7; additive 67.1 ± 0.7 | ν spread became the ablation's base | [`launch_v10_xa_lr.sh`](../slurm/experiment_launchers/launch_v10_xa_lr.sh), [`launch_v10_xa_nu.sh`](../slurm/experiment_launchers/launch_v10_xa_nu.sh) |
 | Nov | v11: text tokens as queries | queries | 3 | 70.0 ± 0.4 | | |
-| Nov 4–14 | How far do test frames extrapolate: v7 and v9 checkpoints at 128 frames | test frames | 8 evals | see entry | | `slurm/experiment_launchers/launch_eval_f128.sh` |
-| Nov 14–21 | Final ablation: what each part of the v10 recipe adds | one part removed per row | 7 rows × 3 | see entry | | `slurm/experiment_launchers/ablation.sh` |
-| Nov 14–21 | Does the gain over LoRA hold at 4B and 9B? | model size | 4, 1 seed | 4B 72.5 vs 69.6; 9B 73.9 vs 71.2 | | `slurm/experiment_launchers/ablation.sh` |
-| Nov 20–29 | One pass over a larger mix (~450k, then 500k), 2B to 35B-A3B | data size, model size | 10, 1 seed | see entry | | `slurm/experiment_launchers/extended.sh` |
-| Nov 26–29 | How much do the visual tokens matter after layer L? (dropped from the decoder) | L | | | | `slurm/experiment_launchers/drop_visual.sh` |
-| Dec 1–3 | Cosine attention and pooling variants | attention / pooling variant | 3 + 4 × 1 | cosine 70.2 ± 0.8; entropy penalty 70.1, DropKey 69.0, early pooling 66.8, early + cosine 67.0 | | branch `extra-training-tests` (not on main) |
-| Oct 26–Dec 1 | Scene sheets, no training: formats, gold vs pipeline, relations, camera path, chain of thought, sheet errors | see each | R1–R26 | README, "Results" | done | `src/mvp/scene_sheets/` |
-| Nov 1–14 | Explainability, first wave: saliency, J-lens readouts, object words, swaps | | | | | `experiments/results/explainability/{explain_v7,jspace_v7,objwords_v7}` |
-| Nov 15–30 | Mechanistic: forward conditions, activation patching, attention tests | | | | | `src/mvp/mechanistic_interpretability/` |
-| Nov 15–30 | ReVSI: mirror interchange, DAS subspace, RGB × geometry, heading swaps | | | | | `experiments/results/explainability/revsi/` |
-| Dec 4 | Which VGGT layers carry 3D and object structure? (SpatialStack Fig. 2) | VGGT layer | | | | `experiments/results/explainability/vggt_similarity/` |
+| Nov 4–14 | How far do test frames extrapolate: v7 and v9 checkpoints at 128 frames | test frames | 8 evals | see entry | | [`launch_eval_f128.sh`](../slurm/experiment_launchers/launch_eval_f128.sh) |
+| Nov 14–21 | Final ablation: what each part of the v10 recipe adds | one part removed per row | 7 rows × 3 | see entry | | [`ablation.sh`](../slurm/experiment_launchers/ablation.sh) |
+| Nov 14–21 | Does the gain over LoRA hold at 4B and 9B? | model size | 4, 1 seed | 4B 72.5 vs 69.6; 9B 73.9 vs 71.2 | | [`ablation.sh`](../slurm/experiment_launchers/ablation.sh) |
+| Nov 20–29 | One pass over a larger mix (~450k, then 500k), 2B to 35B-A3B | data size, model size | 10, 1 seed | see entry | | [`extended.sh`](../slurm/experiment_launchers/extended.sh) |
+| Nov 26–29 | How much do the visual tokens matter after layer L? (dropped from the decoder) | L | | | | [`drop_visual.sh`](../slurm/experiment_launchers/drop_visual.sh) |
+| Dec 1–3 | Cosine attention and pooling variants | attention / pooling variant | 3 + 4 × 1 | cosine 70.2 ± 0.8; entropy penalty 70.1, DropKey 69.0, early pooling 66.8, early + cosine 67.0 | | branch `extra-training-tests` (not on main) |
+| Oct 26–Dec 1 | Scene sheets, no training: formats, gold vs pipeline, relations, camera path, chain of thought, sheet errors | see each | R1–R26 | README, "Results" | done | [`scene_sheets/`](../src/mvp/scene_sheets/) |
+| Nov 1–14 | Explainability, first wave: saliency, J-lens readouts, object words, swaps | | | | | [`explain_v7/`](results/explainability/explain_v7/), [`jspace_v7/`](results/explainability/jspace_v7/), [`objwords_v7/`](results/explainability/objwords_v7/) |
+| Nov 15–30 | Mechanistic: forward conditions, activation patching, attention tests | | | | | [`mechanistic_interpretability/`](../src/mvp/mechanistic_interpretability/) |
+| Nov 15–30 | ReVSI: mirror interchange, DAS subspace, RGB × geometry, heading swaps | | | | | [`revsi/`](results/explainability/revsi/) |
+| Dec 4 | Which VGGT layers carry 3D and object structure? (SpatialStack Fig. 2) | VGGT layer | | | | [`vggt_similarity/`](results/explainability/vggt_similarity/) |
 
 ## Entries
 
