@@ -110,8 +110,8 @@ Hugging Face cache (`~/.cache/huggingface/hub`).
 
 ## Data preparation
 
-`data/` holds the benchmarks (`raw/`), VGGT outputs (`vggt/`) and video previews (`previews/`). It is gitignored
-except `data/subsets/`.
+`data/` holds the benchmarks (`raw/`), VGGT outputs (`vggt/`) and video previews (`previews/`). It is local and
+gitignored.
 
 * **VSI-Bench.** `data/raw/VSI-Bench/` holds `test.jsonl`, the videos, `test_debiased.parquet` and `meta_info/`.
 * **Other evaluation benchmarks** (CV-Bench, ViewSpatial-Bench, SITE-Bench, MVBench, ReVSI's videos):
@@ -474,7 +474,7 @@ src/mvp/                  the Python package (installed into .venv, run as pytho
 ├── explain/              explainability runs and pages
 └── mechanistic_interpretability/   mechanistic interpretability studies
 slurm/                    submit.sh (sbatch wrapper), venv and VGGT install scripts, training, eval and release jobs
-experiments/              TEMPLATE.md, the template for an experiment's write-up
+experiments/              LOG.md, the experiment log: one entry per study, in the order they were run
 baselines/<method>/       Spatial-MLLM, SpatialStack, VG-LLM: env/ (setup, freezes), eval/ (wrappers), checks/
 docs/                     idea, baselines plan and results, stage 1 details (zeroshot_baselines.md), walkthrough of
                           one question, training data examples, scene sheet plan and the 75-scene sheets
