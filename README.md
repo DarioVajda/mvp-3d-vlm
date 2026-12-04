@@ -22,7 +22,7 @@
 
 ## Abstract
 
-*Coming soon.*
+Vision-Language Models (VLMs) excel at 2D semantic understanding but struggle with 3D spatial reasoning from video. We investigate two complementary approaches to bridge this gap: lightweight 3D feature fusion (**SpaceTimeVLM**) and training-free, prompt-level **scene sheets**. SpaceTimeVLM injects frozen VGGT-1B geometric features into Qwen3.5 backbones (2B to 35B-A3B) via aligned cross-attention with 3D position cues, trained on a 500k spatial and general video mix. Across six spatial benchmarks, SpaceTimeVLM-9B (64.50%) and SpaceTimeVLM-35B-A3B (66.95%) outperform prior 3D-aware models with roughly 40× less estimated training compute while preserving general video understanding. Controlled ablations show that targeted spatial data drives most of the gain, and that aligned cross-attention and additive fusion perform comparably once patch alignment and position cues are preserved. Mechanistic analysis explains this equivalence: restricting cross-attention to each token's own cell costs only 2 points of accuracy, likely because VGGT pre-mixes multi-view geometry, while subspace interventions show that geometry serves as an early structural scaffold rather than overriding RGB evidence. Finally, our training-free scene sheets substantially boost zero-shot Qwen3.5-2B when ground-truth relations are precomputed (43.3% to 61.3% on VSI-Bench), but the model cannot compute relations from raw coordinates, and automatically reconstructed sheets remain too noisy to improve overall accuracy, helping clearly only on relative direction.
 
 ---
 
