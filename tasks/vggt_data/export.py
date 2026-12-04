@@ -1,6 +1,6 @@
 """Package the saved VGGT-1B reconstructions of a subset of VSI-Bench scenes for sharing (task tasks/vggt_data.md).
 
-Everything comes from data/vggt/ (made by mvp.reconstruction.extract) and the VSI-Bench videos; no model is run.
+Everything comes from data/vggt/ (made by mvp.vggt_outputs.extract) and the VSI-Bench videos; no model is run.
 Per scene, out/scenes/<dataset>/<scene>/:
   frames/000.jpg ...   the 128 frames VGGT saw, at its input resolution (same resize / crop as extract.py)
   cameras.npz          extrinsic [T,3,4] (OpenCV camera-from-world), intrinsic [T,3,3], camera_center [T,3],
@@ -11,7 +11,7 @@ Per scene, out/scenes/<dataset>/<scene>/:
   point_cloud.npz      the same cloud as arrays: xyz, rgb, frame
   questions.jsonl      every VSI-Bench question of the scene, with Qwen3-VL 2B / 4B zero-shot answers
   meta.json            video / preprocessing info, frame subsets (uniform and space-aware 16 / 32)
-  preview.jpg          check figure from mvp.reconstruction.show
+  preview.jpg          check figure from mvp.vggt_outputs.show
 
   .venv/bin/python tasks/vggt_data/export.py [--scenes arkitscenes/41069025 ...] [--out tasks/vggt_data/out]
   ... --exclude tasks/vggt_data/out/scenes.csv --out tasks/vggt_data/out_batch2  # the next 75 by the same ranking
@@ -30,7 +30,7 @@ from PIL import Image
 
 from mvp.benchmarks.vsibench import load_vsibench
 from mvp.paths import ROOT, VGGT_DIR, ZEROSHOT
-from mvp.reconstruction.sa_sampling import uniform_subset
+from mvp.vggt_outputs.sa_sampling import uniform_subset
 
 TARGET, PATCH = 518, 14
 # Scenes per dataset: ARKitScenes is split into landscape and portrait (37x28 patch grid instead of 28x37)
@@ -168,7 +168,7 @@ def export_scene(name, questions, out_root):
     }
     (tmp / "meta.json").write_text(json.dumps(info, indent=1))
 
-    subprocess.run([sys.executable, "-m", "mvp.reconstruction.show", name, "--out", str(tmp / "preview.jpg")],
+    subprocess.run([sys.executable, "-m", "mvp.vggt_outputs.show", name, "--out", str(tmp / "preview.jpg")],
                    check=True, capture_output=True, cwd=ROOT)
     shutil.rmtree(dst, ignore_errors=True)
     tmp.rename(dst)

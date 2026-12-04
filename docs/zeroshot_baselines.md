@@ -70,7 +70,7 @@ unparsed answers is *not* used; those answers count as wrong (about 1% of answer
 * **Sampling:**
   * *uniform*: qwen-vl-utils, evenly spaced over the whole video.
   * *uniform (128)*: evenly spaced over the 128 VGGT candidate frames, the control for space-aware sampling.
-  * *space-aware*: Spatial-MLLM's greedy voxel coverage over the same 128 candidates (`src/mvp/reconstruction/sa_sampling.py`).
+  * *space-aware*: Spatial-MLLM's greedy voxel coverage over the same 128 candidates (`src/mvp/vggt_outputs/sa_sampling.py`).
 * **Space-aware vs uniform, paired per question.** Each cell gives the change in macro overall, then the questions
   whose score went up / down, with a two-sided sign test. The macro overall averages tasks, so it can fall while more
   questions improve (4B, 16 frames).
@@ -352,7 +352,7 @@ GT **9.1** · **4B: `1.0` (MRA 0.0)** · 2B: `4.4` (MRA 0.0)
 
 ## VGGT reconstructions
 
-`src/mvp/reconstruction/extract.py` runs the frozen [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) ([2503.11651](https://arxiv.org/abs/2503.11651))
+`src/mvp/vggt_outputs/extract.py` runs the frozen [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) ([2503.11651](https://arxiv.org/abs/2503.11651))
 once per video on 128 uniformly spaced frames (one joint bf16 forward pass), following the candidate-frame setup of
 Spatial-MLLM's space-aware sampling (`third_party/Spatial-MLLM/src/sampling/sa_sampling.py`). All 288 VSI-Bench
 videos are done: about 4 s of VGGT and 14 s in total per video on one B200 (14.7 GB peak), about 20 min on 4 GPUs.
@@ -379,7 +379,7 @@ them upright (long side 518, the same 1036 patches); median confidence becomes 3
 faithful reproduction of Spatial-MLLM's sampler would see, are in `data/vggt_portrait_rotated/` (`--portrait rotate`).
 Low confidence on ScanNet (median 3.4) mostly reflects darker, blurrier footage rather than failed reconstructions.
 
-`python -m mvp.reconstruction.show <dataset>/<scene>` draws a check figure (frames, depth, confidence, top and front view of the
+`python -m mvp.vggt_outputs.show <dataset>/<scene>` draws a check figure (frames, depth, confidence, top and front view of the
 cloud with the camera path coloured from purple at the first frame to yellow at the last):
 
 | ScanNet++ | ARKitScenes |

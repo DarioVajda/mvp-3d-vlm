@@ -71,7 +71,7 @@ def check_sheet_frames(docs, indices, args):
 
 def frame_indices(path, sampling, nframes, vggt_root):
     """Video frame indices for --sampling uniform128 / sa, chosen among VGGT's 128 candidate frames."""
-    from mvp.reconstruction.sa_sampling import cached_selection, uniform_subset
+    from mvp.vggt_outputs.sa_sampling import cached_selection, uniform_subset
     import numpy as np
     scene_dir = Path(vggt_root) / path.split("/")[-2] / path.split("/")[-1].rsplit(".", 1)[0]
     candidates = np.load(scene_dir / "frame_indices.npy")

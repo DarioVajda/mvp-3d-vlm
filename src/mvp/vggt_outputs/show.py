@@ -1,6 +1,6 @@
 """Render a quick check figure of saved VGGT reconstructions: input frames, depth, confidence and the fused cloud.
 
-  python -m mvp.reconstruction.show arkitscenes/41069025 [--root data/vggt] [--out results/figures/examples/vggt_<scene>.jpg]
+  python -m mvp.vggt_outputs.show arkitscenes/41069025 [--root data/vggt] [--out results/figures/examples/vggt_<scene>.jpg]
 """
 import argparse
 import json
