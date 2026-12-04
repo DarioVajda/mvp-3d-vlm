@@ -1,4 +1,4 @@
-"""Build the static pages in explainability-analysis/ from the saved results (CPU only; light enough for the login node).
+"""Build the static pages in results/explainability-analysis/ from the saved results (CPU only; light enough for the login node).
 
   python -m mvp.explain.pages.build objsal     object_saliency_v10/single_question_3004/   (results/objsal_test*, detail_v10_3004)
   python -m mvp.explain.pages.build two        object_saliency_v10/two_direction_questions/ (results/detail_v10)
@@ -16,7 +16,7 @@ import numpy as np
 from mvp.explain import ROOT
 
 TPL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
-OUT = f"{ROOT}/explainability-analysis"
+OUT = f"{ROOT}/results/explainability-analysis"
 q8 = lambda v, s: np.clip(np.round(255 * v / max(s, 1e-12)), 0, 255).astype(int).tolist()
 dumps = lambda x: json.dumps(x)
 

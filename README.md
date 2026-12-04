@@ -40,7 +40,6 @@ results/
 ├── baselines/<method>/   baseline outputs with manifest, freeze and input fingerprints
 ├── figures/              examples/ (linked below) and walkthrough/
 └── _scratch/             smoke tests and cancelled runs (gitignored)
-papers/                   reference PDFs, indexed in papers/README.md
 tasks/                    run requests for the cluster, one file per task (see tasks/README.md)
 task-results/<id>/        outputs of each task, same name as its task file (local, gitignored)
 third_party/              reference repos: vggt (a288dd0), Spatial-MLLM (9fc4738), baselines (gitignored)
