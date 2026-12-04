@@ -1,8 +1,8 @@
 #!/bin/bash
 # Upright vs rotated (Spatial-MLLM) VGGT inputs on the 57 portrait videos: frame picks, then Qwen3-VL-4B accuracy.
-#   slurm/submit.sh -J portrait_cmp -t 01:00:00 -- bash experiments/portrait_rotation/run.sh
+#   slurm/submit.sh -J portrait_cmp -t 01:00:00 -- bash src/mvp/vggt_outputs/portrait_rotation/run.sh
 set -e
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/../../../.."
 OUT=results/zeroshot/vsibench/portrait
 SCENES=$(sed 's#.*/##' data/vggt_portrait_rotated/videos.txt | tr '\n' ' ')
 .venv/bin/python - <<'PY'
