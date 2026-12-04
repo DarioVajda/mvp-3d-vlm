@@ -681,7 +681,7 @@ class Dense(unittest.TestCase):
 
     def test_the_vlm_frames(self):
         self.assertEqual(ss.VLM_FRAMES, (0, 8, 16, 25, 33, 42, 50, 59, 67, 76, 84, 93, 101, 110, 118, 127))
-        from mvp.reconstruction.sa_sampling import uniform_subset
+        from mvp.vggt_outputs.sa_sampling import uniform_subset
         self.assertEqual(list(ss.VLM_FRAMES), list(uniform_subset(ss.N_CANDIDATES, ss.N_FRAMES)))  # the eval's
         self.assertEqual((self.frames.vlm, self.frames.dense), (ss.VLM_FRAMES, True))
         legacy = ss.folder_frames(self.legacy / "s__1" / "subset-uniform16" / "sheets" / "room")

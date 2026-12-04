@@ -23,7 +23,7 @@ benchmark. For each video it gives:
 - a fused, coloured point cloud;
 - every VSI-Bench question about the scene, with its answer and the zero-shot answers of Qwen3-VL-2B/4B.
 
-No model was run for this export. VGGT was run once on all 288 VSI-Bench videos (`src/mvp/reconstruction/extract.py`),
+No model was run for this export. VGGT was run once on all 288 VSI-Bench videos (`src/mvp/vggt_outputs/extract.py`),
 and this task only repackages 75 of them.
 
 ## What's in it

@@ -28,7 +28,7 @@ Output per video, data/vggt/<dataset>/<scene>/ (one .npy per array, so large arr
   cloud.npz            fused point cloud from depth + cameras: xyz float32, rgb uint8, frame int16,
                        confidence-filtered and voxel-downsampled for viewing
 
-  slurm/submit.sh -J vggt -t 04:00:00 -- python -m mvp.reconstruction.extract --shard 0 --num-shards 4
+  slurm/submit.sh -J vggt -t 04:00:00 -- python -m mvp.vggt_outputs.extract --shard 0 --num-shards 4
 """
 import argparse
 import json

@@ -8,7 +8,7 @@ SCENES=$(sed 's#.*/##' data/vggt_portrait_rotated/videos.txt | tr '\n' ' ')
 .venv/bin/python - <<'PY'
 import json
 from mvp.paths import DATA, ZEROSHOT
-from mvp.reconstruction.sa_sampling import space_aware_sampling
+from mvp.vggt_outputs.sa_sampling import space_aware_sampling
 out = {}
 for v in open(DATA / "vggt_portrait_rotated/videos.txt").read().split():
     up = space_aware_sampling(DATA / "vggt" / v)["candidates"]

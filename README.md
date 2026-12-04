@@ -26,7 +26,7 @@ src/mvp/                  the Python package (installed into .venv, run as pytho
 ├── openvocab_adapter/    scene sheet pipeline: object prompts, VGGT adapter, SAM 3, sheets (its README.md)
 ├── models/               Qwen3-VL wrapper
 ├── eval/                 evaluation scripts, one per benchmark
-├── reconstruction/       VGGT extraction, check figures, space-aware frame sampling
+├── vggt_outputs/         VGGT extraction, check figures, space-aware frame sampling
 └── reporting/            tables, run comparisons, example figures, video previews, walkthrough figures
 slurm/                    submit.sh (sbatch wrapper), venv and VGGT install scripts
 experiments/              one folder per experiment (TEMPLATE.md); definitive_experiments/ holds the scene sheet runs
@@ -77,7 +77,7 @@ git clone --depth 1 https://github.com/facebookresearch/vggt third_party/vggt
 git clone --depth 1 https://github.com/diankun-wu/Spatial-MLLM third_party/Spatial-MLLM
 hf download facebook/VGGT-1B
 slurm/submit.sh -J vggt_install -t 00:20:00 --gres gpu:0 -- bash slurm/install_vggt.sh
-for s in 0 1 2 3; do slurm/submit.sh -J vggt_s$s -t 02:00:00 -- .venv/bin/python -m mvp.reconstruction.extract --shard $s --num-shards 4; done
+for s in 0 1 2 3; do slurm/submit.sh -J vggt_s$s -t 02:00:00 -- .venv/bin/python -m mvp.vggt_outputs.extract --shard $s --num-shards 4; done
 
 # tables and examples (light; fine on the login node)
 .venv/bin/python -m mvp.reporting.tables
@@ -136,7 +136,7 @@ answer regex. The full protocol, every table, example predictions and failure ca
 
 ## VGGT reconstructions
 
-`src/mvp/reconstruction/extract.py` runs the frozen [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) once per video,
+`src/mvp/vggt_outputs/extract.py` runs the frozen [VGGT-1B](https://huggingface.co/facebook/VGGT-1B) once per video,
 on 128 uniformly spaced frames. All 288 VSI-Bench videos are done, in `data/vggt/<dataset>/<scene>/` (232 GB):
 cameras, depth and its confidence, point maps, last-layer tokens and a fused point cloud.
 * **Scale.** The geometry has an unknown scale per scene, so metric answers need a separate scale source.

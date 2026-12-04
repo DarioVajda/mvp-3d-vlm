@@ -11,8 +11,8 @@ from decord import VideoReader, cpu
 from PIL import Image, ImageDraw, ImageFont
 
 from mvp.paths import FIGURES, ROOT, VGGT_DIR
-from mvp.reconstruction.sa_sampling import coverage_curve, load_points, max_coverage, uniform_subset, voxel_sets
-from mvp.reconstruction.show import FONT, FONT_BOLD, path_colour
+from mvp.vggt_outputs.sa_sampling import coverage_curve, load_points, max_coverage, uniform_subset, voxel_sets
+from mvp.vggt_outputs.show import FONT, FONT_BOLD, path_colour
 
 OUT = FIGURES / "walkthrough"
 SA_COL, UNI_COL, GREY = (230, 110, 20), (40, 100, 200), (205, 205, 205)

@@ -43,7 +43,7 @@ The reconstruction already contains the layout of the flat, but not its size in 
 ## Step 3: space-aware frame sampling
 
 The language model only gets 16 frames, so we need to pick which 16. Spatial-MLLM picks them greedily, by how
-much of the scene each frame shows. `src/mvp/reconstruction/sa_sampling.py` re-implements this on the saved point maps. On this
+much of the scene each frame shows. `src/mvp/vggt_outputs/sa_sampling.py` re-implements this on the saved point maps. On this
 scene it selects exactly the same frames as the original Spatial-MLLM functions.
 
 1. **Confident points.** Keep the points whose `world_points_conf` is at least the median over all 26M points
