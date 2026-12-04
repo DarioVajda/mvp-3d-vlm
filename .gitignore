@@ -112,3 +112,36 @@ results/*_undecayed_trunk/
 # HTML pages and reports are internal docs, kept locally only
 *.html
 *.htm
+
+# mechanistic interpretability: raw per-question captures, decoder states and readouts (about 18 GB) are rebuilt by
+# the job scripts; the logits, subspaces, reports, summaries and figures that the paper's tables and figures read
+# are tracked
+results/attn_v10_all/
+results/attn_v10/**/*.npz
+results/attn_onoff_v10/**/*.npz
+results/detail_v10/**/*.npz
+results/vggt_similarity/*.npz
+results/jspace_v10/**/readouts.jsonl
+results/revsi/states/**/*.npy
+results/revsi/**/states.npy
+results/revsi/heading_v1/heading/**/states_[qo].npy
+results/revsi/rgbgeo_v1/**/coords.npy
+results/revsi/**/records/
+# the full interchange reports exceed GitHub's file limit; report.txt holds the same tables
+results/revsi/interchange/report.json
+results/revsi/interchange/with_additive/report.json
+# the colour-against-direction study was dropped; its outputs are kept locally only
+results/revsi/colour_v1/
+results/revsi/colour_spread_v1/
+# internal HTML pages: their builders, styles and page data stay local like the pages themselves
+task-results/*/page/
+task-results/*/archive/
+# smoke tests, quick checks and the local job pool
+results/_smoke/
+results/**/smoke/
+results/**/report_smoke/
+results/**/figs_smoke/
+results/*_smoke/
+results/patch_both_fasttest*/
+task-results/**/*_smoke/
+revsi_pool/
