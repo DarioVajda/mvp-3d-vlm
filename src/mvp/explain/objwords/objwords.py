@@ -10,7 +10,7 @@ positions, by the geometry-on values of the same question, measured by margin an
 rand (as many random text tokens), donor (object words from the previous question of the same task, geometry on), allvis (every
 visual token: re-inserts geometry at its source).
 
-  objwords.py --models lora_s0 additive_s0 xa3_both_s0 --cap 200 --patch 50 --patch-layers 3 11 19 --out results/objwords_v7
+  objwords.py --models lora_s0 additive_s0 xa3_both_s0 --cap 200 --patch 50 --patch-layers 3 11 19 --out results/explainability/objwords_v7
 """
 import argparse, json, os, re, sys, time
 from collections import defaultdict
@@ -137,7 +137,7 @@ def main():
     ap.add_argument("--cap", type=int, default=200, help="questions per task for recording")
     ap.add_argument("--patch", type=int, default=0, help="questions per task for the patching pilot")
     ap.add_argument("--patch-layers", type=int, nargs="+", default=[3, 11, 19])
-    ap.add_argument("--out", default="results/objwords_v7")
+    ap.add_argument("--out", default="results/explainability/objwords_v7")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     df = load_vsibench("full")

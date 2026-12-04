@@ -17,7 +17,7 @@ Pairs. Two questions form a pair when they are about the same video, have the sa
 the same target object, the anchor and the facing object exchanged, and different answer texts. Kept: the pairs with
 at least one question in the sample.
 
-  python -m mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.construct_vsi_pairs_standing_facing_objects --out results/forward_conditions
+  python -m mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.construct_vsi_pairs_standing_facing_objects --out results/explainability/forward_conditions
 """
 import argparse, csv, json, os, re, sys
 sys.path.insert(0, "src")
@@ -87,7 +87,7 @@ def swap_pairs(rel, sample_ids):
 CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vsi_pairs_standing_facing_objects.csv")
 
 
-def write_csv(out="results/forward_conditions"):
+def write_csv(out="results/explainability/forward_conditions"):
     """vsi_pairs_standing_facing_objects.csv from the frozen pair list: the 105 pairs with both questions, the hand review
     (pairs_sheet_reviewed.csv) and, for the pairs whose two option lists differ, question 2 with the options of question
     1 (pairs_aligned.json, align_options.py), which is how the pairs were scored."""
@@ -110,7 +110,7 @@ def write_csv(out="results/forward_conditions"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", action="store_true", help="only write the dataset csv from the frozen pair list")
-    ap.add_argument("--out", default="results/forward_conditions")
+    ap.add_argument("--out", default="results/explainability/forward_conditions")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--per-type", type=int, default=70)
     ap.add_argument("--add", type=int, nargs="*", default=[3584])

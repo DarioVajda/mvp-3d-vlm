@@ -1,5 +1,5 @@
 """Report of the observer-heading study on ReVSI-32 (CPU). Reads the outputs of heading_swaps (calib, heading), the
-masks of object_masks, the stored states and logits of the published questions (results/revsi/states) and the published
+masks of object_masks, the stored states and logits of the published questions (results/explainability/revsi/states) and the published
 index of the hand-off; fits nothing on the confirmation rooms.
 
 Terms (as in heading_swaps)
@@ -42,7 +42,7 @@ RUNS = ("2B_v10_xa3_qknu_s0", "2B_v10_xa3_qknu_s1", "2B_v9_fmix_lora_s0", "2B_v9
 MODEL = lambda run: "SpaceTime-VLM" if "qknu" in run else "Additive" if "additive" in run else "LoRA only"
 SEED = lambda run: int(run[-1])
 INDEX = f"{OUT}/handoff/inputs/published_direction_index.csv"
-MASKS = "results/revsi/masks_v1/masks.json"
+MASKS = "results/explainability/revsi/masks_v1/masks.json"
 RIGHT = np.array([q.endswith("right") for q in QUADS])
 FRONT = np.array([q.startswith("front") for q in QUADS])
 LEFT_X, RIGHT_X, MIN_FRAMES = 0.45, 0.55, 3            # screen side of an object: median centre of the frames with a mask
@@ -321,7 +321,7 @@ def readout(H, RO):
                 a, b_ = np.asarray(St[pn, 0, 0, m, tl[pn]], np.float64), np.asarray(RO["X"][row], np.float64)
                 dif.append(float(np.linalg.norm(a - b_) / np.linalg.norm(b_)))
     out["state_against_stored"] = {"n": len(dif), "max_relative_difference": max(dif) if dif else None, "median": float(np.median(dif)) if dif else None,
-                                   "note": "last target token after layer 9, heading run against results/revsi/states (published members only)"}
+                                   "note": "last target token after layer 9, heading run against results/explainability/revsi/states (published members only)"}
     pid, room = np.repeat(H.pid[:, None], 2, 1), np.repeat(H.room[:, None], 2, 1)
     for f, fus in enumerate(H.cj["fusion"]):
         if fus not in H.fusions:
@@ -473,7 +473,7 @@ def calib_checks(run, base):
     fq = cj.get("frozen")
     ref = [(f"{UP}/question/{run}", "base", "base", "base_vs_stored"), (f"{UP}/question/{run}", f"das/k{fq['k']}/mirror", "q/das/joint", "das_joint_vs_stored"),
            (f"{UP}/question/{run}", "whole/mirror", "q/whole/joint", "whole_joint_vs_stored")] if fq else \
-          [(f"results/revsi/interchange/{run}", "base", "base", "base_vs_stored"), (f"results/revsi/interchange/{run}", f"joint/question/L{LQ}", "q/whole/joint", "whole_joint_vs_stored")]
+          [(f"results/explainability/revsi/interchange/{run}", "base", "base", "base_vs_stored"), (f"results/explainability/revsi/interchange/{run}", f"joint/question/L{LQ}", "q/whole/joint", "whole_joint_vs_stored")]
     for d_, theirs, mine, nm in ref:
         sj = json.load(open(f"{ROOT}/{d_}/conditions.json"))
         if theirs not in sj["names"] or nm not in out["checks"]:
@@ -494,7 +494,7 @@ def wording(run):
     the stored unedited logits (original video, fusion on)."""
     idx = [r for r in csv.DictReader(open(f"{ROOT}/{INDEX}")) if r["partition"] == "confirmation"]
     recs = {}
-    for l in open(f"{ROOT}/results/revsi/states/{run}/records.jsonl"):
+    for l in open(f"{ROOT}/results/explainability/revsi/states/{run}/records.jsonl"):
         r = json.loads(l)
         if r["condition"] == "original" and r["kind"] in ("direction", "away"):
             recs[int(r["id"])] = r
@@ -511,7 +511,7 @@ def wording(run):
                      "pick_front": bool(FRONT[int(z.argmax())]), "quadrant_correct": QUADS[int(z.argmax())] == x["correct_quadrant"],
                      "front_back_correct": bool(FRONT[int(z.argmax())]) == front, "side_correct": bool(RIGHT[int(z.argmax())]) == x["correct_quadrant"].endswith("right"),
                      "F_toward_truth": float(fb(z)) * (1 if front else -1)})
-    out = {"source": f"results/revsi/states/{run}/records.jsonl (unedited four-letter logits, original video, fusion on) joined to {INDEX}",
+    out = {"source": f"results/explainability/revsi/states/{run}/records.jsonl (unedited four-letter logits, original video, fusion on) joined to {INDEX}",
            "questions": len(rows), "groups": {}, "rows": rows}
     for w in ("toward", "away"):
         for e in (0, 1):
@@ -532,10 +532,10 @@ def wording(run):
         both = {k: float(np.mean(v[True]) - np.mean(v[False])) for k, v in sorted(d.items()) if True in v and False in v}
         out["groups"][f"{w}/F_truth_front_minus_truth_back_within_room"] = {"rooms": len(both), "mean": float(np.mean(list(both.values()))) if both else None,
                                                                              "rooms_positive": int(sum(v > 0 for v in both.values())), "by_room": both}
-    p = f"{ROOT}/results/revsi/{run}/away_report.json"
+    p = f"{ROOT}/results/explainability/revsi/{run}/away_report.json"
     if os.path.exists(p):
         a = json.load(open(p))
-        out["toward_away_pairs"] = {"source": f"results/revsi/{run}/away_report.json (stored; all published toward/away pairs)", "pairs": a["pairs"], "scenes": a["scenes"],
+        out["toward_away_pairs"] = {"source": f"results/explainability/revsi/{run}/away_report.json (stored; all published toward/away pairs)", "pairs": a["pairs"], "scenes": a["scenes"],
                                     **{c: {k: a[c][k] for k in ("categories", "toward_correct", "away_correct", "away_aligned_correct")} for c in ("on", "off") if c in a}}
     return out
 
@@ -599,7 +599,7 @@ def table(head, rows):
 
 def text(R, I):
     L = ["# Observer-heading study on ReVSI-32: report", ""]
-    L += ["Generated by `src/mvp/mechanistic_interpretability/heading_pairs_swaps/heading_report.py` from `results/revsi/heading_v1/{calib,heading}`. A follow-up to the mirror study; nothing is fitted on the confirmation rooms.", ""]
+    L += ["Generated by `src/mvp/mechanistic_interpretability/heading_pairs_swaps/heading_report.py` from `results/explainability/revsi/heading_v1/{calib,heading}`. A follow-up to the mirror study; nothing is fitted on the confirmation rooms.", ""]
     L += ["## Terms", ""] + table(["term", "meaning"], [
         ["heading pair", "two generated questions on one video with the same anchor and target and two facing objects (members 0, 1); one option list"],
         ["pair type", "side-only: the two correct answers differ in left/right only; front/back-only: in front/back only"],
@@ -778,7 +778,7 @@ def main():
         R["screen_sides"] = SC
         json.dump(SC, open(f"{out}/screen_sides.json", "w"), indent=1)
     else:
-        R["flags"].append("no object masks (results/revsi/masks_v1): the screen-position section is missing")
+        R["flags"].append("no object masks (results/explainability/revsi/masks_v1): the screen-position section is missing")
     for run in RUNS:
         X = {"model": MODEL(run), "seed": SEED(run)}
         X["calibration"] = calibration(run, base)

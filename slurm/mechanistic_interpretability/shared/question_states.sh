@@ -33,15 +33,15 @@ done
 wait
 for r in $RUNS $ADDITIVE; do tail -4 logs/revsi_question_${SLURM_JOB_ID}_$r.log; done
 for r in $RUNS $ADDITIVE; do
-    grep -q agreement_with_first_extraction results/revsi/states/$r/meta_question.json || { echo "states of $r incomplete"; exit 1; }
+    grep -q agreement_with_first_extraction results/explainability/revsi/states/$r/meta_question.json || { echo "states of $r incomplete"; exit 1; }
 done
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
 for r in $RUNS; do
-    [ -f results/revsi/readouts/$r/question_selection.json ] || ( PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.shared.question_states --run $r --select > results/revsi/readouts/$r/question_select.log 2>&1 ) &
+    [ -f results/explainability/revsi/readouts/$r/question_selection.json ] || ( PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.shared.question_states --run $r --select > results/explainability/revsi/readouts/$r/question_select.log 2>&1 ) &
 done
 wait
 for r in $RUNS; do
-    [ -f results/revsi/readouts/$r/question_selection.json ] || { echo "no selection for $r"; tail -5 results/revsi/readouts/$r/question_select.log; exit 1; }
+    [ -f results/explainability/revsi/readouts/$r/question_selection.json ] || { echo "no selection for $r"; tail -5 results/explainability/revsi/readouts/$r/question_select.log; exit 1; }
 done
 for r in $RUNS; do
     ( PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.shared.question_states --run $r --confirm ) &

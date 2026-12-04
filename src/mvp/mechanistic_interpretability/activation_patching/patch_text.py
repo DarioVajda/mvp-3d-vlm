@@ -24,7 +24,7 @@ Position sets (the text after the video is the question, the options, the instru
   last         t only
   rand4        4 random positions from question + tail (size control for opt_end / letters), seeded by question id
 
-  python -m mvp.mechanistic_interpretability.activation_patching.patch_text --run 2B_v10_xa3_qknu_s0 --per-type 70 --layers 3 7 11 15 19 --out results/patch_text_v10
+  python -m mvp.mechanistic_interpretability.activation_patching.patch_text --run 2B_v10_xa3_qknu_s0 --per-type 70 --layers 3 7 11 15 19 --out results/explainability/patch_text_v10
 """
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
@@ -80,7 +80,7 @@ def main():
     ap.add_argument("--add", type=int, nargs="*", default=[3584], help="ids always included")
     ap.add_argument("--layers", type=int, nargs="+", default=[3, 7, 11, 15, 19])
     ap.add_argument("--shard", default="0/1", help="k/n: process every n-th question starting at k")
-    ap.add_argument("--out", default="results/patch_text_v10")
+    ap.add_argument("--out", default="results/explainability/patch_text_v10")
     args = ap.parse_args()
     k, n = map(int, args.shard.split("/"))
 

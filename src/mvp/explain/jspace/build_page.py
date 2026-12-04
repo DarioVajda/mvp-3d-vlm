@@ -1,11 +1,11 @@
-"""Build results/explainability-analysis/jspace_v7/index.html from the J-lens readouts: what the lens reads at salient cells, random cells, the geometry delta and the answer token."""
+"""Build results/explainability/pages/jspace_v7/index.html from the J-lens readouts: what the lens reads at salient cells, random cells, the geometry delta and the answer token."""
 import json
 from collections import Counter
 import numpy as np
 
 import os
 from mvp.explain import ROOT
-OUT = os.environ.get("JSPACE_OUT", f"{ROOT}/results/jspace_v7")
+OUT = os.environ.get("JSPACE_OUT", f"{ROOT}/results/explainability/jspace_v7")
 BANNER = ('<p class="note"><strong>Numbers on this page are provisional.</strong> The readouts below came from the wrong checkpoint: the v7 training trunk at step 10,750, before its learning rate was decayed. '
           'The saliency maps and every reported VSI score use the decayed branch of that step, which is a different set of weights and answers some questions differently. The run is being repeated on the correct checkpoint, and this page will be updated with the new numbers. '
           'The letter-bias counts are not affected, because they come from the evaluation files.</p>') if "undecayed" in OUT else ""
@@ -398,12 +398,12 @@ footer {{ margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); f
     <li><strong>Geometry's contribution is real but non-verbal at the point of injection.</strong> That is consistent with the paper's picture, where the verbalisable workspace is a small slice of activation space, and with our injection being below the paper's workspace layers.</li>
     <li><strong>Limits.</strong> One seed; 10 questions; a 2B model far smaller than those in the paper; lenses fitted on 30 prompts / 3 videos; everything observational, no interventions. The object-word study (recording, probing and patching at the question's object tokens) is the follow-up and is running.</li>
   </ul></div>
-  <p class="note">Nothing was trained. Lens fitting and readouts took 19 minutes on one B300. Data: <code>results/jspace_v7/*/readouts.jsonl</code>, <code>sanity.json</code>, <code>lens_quality.json</code>.</p>
+  <p class="note">Nothing was trained. Lens fitting and readouts took 19 minutes on one B300. Data: <code>results/explainability/jspace_v7/*/readouts.jsonl</code>, <code>sanity.json</code>, <code>lens_quality.json</code>.</p>
 </section>
 <footer>Method and code: Anthropic, "A global workspace in language models" (2026) and <code>github.com/anthropics/jacobian-lens</code>; our script <code>src/mvp/explain/jspace/jspace.py</code>.</footer>
 </main></body></html>
 '''
-DEST = os.environ.get("JSPACE_PAGE", f"{ROOT}/results/explainability-analysis/jspace_v7/index.html")
+DEST = os.environ.get("JSPACE_PAGE", f"{ROOT}/results/explainability/pages/jspace_v7/index.html")
 os.makedirs(os.path.dirname(DEST), exist_ok=True)
 open(DEST, "w").write(PAGE)
 print(len(PAGE))

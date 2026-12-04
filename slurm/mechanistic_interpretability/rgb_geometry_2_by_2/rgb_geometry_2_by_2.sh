@@ -12,7 +12,7 @@ nvidia-smi --query-gpu=index,name --format=csv,noheader
 L=logs/revsi_rgbgeo_${SLURM_JOB_ID:-local}
 RUNS="2B_v10_xa3_qknu_s0 2B_v10_xa3_qknu_s1 2B_v9_fmix_additive_s0 2B_v9_fmix_additive_s1"
 for r in $RUNS; do
-    [ -f results/revsi/upstream/question/$r/das_bases.npz ] || { echo "no question subspace for $r"; exit 1; }
+    [ -f results/explainability/revsi/upstream/question/$r/das_bases.npz ] || { echo "no question subspace for $r"; exit 1; }
 done
 rgbgeo() { CUDA_VISIBLE_DEVICES=$1 PYTHONPATH=$WT/src python -m mvp.mechanistic_interpretability.rgb_geometry_2_by_2.rgb_geometry_2_by_2 "${@:2}"; }
 rgbgeo 0 --run 2B_v10_xa3_qknu_s0 --limit 4 --strict --rev "$REV" > ${L}_smoke.log 2>&1 || { echo "smoke run failed"; exit 1; }

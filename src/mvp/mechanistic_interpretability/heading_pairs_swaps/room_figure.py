@@ -3,7 +3,7 @@ of the four objects of the question and the two facing directions. A figure for 
 Open Sans, direct labels, a simple legend inside the plot; no title or source line, which the paper's caption carries).
 No model, no GPU.
 
-Pair: results/revsi/heading_v1/select/items.json, pair 3 (room arkit_visit_422381, ARKitScenes video 42446540):
+Pair: results/explainability/revsi/heading_v1/select/items.json, pair 3 (room arkit_visit_422381, ARKitScenes video 42446540):
 "If I am standing by the printer and facing the tv / the microwave, is the refrigerator to my front-left, ...?"
 (front-left at 35 degrees left / front-right at 38 degrees right; angles from items.json, between box centres).
 
@@ -18,7 +18,7 @@ Plan view  origin at the printer's box centre, v toward the refrigerator, u to t
            are dropped; the highest point wins each pixel; outside the room polygon of ReVSI the page is left white.
            The scan did not capture the top of the refrigerator; its footprint is filled in light grey.
 
-  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.room_figure                # writes results/revsi/heading_v1/figs/room_pair3.png
+  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.room_figure                # writes results/explainability/revsi/heading_v1/figs/room_pair3.png
   python -m mvp.mechanistic_interpretability.heading_pairs_swaps.room_figure --fetch        # downloads the scan (in a Slurm job)
 """
 import argparse, json, os, sys, urllib.error, urllib.request, zipfile
@@ -32,8 +32,8 @@ PAIR = 3
 SCENE = "42446540"
 ARK = f"{ROOT}/data/raw/ARKitScenes-3dod"
 SNAP = "/shared/workspace/povejmo/huggingface_cache/hub/datasets--3dlg-hcvc--ReVSI/snapshots/345a811321e2c9ec2b91a2e8df13e3a124584fa8"
-ITEMS = f"{ROOT}/results/revsi/heading_v1/select/items.json"
-OUT = f"{ROOT}/results/revsi/heading_v1/figs/room_pair3.png"
+ITEMS = f"{ROOT}/results/explainability/revsi/heading_v1/select/items.json"
+OUT = f"{ROOT}/results/explainability/revsi/heading_v1/figs/room_pair3.png"
 BASE = "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/threedod"
 ZCUT = 0.95                     # metres; the ceiling of this scan starts at z = 1.0, the tallest box top is 0.46
 UNSCANNED = (222, 224, 226)     # fill of the refrigerator's top, which the scan did not capture

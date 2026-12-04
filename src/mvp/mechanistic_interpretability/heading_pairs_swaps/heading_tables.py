@@ -1,7 +1,7 @@
 """The heading table of the paper (tab:heading): what swapping a layer-9 representation between the two questions of a
 heading pair does to the answer, per model, mean of two seeds, rooms weighted equally (pairs within room, rooms equally;
 heading_report.nest). Original video; fusion on unless the row says otherwise. Reads the stored logits of heading_swaps
-(results/revsi/heading_v1/heading/<run>/logits.npy); no model is run.
+(results/explainability/revsi/heading_v1/heading/<run>/logits.npy); no model is run.
 
 Columns
   log-odds shift   side-only pairs: change of S = logsumexp(right options) - logsumexp(left options) toward the other
@@ -11,7 +11,7 @@ Columns
 Rows: Q at the facing object's name, top principal directions and random subspaces of the same rank there, Q with fusion
 off, Q at the target's name, and the whole hidden state at the facing object's name.
 
-Output results/paper_figs/heading_table.json, and the table printed (per seed and mean).
+Output results/explainability/paper_figs/heading_table.json, and the table printed (per seed and mean).
   PYTHONPATH=src .venv/bin/python -m mvp.mechanistic_interpretability.heading_pairs_swaps.heading_tables
 """
 import json, os
@@ -24,7 +24,7 @@ ROWS = [("Q at the facing name", "on", "q/das/facing"), ("principal directions a
         ("random subspaces at the facing name", "on", "q/rand/facing"), ("Q at the facing name, fusion off", "off", "q/das/facing"),
         ("Q at the target's name", "on", "q/das/target"), ("whole state at the facing name", "on", "q/whole/facing")]
 NO_EDIT = "q/identity/target"
-OUT = "results/paper_figs/heading_table.json"
+OUT = "results/explainability/paper_figs/heading_table.json"
 
 
 def row(H, fus, name):

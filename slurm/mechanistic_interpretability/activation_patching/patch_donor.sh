@@ -28,8 +28,8 @@ cd "$(dirname "$0")/../../.."
 GEOMETRY="2B_v10_xa3_qknu 2B_v9_fmix_additive"
 LORA=2B_v9_fmix_lora
 REV=$(git rev-parse HEAD)
-for f in results/patch_donor/split.json results/forward_conditions/donors.json results/forward_conditions/pairs.json \
-         results/forward_conditions/pairs_aligned.json; do
+for f in results/explainability/patch_donor/split.json results/explainability/forward_conditions/donors.json results/explainability/forward_conditions/pairs.json \
+         results/explainability/forward_conditions/pairs_aligned.json; do
     [[ -s $f ]] || { echo "missing $f: run the prep scripts first" >&2; exit 1; }
 done
 

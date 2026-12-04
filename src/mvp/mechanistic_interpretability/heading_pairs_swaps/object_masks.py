@@ -7,7 +7,7 @@ boxes, and are not verified by hand: a frame can hold another instance of the ca
 object. The contact sheets (sheets/<scene>/<name>.png) are for looking at them; every number that uses the masks
 carries this caveat. The object ids of the questions are not used (the questions name an object by its category).
 
-Output <out>/ (results/revsi/masks_v1):
+Output <out>/ (results/explainability/revsi/masks_v1):
   <scene>.npz    one array per name: coverage of each visual token (fraction of its area inside the mask, frame by
                  frame, each frame row by row over its merged grid), plus frame_of_cell, row_of_cell, col_of_cell
   masks.json     per scene: frame indices, grid, and per name and frame whether detected, the number of instances
@@ -15,15 +15,15 @@ Output <out>/ (results/revsi/masks_v1):
                  x from the left edge of the original, unreflected frame)
   sheets/<scene>/<name>.png   up to eight frames with the mask outlined, evenly spaced among the frames with a detection
 
-  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.object_masks [--out results/revsi/masks_v1]
+  python -m mvp.mechanistic_interpretability.heading_pairs_swaps.object_masks [--out results/explainability/revsi/masks_v1]
 """
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np
 from mvp.mechanistic_interpretability import ROOT
 
-ITEMS = "results/revsi/heading_v1/select/items.json"
-OUT = "results/revsi/masks_v1"
+ITEMS = "results/explainability/revsi/heading_v1/select/items.json"
+OUT = "results/explainability/revsi/masks_v1"
 FRAMES, MAX_INST, SHEET = 32, 3, 8
 slug = lambda s: s.replace(" ", "_").replace("/", "_")
 

@@ -1,7 +1,7 @@
 """Figures of the heading study (heading_report.py), drawn with PIL after docs/chart_style.md (no GPU). Every dot is
 one room (the unit of the study); a bar is the mean over rooms. Nothing is fitted or selected here.
 
-  results/revsi/heading_v1/figs/
+  results/explainability/revsi/heading_v1/figs/
     layer9_rooms.png   SpaceTime-VLM, edit after layer 9, original video, fusion on: transfer toward the source by room.
                        Side-only pairs: the learned subspace at the target name against random subspaces, principal
                        components and the whole state, then the other locations. Front/back-only pairs: what the same
@@ -23,7 +23,7 @@ from mvp.mechanistic_interpretability.heading_pairs_swaps.heading_report import 
 from mvp.mechanistic_interpretability.misc.interchange_figs import source
 from mvp.mechanistic_interpretability.shared.steering_figs import ACCENT, GREY, GRID, INK, MID, MODEL, RULE, SS, Canvas, Panel, kind, seed
 
-ITEMS = "results/revsi/heading_v1/select/items.json"                    # the heading pairs (construct_heading_pairs.py)
+ITEMS = "results/explainability/revsi/heading_v1/select/items.json"                    # the heading pairs (construct_heading_pairs.py)
 LAB = lambda run: f"{MODEL[kind(run)][0]}, seed {seed(run)}"
 COLOUR = lambda run: MODEL[kind(run)][1]
 
@@ -142,7 +142,7 @@ def fig_layer9(R, rooms, path, part="on/original"):
     c.text((x0 + x1) / 2, P.y1 + 72, "What is replaced after layer 9, and at which tokens of the question", 26, anchor="ma")
     n = R["runs"][runs[0]]["patch"][part]["conditions"]["q/das/target"]
     cnt = lambda t: "n/a" if not n[t]["all"]["eff_S"] else f"{n[t]['all']['eff_S']['pairs']} pairs in {n[t]['all']['eff_S']['n_rooms']} rooms"
-    source(c, ["Source: results/revsi/heading_v1/report/report.json. Side-only:", cnt("side-only") + "; front/back-only:", cnt("front/back-only") + ".",
+    source(c, ["Source: results/explainability/revsi/heading_v1/report/report.json. Side-only:", cnt("side-only") + "; front/back-only:", cnt("front/back-only") + ".",
                "Effect: sign of the source's correct side (or front/back) times the change of S (or F), directions averaged within a pair, pairs within a room.",
                "Learned: left/right subspace fitted on the discovery rooms of the mirror study; random: mean of three random subspaces of that rank; principal: top principal components.",
                "Before facing: identical states, must give 0. * exploratory locations (between the two names; all question tokens)."])
@@ -197,7 +197,7 @@ def fig_options(R, rooms, path, part="on/original"):
         yy += 30
     c.dot(xx + 24, yy, 5, MID)
     c.text(xx + 60, yy, "One room (learned, by text)", 20, anchor="lm")
-    source(c, ["Source: results/revsi/heading_v1/report/report.json (heading_report.py). Lines: mean over rooms; small grey dots: single rooms. By text: the sides are those of the direction text on each line;",
+    source(c, ["Source: results/explainability/revsi/heading_v1/report/report.json (heading_report.py). Lines: mean over rooms; small grey dots: single rooms. By text: the sides are those of the direction text on each line;",
                "by letter: the sides are those of the letters the lines showed in the source. At shift 0 the two coincide. Under a shift the text stays on its line, so line and text cannot be told apart.",
                "In the legend the learned subspace is drawn in the colour of SpaceTime-VLM; in each panel it takes the colour of the model. Seeds and shifts are repeated measurements on the same rooms."])
     c.save(path)
@@ -235,7 +235,7 @@ def fig_wording(R, path):
             c.line([(xx - 8, yy), (xx + 20, yy)], INK, 4)
             c.text(xx + 30, yy, "mean over rooms", 21, anchor="lm")
     c.text((x0 + 1824) / 2, y1 + 104, "Wording of the question (bold), correct answer, and number of questions in rooms", 26, anchor="ma")
-    source(c, ["Source: results/revsi/heading_v1/report/report.json, from the stored logits of results/revsi/states/<run>/records.jsonl. One dot per room (mean of its questions);",
+    source(c, ["Source: results/explainability/revsi/heading_v1/report/report.json, from the stored logits of results/explainability/revsi/states/<run>/records.jsonl. One dot per room (mean of its questions);",
                "bar: mean over rooms. 232 questions: 209 agreements and 23 exceptions of the wording guess. A score above zero prefers a front answer. Descriptive; no intervention."])
     c.save(path)
     print(path)

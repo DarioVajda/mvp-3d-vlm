@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from mvp.benchmarks.vsibench import load_vsibench, task_of
 from mvp.fusion.inputs import uniform_frames
 
-SAL = "results/explain_v7/sal"
+SAL = "results/explainability/explain_v7/sal"
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 GEO = ["additive_s0", "additive_s1", "xa3_both_s0", "xa3_both_s1"]

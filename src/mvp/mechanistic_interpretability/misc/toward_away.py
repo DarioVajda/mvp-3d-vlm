@@ -1,5 +1,5 @@
 """The toward/away diagnostic on ReVSI-32: one model's answer to both questions of every toward/away pair
-(results/revsi/pairs.json of revsi_labels.py). Forward passes only; no patching, no training.
+(results/explainability/revsi/pairs.json of revsi_labels.py). Forward passes only; no patching, no training.
 
 Inputs, as in the ReVSI evaluation: the question's own 32-frame video (all 32 frames of 32_frame/<scene>.mp4, which are
 the benchmark's released frames: the indices are recorded) and the prompt of mvp.benchmarks.revsi (revsi_labels.prompt).
@@ -175,8 +175,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/revsi")
-    ap.add_argument("--out", default="results/revsi")
+    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--out", default="results/explainability/revsi")
     ap.add_argument("--report", action="store_true")
     args = ap.parse_args()
     report(args) if args.report else run(args)

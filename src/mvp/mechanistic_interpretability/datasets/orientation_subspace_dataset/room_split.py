@@ -19,8 +19,8 @@ Rooms (one physical room; all its videos go to one partition):
                                            benchmark is a reference scan, the scans are that many different scenes and
                                            none is a rescan of another. Written to split_3rscan.json; split.json is
                                            not changed.
-Prior-viewed rooms: rooms with any video in the VSI-Bench donor-patching study (results/patch_donor/split.json:
-discovery, confirmation, pilot; results/forward_conditions/donors.json: donors), mapped with the same rules (ARKitScenes
+Prior-viewed rooms: rooms with any video in the VSI-Bench donor-patching study (results/explainability/patch_donor/split.json:
+discovery, confirmation, pilot; results/explainability/forward_conditions/donors.json: donors), mapped with the same rules (ARKitScenes
 via the visit id, so a different video of a room seen before counts as seen).
 
 Partitions:
@@ -123,8 +123,8 @@ def rescan_check(prep):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prep", default="results/revsi")
-    ap.add_argument("--prior", default="results")
+    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--prior", default="results/explainability")
     ap.add_argument("--rescan-check", action="store_true", help="only the 3RScan reference check (split_3rscan.json)")
     args = ap.parse_args()
     if args.rescan_check:

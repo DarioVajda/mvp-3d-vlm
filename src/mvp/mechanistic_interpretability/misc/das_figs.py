@@ -1,7 +1,7 @@
 """Figures of the learned subspaces at the upstream sites (das_method.py) next to the final site (interchange.py),
-drawn with PIL after docs/chart_style.md (no GPU). Reads results/revsi/upstream/report.json and
-results/revsi/interchange/report.json (the terms of das_report.py) and writes PNGs (1920x1080) to
-results/revsi/upstream/figs/. Every number is an estimate on the confirmation rooms.
+drawn with PIL after docs/chart_style.md (no GPU). Reads results/explainability/revsi/upstream/report.json and
+results/explainability/revsi/interchange/report.json (the terms of das_report.py) and writes PNGs (1920x1080) to
+results/explainability/revsi/upstream/figs/. Every number is an estimate on the confirmation rooms.
 
   sites.png       by site, model and seed: where the answer goes when the whole state or the learned left/right subspace
                   (at k*) is replaced: the source's answer on the same prompt, the source's direction or its letter
@@ -9,7 +9,7 @@ results/revsi/upstream/figs/. Every number is an estimate on the confirmation ro
   subspace_k.png  mirror sources, printed order: share of pairs whose answer becomes the source's against k, learned
                   subspace and top principal components, by site
 
-  python -m mvp.mechanistic_interpretability.misc.das_figs [--out results/revsi/upstream]
+  python -m mvp.mechanistic_interpretability.misc.das_figs [--out results/explainability/revsi/upstream]
 """
 import argparse, json, os, sys
 sys.path.insert(0, "src")
@@ -78,7 +78,7 @@ def fig_sites(U, I, runs, path, title):
     colourbar(c, 1640, 1792, 84, "Share of pairs")
     source(c, ["ReVSI-32 relative direction · confirmation rooms (held out from subspace fitting, the choice of k and the choice of the layer) · learned = left/right subspace",
                "by distributed alignment search on discovery rooms, at k* · re-ordered: three cyclic shifts of the recipient’s options, source states from the printed order; option lines",
-               "aligned by text · other question: diagonally opposite answer, another room, both correct · dash: not defined · results/revsi/{upstream,interchange}/report.json"])
+               "aligned by text · other question: diagonally opposite answer, another room, both correct · dash: not defined · results/explainability/revsi/{upstream,interchange}/report.json"])
     c.save(path)
 
 
@@ -108,7 +108,7 @@ def fig_k(U, runs, path, title):
             p.legend(items, p.x0 + 30, p.y0 + 150, 34)
     source(c, ["ReVSI-32 relative direction · confirmation rooms (held out from subspace fitting, the choice of k and the choice of the layer), mirror pairs whose two unedited",
                "answers differ in side only, printed option order · question tokens: residual state after layer 9; option lines: after layer 13 (SpaceTime-VLM) or 12 (LoRA only) ·",
-               "ring = the k chosen on discovery rooms · random subspaces of every k move at most 1% of pairs (not drawn) · results/revsi/upstream/report.json"])
+               "ring = the k chosen on discovery rooms · random subspaces of every k move at most 1% of pairs (not drawn) · results/explainability/revsi/upstream/report.json"])
     c.save(path)
 
 
@@ -118,8 +118,8 @@ TITLES = {"sites": "Upstream of the final site, the learned subspace moves the s
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/revsi/upstream")
-    ap.add_argument("--interchange", default="results/revsi/interchange")
+    ap.add_argument("--out", default="results/explainability/revsi/upstream")
+    ap.add_argument("--interchange", default="results/explainability/revsi/interchange")
     args = ap.parse_args()
     out = os.path.join(ROOT, args.out)
     R = json.load(open(f"{out}/report.json"))

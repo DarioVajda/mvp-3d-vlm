@@ -6,6 +6,8 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
+app/
+
 # Data: downloaded benchmarks (~13 GB) and video previews, re-created by the steps in README.md.
 # Only the small question-id subsets are tracked.
 data/*
@@ -98,10 +100,10 @@ results/train/2B_v9_fmix_lora_s0_crashed_213002/
 results/**/eval_bench.log
 
 # explainability: per-question arrays are large (about 2.8 GB); summaries, readouts and figures are tracked.
-# The *_undecayed_trunk runs used the wrong checkpoint and are superseded by results/jspace_v7 and objwords_v7.
-results/explain_v7/sal/**/*.npz
-results/objwords_v7/**/*.npz
-results/*_undecayed_trunk/
+# The *_undecayed_trunk runs used the wrong checkpoint and are superseded by results/explainability/jspace_v7 and objwords_v7.
+results/explainability/explain_v7/sal/**/*.npz
+results/explainability/objwords_v7/**/*.npz
+results/explainability/*_undecayed_trunk/
 
 # Scene sheet-related ignores
 tasks/vggt_data/scenes
@@ -122,25 +124,25 @@ ablation_pool/
 # mechanistic interpretability: raw per-question captures, decoder states and readouts (about 18 GB) are rebuilt by
 # the job scripts; the logits, subspaces, reports, summaries and figures that the paper's tables and figures read
 # are tracked
-results/attn_v10_all/
-results/attn_v10/**/*.npz
-results/attn_onoff_v10/**/*.npz
-results/detail_v10/**/*.npz
-results/vggt_similarity/*.npz
-results/jspace_v10/**/readouts.jsonl
-results/revsi/states/**/*.npy
-results/revsi/**/states.npy
-results/revsi/heading_v1/heading/**/states_[qo].npy
-results/revsi/rgbgeo_v1/**/coords.npy
-results/revsi/**/records/
+results/explainability/attn_v10_all/
+results/explainability/attn_v10/**/*.npz
+results/explainability/attn_onoff_v10/**/*.npz
+results/explainability/detail_v10/**/*.npz
+results/explainability/vggt_similarity/*.npz
+results/explainability/jspace_v10/**/readouts.jsonl
+results/explainability/revsi/states/**/*.npy
+results/explainability/revsi/**/states.npy
+results/explainability/revsi/heading_v1/heading/**/states_[qo].npy
+results/explainability/revsi/rgbgeo_v1/**/coords.npy
+results/explainability/revsi/**/records/
 # the full interchange reports exceed GitHub's file limit; report.txt holds the same tables
-results/revsi/interchange/report.json
-results/revsi/interchange/with_additive/report.json
+results/explainability/revsi/interchange/report.json
+results/explainability/revsi/interchange/with_additive/report.json
 # the interchange subspaces (54 MB each) are only reread by their own run; the upstream ones stay, later studies load them
-results/revsi/interchange/*/das_bases.npz
+results/explainability/revsi/interchange/*/das_bases.npz
 # the colour-against-direction study was dropped; its outputs are kept locally only
-results/revsi/colour_v1/
-results/revsi/colour_spread_v1/
+results/explainability/revsi/colour_v1/
+results/explainability/revsi/colour_spread_v1/
 # task outputs stay local
 task-results/
 # smoke tests, quick checks and the local job pool
@@ -149,7 +151,7 @@ results/**/smoke/
 results/**/report_smoke/
 results/**/figs_smoke/
 results/*_smoke/
-results/patch_both_fasttest*/
+results/explainability/patch_both_fasttest*/
 revsi_pool/
 # metric-scale predictions (about 17 GB), per-question drop-visual and zero-shot image-protocol predictions and their
 # logs, smoke tests and failed training runs

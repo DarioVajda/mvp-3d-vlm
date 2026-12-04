@@ -10,7 +10,7 @@ Rule (fixed before any head was patched)
   3. the other questions of the dataset are the validation part.
 The 37 confirmation videos of split.json are not touched.
 
-  python -m mvp.mechanistic_interpretability.activation_patching.head_screen_prep        writes results/patch_donor/head_screen.json
+  python -m mvp.mechanistic_interpretability.activation_patching.head_screen_prep        writes results/explainability/patch_donor/head_screen.json
 """
 import argparse, hashlib, json, os, sys
 from collections import Counter
@@ -33,8 +33,8 @@ def quotas(n, total):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="results/patch_donor/split.json")
-    ap.add_argument("--out", default="results/patch_donor/head_screen.json")
+    ap.add_argument("--split", default="results/explainability/patch_donor/split.json")
+    ap.add_argument("--out", default="results/explainability/patch_donor/head_screen.json")
     args = ap.parse_args()
     out = f"{ROOT}/{args.out}"
     assert not os.path.exists(out), f"{args.out} exists: the split of the head screen is made once"

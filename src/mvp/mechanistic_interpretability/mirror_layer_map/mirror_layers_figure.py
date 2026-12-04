@@ -1,8 +1,8 @@
 """Figure C.2 of the report: mirror pairs from ReVSI-32, discovery rooms, mean of two seeds (band: the two seeds).
 (a) share of answers that move to the mirrored side when only one decoder layer reads the mirrored video
 (vread/L<l>); (b) the same when the states of one group of tokens are replaced after a layer (joint/question, visual,
-joint/tail_not_t). Data: results/revsi/interchange/report.json (interchange_report.py).
-Output results/revsi/paper_figs/side_layers.{png,pdf}.
+joint/tail_not_t). Data: results/explainability/revsi/interchange/report.json (interchange_report.py).
+Output results/explainability/revsi/paper_figs/side_layers.{png,pdf}.
   PYTHONPATH=src python3 -m mvp.mechanistic_interpretability.mirror_layer_map.mirror_layers_figure   (matplotlib, no model)
 """
 import glob, json, os
@@ -13,8 +13,8 @@ import matplotlib.font_manager as fm
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-INTER = f"{ROOT}/results/revsi/interchange/report.json"
-OUT = f"{ROOT}/results/revsi/paper_figs"
+INTER = f"{ROOT}/results/explainability/revsi/interchange/report.json"
+OUT = f"{ROOT}/results/explainability/revsi/paper_figs"
 for p in glob.glob("/shared/workspace/povejmo/fonts/open-sans/*.ttf"):
     fm.fontManager.addfont(p)
 INK, GREY, RULE, GRID, ACC, WARM, PALE = "#232830", "#5f6670", "#c9ced6", "#eceef1", "#133844", "#9c5a24", "#9aa1ab"

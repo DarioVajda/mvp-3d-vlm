@@ -1,6 +1,6 @@
 """Figures of the interventions of steering.py, drawn with PIL after docs/chart_style.md (no GPU).
 
-Reads results/revsi/steer/<run>/ through steering_report.load and writes PNGs (1920x1080) to results/revsi/steer/figs/.
+Reads results/explainability/revsi/steer/<run>/ through steering_report.load and writes PNGs (1920x1080) to results/explainability/revsi/steer/figs/.
 Terms are those of steering_report.py. Every point is a mean over confirmation recipients; bands and error bars are
 95% intervals from 2,000 bootstrap resamples of rooms.
 
@@ -8,7 +8,7 @@ Terms are those of steering_report.py. Every point is a mean over confirmation r
   steer_FB.png   the same for u_FB (exploratory)
   transfer.png   mirror transfer: share of side-differing pairs whose pick becomes the source's pick, by projection set
 
-  python -m mvp.mechanistic_interpretability.shared.steering_figs [--out results/revsi/steer]
+  python -m mvp.mechanistic_interpretability.shared.steering_figs [--out results/explainability/revsi/steer]
 """
 import argparse, os, sys
 sys.path.insert(0, "src")
@@ -173,7 +173,7 @@ def steering(Ss, ax, path, sub="conf"):
            "direction = difference of class means,", 19, GREY)
     c.text(118, 946, "strength in units of the class gap · end-of-question site = residual state at the question mark, final site = layer-15 attention output at the last "
            "prompt position ·", 19, GREY)
-    c.text(118, 972, f"bands = 95% room-bootstrap intervals (seed 0) · label-permuted = mean of {N_CTRL} directions, seed 0 · results/revsi/steer/<run>/logits.npy", 19, GREY)
+    c.text(118, 972, f"bands = 95% room-bootstrap intervals (seed 0) · label-permuted = mean of {N_CTRL} directions, seed 0 · results/explainability/revsi/steer/<run>/logits.npy", 19, GREY)
     c.save(path)
 
 
@@ -208,13 +208,13 @@ def transfer(Ss, path, sub="conf"):
            "from readout fitting and", 19, GREY)
     c.text(118, 946, "steering selection) · end of question = residual state at the question mark, before options = residual state at the line break after 'Options:', each at its "
            "frozen layer;", 19, GREY)
-    c.text(118, 972, "final site = layer-15 attention output at the last prompt position · projections on difference-of-class-means directions · results/revsi/steer/<run>/logits.npy", 19, GREY)
+    c.text(118, 972, "final site = layer-15 attention output at the last prompt position · projections on difference-of-class-means directions · results/explainability/revsi/steer/<run>/logits.npy", 19, GREY)
     c.save(path)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/revsi/steer")
+    ap.add_argument("--out", default="results/explainability/revsi/steer")
     args = ap.parse_args()
     Ss = {r: load(r, args.out) for r in RUNS}
     d = os.path.join(ROOT, args.out, "figs")

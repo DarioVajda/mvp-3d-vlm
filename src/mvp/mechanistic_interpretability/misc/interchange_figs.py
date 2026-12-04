@@ -1,6 +1,6 @@
 """Figures of the interchange map and the learned subspaces of interchange.py, drawn with PIL after
-docs/chart_style.md (no GPU). Reads results/revsi/interchange/report.json (interchange_report.py, whose terms are
-used here) and writes PNGs (1920x1080) to results/revsi/interchange/figs/. Every number is an estimate on the
+docs/chart_style.md (no GPU). Reads results/explainability/revsi/interchange/report.json (interchange_report.py, whose terms are
+used here) and writes PNGs (1920x1080) to results/explainability/revsi/interchange/figs/. Every number is an estimate on the
 confirmation rooms; intervals are 95% room-bootstrap intervals.
 
   map_s<seed>.png        to_src by tokens (rows) and layer (columns) of the replaced state, both models
@@ -11,7 +11,7 @@ confirmation rooms; intervals are 95% room-bootstrap intervals.
                          the source's letter when the whole state or the learned subspace of an axis (at its k*) is
                          replaced, with mirror and natural sources
 
-  python -m mvp.mechanistic_interpretability.misc.interchange_figs [--out results/revsi/interchange]
+  python -m mvp.mechanistic_interpretability.misc.interchange_figs [--out results/explainability/revsi/interchange]
 """
 import argparse, json, os, sys
 sys.path.insert(0, "src")
@@ -128,7 +128,7 @@ def fig_map(E, runs, path, title):
     source(c, [f"ReVSI-32 relative direction, seed {s} · confirmation rooms, mirror pairs whose two unedited answers differ in side only · the residual state after the layer is",
                "copied from the same prompt on the mirrored video (and back) at the row’s tokens; later layers and tokens are recomputed · video rows: the text reads the other",
                "video’s tokens in all layers above the column’s (first column: in all layers), or in that layer alone · ticks: the layers with full attention · "
-               "results/revsi/interchange/report.json"])
+               "results/explainability/revsi/interchange/report.json"])
     c.save(path)
 
 
@@ -154,7 +154,7 @@ def fig_positions(E, runs, path, title):
     source(c, [f"ReVSI-32 relative direction, seed {s} · confirmation rooms, mirror pairs whose two unedited answers differ in side only · rows: the {TAIL} tokens from the question",
                "mark to the last prompt position; an option line is its letter, a period, the front/back word, the left/right word and a line break · the residual state after",
                "the layer is copied from the same prompt on the mirrored video at that token alone; later layers and tokens are recomputed · ticks: the layers with full attention ·",
-               "results/revsi/interchange/report.json"])
+               "results/explainability/revsi/interchange/report.json"])
     c.save(path)
 
 
@@ -188,7 +188,7 @@ def fig_k(E, info, runs, path, title, legend_at):
     source(c, ["ReVSI-32 relative direction · confirmation rooms (held out from subspace fitting and from the choice of k), mirror pairs whose two unedited answers differ in side",
                f"only · final site = output of the layer-{MIX} attention at the last prompt position · the component of the state inside the subspace is replaced by that of the same",
                "prompt on the mirrored video · learned = distributed alignment search on discovery rooms · bands = 95% room-bootstrap intervals (learned) · ring = the k chosen on",
-               "discovery rooms · random = mean of 3 subspaces · results/revsi/interchange/report.json"])
+               "discovery rooms · random = mean of 3 subspaces · results/explainability/revsi/interchange/report.json"])
     c.save(path)
 
 
@@ -227,7 +227,7 @@ def fig_letter(E, info, runs, path, title):
     source(c, [f"ReVSI-32 relative direction · confirmation rooms · final site = layer-{MIX} attention output at the last prompt position · direction: the answer becomes the",
                "direction the source answered; letter: the direction printed next to the source’s answer letter in the recipient’s prompt · mirror source = same question,",
                "mirrored video, pairs differing in side only; re-ordered = three cyclic shifts, pooled · natural source = opposite direction, another room, both correct,",
-               "pairs where letter and direction disagree · results/revsi/interchange/report.json"])
+               "pairs where letter and direction disagree · results/explainability/revsi/interchange/report.json"])
     c.save(path)
 
 
@@ -238,7 +238,7 @@ TITLES = {"map": "SpaceTime-VLM reads the side from the video at layer 7, LoRA o
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/revsi/interchange")
+    ap.add_argument("--out", default="results/explainability/revsi/interchange")
     ap.add_argument("--legend", nargs=2, type=int, default=(330, 250))
     args = ap.parse_args()
     out = os.path.join(ROOT, args.out)

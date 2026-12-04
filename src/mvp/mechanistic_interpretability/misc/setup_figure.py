@@ -2,14 +2,14 @@
 
 Four steps, left to right and top to bottom:
   1  why layer 9: share of discovery mirror pairs whose answer moves to the mirrored side when the whole state of all
-     question tokens is exchanged, by layer (results/revsi/upstream/question/<run>/meta.json, layer_shares_discovery;
+     question tokens is exchanged, by layer (results/explainability/revsi/upstream/question/<run>/meta.json, layer_shares_discovery;
      the layer is its argmax, das_method.site_layer)
   2  how the left/right subspace Q is learned (distributed alignment search on the same mirror pairs; das.json)
   3  what one exchange does to a state, drawn in two dimensions
-  4  the heading exchange on a real pair: stored logits of results/revsi/heading_v1/heading/<run>/logits.npy
+  4  the heading exchange on a real pair: stored logits of results/explainability/revsi/heading_v1/heading/<run>/logits.npy
 Layers are counted from 0 (res@l = the output of decoder layer l, l = 0..23), as in the reports.
 
-Output results/revsi/heading_v1/figs/setup_heading.png
+Output results/explainability/revsi/heading_v1/figs/setup_heading.png
 
   python -m mvp.mechanistic_interpretability.misc.setup_figure [--pair 3 --recipient 0 --run 2B_v10_xa3_qknu_s0]
 """
@@ -22,7 +22,7 @@ from mvp.mechanistic_interpretability.mirror_layer_map.interchange import DAS_FO
 from mvp.mechanistic_interpretability.misc.interchange_figs import source
 from mvp.mechanistic_interpretability.shared.steering_figs import ACCENT, GREY, GRID, INK, MID, RULE, SS, Canvas
 
-HEAD, UPQ = "results/revsi/heading_v1", "results/revsi/upstream/question"
+HEAD, UPQ = "results/explainability/revsi/heading_v1", "results/explainability/revsi/upstream/question"
 RUNS2 = ("2B_v10_xa3_qknu_s0", "2B_v10_xa3_qknu_s1")
 N_LAYERS = 24
 D_MODEL = 2048

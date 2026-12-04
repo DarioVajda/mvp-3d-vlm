@@ -45,8 +45,8 @@ def main():
     ap.add_argument("--step", type=int, default=5750)
     ap.add_argument("--ids", type=int, nargs="+", default=[1107, 1252])
     ap.add_argument("--patches", nargs="+", default=["mix@10|V", "mix@7|question"], help="<component>@<layer>|<position set>")
-    ap.add_argument("--pilot", default="results/patch_modules_mirror_test", help="results of patch_modules.py to compare with")
-    ap.add_argument("--out", default="results/patch_audit")
+    ap.add_argument("--pilot", default="results/explainability/patch_modules_mirror_test", help="results of patch_modules.py to compare with")
+    ap.add_argument("--out", default="results/explainability/patch_audit")
     args = ap.parse_args()
     from mvp.fusion.model import FusionVL
 

@@ -8,7 +8,7 @@
 #      the discovery pairs and k* is written to das.json before the conditions are run (each run resumes from its
 #      das.json and done.npy)
 #   3. both sites for the two Additive runs, each with the site layers of its own interchange report
-#      (results/revsi/interchange/site/<run>, written by mirror_layer_map/interchange.sh)
+#      (results/explainability/revsi/interchange/site/<run>, written by mirror_layer_map/interchange.sh)
 #   4. the report (CPU)
 # The mechanics are tested without a GPU by `python -m mvp.mechanistic_interpretability.das.das_method --selftest`.
 #   slurm/submit.sh -J das_method -t 08:00:00 --gres gpu:6 -c 48 --mem 288G --constraint GPU_BRD:B200 -- bash slurm/mechanistic_interpretability/das/das_method.sh
@@ -21,17 +21,17 @@ echo "worktree $REV; $(nproc) cpus"
 QKNU="2B_v10_xa3_qknu_s0 2B_v10_xa3_qknu_s1"
 RUNS="$QKNU 2B_v9_fmix_lora_s0 2B_v9_fmix_lora_s1"
 ADDITIVE="2B_v9_fmix_additive_s0 2B_v9_fmix_additive_s1"
-[ -f results/revsi/interchange/report.json ] || { echo "no results/revsi/interchange/report.json (the site layers are read from it)"; exit 1; }
+[ -f results/explainability/revsi/interchange/report.json ] || { echo "no results/explainability/revsi/interchange/report.json (the site layers are read from it)"; exit 1; }
 for r in $RUNS; do
-    [ -f results/revsi/states/$r/records_question.jsonl ] && [ -f results/revsi/interchange/$r/logits.npy ] || { echo "no states or interchange results for $r"; exit 1; }
+    [ -f results/explainability/revsi/states/$r/records_question.jsonl ] && [ -f results/explainability/revsi/interchange/$r/logits.npy ] || { echo "no states or interchange results for $r"; exit 1; }
 done
 for r in $ADDITIVE; do
-    [ -f results/revsi/interchange/site/$r/report.json ] || { echo "no site report for $r (mirror_layer_map/interchange.sh)"; exit 1; }
+    [ -f results/explainability/revsi/interchange/site/$r/report.json ] || { echo "no site report for $r (mirror_layer_map/interchange.sh)"; exit 1; }
 done
 L=logs/revsi_upstream_${SLURM_JOB_ID}
 env_py() { CUDA_VISIBLE_DEVICES=$1 OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 PYTHONPATH=$WT/src python -m "${@:2}"; }
 up() { env_py $1 mvp.mechanistic_interpretability.das.das_method --run $2 --site $3 --rev "$REV" --strict "${@:4}"; }
-rm -rf results/revsi/upstream/question/smoke results/revsi/upstream/options/smoke results/revsi/interchange/smoke/2B_v10_xa3_qknu_s1
+rm -rf results/explainability/revsi/upstream/question/smoke results/explainability/revsi/upstream/options/smoke results/explainability/revsi/interchange/smoke/2B_v10_xa3_qknu_s1
 up 0 2B_v10_xa3_qknu_s0 question --limit 6 --epochs 2 > ${L}_smoke_question.log 2>&1 &
 p0=$!
 up 1 2B_v9_fmix_lora_s0 options --limit 6 --epochs 2 > ${L}_smoke_options.log 2>&1 &
@@ -59,7 +59,7 @@ for n in $names; do tail -n 4 ${L}_$n.log; done
 g=0; pids=""; names=""
 for r in $ADDITIVE; do
     for site in question options; do
-        up $g $r $site --report results/revsi/interchange/site/$r/report.json > ${L}_${site}_$r.log 2>&1 &
+        up $g $r $site --report results/explainability/revsi/interchange/site/$r/report.json > ${L}_${site}_$r.log 2>&1 &
         pids="$pids $!"; names="$names ${site}_$r"; g=$((g + 1))
     done
 done

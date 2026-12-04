@@ -5,7 +5,7 @@
   route:         per-fill-in turn (L/R/B) from the fill_k token, and the cumulative heading (product of turns so far)
   abs_distance:  ridge regression to log distance from a, b and the answer token
 
-  probe.py --dir results/objwords_v7
+  probe.py --dir results/explainability/objwords_v7
 """
 import argparse, glob, json, os, re
 from collections import defaultdict
@@ -127,7 +127,7 @@ def run_probe(items, task, role_pat, cond, kind, name, out, lab_fn=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--dir", default="results/objwords_v7"); args = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--dir", default="results/explainability/objwords_v7"); args = ap.parse_args()
     report = {}
     for md in sorted(glob.glob(f"{args.dir}/*/meta.jsonl")):
         name = md.split("/")[-2]
