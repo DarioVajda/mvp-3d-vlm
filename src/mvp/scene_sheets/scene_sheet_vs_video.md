@@ -114,7 +114,7 @@ so that later experiments record it too. -->
 data:
   benchmark: vsibench          # vsibench | mmsibench
   split: full                  # full (5,130 questions) | debiased (2,362) | pruned (2,768)
-  subset: none                 # none | data/subsets/vsi_per_type100_seed0.txt (100 per question type) | <ids file>
+  subset: none                 # none | docs/subsets/vsi_per_type100_seed0.txt (100 per question type) | <ids file>
   scenes: all                  # all (288 videos) | tasks/vggt_data/scenes.csv (75 exported, 2,728 questions) | <file>
   question_types: all          # all 10 | a list, e.g. [object_rel_direction_hard, route_planning]
   n_questions:                 # after every filter; the same questions in every condition

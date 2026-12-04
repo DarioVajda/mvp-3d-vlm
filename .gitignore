@@ -8,10 +8,8 @@ __pycache__/
 
 app/
 
-# Data: downloaded benchmarks (~13 GB) and video previews, re-created by the steps in README.md.
-# Only the small question-id subsets are tracked.
-data/*
-!data/subsets/
+# Local data (README, "Data preparation"): benchmarks, VGGT outputs, media and caches; none of it is tracked.
+data/
 
 # Slurm logs (logs/<area>/, see slurm/submit.sh LOGDIR)
 logs/
