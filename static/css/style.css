@@ -135,7 +135,7 @@ ul.dots > li { position: relative; padding-left: 26px; margin-bottom: 12px; }
 ul.dots > li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
 .pre-label { margin-bottom: 10px; }
-pre.prompt { background: var(--panel); padding: 16px 18px; margin: 0; overflow-x: auto; line-height: 1.55; white-space: pre; color: var(--ink); }
+pre.prompt { background: var(--panel); padding: 16px 18px; margin: 0; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
 
 /* headline numbers: plain figures under a thin rule */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 40px 0 12px; }
