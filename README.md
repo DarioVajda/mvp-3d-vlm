@@ -30,7 +30,8 @@ src/mvp/                  the Python package (installed into .venv, run as pytho
 └── reporting/            tables, run comparisons, example figures, video previews, walkthrough figures
 slurm/                    submit.sh (sbatch wrapper), venv and VGGT install scripts
 experiments/              one folder per experiment (TEMPLATE.md); definitive_experiments/ holds the scene sheet runs
-openvocab-4D-main/        OpenVocab-4D: the tracker (trackA/) that links SAM 3 masks into 3D objects
+openvocab-4D-main/        OpenVocab-4D (a cloned and edited copy, see below): the tracker (trackA/) that links SAM 3
+                          masks into 3D objects
 baselines/<method>/       Spatial-MLLM, SpatialStack, VG-LLM: env/ (setup, freezes), eval/ (wrappers), checks/
 docs/                     idea, baselines plan and results, stage 1 details (zeroshot_baselines.md), walkthrough of
                           one question, training data examples, scene sheet plan and the 75-scene sheets
@@ -40,11 +41,19 @@ results/
 ├── baselines/<method>/   baseline outputs with manifest, freeze and input fingerprints
 ├── figures/              examples/ (linked below) and walkthrough/
 └── _scratch/             smoke tests and cancelled runs (gitignored)
-tasks/                    run requests for the cluster, one file per task (see tasks/README.md)
+tasks/                    run requests for the cluster, one file per task
 task-results/<id>/        outputs of each task, same name as its task file (local, gitignored)
 third_party/              reference repos: vggt (a288dd0), Spatial-MLLM (9fc4738), baselines (gitignored)
 logs/                     Slurm logs by area (gitignored)
 ```
+
+`openvocab-4D-main/` is a copy of [muhammadmahadazher/openvocab-4D](https://github.com/muhammadmahadazher/openvocab-4D)
+at commit `e810f27` (6 July 2026, still its latest), committed here and then edited. Our changes: `pyproject.toml` pins
+`pyarrow<26` (to keep numpy below 2); `trackA/milestone3_fuse.py` and `trackA/milestone4_video.py` can reuse saved
+SAM 3 masks (new `trackA/saved_masks.py`); `milestone4_video.py` also gained voxel-overlap matching of detections across
+frames, a per-mask depth-confidence rule (new `trackA/depth_rule.py`, shared with the scene sheet code) and a minimum
+track length. Everything else is upstream's, unchanged. Use this copy, not a fresh clone: the scene sheet pipeline
+needs these changes, and the definitive experiments record the folder's git tree id.
 
 The models (`Qwen/Qwen3-VL-2B-Instruct`, `Qwen/Qwen3-VL-4B-Instruct`, `facebook/VGGT-1B`) are in the Hugging Face cache (`~/.cache/huggingface/hub`).
 
