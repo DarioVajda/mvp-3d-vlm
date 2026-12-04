@@ -153,3 +153,7 @@ results/**/figs_smoke/
 results/*_smoke/
 results/explainability/patch_both_fasttest*/
 revsi_pool/
+
+# The project page (served by GitHub Pages) is tracked, including its videos
+!website/index.html
+!website/static/videos/*.mp4
