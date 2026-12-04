@@ -31,7 +31,7 @@ Integrity checks on the first prompt of every run (the job stops if one fails):
   layer   res@15 = res@14 + mix@15 + mlp@15 at t and at the target (no fusion after layers 14 and 15)
   tokens  the decoded target tokens contain the target name; printed for the first prompts
 
-Output results/revsi/states/<run>/:
+Output results/explainability/revsi/states/<run>/:
   res_target_last.npy, res_target_mean.npy, res_last.npy   float16 [24, N, d]
   mix_target_last.npy, mix_last.npy                         float16 [6, N, d]   (layers in meta.json)
   records.jsonl   one line per row: row, prompt kind, condition (original / mirrored), question id, scene, room,
@@ -187,8 +187,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/revsi")
-    ap.add_argument("--out", default="results/revsi/states")
+    ap.add_argument("--prep", default="results/explainability/revsi")
+    ap.add_argument("--out", default="results/explainability/revsi/states")
     ap.add_argument("--rev", default="", help="git revision of the code")
     ap.add_argument("--limit", type=int, help="only the first N rows (smoke test; writes to <out>/smoke)")
     ap.add_argument("--stage", default="answer", choices=["answer", "question"],

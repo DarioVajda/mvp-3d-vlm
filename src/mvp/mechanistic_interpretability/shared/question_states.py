@@ -25,7 +25,7 @@ intervention; its cross-validation numbers are still in the table):
   preopt    the same rule within the preopt family (comparison)
 The out-of-fold balanced accuracy at the chosen site has a 95% interval from 2,000 bootstrap resamples of discovery
 rooms; it is optimistic (the best of 24 layers) and is used only to decide whether the site is worth an intervention.
-Output results/revsi/readouts/<run>/question_selection.json; the stage refuses to overwrite it.
+Output results/explainability/revsi/readouts/<run>/question_selection.json; the stage refuses to overwrite it.
 
 --confirm (needs the frozen selection). The readouts are refitted on all of discovery at the frozen site and scored on
 confirmation rooms: pooled, original and mirrored video, by source dataset, against the geometric label and against the
@@ -58,7 +58,7 @@ N_LAYERS = 24
 CANDIDATES = range(N_LAYERS - 1)                                             # layers a site can be chosen from
 PARTNER = {"2B_v10_xa3_qknu_s0": "2B_v9_fmix_lora_s0", "2B_v10_xa3_qknu_s1": "2B_v9_fmix_lora_s1",
            "2B_v9_fmix_lora_s0": "2B_v10_xa3_qknu_s0", "2B_v9_fmix_lora_s1": "2B_v10_xa3_qknu_s1"}
-BASE = f"{ROOT}/results/revsi"
+BASE = f"{ROOT}/results/explainability/revsi"
 
 
 def load(run):

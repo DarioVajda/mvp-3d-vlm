@@ -223,7 +223,7 @@ def main():
     ap.add_argument("--thr", type=float, default=0.25, help="OWLv2 score threshold")
     ap.add_argument("--max-inst", type=int, default=3, help="boxes kept per phrase per frame")
     ap.add_argument("--masker", choices=["owl_sam2", "sam3"], default="owl_sam2")
-    ap.add_argument("--out", default="results/objsal_test")
+    ap.add_argument("--out", default="results/explainability/objsal_test")
     args = ap.parse_args()
     out = f"{args.out}/{args.id}"
     os.makedirs(out, exist_ok=True)

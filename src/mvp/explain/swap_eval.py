@@ -10,8 +10,8 @@ inference by a fixed read pattern, everything else (weights, geometry tokens, pr
 The patch is applied at runtime to the loaded model's AlignedXAttn instances; no module on disk is changed. The eval
 loop, scoring and summary are mvp.eval.vsibench's.
 
-  python -m mvp.explain.swap_eval --run 2B_v10_xa3_qknu_s0 --step 5750 --mode bias --ids results/ablation_v10/ids.txt \
-      --out results/ablation_v10/2B_v10_xa3_qknu_s0/step5750_bias.jsonl
+  python -m mvp.explain.swap_eval --run 2B_v10_xa3_qknu_s0 --step 5750 --mode bias --ids results/explainability/ablation_v10/ids.txt \
+      --out results/explainability/ablation_v10/2B_v10_xa3_qknu_s0/step5750_bias.jsonl
 """
 import argparse, sys, types
 sys.path.insert(0, "src")

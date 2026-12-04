@@ -43,10 +43,10 @@ Checks (checks.npy; the job stops with --strict if one is off by more than TOL l
 against the base logits of the run's calibration (heading_v1/calib, the same passes); a repeated pass; full-sequence
 passes (geometry recomputed) against the cached rows for every condition on the first --check pairs.
 
-Output results/revsi/rgbgeo_v1/<run>/ (smoke runs under smoke/): logits.npy float32 [pairs, 6, 4], states.npy float16
+Output results/explainability/revsi/rgbgeo_v1/<run>/ (smoke runs under smoke/): logits.npy float32 [pairs, 6, 4], states.npy float16
 [pairs, 6, NQ, d] (NaN beyond the question), coords.npy float32 [pairs, 6, NQ, bases, K], spans.json (name spans per
 pair, relative to the first question token), conditions.json, checks.npy, done.npy, meta.json; report.json and
-report.txt of --report in results/revsi/rgbgeo_v1/.
+report.txt of --report in results/explainability/revsi/rgbgeo_v1/.
 
   python -m mvp.mechanistic_interpretability.rgb_geometry_2_by_2.rgb_geometry_2_by_2 --run 2B_v10_xa3_qknu_s0 [--limit 4 --strict]
   python -m mvp.mechanistic_interpretability.rgb_geometry_2_by_2.rgb_geometry_2_by_2 --report --runs 2B_v10_xa3_qknu_s0 2B_v10_xa3_qknu_s1
@@ -60,7 +60,7 @@ from mvp.mechanistic_interpretability.mirror_layer_map.interchange import Sessio
 from mvp.mechanistic_interpretability.shared.states import FRAMES, offsets
 from mvp.mechanistic_interpretability.shared.steering import QUADS
 
-OUT = "results/revsi/rgbgeo_v1"
+OUT = "results/explainability/revsi/rgbgeo_v1"
 CONDS = [("O", "o"), ("M", "m"), ("O", "m"), ("M", "o"), ("O", "off"), ("M", "off")]
 NAMES = [r + g for r, g in CONDS]                                      # Oo Mm Om Mo Ooff Moff
 CHK = ("calib_Oo", "calib_Mm", "repeat", *(f"full_{n}" for n in NAMES))
@@ -165,7 +165,7 @@ def run(args):
         json.dump(spans, open(f"{out}/spans.json", "w"))
 
     cal = None
-    cd = f"{ROOT}/results/revsi/heading_v1/calib/{args.run}"
+    cd = f"{ROOT}/results/explainability/revsi/heading_v1/calib/{args.run}"
     if os.path.exists(f"{cd}/logits.npy"):
         cj = json.load(open(f"{cd}/conditions.json"))
         cal = (np.load(f"{cd}/logits.npy", mmap_mode="r"), {r: i for i, r in enumerate(cj["recipients"])}, cj["names"].index("base"))
@@ -321,7 +321,7 @@ def main():
     ap.add_argument("--runs", nargs="+")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--step", type=int, default=5750)
-    ap.add_argument("--prep", default="results/revsi")
+    ap.add_argument("--prep", default="results/explainability/revsi")
     ap.add_argument("--limit", type=int, default=0, help="smoke run on this many pairs, half of them discovery (output under smoke/)")
     ap.add_argument("--check", type=int, default=3, help="pairs whose six conditions are also run as full-sequence passes")
     ap.add_argument("--strict", action="store_true")

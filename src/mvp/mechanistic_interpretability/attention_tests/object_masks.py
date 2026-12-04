@@ -4,7 +4,7 @@ frame_of_cell), so that lm_attention.py can compute object enrichment without ru
 Masks depend only on the question's frames, not on the checkpoint; the same file is written for every run in --runs.
 Existing mask files (e.g. from detail.py) are left as they are. No model other than SAM 3 is loaded.
 
-  python -m mvp.mechanistic_interpretability.attention_tests.object_masks --ids 3581 2480 --runs 2B_v10_xa3_qknu_s0 2B_v9_fmix_additive_s0 --out results/detail_v10
+  python -m mvp.mechanistic_interpretability.attention_tests.object_masks --ids 3581 2480 --runs 2B_v10_xa3_qknu_s0 2B_v9_fmix_additive_s0 --out results/explainability/detail_v10
 """
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
@@ -20,7 +20,7 @@ def main():
     ap.add_argument("--ids", type=int, nargs="+", required=True)
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--thr", type=float, default=0.5, help="SAM 3 score threshold (detail.py uses 0.5)")
-    ap.add_argument("--out", default="results/detail_v10")
+    ap.add_argument("--out", default="results/explainability/detail_v10")
     ap.add_argument("--info", default=None, help="detection summary to write (default <out>/masks_sam3.json); parallel "
                                                  "shards must each write their own file")
     args = ap.parse_args()

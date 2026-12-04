@@ -1,6 +1,6 @@
 """Shared style of the paper figures (docs/chart_style.md with the report exceptions: no chart title, no subtitle,
 no source line; the LaTeX caption says what is shown): fonts, colours, sizes, axis style, legend and saving to
-results/paper_figs. Imported by the figure scripts; needs matplotlib (the login node's python3)."""
+results/explainability/paper_figs. Imported by the figure scripts; needs matplotlib (the login node's python3)."""
 import glob, json, os
 import matplotlib
 matplotlib.use("Agg")
@@ -9,7 +9,7 @@ import matplotlib.font_manager as fm
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-OUT = f"{ROOT}/results/paper_figs"
+OUT = f"{ROOT}/results/explainability/paper_figs"
 for p in glob.glob("/shared/workspace/povejmo/fonts/open-sans/*.ttf"):
     fm.fontManager.addfont(p)
 INK, GREY, RULE, GRID, ACC, WARM = "#232830", "#5f6670", "#c9ced6", "#eceef1", "#133844", "#9c5a24"

@@ -1,9 +1,9 @@
-"""Build the static pages in results/explainability-analysis/ from the saved results (CPU only; light enough for the login node).
+"""Build the static pages in results/explainability/pages/ from the saved results (CPU only; light enough for the login node).
 
-  python -m mvp.explain.pages.build objsal     object_saliency_v10/single_question_3004/   (results/objsal_test*, detail_v10_3004)
-  python -m mvp.explain.pages.build two        object_saliency_v10/two_direction_questions/ (results/detail_v10)
-  python -m mvp.explain.pages.build final      final_results_v10_v11/                       (branch evals, results/ablation_v10)
-  python -m mvp.explain.pages.build jspace     jspace_v7/                                   (results/jspace_v7; mvp.explain.jspace.build_page)
+  python -m mvp.explain.pages.build objsal     object_saliency_v10/single_question_3004/   (results/explainability/objsal_test*, detail_v10_3004)
+  python -m mvp.explain.pages.build two        object_saliency_v10/two_direction_questions/ (results/explainability/detail_v10)
+  python -m mvp.explain.pages.build final      final_results_v10_v11/                       (branch evals, results/explainability/ablation_v10)
+  python -m mvp.explain.pages.build jspace     jspace_v7/                                   (results/explainability/jspace_v7; mvp.explain.jspace.build_page)
   python -m mvp.explain.pages.build all
 
 Each page is a template in pages/templates with its data inlined at /*DATA*/ (and /*EXAMPLE*/). Frames are the
@@ -16,7 +16,7 @@ import numpy as np
 from mvp.explain import ROOT
 
 TPL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
-OUT = f"{ROOT}/results/explainability-analysis"
+OUT = f"{ROOT}/results/explainability/pages"
 q8 = lambda v, s: np.clip(np.round(255 * v / max(s, 1e-12)), 0, 255).astype(int).tolist()
 dumps = lambda x: json.dumps(x)
 
@@ -64,10 +64,10 @@ def mask_sheet(masks, colours, frame_dir, dest):
 
 
 def objsal():
-    """Question 3004: OWLv2 + SAM 2 masks (results/objsal_test) vs SAM 3 (results/objsal_test_sam3), saliency of the v10
-    cross-attention arm and the additive control, and the attention rows of results/detail_v10_3004."""
+    """Question 3004: OWLv2 + SAM 2 masks (results/explainability/objsal_test) vs SAM 3 (results/explainability/objsal_test_sam3), saliency of the v10
+    cross-attention arm and the additive control, and the attention rows of results/explainability/detail_v10_3004."""
     D = f"{OUT}/object_saliency_v10/single_question_3004"
-    owl, sam3 = f"{ROOT}/results/objsal_test/3004", f"{ROOT}/results/objsal_test_sam3/3004"
+    owl, sam3 = f"{ROOT}/results/explainability/objsal_test/3004", f"{ROOT}/results/explainability/objsal_test_sam3/3004"
     frames(3004, f"{D}/frames")
     cols = {"sofa": "#e34948", "table": "#2a78d6", "nightstand": "#6250d6", "door": "#eda100", "towel": "#e87ba4"}
     mask_sheet(np.load(f"{owl}/masks.npz"), cols, f"{D}/frames", f"{D}/mask_sheet.jpg")
@@ -94,7 +94,7 @@ def objsal():
                 "enr": {n: {p: (v["enrichment"] if v else None) for p, v in e.items()} for n, e in x["enrichment"].items()},
                 "attn": x.get("object_attention")}
 
-    Dd = f"{ROOT}/results/detail_v10_3004/2B_v10_xa3_qknu_s0"
+    Dd = f"{ROOT}/results/explainability/detail_v10_3004/2B_v10_xa3_qknu_s0"
     R, M = np.load(f"{Dd}/3004_attn_rows.npz"), np.load(f"{Dd}/3004_masks.npz")
     fr, rep = M["frame_of_cell"], json.load(open(f"{Dd}/3004_report.json"))
     P = list(cols)
@@ -114,9 +114,9 @@ def objsal():
 
 def two():
     """Questions 3584 (cross-attention right, additive wrong) and 3655 (the reverse): SAM 3 masks, saliency, attention
-    rows and J-lens readouts of results/detail_v10."""
+    rows and J-lens readouts of results/explainability/detail_v10."""
     D = f"{OUT}/object_saliency_v10/two_direction_questions"
-    B, RUNS = f"{ROOT}/results/detail_v10", {"xa": "2B_v10_xa3_qknu_s0", "add": "2B_v9_fmix_additive_s0"}
+    B, RUNS = f"{ROOT}/results/explainability/detail_v10", {"xa": "2B_v10_xa3_qknu_s0", "add": "2B_v9_fmix_additive_s0"}
     info = json.load(open(f"{B}/{RUNS['xa']}/cells.json"))
     RD = {k: [json.loads(l) for l in open(f"{B}/{r}/readouts.jsonl")] for k, r in RUNS.items()}
     LAY = [0, 1, 2, 5, 8, 11, 14, 17, 20, 22]
@@ -205,7 +205,7 @@ def final():
     """VSI-Bench of the four final arms (2 seeds, decay branches 5750 / 8250 / 10750) and the attention-swap summary."""
     arms = {"additive": "2B_v9_fmix_additive", "xa3_qknu": "2B_v10_xa3_qknu", "xa3_nu": "2B_v10_xa3_nu",
             "xa3_nu_text": "2B_v11_xa3_nu_text"}
-    out = {"scores": {}, "ablation": json.load(open(f"{ROOT}/results/ablation_v10/2B_v10_xa3_qknu_s0/summary_step5750.json"))}
+    out = {"scores": {}, "ablation": json.load(open(f"{ROOT}/results/explainability/ablation_v10/2B_v10_xa3_qknu_s0/summary_step5750.json"))}
     for a, r in arms.items():
         for s in (0, 1):
             for st in (5750, 8250, 10750):

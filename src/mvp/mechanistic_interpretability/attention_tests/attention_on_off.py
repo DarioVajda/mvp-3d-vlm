@@ -57,7 +57,7 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--step", type=int, default=5750)
     ap.add_argument("--per-type", type=int, default=70, help="as patch_tokens.py: per difficulty, seed 0, plus id 3584")
-    ap.add_argument("--out", default="results/attn_onoff_v10")
+    ap.add_argument("--out", default="results/explainability/attn_onoff_v10")
     args = ap.parse_args()
     from mvp.fusion.model import FusionVL
     out = f"{ROOT}/{args.out}/{args.run}"

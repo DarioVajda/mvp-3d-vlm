@@ -4,7 +4,7 @@ Lists every file the study read and every file they wrote, with its size and sha
 (git revision plus the hash of every source file, since the modules were not committed when it ran), the Slurm job and the exact
 commands. Nothing is recomputed: a second run with the same files gives the same manifest apart from its date.
 
-Output <out>/ (results/revsi/heading_v1/provenance):
+Output <out>/ (results/explainability/revsi/heading_v1/provenance):
   manifest.json   groups of files {path: {bytes, sha256}}, the job, the checkpoints, the commands, flags
   SHA256SUMS      the same hashes as lines of `sha256sum`; check with `sha256sum -c --quiet <out>/SHA256SUMS` from the
                   root of the checkout
@@ -17,7 +17,7 @@ sys.path.insert(0, "src")
 from mvp.mechanistic_interpretability import ROOT
 from mvp.mechanistic_interpretability.heading_pairs_swaps.heading_report import RUNS
 
-HEAD, MASKS = "results/revsi/heading_v1", "results/revsi/masks_v1"
+HEAD, MASKS = "results/explainability/revsi/heading_v1", "results/explainability/revsi/masks_v1"
 OUT = f"{HEAD}/provenance"
 STEP = 5750
 QKNU = [r for r in RUNS if "qknu" in r]
@@ -101,7 +101,7 @@ All commands run from the root of the research checkout with `PYTHONPATH=src` an
 node also `HF_HUB_OFFLINE=1` and the four Hugging Face cache variables of `slurm/submit.sh`. Steps 1, 2, 4, 5 and 6 need
 no GPU.
 
-1. CPU preflight of the hand-off, in the extracted archive (a copy is in `results/revsi/heading_v1/handoff`):
+1. CPU preflight of the hand-off, in the extracted archive (a copy is in `results/explainability/revsi/heading_v1/handoff`):
 
        python3 -I tools/verify_handoff.py
 
@@ -115,7 +115,7 @@ no GPU.
        slurm/submit.sh -J heading_swaps -t 06:00:00 --gres gpu:1 -c 12 --mem 96G \\
            --constraint 'GPU_BRD:B300|GPU_BRD:B200' -- bash slurm/mechanistic_interpretability/heading_pairs_swaps/heading_swaps.sh
 
-   which first runs the two stages on a few items (`--limit`, outputs under `results/revsi/*/smoke`), then once
+   which first runs the two stages on a few items (`--limit`, outputs under `results/explainability/revsi/*/smoke`), then once
 
        python -m mvp.mechanistic_interpretability.heading_pairs_swaps.object_masks --rev <rev>
 
@@ -126,7 +126,7 @@ no GPU.
    `--strict` makes a task exit non-zero when a numerical check is beyond its tolerance; the outputs are written
    either way (see the flags of the reports).
 
-   Mechanics without a GPU (tiny random model; output kept in `results/revsi/heading_v1/provenance/selftest.log`):
+   Mechanics without a GPU (tiny random model; output kept in `results/explainability/revsi/heading_v1/provenance/selftest.log`):
    `python -m mvp.mechanistic_interpretability.heading_pairs_swaps.heading_swaps --selftest`.
 
 4. Reports (per-item records, room-level effects, tables):
@@ -141,7 +141,7 @@ no GPU.
 
        python -m mvp.mechanistic_interpretability.heading_pairs_swaps.heading_manifest --job <job id>
 
-Add `--smoke` to steps 4 and 5 to read the smoke outputs instead (`results/revsi/*/smoke`).
+Add `--smoke` to steps 4 and 5 to read the smoke outputs instead (`results/explainability/revsi/*/smoke`).
 """
 
 
@@ -157,11 +157,11 @@ def main():
         "handoff": tree(f"{HEAD}/handoff"),
         "selection": tree(f"{HEAD}/select"),
         "videos": tree(*videos),
-        "reused_from_earlier_studies": tree(*[f"results/revsi/upstream/question/{r}/{f}" for r in QKNU for f in ("das.json", "das_bases.npz", "meta.json", "conditions.json", "logits.npy")],
-                                            *[f"results/revsi/upstream/options/{r}/{f}" for r in RUNS for f in ("das.json", "das_bases.npz", "meta.json")],
-                                            *[f"results/revsi/interchange/{r}/{f}" for r in RUNS for f in ("conditions.json", "logits.npy")],
-                                            *[f"results/revsi/states/{r}/res_target_last.npy" for r in QKNU],
-                                            "results/revsi/split.json", "results/revsi/pairs.json", "results/revsi/labels.json"),
+        "reused_from_earlier_studies": tree(*[f"results/explainability/revsi/upstream/question/{r}/{f}" for r in QKNU for f in ("das.json", "das_bases.npz", "meta.json", "conditions.json", "logits.npy")],
+                                            *[f"results/explainability/revsi/upstream/options/{r}/{f}" for r in RUNS for f in ("das.json", "das_bases.npz", "meta.json")],
+                                            *[f"results/explainability/revsi/interchange/{r}/{f}" for r in RUNS for f in ("conditions.json", "logits.npy")],
+                                            *[f"results/explainability/revsi/states/{r}/res_target_last.npy" for r in QKNU],
+                                            "results/explainability/revsi/split.json", "results/explainability/revsi/pairs.json", "results/explainability/revsi/labels.json"),
         "checkpoints": tree(*[f"results/train/{r}/branches/step{STEP}/{f}" for r in RUNS for f in ("final.pt", "args.json")]),
         "code": tree("src/mvp/**/*.py", "slurm/mechanistic_interpretability/heading_pairs_swaps/heading_swaps.sh", "slurm/submit.sh", "docs/chart_style.md"),
         "masks": tree(MASKS),

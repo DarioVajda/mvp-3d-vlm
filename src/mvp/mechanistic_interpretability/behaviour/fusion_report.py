@@ -22,7 +22,7 @@ The report records how it was made under "provenance": the command, the commit, 
 the fixed inputs (donors, pairs, pair sheet), of the manifest that the job wrote before it ran (manifest/) and of
 every record file read. Two reports are the same analysis of the same records when these agree.
 
-  python -m mvp.mechanistic_interpretability.behaviour.fusion_report --out results/forward_conditions
+  python -m mvp.mechanistic_interpretability.behaviour.fusion_report --out results/explainability/forward_conditions
   python -m mvp.mechanistic_interpretability.behaviour.fusion_report --sheet pairs_sheet_reviewed.csv --report report_reviewed.json     # after the review
   python -m mvp.mechanistic_interpretability.behaviour.fusion_report --runs 2B_v10_xa3_qknu_s1 2B_v9_fmix_additive_s1 2B_v9_fmix_lora_s1 --report report_s1.json
 """
@@ -194,16 +194,16 @@ def aligned_pairs(args, out, pairs, S, P, A):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/forward_conditions")
+    ap.add_argument("--out", default="results/explainability/forward_conditions")
     ap.add_argument("--runs", nargs="+", default=DEFAULT)
     ap.add_argument("--sheet", default="pairs_sheet.csv", help="pair sheet in --out; rows with an entry under exclude are left out")
     ap.add_argument("--all-pairs", action="store_true", help="ignore the column exclude of the sheet")
     ap.add_argument("--report", default="report.json", help="file name of the report in --out")
     ap.add_argument("--aligned", default="pairs_aligned.json", help="manifest of the option-aligned questions in --out (align_options.py)")
     ap.add_argument("--aligned-sheet", default="pairs_sheet_aligned_v1.csv", help="sheet written in --out once the aligned records are validated")
-    ap.add_argument("--aligned-manifest", default="results/patch_donor/manifest",
+    ap.add_argument("--aligned-manifest", default="results/explainability/patch_donor/manifest",
                     help="manifest written when the aligned reruns were queued (head.txt, sha256.txt, ...)")
-    ap.add_argument("--phase1", default="results/patch_both_v10")
+    ap.add_argument("--phase1", default="results/explainability/patch_both_v10")
     ap.add_argument("--draws", type=int, default=10000)
     args = ap.parse_args()
     out = f"{ROOT}/{args.out}"

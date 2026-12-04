@@ -1,6 +1,6 @@
 """Paper-style figures drawn for the mechanistic section but not used in the report: mech_when (single-layer reads of
 the mirrored video at the softmax layers) and mech_what (heading swaps per location, mean of two seeds).
-Output results/paper_figs/mech_{when,what}.{png,pdf}.
+Output results/explainability/paper_figs/mech_{when,what}.{png,pdf}.
   PYTHONPATH=src python3 -m mvp.mechanistic_interpretability.misc.unused_paper_figures   (matplotlib, no model)
 """
 import json
@@ -9,7 +9,7 @@ import numpy as np
 from mvp.mechanistic_interpretability.shared.figure_style import (ACC, ACC_LIGHT, GREY, INK, ROOT, RUNS, SIZE, SOFTMAX, WARM,
                                                                 legend, save, style)
 
-INTER, HEAD, SEEDAVG = (f"{ROOT}/results/revsi/{p}" for p in ("interchange/report.json", "heading_v1/report/report.json",
+INTER, HEAD, SEEDAVG = (f"{ROOT}/results/explainability/revsi/{p}" for p in ("interchange/report.json", "heading_v1/report/report.json",
                                                               "seedavg_v1/report.json"))
 
 

@@ -25,7 +25,7 @@ from mvp.fusion.inputs import uniform_frames
 from mvp.fusion.model import FusionVL
 from mvp.fusion.modules import AlignedXAttn
 
-OUT = "results/explain_v7"
+OUT = "results/explainability/explain_v7"
 AC = lambda: torch.autocast("cuda", dtype=torch.bfloat16)
 
 

@@ -30,7 +30,7 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 PATCH = f"{ROOT}/task-results/2026-11-15-lm-attention-weights-3584/page/v10_all/patch_both.json"
-OUT = f"{ROOT}/results/paper_figs"
+OUT = f"{ROOT}/results/explainability/paper_figs"
 for p in glob.glob("/shared/workspace/povejmo/fonts/open-sans/*.ttf"):
     fm.fontManager.addfont(p)
 INK, GREY, RULE, ACC = "#232830", "#5f6670", "#c9ced6", "#133844"
