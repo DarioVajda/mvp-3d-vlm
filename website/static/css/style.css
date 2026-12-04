@@ -143,6 +143,8 @@ pre.prompt { background: var(--panel); padding: 16px 18px; margin: 0; line-heigh
 .stat .num { font-size: 54px; font-weight: 700; color: var(--accent); line-height: 1.05; letter-spacing: -0.5px; margin-bottom: 10px; white-space: nowrap; }
 .stat .what { font-weight: 700; font-size: 19px; }
 .stat .sub { color: var(--grey); font-size: 15px; }
+.stats.compact .num { font-size: 40px; white-space: normal; }
+.stat .num .vs { font-size: 0.5em; font-weight: 400; color: var(--grey); }
 
 /* tables: booktabs rules as on the ablation slide */
 .table-wrap { overflow-x: auto; margin: 16px 0 14px; }
