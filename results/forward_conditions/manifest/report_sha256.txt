@@ -1,0 +1,7 @@
+3dac3f21d6df4c1c6e0e0c3c9761b85b32525242548c8184271dae8aa74dbbf1  src/mvp/explain/forward_report.py
+73d4e3d9250760a14e3bb8beb41557d93565e7ae64e232e083b5e7d0e26f52f5  task-results/2026-11-15-lm-attention-weights-3584/page/figs_forward.py
+04041863badcc892d5a815f8f386fe18460b116617ee46f86e871f22b29ee2c7  results/forward_conditions/report.json
+ecda1443c6d254f9ca0bc84c08db446b7b4275b6245de7abd8cf4dd8a5a2e3a2  results/forward_conditions/pairs_sheet.csv
+8a5d846855890478d0a270ed6cf806e346de2b120dbb984f8d9e2bbac60d286a  results/forward_conditions/pairs.json
+ebfb000e15e000bbcc53dc3d93b295a57fa977d9b1e13be0eee6e748580ef7b2  results/forward_conditions/donors.json
+# report.json: python -m mvp.explain.forward_report --out results/forward_conditions, at commit 1dd5035b7b0f95c3f065d8298c4b393f24797ba6

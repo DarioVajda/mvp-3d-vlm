@@ -1,0 +1,72 @@
+{
+ "run": "2B_v9_fmix_additive_s0",
+ "step": 5750,
+ "checkpoint": "../../results/train/2B_v9_fmix_additive_s0/branches/step5750/final.pt",
+ "checkpoint_sha256": "edb6b949e4b8c6d9d61e85dc7ab63cc6dbd443f90839e0fb871a4a8c298d1ed1",
+ "arm": "additive",
+ "fusion_after": [
+  0,
+  1,
+  2
+ ],
+ "model_config": {
+  "model_id": "Qwen/Qwen3.5-2B",
+  "arm": "additive",
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "lora_dropout": 0.05,
+  "vggt_layers": [
+   11,
+   17,
+   23
+  ],
+  "fusion_after": [
+   0,
+   1,
+   2
+  ],
+  "gate": "none",
+  "resampler_dim": 1024,
+  "resampler_layers": 8,
+  "resampler_heads": 8,
+  "num_latents": 256,
+  "special_tokens": false
+ },
+ "frames": 32,
+ "batch": 8,
+ "precision": "bfloat16 autocast, option logits in float32",
+ "use_cache": false,
+ "attn_implementation": "sdpa",
+ "tokenizer": "Qwen/Qwen3.5-2B",
+ "gpu": "NVIDIA B200",
+ "host": "ixb3",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "transformers": "5.20.1",
+ "code_rev": "2557d28ae83e22b2155f5de4d661403dea690bd9",
+ "code_sha256": {
+  "src/mvp/explain/patch_donor.py": "ac6eeedc4047cb517dbe6f539962a4f13b438abeb2860e3b6efb1e079f6ba223",
+  "src/mvp/explain/patch_modules.py": "ab2a8dc9dd090763f1ad8318959dc9ed929a1bc46abf4d4f5f1a4c964ff8f240",
+  "src/mvp/explain/patch_both.py": "05785ee01110ae718c8d2974c04fe300af30b1330d0477bc2901b176cafa4786",
+  "src/mvp/explain/split_prep.py": "c5753f7accec6da7bd581611e7f291eaad68bcbff77e05b068ff4ffb025461c5",
+  "src/mvp/fusion/model.py": "33ae23e0540d6a936013f4689d7dfe1fdd1bd94ea0e2de3dbf98539fbf6c5304",
+  "src/mvp/fusion/inputs.py": "3f0690dd87820bd5d7250b053006cac1fbaf59a1cbb1f9ddb62992fe48576538",
+  "src/mvp/benchmarks/vsibench.py": "92f4328afc6a380cc349c56157f356ec3b277410119467d69ade70bd9204e186"
+ },
+ "split_sha256": "31c2dc700b824fadc0d4b32074113c1032ed629f1d1392e49d2db72c96157bfe",
+ "donors_sha256": "ebfb000e15e000bbcc53dc3d93b295a57fa977d9b1e13be0eee6e748580ef7b2",
+ "landmarks": [
+  3,
+  7,
+  9,
+  11,
+  13,
+  15,
+  19
+ ],
+ "broad_masks": [
+  "V",
+  "T_wo_last",
+  "last"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "rule": "see src/mvp/explain/revsi_xattn_mask.py",
+ "run": "2B_v10_xa3_qknu_s0",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "layer": 9,
+ "pairs": 318,
+ "videos": 102,
+ "seconds": 501.64455676078796,
+ "checks_max": {
+  "rgbgeo_O": 0.5649871826171875,
+  "rgbgeo_M": 0.8145942687988281,
+  "repeat": 0.17786026000976562,
+  "own_forward": 0.07964897155761719
+ },
+ "tolerance": 0.35,
+ "gpu": "NVIDIA B200"
+}

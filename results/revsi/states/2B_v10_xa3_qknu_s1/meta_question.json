@@ -1,0 +1,60 @@
+{
+ "rule": "see src/mvp/explain/revsi_states.py",
+ "run": "2B_v10_xa3_qknu_s1",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "rows": 1271,
+ "d": 2048,
+ "res_layers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23
+ ],
+ "mix_layers": [],
+ "fusion_after_layers": [
+  0,
+  1,
+  2
+ ],
+ "arm": "xattn_aligned",
+ "stage": "question",
+ "plan_sha256": "646d521e442648589cab8cae923a9df95a8c11710a3ec6467eb36d5f38f3d88e",
+ "kinds": {
+  "away/original": 289,
+  "direction/mirrored": 318,
+  "size/mirrored": 157,
+  "direction/original": 318,
+  "size/original": 157,
+  "count/mirrored": 16,
+  "count/original": 16
+ },
+ "agreement_with_first_extraction": {
+  "rows": 1271,
+  "four_option_rows": 925,
+  "same_pick_as_first": 925,
+  "max_logit_diff": 0.0,
+  "median_logit_diff": 0.0,
+  "max_res23_t_rel_diff": 0.0
+ }
+}

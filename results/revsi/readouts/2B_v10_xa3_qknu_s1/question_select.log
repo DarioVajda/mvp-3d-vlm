@@ -1,0 +1,147 @@
+2B_v10_xa3_qknu_s1 qend   res@0  LR a 10 loss 0.693 bal 0.487  FB a 10 loss 0.724 bal 0.465
+2B_v10_xa3_qknu_s1 qend   res@1  LR a 10 loss 0.693 bal 0.492  FB a 10 loss 0.703 bal 0.454
+2B_v10_xa3_qknu_s1 qend   res@2  LR a 10 loss 0.694 bal 0.474  FB a 10 loss 0.688 bal 0.565
+2B_v10_xa3_qknu_s1 qend   res@3  LR a 10 loss 0.694 bal 0.446  FB a 10 loss 0.691 bal 0.528
+2B_v10_xa3_qknu_s1 qend   res@4  LR a 10 loss 0.694 bal 0.464  FB a 1 loss 0.681 bal 0.594
+2B_v10_xa3_qknu_s1 qend   res@5  LR a 10 loss 0.694 bal 0.441  FB a 1 loss 0.664 bal 0.574
+2B_v10_xa3_qknu_s1 qend   res@6  LR a 10 loss 0.694 bal 0.446  FB a 10 loss 0.663 bal 0.617
+2B_v10_xa3_qknu_s1 qend   res@7  LR a 10 loss 0.694 bal 0.464  FB a 10 loss 0.659 bal 0.617
+2B_v10_xa3_qknu_s1 qend   res@8  LR a 10 loss 0.695 bal 0.426  FB a 1 loss 0.636 bal 0.601
+2B_v10_xa3_qknu_s1 qend   res@9  LR a 10 loss 0.695 bal 0.423  FB a 1 loss 0.583 bal 0.638
+2B_v10_xa3_qknu_s1 qend   res@10 LR a 10 loss 0.693 bal 0.523  FB a 0.1 loss 0.391 bal 0.805
+2B_v10_xa3_qknu_s1 qend   res@11 LR a 0.1 loss 0.653 bal 0.628  FB a 0.1 loss 0.328 bal 0.844
+2B_v10_xa3_qknu_s1 qend   res@12 LR a 0.01 loss 0.506 bal 0.754  FB a 0.1 loss 0.216 bal 0.899
+2B_v10_xa3_qknu_s1 qend   res@13 LR a 0.01 loss 0.357 bal 0.874  FB a 1 loss 0.228 bal 0.914
+2B_v10_xa3_qknu_s1 qend   res@14 LR a 0.01 loss 0.243 bal 0.915  FB a 0.1 loss 0.199 bal 0.911
+2B_v10_xa3_qknu_s1 qend   res@15 LR a 0.01 loss 0.260 bal 0.903  FB a 0.1 loss 0.212 bal 0.905
+2B_v10_xa3_qknu_s1 qend   res@16 LR a 0.01 loss 0.289 bal 0.895  FB a 0.1 loss 0.199 bal 0.904
+2B_v10_xa3_qknu_s1 qend   res@17 LR a 0.01 loss 0.307 bal 0.900  FB a 0.1 loss 0.206 bal 0.904
+2B_v10_xa3_qknu_s1 qend   res@18 LR a 0.01 loss 0.321 bal 0.895  FB a 0.1 loss 0.203 bal 0.904
+2B_v10_xa3_qknu_s1 qend   res@19 LR a 0.01 loss 0.360 bal 0.851  FB a 0.1 loss 0.198 bal 0.924
+2B_v10_xa3_qknu_s1 qend   res@20 LR a 0.01 loss 0.373 bal 0.851  FB a 0.1 loss 0.206 bal 0.914
+2B_v10_xa3_qknu_s1 qend   res@21 LR a 0.01 loss 0.390 bal 0.836  FB a 0.1 loss 0.212 bal 0.902
+2B_v10_xa3_qknu_s1 qend   res@22 LR a 0.01 loss 0.387 bal 0.851  FB a 0.1 loss 0.216 bal 0.914
+2B_v10_xa3_qknu_s1 qend   res@23 LR a 0.01 loss 0.405 bal 0.851  FB a 0.1 loss 0.226 bal 0.902
+2B_v10_xa3_qknu_s1 preopt res@0  LR a 10 loss 0.693 bal 0.503  FB a 10 loss 0.723 bal 0.473
+2B_v10_xa3_qknu_s1 preopt res@1  LR a 10 loss 0.693 bal 0.521  FB a 10 loss 0.716 bal 0.486
+2B_v10_xa3_qknu_s1 preopt res@2  LR a 10 loss 0.693 bal 0.490  FB a 10 loss 0.709 bal 0.502
+2B_v10_xa3_qknu_s1 preopt res@3  LR a 10 loss 0.694 bal 0.482  FB a 10 loss 0.691 bal 0.546
+2B_v10_xa3_qknu_s1 preopt res@4  LR a 10 loss 0.694 bal 0.444  FB a 10 loss 0.689 bal 0.556
+2B_v10_xa3_qknu_s1 preopt res@5  LR a 10 loss 0.694 bal 0.451  FB a 10 loss 0.693 bal 0.520
+2B_v10_xa3_qknu_s1 preopt res@6  LR a 10 loss 0.694 bal 0.474  FB a 10 loss 0.687 bal 0.543
+2B_v10_xa3_qknu_s1 preopt res@7  LR a 10 loss 0.694 bal 0.477  FB a 10 loss 0.683 bal 0.568
+2B_v10_xa3_qknu_s1 preopt res@8  LR a 10 loss 0.694 bal 0.472  FB a 1 loss 0.657 bal 0.658
+2B_v10_xa3_qknu_s1 preopt res@9  LR a 10 loss 0.694 bal 0.459  FB a 1 loss 0.666 bal 0.656
+2B_v10_xa3_qknu_s1 preopt res@10 LR a 10 loss 0.695 bal 0.479  FB a 1 loss 0.632 bal 0.649
+2B_v10_xa3_qknu_s1 preopt res@11 LR a 10 loss 0.695 bal 0.428  FB a 1 loss 0.603 bal 0.671
+2B_v10_xa3_qknu_s1 preopt res@12 LR a 10 loss 0.693 bal 0.508  FB a 1 loss 0.412 bal 0.812
+2B_v10_xa3_qknu_s1 preopt res@13 LR a 0.01 loss 0.474 bal 0.790  FB a 1 loss 0.248 bal 0.893
+2B_v10_xa3_qknu_s1 preopt res@14 LR a 0.01 loss 0.322 bal 0.867  FB a 0.1 loss 0.225 bal 0.886
+2B_v10_xa3_qknu_s1 preopt res@15 LR a 0.01 loss 0.214 bal 0.921  FB a 0.1 loss 0.212 bal 0.898
+2B_v10_xa3_qknu_s1 preopt res@16 LR a 0.01 loss 0.220 bal 0.928  FB a 0.1 loss 0.216 bal 0.898
+2B_v10_xa3_qknu_s1 preopt res@17 LR a 0.01 loss 0.232 bal 0.915  FB a 0.1 loss 0.209 bal 0.893
+2B_v10_xa3_qknu_s1 preopt res@18 LR a 0.01 loss 0.240 bal 0.915  FB a 0.1 loss 0.206 bal 0.896
+2B_v10_xa3_qknu_s1 preopt res@19 LR a 0.01 loss 0.234 bal 0.908  FB a 0.1 loss 0.202 bal 0.908
+2B_v10_xa3_qknu_s1 preopt res@20 LR a 0.01 loss 0.246 bal 0.905  FB a 0.1 loss 0.204 bal 0.908
+2B_v10_xa3_qknu_s1 preopt res@21 LR a 0.01 loss 0.260 bal 0.903  FB a 0.1 loss 0.209 bal 0.889
+2B_v10_xa3_qknu_s1 preopt res@22 LR a 0.01 loss 0.278 bal 0.890  FB a 0.1 loss 0.204 bal 0.910
+2B_v10_xa3_qknu_s1 preopt res@23 LR a 0.01 loss 0.268 bal 0.897  FB a 0.1 loss 0.213 bal 0.889
+{
+ "site": {
+  "family": "qend",
+  "layer": 14,
+  "a": {
+   "LR": 0.01,
+   "FB": 0.1
+  },
+  "cv": {
+   "LR": {
+    "loss": 0.2431507340240629,
+    "bal_acc": 0.9153846153846155,
+    "auc": 0.9633662064431295,
+    "recall_pos": 0.9025641025641026,
+    "recall_neg": 0.9282051282051282,
+    "pair_order": 0.9641025641025641
+   },
+   "FB": {
+    "loss": 0.19907904193375053,
+    "bal_acc": 0.911001461988304,
+    "auc": 0.9820297270955166,
+    "recall_pos": 0.9678362573099415,
+    "recall_neg": 0.8541666666666666
+   }
+  },
+  "cv_bal_acc_ci": {
+   "LR": [
+    0.9153846153846155,
+    0.8763433786078099,
+    0.9497791226491069
+   ],
+   "FB": [
+    0.911001461988304,
+    0.852155232825705,
+    0.9664838263588263
+   ]
+  },
+  "fb_own_best": {
+   "layer": 19,
+   "a": 0.1,
+   "cv": {
+    "loss": 0.19790773696375172,
+    "bal_acc": 0.924342105263158,
+    "auc": 0.9848927875243665,
+    "recall_pos": 0.9736842105263158,
+    "recall_neg": 0.875
+   }
+  }
+ },
+ "comparison": {
+  "family": "preopt",
+  "layer": 15,
+  "a": {
+   "LR": 0.01,
+   "FB": 0.1
+  },
+  "cv": {
+   "LR": {
+    "loss": 0.2137935552139159,
+    "bal_acc": 0.9205128205128206,
+    "auc": 0.9731755424063117,
+    "recall_pos": 0.9282051282051282,
+    "recall_neg": 0.9128205128205128,
+    "pair_order": 0.9743589743589743
+   },
+   "FB": {
+    "loss": 0.2124543110350198,
+    "bal_acc": 0.8976608187134503,
+    "auc": 0.9793494152046783,
+    "recall_pos": 0.9619883040935673,
+    "recall_neg": 0.8333333333333334
+   }
+  },
+  "cv_bal_acc_ci": {
+   "LR": [
+    0.9205128205128206,
+    0.8868332147937411,
+    0.9505541871921181
+   ],
+   "FB": [
+    0.8976608187134503,
+    0.836229066985646,
+    0.9581616590236117
+   ]
+  },
+  "fb_own_best": {
+   "layer": 19,
+   "a": 0.1,
+   "cv": {
+    "loss": 0.20231880510943057,
+    "bal_acc": 0.908077485380117,
+    "auc": 0.9812987329434698,
+    "recall_pos": 0.9619883040935673,
+    "recall_neg": 0.8541666666666666
+   }
+  }
+ }
+}
+frozen: /shared/workspace/povejmo/math/projects/mvp/.worktrees/interpretability/results/revsi/readouts/2B_v10_xa3_qknu_s1/question_selection.json

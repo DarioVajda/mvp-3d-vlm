@@ -1,0 +1,1327 @@
+{
+  "input_split_sha256": "8f7f52b571494ba9c1cd7f0795d4ef3e964fe4c1093f1bae20b7903a50c8d3a4",
+  "input_candidate_csv_sha256": "8495a8aaf43645cf613a3e360e5bdc172a6ab7d48fc2eac87851f12a1476897e",
+  "confirmation_csv_sha256": "9a1bfc6949724da5fe9f39742d8c189b405b50953f6ff8668e6e03ca62cb983b",
+  "protocol": "revsi_heading_protocol.md",
+  "tokenizer": {
+    "base": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "tokenizer_json_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizers_version": "0.23.3",
+    "span_convention": "Zero-based, half-open indices relative to first text token of the question. Prefix and suffix checked on full question with A-D option lines and in a representative Qwen video wrapper. At model runtime verify actual processor IDs around roles and offset the spans by the actual rendered video/prefix token count. The local trained checkpoints were unavailable for byte-level tokenizer verification."
+  },
+  "cap_rule": "Within physical room and axis, cap at 8. Alternate nonempty strata, starting with the smaller stratum, break stratum-size ties lexically. Within stratum use ascending SHA-256 of compact JSON list [dataset,scene_id,anchor_id,target_id,facing_1_id,facing_2_id], numeric role IDs. Option order is unchanged from the candidate CSV.",
+  "split_summary": {
+    "discovery": {
+      "rooms": 70,
+      "rooms_with_toward": 56,
+      "videos": 70,
+      "toward": 195,
+      "by_quadrant": {
+        "back-left": 11,
+        "back-right": 13,
+        "front-left": 94,
+        "front-right": 77
+      },
+      "by_front_back": {
+        "back": 24,
+        "front": 171
+      },
+      "by_side": {
+        "left": 105,
+        "right": 90
+      },
+      "by_dataset": {
+        "3RScan": 10,
+        "ARKitScenes": 55,
+        "MultiScan": 11,
+        "ScanNetPPv2": 58,
+        "ScanNetv2": 61
+      },
+      "rooms_by_quadrant": {
+        "front-left": 45,
+        "front-right": 43,
+        "back-left": 10,
+        "back-right": 10
+      },
+      "prior_viewed_rooms": 64
+    },
+    "confirmation": {
+      "rooms": 64,
+      "rooms_with_toward": 46,
+      "videos": 65,
+      "toward": 123,
+      "by_quadrant": {
+        "back-left": 7,
+        "back-right": 8,
+        "front-left": 50,
+        "front-right": 58
+      },
+      "by_front_back": {
+        "back": 15,
+        "front": 108
+      },
+      "by_side": {
+        "left": 57,
+        "right": 66
+      },
+      "by_dataset": {
+        "3RScan": 18,
+        "ARKitScenes": 61,
+        "MultiScan": 22,
+        "ScanNetPPv2": 11,
+        "ScanNetv2": 11
+      },
+      "rooms_by_quadrant": {
+        "front-left": 34,
+        "front-right": 31,
+        "back-left": 6,
+        "back-right": 8
+      },
+      "prior_viewed_rooms": 0
+    }
+  },
+  "scene_grouping": "Inherited the uploaded split, including its documented 3RScan rescan check.",
+  "partition_counts": {
+    "discovery": {
+      "side-only": {
+        "pairs": 591,
+        "scenes": 24,
+        "rooms": 24
+      },
+      "front/back-only": {
+        "pairs": 236,
+        "scenes": 18,
+        "rooms": 18
+      },
+      "either": {
+        "pairs": 827,
+        "scenes": 27,
+        "rooms": 27
+      }
+    },
+    "confirmation": {
+      "side-only": {
+        "pairs": 104,
+        "scenes": 9,
+        "rooms": 9
+      },
+      "front/back-only": {
+        "pairs": 82,
+        "scenes": 8,
+        "rooms": 8
+      },
+      "either": {
+        "pairs": 186,
+        "scenes": 11,
+        "rooms": 11
+      }
+    },
+    "outside_split": {
+      "side-only": {
+        "pairs": 0,
+        "scenes": 0,
+        "rooms": 0
+      },
+      "front/back-only": {
+        "pairs": 0,
+        "scenes": 0,
+        "rooms": 0
+      },
+      "either": {
+        "pairs": 0,
+        "scenes": 0,
+        "rooms": 0
+      }
+    }
+  },
+  "confirmation_counts": {
+    "candidates": {
+      "side-only": {
+        "pairs": 104,
+        "scenes": 9,
+        "rooms": 9
+      },
+      "front/back-only": {
+        "pairs": 82,
+        "scenes": 8,
+        "rooms": 8
+      },
+      "either": {
+        "pairs": 186,
+        "scenes": 11,
+        "rooms": 11
+      }
+    },
+    "failed_alignment": {
+      "side-only": {
+        "pairs": 76,
+        "scenes": 8,
+        "rooms": 8
+      },
+      "front/back-only": {
+        "pairs": 53,
+        "scenes": 7,
+        "rooms": 7
+      },
+      "either": {
+        "pairs": 129,
+        "scenes": 10,
+        "rooms": 10
+      }
+    },
+    "aligned": {
+      "side-only": {
+        "pairs": 28,
+        "scenes": 6,
+        "rooms": 6
+      },
+      "front/back-only": {
+        "pairs": 29,
+        "scenes": 6,
+        "rooms": 6
+      },
+      "either": {
+        "pairs": 57,
+        "scenes": 7,
+        "rooms": 7
+      }
+    },
+    "selected": {
+      "side-only": {
+        "pairs": 20,
+        "scenes": 6,
+        "rooms": 6
+      },
+      "front/back-only": {
+        "pairs": 26,
+        "scenes": 6,
+        "rooms": 6
+      },
+      "either": {
+        "pairs": 46,
+        "scenes": 7,
+        "rooms": 7
+      }
+    }
+  },
+  "alignment_failure_reason_counts": {
+    "unequal facing token count": 128,
+    "different shared prefix": 1
+  },
+  "per_room_counts": {
+    "578511c8a9": {
+      "side-only": {
+        "candidates": 4,
+        "aligned": 0,
+        "selected": 0
+      },
+      "front/back-only": {
+        "candidates": 3,
+        "aligned": 0,
+        "selected": 0
+      }
+    },
+    "arkit_visit_422381": {
+      "side-only": {
+        "candidates": 2,
+        "aligned": 1,
+        "selected": 1
+      },
+      "front/back-only": {
+        "candidates": 5,
+        "aligned": 3,
+        "selected": 3
+      }
+    },
+    "arkit_visit_434659": {
+      "side-only": {
+        "candidates": 4,
+        "aligned": 1,
+        "selected": 1
+      },
+      "front/back-only": {
+        "candidates": 2,
+        "aligned": 2,
+        "selected": 2
+      }
+    },
+    "arkit_visit_435343": {
+      "side-only": {
+        "candidates": 0,
+        "aligned": 0,
+        "selected": 0
+      },
+      "front/back-only": {
+        "candidates": 4,
+        "aligned": 2,
+        "selected": 2
+      }
+    },
+    "arkit_visit_435377": {
+      "side-only": {
+        "candidates": 23,
+        "aligned": 12,
+        "selected": 8
+      },
+      "front/back-only": {
+        "candidates": 21,
+        "aligned": 7,
+        "selected": 7
+      }
+    },
+    "arkit_visit_466189": {
+      "side-only": {
+        "candidates": 1,
+        "aligned": 0,
+        "selected": 0
+      },
+      "front/back-only": {
+        "candidates": 0,
+        "aligned": 0,
+        "selected": 0
+      }
+    },
+    "arkit_visit_483966": {
+      "side-only": {
+        "candidates": 2,
+        "aligned": 1,
+        "selected": 1
+      },
+      "front/back-only": {
+        "candidates": 8,
+        "aligned": 4,
+        "selected": 4
+      }
+    },
+    "arkit_visit_484545": {
+      "side-only": {
+        "candidates": 0,
+        "aligned": 0,
+        "selected": 0
+      },
+      "front/back-only": {
+        "candidates": 2,
+        "aligned": 0,
+        "selected": 0
+      }
+    },
+    "scene0474": {
+      "side-only": {
+        "candidates": 1,
+        "aligned": 1,
+        "selected": 1
+      },
+      "front/back-only": {
+        "candidates": 0,
+        "aligned": 0,
+        "selected": 0
+      }
+    },
+    "scene_00006": {
+      "side-only": {
+        "candidates": 1,
+        "aligned": 0,
+        "selected": 0
+      },
+      "front/back-only": {
+        "candidates": 0,
+        "aligned": 0,
+        "selected": 0
+      }
+    },
+    "scene_00091": {
+      "side-only": {
+        "candidates": 66,
+        "aligned": 12,
+        "selected": 8
+      },
+      "front/back-only": {
+        "candidates": 37,
+        "aligned": 11,
+        "selected": 8
+      }
+    }
+  },
+  "selected_strata_by_axis": {
+    "side-only": {
+      "front": 16,
+      "back": 4
+    },
+    "front/back-only": {
+      "right": 14,
+      "left": 12
+    }
+  },
+  "rooms_supporting_both_axes": 5,
+  "selected_prompt_counts": {
+    "prompt_occurrences": 92,
+    "distinct_question_texts": 86,
+    "distinct_scene_question_combinations": 86,
+    "distinct_scene_question_option_order_combinations": 92
+  },
+  "two_target_support": {
+    "all_confirmation": {
+      "distinct_anchor_and_two_facings": 16,
+      "rooms": 2,
+      "two_target_sets_ignoring_option_order": 30,
+      "two_target_sets_with_identical_option_order": 1,
+      "room_ids": [
+        "arkit_visit_435377",
+        "scene_00091"
+      ]
+    },
+    "aligned_confirmation": {
+      "distinct_anchor_and_two_facings": 2,
+      "rooms": 2,
+      "two_target_sets_ignoring_option_order": 2,
+      "two_target_sets_with_identical_option_order": 0,
+      "room_ids": [
+        "arkit_visit_435377",
+        "scene_00091"
+      ]
+    },
+    "capped_confirmation": {
+      "distinct_anchor_and_two_facings": 2,
+      "rooms": 2,
+      "two_target_sets_ignoring_option_order": 2,
+      "two_target_sets_with_identical_option_order": 0,
+      "room_ids": [
+        "arkit_visit_435377",
+        "scene_00091"
+      ]
+    }
+  },
+  "confirmation_pair_disposition": {
+    "03722994adc46c2a2f09a99d43e543a5fa894a8d715439e6f96155a6a26e8b38": {
+      "room_id": "arkit_visit_422381",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "28ee3d7b31aa2f1c6177e98ec19d5c44791604a429d5c20ecf346f5efcd1ba96": {
+      "room_id": "arkit_visit_422381",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "2d26d824eb1dac44992a0c6055474ac8f2c492f91262d14df76bd7f2e9cb54c4": {
+      "room_id": "arkit_visit_422381",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "7656b2671220ce2147d4a7308684bc1fc0eb1554ebff6a5524f18d3ea63a6913": {
+      "room_id": "arkit_visit_422381",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "0cad36a1425b703408b5b1ebd9bded84454b8b37e19b873d233316379f0a3737": {
+      "room_id": "arkit_visit_422381",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "0c473f70b4c47a1d5af0804674bd7584d841a80ede3c19f95d911c618cf57614": {
+      "room_id": "arkit_visit_422381",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "c28a6db7ec003fee9ca4ec403d935c5e7f7a59c8a5cc9bdd2c4bcec5f75fd55a": {
+      "room_id": "arkit_visit_422381",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "5b40fb7cb6e9e10c86888e84b88b86770bc643d57947a167f28c42e208db295f": {
+      "room_id": "arkit_visit_434659",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "5f13316bc85b1f4b1285bde7a4d0d252a98cd21f8a056c86b55c39f6d24e6272": {
+      "room_id": "arkit_visit_434659",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "39e28620708b49e459b21bad828e05aadd2dfcda066e48c798ed7c6d03ea5fe1": {
+      "room_id": "arkit_visit_434659",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "8e4cab91308ebf3aa57ee5c31da35023436f54581c1b7c7158e31b859b041b8d": {
+      "room_id": "arkit_visit_434659",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "2cb08a771085142479c45de04a90eee6ce79acde2fa1e87033fec29e66a0b9a2": {
+      "room_id": "arkit_visit_434659",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "f55e57c90749e4f7db47364d5ab8efb6e63ad988de958ce743b8b5dbff653d9d": {
+      "room_id": "arkit_visit_434659",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "f865b3b9ade6bf69f45fb62436a3e059a6415d54c17a5afc1d1aec817a3458fb": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "38d9aab3558d1e6958a370bd536ea2a48c1c8bbab15985b92ed1f7334a3eab7e": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "06518298380bbccde865c7b2ae516ae5e3d13e3589f42d7e1ac682d484915954": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "bb0f9cce3660eb35bf5e64fd1550ed6d1161c230d3a11cc361857317df7b7e5c": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "room cap"
+    },
+    "dca60b3358f262b268a1939fad0b05039410f2f663762d26414a2826c8f10e16": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "9ccc679b08896981ee7ca93fe68e486cb17ab52dea1d43058b756ede28156ed1": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "ca3d72e0abb5e7c542e1b0babacbf2136f46c1dd66d7995b8bb414734ce3f4f7": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "3f1cfd79a2ae0d6704b92395cba8355d7393a3ecef30f2c1a440724f142af4b5": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "312b093b9ff5696ed3ac4b2a21e03b6a1c2a710caf55f13235426eb289e4380f": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "27f7c0f0cbcdbf1d2e8421ea70303c2110c848eba34d0045ba4600e8cf819d5f": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "b327de4485e1b9c7f3d1dc6e4512f5a217020911797dfb848ae2f8d5fb9f8e2e": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "859c484554e2b6c0202cab4c6bf3b65bc97f28c21fac0abf70ffc4a7a0963919": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "c7fdfb71a56c3e648d0f7a7cc141a5b222095198f8db1345c86766afdd1b428c": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "room cap"
+    },
+    "ea9c6acaba08b73e2ddfdd5a8d46dfb74e56912689a8693646f09b1d5db67ad3": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "27386ba6dfeadc54dde4cf3c96d474df53c528d3454becc921d80934d5474ac9": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "dab63e64a96b6c0ac0e20797442caae8e8214c1190a9149dd2a76713b2e74a92": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "97118613ff771c472818a42358cd1e645394fd27d0d8dd74d624cf0b18ee9223": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "30695c942e7027ee9ae8fe5df225fc88863edb5df61a16642a977391d2a1258b": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "7191de14559cbb6da7707d91fc5a8a457dfdb8928fb108f0444f424d6b77724d": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "717a99567124080906cc00039bd1f89d1769ad3bb879d606b236435d29211df4": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "107352273d904d704bbc451c492ec58de6bef09547da52c1a9ad0df45e5a1d5a": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "682815940b8651aaa9ca57de152aee329ac776bd5359ff02931393f0c71d1bf2": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "32da721e7c606f32e31443fb33fdcee2084a35611e618f55bb153693d225b389": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "e2c9da8deb09a7ee433571524d8c52b7e638d6abdba9b47282b8564c1271913f": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "58e832485cad2e39f08726a744e91e2e2b4a97263f54d5b696110a0c80804195": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "1c60bfb5bda472ca9fbbf9ad6d7588a72f3e0aad913735ec3ff3fce17420499f": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "be2c15d38c2967e3b82298991265107d4b5f2e7a379db9d72bb6560bce13cf20": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "3698f268249a1383fb168bbf9da4c91d1fc677d18d28c43834a7467e4eff2e19": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "e32b90f88d9a52c7c99e0709dfa6183a4da0bd4c7d35b2287db569768b88068f": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "3202c682b435090c67013bb4df43d9eb7dd56d5418798a1b7106a304a02649e2": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "5167882fcfeec7fa7aeeed9aba87c04c8bb0e37a6a23ba76666f10a5b22e0055": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "0c814e06d6c77e0c581cd83fef65d4a7c14b4accf3c13133ebe29078bae2363b": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "27f7908e6b2d405f75d35409ebaec1fa9e54505319f8d079de0c84f6c4554694": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "68d296c17863d7af34592c5eb5e7e42a7a0206ed4b4c1843d894acb6f4f792ec": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "f4529759ce7076ae47912811168868110a6c75acd0df64b7a4052fff6f72945a": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "68d0b5848516620a71d108db87c0ba9fc6f572a1fc1fdb28c2b360013f11aecb": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "6e82190b4fc9b8641fa7206bfa53dd8d1de5f4ff53e074f2ed393bb61bb48c51": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "b511c56a82c0a433ae104689e314e910bb85941a639859e2fc82c1438ac46f5c": {
+      "room_id": "arkit_visit_435377",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "1cb8c5e8d5220e1d83efab10ef0c62584b27f2020ede07bf922add2c33b48cc3": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "c8d54655236b25a569b2d367804b77f24b905c318e48014901797eaabc6f4510": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "fe0219878469e8a43cbadc19c3aa58f8dbf9ca5a2ef324e4ffd703b8982b9576": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "e684849695cf9d5fda6c934dd9544427d4398a4c0ecbfe47cb87d1484f303234": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "room cap"
+    },
+    "e5c4736fa2a6918e9a85c7d38e7e3dc855352509952f0dbbf74e53c5dcf5679f": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "a618de20a2d4095f69df2cf3a8e2fbda810cd7717d09f695af892765baa3c28c": {
+      "room_id": "arkit_visit_435377",
+      "axis": "side-only",
+      "status": "room cap"
+    },
+    "594c761208359d1715bbec5388acde8d25c93aa016bddd0f64f00dea3e674cfb": {
+      "room_id": "arkit_visit_435343",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "0082a01486a53e836e8cfd0f2287015ef5660d1c4a431389ceae0af4e476e686": {
+      "room_id": "arkit_visit_435343",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "3ac16953e107432b0521ebcac71f893d380f10ed08bac9d568e57fb1eb16dc66": {
+      "room_id": "arkit_visit_435343",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "9f204460d808324888f63283d93bad740801da1c25c7af70fdd595f0451f2114": {
+      "room_id": "arkit_visit_435343",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "1c0fc4f07a4ccd7cde1d545a7bd48f69164d4a17c7ff38ad0af227d800895958": {
+      "room_id": "arkit_visit_466189",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "41f5539e710f2285289c279874df0fba3d9469611849a6fdd88ba3adbc103a04": {
+      "room_id": "arkit_visit_483966",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "fa3c2f0f75f4e85d0f4a39a42d083d22afe22426189faa76e150ae6a60b781af": {
+      "room_id": "arkit_visit_483966",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "bc2a1384807c0bcc26c11493dfa2fb33cfe1e9e2d7a23d10fff8fdfed7d94645": {
+      "room_id": "arkit_visit_483966",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "49e2ce01beae2f2b79a368d8d7cf9204f519c124982194fc3e5d0e289472166e": {
+      "room_id": "arkit_visit_483966",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "5e57672be92600c3fc6da27bc482a23f51beaebcf0dd83b14eca1745bc653ad6": {
+      "room_id": "arkit_visit_483966",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "16b5d1d003feca27b45b3e2f9c809a6dc5b41f779d0b50892ed8e97a757d1a82": {
+      "room_id": "arkit_visit_483966",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "d4c31d51ab2ee9ea538ba8ea4c0dc478927cdedf25e4f632efd8de3024818a6f": {
+      "room_id": "arkit_visit_483966",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "a62d587c7580b510469064372d2f74a8b516dbdf646a0829edb4e310f4f2f32f": {
+      "room_id": "arkit_visit_483966",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "37f02498a75bd477320381c47e658c180ba7c2c20f10ac0c0af6dc922d5fa20c": {
+      "room_id": "arkit_visit_483966",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "01a91a056aaf4a9ca5ec49a795427c5a3cf2b72b019e9965411400fe48b4d9d2": {
+      "room_id": "arkit_visit_483966",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "2a3228840958ccd25f758bb0b3638ff4d1ea5886cfc64fbc251ed472c92fde99": {
+      "room_id": "arkit_visit_484545",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "e8fd3d69ff7ebc48b932f9023985f77f9121bf26905907c841b94e2f1179bb1e": {
+      "room_id": "arkit_visit_484545",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "181b5e7da139356f6adbb26f58b11285ae1f8046aedea4b869e963905dce6687": {
+      "room_id": "scene_00006",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "f7f3cdf3b76052cef9ee25972b0e01bfd237a5b147a1ec0fcd45940dbd95762e": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "48d7112e8abeb315063522d1a7de165eff8b72d2c9c165eb49747b6b97f6f12d": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "92c0130e129841e27e80c32c72468b07a9010df5d662a310609a4567da8e18b9": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "6a5adf922ce0cb126ddd73fd84e393cee7ba20243579198c167afa7fd2df57f9": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "93aa08f580ff992368e73c12a4fc11a7a2b97a4301d48a1c1cc3825a0512cbaa": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "4d7145c997f7dc30e4d9d9825ddaf1b15d2918d62ce70ac1ad348e98ffc9c786": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "5914d564a3996985f205c79c3db41d276f23ffd2f2993a38edf24fbb4ec0ca3f": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "17d4973acd78322d5860b055b48a949a666f01ae2b0218b32a96a9078593b424": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "c99280e55ec588fb57c292684b9168ef6c90ff3e0227b5cc6315541b0a895ab9": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "d8d8481c7585af2fd9cec8daa46117f2887572c59aa6c93cfd76d5a4dd3722f8": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "efd831ea34059149291885d5ad53ae427ef7133cb888d4ce22a56258cd58efed": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "2082f3bf71b1d20e19e66883f2ccc221c033cabdfc8d9105f68bf1654e0cbdd2": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "b580c010c9e6cebd2c58d5ca888ffbd8f6d76d7c92af54cc6916989fbe4fa782": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "04b7f9cfb60616ca0703151f8616de3601f6490590193561fe6134ee6a1dd129": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "d690761a694cf977061d3d9cb005f04797be4fb9cf21a4118517c4118f0286b9": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "c6e6f88c2023b03b8539f97398b2358849cc710cf792504a3d184b1ff6562c56": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "room cap"
+    },
+    "9a708686a4c482178f85450f723d9ee18dff0a923493abef56f653d2977402f7": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "2dccd7b66360b8991ed75d2e1a4e65ddb8e8ca56b95ac1727fdcfa70470a0abb": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "fa8e4e2899eec1bc9851c299743a618624c94842ee1689336258ed1245887756": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "edd9a6d6b95447f81c886e84e7cb8b053c7eff7f052ab511d9c5a45dac9c0271": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "502e0b61a00982daa8b920f31b0baac7c1ff567bd856ace9ab7af37504e8e62f": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "ac050bcdb0ddce529fb2b631f92b919ddce5d9948045323f05154baee1032d5b": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "3ce872695a7ca376565b7cb9b4b36e6fb8f8c5e438b5a6823e8fd1f755c46fef": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "3714705a8450bb2307a38d9242e3e76e6bc521de104fe53e1c9b5470113e7f4e": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "78f10cf870066dd8e1e0887ce08b754c4ac1c262a71df8a05aa1310abb165a86": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "31697a94fb77f15ab068abe96eda93d50eb94baee7a59a6db3cee8915880e373": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "135f11113e20680bbb7a5d3f5a345e4d65b1e88565e0dbfcc957d11093d8dfa6": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "8cdfb38eb6c3ce1e2065ff319f93d6988b89b49f87c1e729ec21d3ba28fa2657": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "7a30fd3f96899b997c35e7b8fef34e03555ba8140b5503b1ebe52def22295234": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "aee242a79927b52e9fac47772270ad2e54eba094b61541deb8992df327079c51": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "67f035039ddf4faaae82fb1d35c9d01bcbc9ce8740c135390a612625f00f3cf6": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "d97bff0e4181b09c02c63f617578f81bddd4ab1bbfe6318cd1b5782086280d7b": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "28fa9b2e78cf0f8963a1faf35a5729f348d3391117ef2b0085ef03fa427b4b53": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "4d9d3cc93c32168a93aeb2b54201dbf498ef530e69e6a9bcd1495af740139a2c": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "6e62431d1d12eea0becd8af3ed4012622e8ee543b3097e3d42225099d7cf0c3f": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "50b79d4449c425827a17c84971acb7a89ad10afadb2937d96d2f79999587f7af": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "ac371be8e79cce8bdcb7d3fa06dda9db4484b95bb52480e4959da5a495684676": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "6b8b6605e29423aebb5eecb23004d490ac06c08e7093417e244e48c915cfd23f": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "3ec8d2d5f243adccc5394c9febc166e0f0af014aaeb7141ee9bbc34b12bd861f": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "faadc9a7053db4aa2587ca60308183f1b1a56f00c4a3f2817c808a26f070a68a": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "room cap"
+    },
+    "edf19b03b1201e226c0f28f29819dcdf78caea278df5b2f25bcf91997b47b485": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "room cap"
+    },
+    "bd2ebe7e4118eeb458327d6803819535744d0fe4f03ca29e319ce74e1f6e3b87": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "28511860e3f74bac8ea69b69360898bb2815d5b30d51ff95550789d98ea4b0df": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "0ad9a1afe1dd0e5ddc4e17d2d48622b6fe06b747a1e02a437c00bc183cb2faeb": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "10877e991fbc5837944c678d73249bee0ac104be476ab4ad2c808d2358d4fc88": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "e35b07fe1d389524115d133731cf33353bce5dc95c386b06b4a9f8fe2259763a": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "room cap"
+    },
+    "5699f6af79fc9108731133daeff78d2a5a5942000a128a407e3d90c8f248149c": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "a26f05fbf6c50bca14cf612ffc24df921f0f3b5eaf929de93aac91724aa54992": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "9bdf572d9037c6888a25972ccdcd929c8258f9dbddeee191fdb554f8ac62abae": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "b31963faef6f0e8271237764df73219fee9370338f84707e57018a3aeaae9faa": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "7715e2230af31040e2a6714de543041c4747aef6e80ef5c41a77cc41dd45e57d": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "dbbd5cdf0751bdcc1c61a0669b12b3bf0e6e046bb74107ae1ed2d902df51ef4c": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "a87fdddd8dda7cf340ed30d661f24c728945e4be253226b4e655c0d2860dddd0": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "c4b8f980824938d69df31d55b213e72bf93ab126a2d44f87f05c4a5ee64a18f4": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "3ff4908ef379e0bf65c72deec4b7746e4260e0e18707545f4e5a81b58a1d5068": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "b8c804fd7d82a47bf9a5440203ea9338ca0024e030391d85363fb02ecca98be9": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "75e25e0e6d0f086b51955d2d6e1d3e85775f6fe46eced84eae22eb7e441c5e4f": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "4a0e953f37ccdfa202ab0ee335a0499e66ae9fc0cf216751d7a0d2e3de2e16db": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "361a038ef2d8d239466f9927f6cacd7b03ef2917253907875fe8a23d79e9caf4": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "e498f578f072b435e4e8b1ee9df6ec3d6c0f734d3f7e5e316bad32c8982f6658": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "29b129a598d10085ad62309294098c6c9e5ab759f4c3574a31e96359479f0998": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "1321179627973c3abbba2987929f9f0eb4f9bca225d193c4cc01afcdc0693a78": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "a13892b00ea307b191f3dc5b438cc7bf4162c410a3baa379cc1863a2528f5f35": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "978fbec661ae60aafe109d0cef13c3ec2cbd013dce647ee8406d10df52a1eea2": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "5773f20962d513a324f18db6bb2c954aa9994b7fc62f3c0b760df44aa7befbbc": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "bfb48c84140a7c57bf7414c59a9206c952d501d2914f8b6618dbc5331be1be65": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "241f26063c70f8a4f607431b7e9bbcacd08155168b1fb72d9bd915357b03e417": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "52bacd6636ea8d380305882b0e39db2b41074de141ce556c1b6cc328db3b7bf4": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "f5ec03308e2648c00aa5b082a4dfbb905c3bd575d7b4f3ab8c6c860bfd1acf51": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "13e0b05f518b3e7b389fe03d283b4ec4b1ad22bcdca86d4f874cf851073c68c8": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "318d841290db3658bf74020b53f899bac44791cd0098829d77dcd5349e2c959c": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "32259511a9a2f16967e4410da06fdf9355061198abebf1e478e9f8ef8607e11c": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "26bffd73eb318b14f44041a842bc4ce56d32029d70329bbfd0e6de1eb5bb1c4e": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "b8fd30c566f3f928c3535fe31ed9e0f8d2d78dd2741f851886c6298957a8f002": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "5bff6b1eb34b5fecdd83f27384caa3e26859795e31c52f3008c28cdc3a232426": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "128448ebef7049e65f9ab76db8a24b0bd9180b24950d776c9d2a66d9ddeb27a1": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "8147b9821cface34e3dde79647077fd4d400d04beb37f9d59764992f8e86444e": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "58b1412eb53bf58c9414f7c3104ba09a470ad3ed91339eb2d32c1b89eb757a80": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "073a09f270d1dc57eec59954770bee660ad66ba9e7ce370f54418379a75e1b30": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "6039a30105a6d47f7d8136e2207774423361ad82cf2d5ed7943afcfb0180b49e": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "355e1f52844b911731c4d25d161569ea60080f5497d3cfaa315bf0de18ed01d6": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "9d0a41db7f17eb5b1293c2af6a1eefc86af88dba3f292eafe15a604c01c61441": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "08889d10e15d3dfde3b5d46f1650e733c4edecb5937449661aadbc819c24e8f7": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "aa64bf8bb63df436900e56efab2d738fbcce0dbc24c8bb5c6fde0036f4a381b1": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "room cap"
+    },
+    "a7aa6d98104e6f2a74930f4d75d6a94d9350f058a2d0284621486250ff3616d4": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "97dc176abb5e6a78aa66393e298782d38d70432c0275427ac6e5c46bfe4be8a9": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "5871213d167550e9bfab4c37b049df63b8e48d61e1f31515b38c019c7f4d6657": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "a6e4565747ad4f657dd9aa154b22793d541c40a358f15394af16b9e316cc124c": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "2560ad7de1b055520e0de878cbbde1712a4b5b149c293a7b051bc063c5c974c4": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "99410a4edafb117b4630495fab73d3b424114435f2b797754fecddb0448a8008": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "room cap"
+    },
+    "afc20132d71aff4d900b0b2b4dc68edaba296cf6e27272cc94d0eb73044e7ff5": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "a4462f0a5d7ef3089a633cf18d02096609d39cc971109b812dbab8e4b0d7f374": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "room cap"
+    },
+    "1f2cbaf80d244e62ddb2006d0e61d23fbee77c9a6d9a78e724129525a4737508": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "3015dc8e86558f8a87a6fb95fae0a60924ba9d3db58b21e6dc260c656369f304": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "selected"
+    },
+    "c16de85a9e2c0869389d6ac9c525092337a6c788f80b5a1fa151953fecb07244": {
+      "room_id": "scene_00091",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "02e7242d24efc21037c7099a88b2ac342de1e25aed8ccdf20ddfb334987e7934": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "de56f066eb72c9200099b3d22a5f88c9d083f1f2607de9425aebe28c1d79921c": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "40d927def797359f46f093bd9bb33456411670b96e4f6ddee0e540dd408211fc": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "1d815102463168f621a2af7048de0e3a08e863f16aa85d82235c54145dc07eaa": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "94105b34542290987e64c02ba301c7368da70e7827e4aa9bf1f821966fd7d325": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "22a9f79eab0123cd4dc97ad32884af7e4b0baed2f99b06c45c3e46102c8104d5": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "8002deffd904a372b5727a727f5ab3d2270aa2556b27e5999ccf0b0fa5b7d023": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "83abaf6bdc8eb0774c9887200c9471a61b74fc5d4a94eafff59d9c23a885495f": {
+      "room_id": "scene_00091",
+      "axis": "side-only",
+      "status": "selected"
+    },
+    "8b8a13e69ca65b4b6a720e4f697bdb80f577fc8a1407ac7e275cf601d733530d": {
+      "room_id": "578511c8a9",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "768224c0cef53ffa5d0a425bcb48730a58f5ef04f62f6a710f80f1adcf0bdd36": {
+      "room_id": "578511c8a9",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "d9eb764dedb1b50033966e90e60018ea3717c05a52c9704e20b183352613e32f": {
+      "room_id": "578511c8a9",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "3fe97a4edecd2c3779b194136a90c7e291e259941ea1ef1179c6ef2cae5cfa79": {
+      "room_id": "578511c8a9",
+      "axis": "front/back-only",
+      "status": "unequal facing token count"
+    },
+    "965c77e8c7bce189f00d3c29e125931d067870d1e5468f18709a8b475aa0f9ed": {
+      "room_id": "578511c8a9",
+      "axis": "front/back-only",
+      "status": "different shared prefix"
+    },
+    "7e4e01848e1e0c4987672a63e82c347aaad1055504538b9c6f30a27b094382fc": {
+      "room_id": "578511c8a9",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "d425b9cc5cd6441e7c24e67a9f9f3a63adc9cdd4b26a25f6c0fa23b139ed41b6": {
+      "room_id": "578511c8a9",
+      "axis": "side-only",
+      "status": "unequal facing token count"
+    },
+    "3f010c5e3332994af978bceea1f1cb77c629d0c0f72c4ec339a5877c92dde8f2": {
+      "room_id": "scene0474",
+      "axis": "side-only",
+      "status": "selected"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# 2026-11-23T18:26:26Z python -m mvp.explain.revsi_heading --selftest
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+/shared/workspace/povejmo/math/projects/mvp/.worktrees/interpretability/.venv/lib/python3.10/site-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 12090). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+/shared/workspace/povejmo/math/projects/mvp/.worktrees/interpretability/.venv/lib/python3.10/site-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/shared/workspace/povejmo/math/projects/mvp/.worktrees/interpretability/.venv/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+selftest passed: per-row sequences, masked subspace and whole-state edits at two layers, shared-prefix and identity edits
+
+real	0m16.829s
+user	0m35.945s
+sys	0m4.244s
+exit 0
+# python -m mvp.explain.revsi_colour --selftest
+selftest passed: attention row of a query against the explicit softmax, with and without cached keys
+exit 0

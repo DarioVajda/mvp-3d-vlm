@@ -1,0 +1,147 @@
+2B_v9_fmix_lora_s1 qend   res@0  LR a 10 loss 0.694 bal 0.485  FB a 10 loss 0.721 bal 0.480
+2B_v9_fmix_lora_s1 qend   res@1  LR a 10 loss 0.693 bal 0.497  FB a 1 loss 0.691 bal 0.559
+2B_v9_fmix_lora_s1 qend   res@2  LR a 10 loss 0.693 bal 0.505  FB a 10 loss 0.708 bal 0.547
+2B_v9_fmix_lora_s1 qend   res@3  LR a 10 loss 0.693 bal 0.515  FB a 10 loss 0.717 bal 0.511
+2B_v9_fmix_lora_s1 qend   res@4  LR a 10 loss 0.693 bal 0.508  FB a 10 loss 0.723 bal 0.457
+2B_v9_fmix_lora_s1 qend   res@5  LR a 10 loss 0.693 bal 0.505  FB a 10 loss 0.717 bal 0.458
+2B_v9_fmix_lora_s1 qend   res@6  LR a 10 loss 0.693 bal 0.495  FB a 10 loss 0.704 bal 0.523
+2B_v9_fmix_lora_s1 qend   res@7  LR a 10 loss 0.693 bal 0.492  FB a 10 loss 0.703 bal 0.553
+2B_v9_fmix_lora_s1 qend   res@8  LR a 10 loss 0.693 bal 0.531  FB a 1 loss 0.624 bal 0.598
+2B_v9_fmix_lora_s1 qend   res@9  LR a 10 loss 0.693 bal 0.500  FB a 1 loss 0.616 bal 0.583
+2B_v9_fmix_lora_s1 qend   res@10 LR a 10 loss 0.695 bal 0.472  FB a 1 loss 0.552 bal 0.692
+2B_v9_fmix_lora_s1 qend   res@11 LR a 10 loss 0.694 bal 0.482  FB a 1 loss 0.523 bal 0.764
+2B_v9_fmix_lora_s1 qend   res@12 LR a 1 loss 0.690 bal 0.536  FB a 1 loss 0.336 bal 0.851
+2B_v9_fmix_lora_s1 qend   res@13 LR a 0.1 loss 0.580 bal 0.713  FB a 1 loss 0.300 bal 0.862
+2B_v9_fmix_lora_s1 qend   res@14 LR a 0.1 loss 0.505 bal 0.764  FB a 1 loss 0.289 bal 0.888
+2B_v9_fmix_lora_s1 qend   res@15 LR a 0.1 loss 0.439 bal 0.800  FB a 1 loss 0.282 bal 0.891
+2B_v9_fmix_lora_s1 qend   res@16 LR a 0.1 loss 0.450 bal 0.787  FB a 1 loss 0.284 bal 0.880
+2B_v9_fmix_lora_s1 qend   res@17 LR a 0.1 loss 0.456 bal 0.797  FB a 1 loss 0.292 bal 0.882
+2B_v9_fmix_lora_s1 qend   res@18 LR a 0.1 loss 0.465 bal 0.779  FB a 1 loss 0.293 bal 0.880
+2B_v9_fmix_lora_s1 qend   res@19 LR a 0.1 loss 0.461 bal 0.790  FB a 1 loss 0.307 bal 0.865
+2B_v9_fmix_lora_s1 qend   res@20 LR a 0.1 loss 0.465 bal 0.772  FB a 1 loss 0.311 bal 0.864
+2B_v9_fmix_lora_s1 qend   res@21 LR a 0.1 loss 0.467 bal 0.774  FB a 1 loss 0.314 bal 0.856
+2B_v9_fmix_lora_s1 qend   res@22 LR a 0.1 loss 0.467 bal 0.774  FB a 1 loss 0.307 bal 0.862
+2B_v9_fmix_lora_s1 qend   res@23 LR a 0.1 loss 0.482 bal 0.764  FB a 1 loss 0.320 bal 0.850
+2B_v9_fmix_lora_s1 preopt res@0  LR a 10 loss 0.693 bal 0.503  FB a 10 loss 0.717 bal 0.486
+2B_v9_fmix_lora_s1 preopt res@1  LR a 10 loss 0.693 bal 0.485  FB a 10 loss 0.715 bal 0.473
+2B_v9_fmix_lora_s1 preopt res@2  LR a 10 loss 0.693 bal 0.485  FB a 10 loss 0.708 bal 0.586
+2B_v9_fmix_lora_s1 preopt res@3  LR a 10 loss 0.693 bal 0.485  FB a 10 loss 0.722 bal 0.568
+2B_v9_fmix_lora_s1 preopt res@4  LR a 10 loss 0.693 bal 0.497  FB a 10 loss 0.718 bal 0.569
+2B_v9_fmix_lora_s1 preopt res@5  LR a 10 loss 0.693 bal 0.515  FB a 10 loss 0.717 bal 0.572
+2B_v9_fmix_lora_s1 preopt res@6  LR a 10 loss 0.693 bal 0.526  FB a 10 loss 0.718 bal 0.590
+2B_v9_fmix_lora_s1 preopt res@7  LR a 10 loss 0.693 bal 0.531  FB a 10 loss 0.719 bal 0.581
+2B_v9_fmix_lora_s1 preopt res@8  LR a 10 loss 0.693 bal 0.523  FB a 10 loss 0.714 bal 0.597
+2B_v9_fmix_lora_s1 preopt res@9  LR a 10 loss 0.693 bal 0.533  FB a 10 loss 0.713 bal 0.605
+2B_v9_fmix_lora_s1 preopt res@10 LR a 10 loss 0.693 bal 0.510  FB a 10 loss 0.709 bal 0.564
+2B_v9_fmix_lora_s1 preopt res@11 LR a 10 loss 0.693 bal 0.490  FB a 10 loss 0.697 bal 0.611
+2B_v9_fmix_lora_s1 preopt res@12 LR a 10 loss 0.693 bal 0.474  FB a 1 loss 0.659 bal 0.660
+2B_v9_fmix_lora_s1 preopt res@13 LR a 0.1 loss 0.645 bal 0.613  FB a 1 loss 0.367 bal 0.825
+2B_v9_fmix_lora_s1 preopt res@14 LR a 0.01 loss 0.576 bal 0.723  FB a 0.1 loss 0.308 bal 0.870
+2B_v9_fmix_lora_s1 preopt res@15 LR a 0.1 loss 0.423 bal 0.831  FB a 0.1 loss 0.282 bal 0.890
+2B_v9_fmix_lora_s1 preopt res@16 LR a 0.1 loss 0.432 bal 0.803  FB a 1 loss 0.289 bal 0.879
+2B_v9_fmix_lora_s1 preopt res@17 LR a 0.1 loss 0.437 bal 0.808  FB a 1 loss 0.299 bal 0.868
+2B_v9_fmix_lora_s1 preopt res@18 LR a 0.1 loss 0.440 bal 0.800  FB a 1 loss 0.299 bal 0.871
+2B_v9_fmix_lora_s1 preopt res@19 LR a 0.01 loss 0.421 bal 0.803  FB a 0.1 loss 0.294 bal 0.887
+2B_v9_fmix_lora_s1 preopt res@20 LR a 0.1 loss 0.426 bal 0.813  FB a 0.1 loss 0.301 bal 0.877
+2B_v9_fmix_lora_s1 preopt res@21 LR a 0.1 loss 0.429 bal 0.813  FB a 1 loss 0.310 bal 0.868
+2B_v9_fmix_lora_s1 preopt res@22 LR a 0.1 loss 0.448 bal 0.790  FB a 0.1 loss 0.307 bal 0.867
+2B_v9_fmix_lora_s1 preopt res@23 LR a 0.01 loss 0.463 bal 0.790  FB a 0.1 loss 0.317 bal 0.856
+{
+ "site": {
+  "family": "qend",
+  "layer": 15,
+  "a": {
+   "LR": 0.1,
+   "FB": 1.0
+  },
+  "cv": {
+   "LR": {
+    "loss": 0.4390804034871566,
+    "bal_acc": 0.8,
+    "auc": 0.8848652202498356,
+    "recall_pos": 0.7538461538461538,
+    "recall_neg": 0.8461538461538461,
+    "pair_order": 0.8615384615384616
+   },
+   "FB": {
+    "loss": 0.2819092728477202,
+    "bal_acc": 0.8905336257309941,
+    "auc": 0.9608308966861598,
+    "recall_pos": 0.9269005847953217,
+    "recall_neg": 0.8541666666666666
+   }
+  },
+  "cv_bal_acc_ci": {
+   "LR": [
+    0.8,
+    0.7486314830792828,
+    0.8483489176380171
+   ],
+   "FB": [
+    0.8905336257309941,
+    0.8040002638986629,
+    0.9633177028101803
+   ]
+  },
+  "fb_own_best": {
+   "layer": 15,
+   "a": 1.0,
+   "cv": {
+    "loss": 0.2819092728477202,
+    "bal_acc": 0.8905336257309941,
+    "auc": 0.9608308966861598,
+    "recall_pos": 0.9269005847953217,
+    "recall_neg": 0.8541666666666666
+   }
+  }
+ },
+ "comparison": {
+  "family": "preopt",
+  "layer": 19,
+  "a": {
+   "LR": 0.01,
+   "FB": 0.1
+  },
+  "cv": {
+   "LR": {
+    "loss": 0.4206881650239176,
+    "bal_acc": 0.8025641025641026,
+    "auc": 0.8969362261669954,
+    "recall_pos": 0.8051282051282052,
+    "recall_neg": 0.8,
+    "pair_order": 0.8666666666666667
+   },
+   "FB": {
+    "loss": 0.29432189828269006,
+    "bal_acc": 0.8874269005847953,
+    "auc": 0.9626583820662769,
+    "recall_pos": 0.9415204678362573,
+    "recall_neg": 0.8333333333333334
+   }
+  },
+  "cv_bal_acc_ci": {
+   "LR": [
+    0.8025641025641026,
+    0.75,
+    0.8536601582771146
+   ],
+   "FB": [
+    0.8874269005847953,
+    0.8176800376589701,
+    0.9492870974942798
+   ]
+  },
+  "fb_own_best": {
+   "layer": 15,
+   "a": 0.1,
+   "cv": {
+    "loss": 0.28163466487707123,
+    "bal_acc": 0.8903508771929824,
+    "auc": 0.966922514619883,
+    "recall_pos": 0.9473684210526315,
+    "recall_neg": 0.8333333333333334
+   }
+  }
+ }
+}
+frozen: /shared/workspace/povejmo/math/projects/mvp/.worktrees/interpretability/results/revsi/readouts/2B_v9_fmix_lora_s1/question_selection.json

@@ -1,0 +1,448 @@
+{
+ "run": "2B_v10_xa3_qknu_s0",
+ "questions": [
+  1107,
+  1252,
+  1179,
+  3678,
+  3584,
+  2482
+ ],
+ "tolerance": {
+  "hard": 0,
+  "logit": 0.05,
+  "tensor": 0.02
+ },
+ "passed": true,
+ "failed": [],
+ "checks": {
+  "repeat/run": {
+   "kind": "logit",
+   "n": 60,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off"
+  },
+  "repeat/geometry_tensor": {
+   "kind": "tensor",
+   "n": 72,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: donor3 layer 2"
+  },
+  "repeat/geometry_recomputed": {
+   "kind": "logit",
+   "n": 24,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: donor3"
+  },
+  "repeat/forward_only_record": {
+   "kind": "logit",
+   "n": 30,
+   "nonzero": 30,
+   "nan": 0,
+   "max": 5.7220458984375e-06,
+   "worst": "1252: clean"
+  },
+  "self/mix_all_layers": {
+   "kind": "logit",
+   "n": 30,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off"
+  },
+  "self/mlp_all_layers": {
+   "kind": "logit",
+   "n": 30,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off"
+  },
+  "self/mixh_all_layers": {
+   "kind": "logit",
+   "n": 30,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off"
+  },
+  "self/res_all_layers": {
+   "kind": "logit",
+   "n": 30,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off"
+  },
+  "self/fuse_all_layers": {
+   "kind": "logit",
+   "n": 30,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off"
+  },
+  "self/fusion_all_layers": {
+   "kind": "logit",
+   "n": 24,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: donor3"
+  },
+  "self/xah_all_layers": {
+   "kind": "logit",
+   "n": 24,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: donor3"
+  },
+  "self/single_site": {
+   "kind": "logit",
+   "n": 288,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: donor1 res@11 last"
+  },
+  "joint_fuse/fuse": {
+   "kind": "logit",
+   "n": 66,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off<-donor3"
+  },
+  "joint_fuse/fuse_residual_state": {
+   "kind": "tensor",
+   "n": 660,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off<-donor3 res@19"
+  },
+  "joint_fuse/fusion": {
+   "kind": "logit",
+   "n": 36,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor3"
+  },
+  "joint_fuse/fusion_residual_state": {
+   "kind": "tensor",
+   "n": 360,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor3 res@19"
+  },
+  "joint_fuse/xah": {
+   "kind": "logit",
+   "n": 36,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor3"
+  },
+  "joint_fuse/xah_residual_state": {
+   "kind": "tensor",
+   "n": 360,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor3 res@19"
+  },
+  "heads_parent/projection_of_stored_heads": {
+   "kind": "tensor",
+   "n": 720,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off layer 23"
+  },
+  "heads_parent/projection_of_stored_xa_heads": {
+   "kind": "tensor",
+   "n": 72,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: donor3 layer 2"
+  },
+  "batch/rows_of_a_baseline_agree": {
+   "kind": "logit",
+   "n": 30,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off"
+  },
+  "batch_size/baseline_against_one_row": {
+   "kind": "info",
+   "n": 30,
+   "nonzero": 30,
+   "nan": 0,
+   "max": 7.62939453125e-06,
+   "worst": "3584: donor1"
+  },
+  "heads_parent/all_heads_against_mixer": {
+   "kind": "logit",
+   "n": 864,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor3 layer 23"
+  },
+  "batch/unpatched_rows_equal_baseline": {
+   "kind": "logit",
+   "n": 48,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: subsets"
+  },
+  "heads_parent/fusion_module_against_fuse": {
+   "kind": "logit",
+   "n": 108,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor3 layer 2"
+  },
+  "heads_parent/all_xa_heads_against_fuse": {
+   "kind": "logit",
+   "n": 108,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor3 layer 2"
+  },
+  "hook/selected_equal_source": {
+   "kind": "hard",
+   "n": 456,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor1 batch mlp@11"
+  },
+  "hook/others_untouched": {
+   "kind": "hard",
+   "n": 444,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor1 batch mlp@11"
+  },
+  "hook/received_equals_stored_recipient": {
+   "kind": "tensor",
+   "n": 324,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor1 fuse@2 row 0"
+  },
+  "hook/first_fuse_gives_source_state": {
+   "kind": "tensor",
+   "n": 12,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor1"
+  },
+  "batch/row_alone_in_the_batch": {
+   "kind": "logit",
+   "n": 60,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor1 row 5 mix@10"
+  },
+  "batch_size/row_against_pass_of_one_row": {
+   "kind": "info",
+   "n": 60,
+   "nonzero": 55,
+   "nan": 0,
+   "max": 5.7220458984375e-06,
+   "worst": "2482: clean<-donor1 row 0 mix@10"
+  },
+  "prefix/stored_system_positions": {
+   "kind": "tensor",
+   "n": 1968,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off mlp@23"
+  },
+  "prefix/stored_layer0_all_positions": {
+   "kind": "tensor",
+   "n": 72,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off mlp@0"
+  },
+  "prefix/system_patch_changes_nothing": {
+   "kind": "logit",
+   "n": 36,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean"
+  },
+  "joint_fuse/empty_subset_is_recipient": {
+   "kind": "logit",
+   "n": 36,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor3"
+  },
+  "joint_fuse/full_subset_is_source": {
+   "kind": "logit",
+   "n": 36,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: clean<-donor3"
+  },
+  "sources/unchanged": {
+   "kind": "hard",
+   "n": 2604,
+   "nonzero": 0,
+   "nan": 0,
+   "max": 0.0,
+   "worst": "2482: off mlp@23"
+  }
+ },
+ "timing": [
+  {
+   "batch": 1,
+   "patched_passes": 168,
+   "seconds": 21.080423593521118,
+   "seconds_per_patched_pass": 0.12547871186619713,
+   "peak_gb": 31.066612243652344,
+   "max_logit_difference_from_batch_1": 0.0,
+   "mean_logit_difference_from_batch_1": 0.0
+  },
+  {
+   "batch": 2,
+   "patched_passes": 168,
+   "seconds": 18.16985583305359,
+   "seconds_per_patched_pass": 0.10815390376817613,
+   "peak_gb": 31.456567764282227,
+   "max_logit_difference_from_batch_1": 7.62939453125e-06,
+   "mean_logit_difference_from_batch_1": 1.752187358761148e-06
+  },
+  {
+   "batch": 4,
+   "patched_passes": 168,
+   "seconds": 16.81568741798401,
+   "seconds_per_patched_pass": 0.10009337748800005,
+   "peak_gb": 32.19705247879028,
+   "max_logit_difference_from_batch_1": 7.62939453125e-06,
+   "mean_logit_difference_from_batch_1": 1.752187358761148e-06
+  },
+  {
+   "batch": 8,
+   "patched_passes": 168,
+   "seconds": 16.102128505706787,
+   "seconds_per_patched_pass": 0.09584600301015944,
+   "peak_gb": 33.99240493774414,
+   "max_logit_difference_from_batch_1": 7.62939453125e-06,
+   "mean_logit_difference_from_batch_1": 1.752187358761148e-06
+  },
+  {
+   "batch": 16,
+   "patched_passes": 168,
+   "seconds": 16.658370971679688,
+   "seconds_per_patched_pass": 0.09915697006952195,
+   "peak_gb": 40.85857343673706,
+   "max_logit_difference_from_batch_1": 7.62939453125e-06,
+   "mean_logit_difference_from_batch_1": 1.752187358761148e-06
+  },
+  {
+   "batch": 32,
+   "patched_passes": 168,
+   "seconds": 18.04977583885193,
+   "seconds_per_patched_pass": 0.10743914189792815,
+   "peak_gb": 54.55423164367676,
+   "max_logit_difference_from_batch_1": 1.1444091796875e-05,
+   "mean_logit_difference_from_batch_1": 2.380401383561548e-06
+  }
+ ],
+ "cache": {
+  "1107": {
+   "seconds_load_and_preprocess_videos": 23.41368556022644,
+   "seconds_vision_tower": 0.5083620548248291,
+   "seconds_geometry_clean_and_donors": 2.9364500045776367,
+   "seconds_record_runs": 1.2454147338867188,
+   "record_runs": 5,
+   "stored_sites_per_run": 88,
+   "stored_gb": 16.60358428955078
+  },
+  "1252": {
+   "seconds_load_and_preprocess_videos": 15.24805998802185,
+   "seconds_vision_tower": 0.0951836109161377,
+   "seconds_geometry_clean_and_donors": 2.5025670528411865,
+   "seconds_record_runs": 0.7471742630004883,
+   "record_runs": 5,
+   "stored_sites_per_run": 88,
+   "stored_gb": 16.5582275390625
+  },
+  "1179": {
+   "seconds_load_and_preprocess_videos": 11.36550784111023,
+   "seconds_vision_tower": 0.09534692764282227,
+   "seconds_geometry_clean_and_donors": 2.506314992904663,
+   "seconds_record_runs": 0.617239236831665,
+   "record_runs": 5,
+   "stored_sites_per_run": 88,
+   "stored_gb": 16.60358428955078
+  },
+  "3678": {
+   "seconds_load_and_preprocess_videos": 16.0742609500885,
+   "seconds_vision_tower": 0.09220099449157715,
+   "seconds_geometry_clean_and_donors": 2.4846487045288086,
+   "seconds_record_runs": 0.6693463325500488,
+   "record_runs": 5,
+   "stored_sites_per_run": 88,
+   "stored_gb": 16.62860870361328
+  },
+  "3584": {
+   "seconds_load_and_preprocess_videos": 19.306599855422974,
+   "seconds_vision_tower": 0.09904026985168457,
+   "seconds_geometry_clean_and_donors": 2.4854347705841064,
+   "seconds_record_runs": 0.6733906269073486,
+   "record_runs": 5,
+   "stored_sites_per_run": 88,
+   "stored_gb": 16.62860870361328
+  },
+  "2482": {
+   "seconds_load_and_preprocess_videos": 13.877461671829224,
+   "seconds_vision_tower": 0.10770177841186523,
+   "seconds_geometry_clean_and_donors": 2.4959957599639893,
+   "seconds_record_runs": 0.6101164817810059,
+   "record_runs": 5,
+   "stored_sites_per_run": 88,
+   "stored_gb": 16.5582275390625
+  }
+ },
+ "seconds_per_question": {
+  "1107": 227.1563277244568,
+  "1252": 104.69584918022156,
+  "1179": 100.63686442375183,
+  "3678": 105.2789978981018,
+  "3584": 108.94648575782776,
+  "2482": 102.79049682617188
+ },
+ "peak_gb_checks": 37.1292290687561,
+ "gpu": "NVIDIA B200",
+ "host": "ixb4",
+ "code_rev": "fc365fdbb92adc3beec957956f5c2799f081b8a4"
+}
