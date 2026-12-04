@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceTimeVLM: Enhancing 3D Spatial Reasoning in Vision-Language Models</title>
+  <meta name="description" content="SpaceTimeVLM gives a video language model explicit 3D cues from a frozen VGGT encoder, through aligned cross-attention or through a scene sheet in the prompt.">
+  <link rel="icon" href="static/images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script src="static/js/main.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="#top"><img src="static/images/logo.svg" alt="">SpaceTimeVLM</a>
+    <nav aria-label="Sections">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#demos">Examples</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Title block -->
+  <section class="hero">
+    <div class="container">
+      <img class="logo" src="static/images/logo.svg" alt="SpaceTimeVLM logo">
+      <h1><span class="name">SpaceTimeVLM</span>: Enhancing 3D Spatial Reasoning in Vision-Language Models</h1>
+      <!-- Authors and order as on the title slide of the group's project presentation. -->
+      <div class="authors">
+        <span>Tamara Grujicic</span>
+        <span>Nicolas Ramos Fernandez</span>
+        <span>Vera Prohaska</span>
+        <span>Dario Vajda</span>
+      </div>
+      <div class="affil">University of Cambridge</div>
+      <div class="venue">Machine Visual Perception (L335) group project</div>
+      <div class="buttons">
+        <!-- TODO: link the paper / report PDF (or arXiv) once it is public. -->
+        <a class="btn pending" href="#" title="Coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper
+        </a>
+        <a class="btn" href="https://github.com/DarioVajda/mvp-3d-vlm" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg>Code
+        </a>
+        <a class="btn" href="https://huggingface.co/collections/DarioVajda/spacetimevlm-6b0c4bc86e3219e3f333b3d4" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5M12 12 3 7m9 5v10"/></svg>Models
+        </a>
+        <a class="btn" href="https://huggingface.co/datasets/DarioVajda/SpaceTimeVLM-500K" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Data
+        </a>
+        <a class="btn" href="https://huggingface.co/spaces/vtwo/SpaceTimeVLM" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>Demo
+        </a>
+        <!-- TODO: link the recorded talk once it is hosted (e.g. YouTube). -->
+        <a class="btn pending" href="#" title="Coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Talk
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser -->
+  <section class="teaser" style="padding-top: 8px;">
+    <div class="container">
+      <figure class="framed">
+        <img src="static/images/architecture.jpg" width="1760" height="755" alt="SpaceTimeVLM architecture: video frames go to a frozen VGGT-1B and to Qwen3.5's frozen visual encoder. VGGT blocks 11, 17 and 23 feed three trainable aligned cross-attention modules placed after decoder layers 0, 1 and 2 of Qwen3.5, which is fine-tuned with LoRA.">
+        <figcaption><b>SpaceTimeVLM.</b> A frozen VGGT-1B reconstructs the scene from the same frames the VLM sees. Its blocks 11, 17 and 23 are read by trainable aligned cross-attention modules after decoder layers 0, 1 and 2 of Qwen3.5, which is fine-tuned with LoRA.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section id="abstract" class="abstract alt">
+    <div class="narrow">
+      <h2>Abstract</h2>
+      <p>Small open vision-language models still struggle with questions about the 3D layout of a scene seen in a video: where one object lies relative to another from a given viewpoint, how far apart two objects are, how large a room is. We ask whether explicit 3D cues from a frozen reconstruction model, VGGT-1B, can close part of this gap cheaply, and compare two ways of delivering them. The first trains nothing: SAM&nbsp;3 masks, VGGT geometry and a tracker turn the objects a question names into a <strong>scene sheet</strong>, a short table of 3D positions and sizes in metres that is written into the prompt. The second, <strong>SpaceTimeVLM</strong>, lets the visual tokens of Qwen3.5 read VGGT features through an aligned cross-attention with 3D positional encodings, trained together with LoRA adapters.</p>
+      <p>Across six spatial benchmarks, SpaceTimeVLM-35B-A3B has the highest average of the compared models (66.95), and SpaceTimeVLM-9B scores 73.29 on VSI-Bench. Controlled ablations on Qwen3.5-2B show that most of the gain comes from training data: geometry adds about 3 points over a LoRA-only control, cross-attention and additive fusion are within noise of each other, and removing the 3D positional encodings costs 3.2 points. A correct scene sheet with pairwise relations lifts zero-shot Qwen3.5-2B on VSI-Bench from 43.3 to 61.3, while the sheet our pipeline builds from the video costs points, so a sheet is only as useful as it is accurate. We release four models, the 500K-question training mix and a demo.</p>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section id="method">
+    <div class="container">
+      <h2>Two ways to give a VLM 3D cues</h2>
+      <p class="lead">Both routes start from the same frozen 3D reconstruction model, VGGT-1B, run on the frames the VLM sees. One feeds its features into the language model and trains the connection; the other turns its geometry into text and trains nothing.</p>
+
+      <div class="two-col" style="margin-top: 28px;">
+        <div class="card">
+          <span class="tag">Trained</span>
+          <h3 style="margin-top: 0;">SpaceTimeVLM: aligned cross-attention</h3>
+          <ol class="steps">
+            <li>Qwen3.5's vision encoder turns each frame into visual tokens, one per 28&nbsp;&times;&nbsp;28&nbsp;px cell.</li>
+            <li>VGGT-1B runs on the same frames. Its point head gives a 3D point per pixel, averaged per cell, so every visual token gets a position in the scene.</li>
+            <li>After decoder layers 0, 1 and 2, every visual token attends over the geometry tokens of all frames (VGGT layers 11, 17 and 23), with a rotary embedding on (frame,&nbsp;x,&nbsp;y,&nbsp;z) and a learned 3D-distance bias. The result is added to the visual token.</li>
+          </ol>
+          <p class="note">The language model is fine-tuned with LoRA (rank 64), the mergers and cross-attention are trained from scratch, and VGGT stays frozen. The released models are trained on a 500K question-answer mix of spatial and general video data.</p>
+        </div>
+        <div class="card">
+          <span class="tag">No training</span>
+          <h3 style="margin-top: 0;">Scene sheets: 3D cues as text</h3>
+          <p>For each question, a scene sheet lists the objects the question names, each with its 3D centre and size in metres, between the video and the question. Optional relations add the closest-point distances between the named objects.</p>
+          <ul>
+            <li><strong>Pipeline sheets</strong> are built from what a model can see, on the 16 frames the VLM sees.</li>
+            <li><strong>Gold sheets</strong> come from VSI-Bench's labelled 3D boxes and serve as an upper bound.</li>
+          </ul>
+          <p class="note">Metric scale comes from typical object sizes, the room's height and door heights, never from the gold labels.</p>
+        </div>
+      </div>
+
+      <figure class="framed">
+        <img src="static/images/scene_sheet_pipeline.jpg" width="1760" height="595" alt="Scene sheet pipeline: video and question, then SAM 3 masks for the objects named in the question, lift to 3D with VGGT, track the objects across frames, convert to a space-time scene sheet, and add it to the prompt of Qwen3.5-2B, which gives the answer.">
+        <figcaption><b>Scene sheet pipeline.</b> SAM&nbsp;3 segments the objects the question names, VGGT lifts them to 3D, a tracker links them across frames, and the result is written as a table into the prompt of Qwen3.5-2B.</figcaption>
+      </figure>
+
+      <div class="two-col">
+        <figure class="framed" style="margin-top: 0;">
+          <img src="static/images/vggt_points.jpg" width="1540" height="660" alt="Left: the first frame of a video, showing a poster on a wooden floor. Right: a top view of VGGT's point cloud of the scene with the camera path coloured from purple to yellow over time and the patch points of the first frame marked.">
+          <figcaption><b>What VGGT provides.</b> One frame (left) and a top view of VGGT's reconstruction (right), with the camera path from purple to yellow and the 3D points of the first frame's patches. The scale is arbitrary, so metric answers need a separate scale source.</figcaption>
+        </figure>
+        <div>
+          <p style="margin-bottom: 8px;"><strong>A gold scene sheet</strong> for VSI-Bench question 706, as the model receives it after the video:</p>
+<pre class="prompt">These are frames of a video.
+Scene sheet. Positions x, y, z are object centres in metres,
+with the z axis pointing up. size_x, size_y and size_z are each
+object's extent along x, y and z, in metres.
+id,label,x,y,z,size_x,size_y,size_z
+dishwasher_1,dishwasher,-4.429,-1.033,-0.569,0.581,0.631,0.908
+refrigerator_1,refrigerator,-2.070,-1.531,-0.095,0.694,0.647,1.857
+Measuring from the closest point of each object, what is the
+distance between the dishwasher and the refrigerator (in meters)?
+Please answer the question using a single word or phrase.</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="alt">
+    <div class="container">
+      <h2>Results</h2>
+      <p class="lead">SpaceTimeVLM is evaluated on six spatial benchmarks: VSI-Bench, MMSI-Bench, MindCube, ViewSpatial, SITE and CV-Bench. Scene sheets are evaluated zero-shot with Qwen3.5-2B on VSI-Bench.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num">66.95</div>
+          <div class="what">Six-benchmark average</div>
+          <div class="sub">SpaceTimeVLM-35B-A3B, highest of the compared models</div>
+        </div>
+        <div class="stat">
+          <div class="num">73.29</div>
+          <div class="what">VSI-Bench overall</div>
+          <div class="sub">SpaceTimeVLM-9B, 32 frames</div>
+        </div>
+        <div class="stat">
+          <div class="num">43.3 &rarr; 61.3</div>
+          <div class="what">VSI-Bench, no training</div>
+          <div class="sub">Qwen3.5-2B, video only vs + gold sheet and relations</div>
+        </div>
+      </div>
+
+      <h3>Comparison across six spatial benchmarks</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Avg.</th><th scope="col">VSI-Bench</th><th scope="col">MMSI-Bench</th><th scope="col">MindCube</th><th scope="col">ViewSpatial</th><th scope="col">SITE</th><th scope="col">CV-Bench</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th colspan="8" scope="colgroup">Base models</th></tr>
+            <tr><th scope="row">Qwen2.5-VL-7B</th><td>40.31</td><td>29.30</td><td>26.80</td><td>36.00</td><td>36.80</td><td>37.60</td><td>75.40</td></tr>
+            <tr><th scope="row">Qwen3-VL-8B</th><td>47.73</td><td>57.90</td><td>28.80</td><td>29.80</td><td>39.00</td><td>45.80</td><td>85.10</td></tr>
+            <tr><th scope="row">Qwen3.5-2B</th><td>42.83</td><td>45.72</td><td>26.30</td><td>34.86</td><td>36.28</td><td>31.45</td><td>82.34</td></tr>
+            <tr><th scope="row">Qwen3.5-4B</th><td>50.36</td><td>53.00</td><td>31.80</td><td>44.67</td><td>40.22</td><td>45.36</td><td>87.11</td></tr>
+            <tr><th scope="row">Qwen3.5-9B</th><td>52.87</td><td>60.80</td><td>31.90</td><td>44.10</td><td>44.07</td><td>48.27</td><td>88.06</td></tr>
+            <tr><th scope="row">Qwen3.5-35B-A3B</th><td>55.18</td><td>63.79</td><td class="second">34.60</td><td>39.81</td><td>47.79</td><td>56.09</td><td class="best">89.01</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="group"><th colspan="8" scope="colgroup">Spatial and 3D-aware models</th></tr>
+            <tr><th scope="row">Cambrian-S-7B</th><td>47.28</td><td>67.50</td><td>25.80</td><td>39.60</td><td>40.90</td><td>33.00</td><td>76.90</td></tr>
+            <tr><th scope="row">VLM-3R-7B</th><td>45.40</td><td>60.90</td><td>27.90</td><td>40.00</td><td>40.50</td><td>31.30</td><td>71.80</td></tr>
+            <tr><th scope="row">VG-LLM-8B</th><td>51.05</td><td>62.20</td><td>30.00</td><td>36.10</td><td>45.80</td><td>50.50</td><td>81.70</td></tr>
+            <tr><th scope="row">GeoThinker-7B</th><td>60.43</td><td>68.50</td><td>31.70</td><td>83.60</td><td>41.90</td><td>54.80</td><td>82.10</td></tr>
+            <tr><th scope="row">GeoThinker-8B</th><td>62.23</td><td>72.60</td><td>30.90</td><td>83.00</td><td>45.90</td><td>55.90</td><td>85.10</td></tr>
+            <tr><th scope="row">DK-VLM-7B</th><td>60.84</td><td>69.42</td><td>29.95</td><td>83.81</td><td>44.98</td><td class="second">57.47</td><td>79.38</td></tr>
+            <tr><th scope="row">DK-VLM-8B</th><td>64.09</td><td class="best">74.33</td><td>30.79</td><td>83.83</td><td class="second">51.25</td><td class="best">59.81</td><td>84.52</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="group"><th colspan="8" scope="colgroup">Ours</th></tr>
+            <tr class="ours"><th scope="row">SpaceTimeVLM-2B</th><td>57.85</td><td>69.22</td><td>27.40</td><td>90.95</td><td>46.44</td><td>34.40</td><td>78.67</td></tr>
+            <tr class="ours"><th scope="row">SpaceTimeVLM-4B</th><td>61.94</td><td>71.97</td><td>30.60</td><td>92.57</td><td>47.23</td><td>44.74</td><td>84.54</td></tr>
+            <tr class="ours"><th scope="row">SpaceTimeVLM-9B</th><td class="second">64.50</td><td class="second">73.29</td><td>32.20</td><td class="second">94.19</td><td>49.66</td><td>50.56</td><td>87.08</td></tr>
+            <tr class="ours"><th scope="row">SpaceTimeVLM-35B-A3B</th><td class="best">66.95</td><td>73.22</td><td class="best">35.90</td><td class="best">94.95</td><td class="best">53.77</td><td>55.54</td><td class="second">88.31</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Scores in %; higher is better. Avg. is the mean of the six overall scores. <strong style="color: var(--best);">Bold</strong> and <u>underlined</u> mark the best and second-best result in each column. SpaceTimeVLM's VSI-Bench scores use 32 frames.</p>
+
+      <h3>Ablations on Qwen3.5-2B</h3>
+      <p>Every trained row uses the same base model, frozen VGGT-1B, the same data and the same schedule (5,750 steps plus a 750-step decay), so only the listed change differs. Trained rows are the mean &plusmn; standard deviation over 3 seeds; the zero-shot row is a single evaluation. Differences are against the full model.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Setting</th><th scope="col" class="left">Variant</th><th scope="col">VSI-Bench (32 frames)</th><th scope="col">&Delta;</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ours"><th scope="row">Full model</th><th scope="row">Aligned cross-attention, 3D RoPE + 3D distance bias, VGGT 11/17/23 into layers 0/1/2</th><td class="best">70.1 &plusmn; 0.8</td><td>&ndash;</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Training</th><th scope="row">No training (zero-shot)</th><td>45.7</td><td class="neg">&minus;24.4</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row" rowspan="3">Fusion method</th><th scope="row">No geometry (LoRA only)</th><td>67.0 &plusmn; 0.7</td><td class="neg">&minus;3.1</td></tr>
+            <tr><th scope="row">Additive (SpatialStack-style)</th><td>69.8 &plusmn; 0.2</td><td>&minus;0.3</td></tr>
+            <tr><th scope="row">Flamingo-style (Perceiver resampler + cross-attention)</th><td>66.7 &plusmn; 0.8</td><td class="neg">&minus;3.4</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row" rowspan="4">Position cues</th><th scope="row">Without 3D RoPE</th><td>69.8 &plusmn; 0.7</td><td>&minus;0.2</td></tr>
+            <tr><th scope="row">Without distance bias</th><td>69.1 &plusmn; 0.9</td><td>&minus;1.0</td></tr>
+            <tr><th scope="row">Without both</th><td>66.8 &plusmn; 0.7</td><td class="neg">&minus;3.2</td></tr>
+            <tr><th scope="row">2D grid (frame, row, column)</th><td>69.9 &plusmn; 0.4</td><td>&minus;0.2</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row">Queries</th><th scope="row">Visual + text tokens</th><td>70.0 &plusmn; 0.4</td><td>&minus;0.1</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="row" rowspan="2">Injection layers</th><th scope="row">Late (6, 10, 14)</th><td>69.9 &plusmn; 0.8</td><td>&minus;0.2</td></tr>
+            <tr><th scope="row">Early + late (0, 1, 2, 6, 10, 14)</th><td>70.0 &plusmn; 1.2</td><td>&minus;0.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Takeaways: fine-tuning brings about 21 points, geometry about 3 more; cross-attention and additive fusion are within noise; dropping both 3D position cues costs as much as dropping geometry.</p>
+
+      <h3>Scene sheets, zero-shot (Qwen3.5-2B, 16 frames)</h3>
+      <p>All runs use the same 5,125 analysed VSI-Bench questions, greedy decoding and a final-answer prompt. The overall score is the mean of the 8 task scores.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Condition</th><th scope="col">Overall</th><th scope="col">Without counting</th><th scope="col">Input tokens (median)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Video only</th><td>43.3</td><td>43.8</td><td>2,546</td></tr>
+            <tr><th scope="row">+ gold sheet</th><td>48.9</td><td>41.8</td><td>2,738</td></tr>
+            <tr class="ours"><th scope="row">+ gold sheet + relations</th><td class="best">61.3</td><td class="best">56.0</td><td>2,762</td></tr>
+            <tr><th scope="row">Gold sheet only (no video)</th><td>39.8</td><td>31.5</td><td>257</td></tr>
+            <tr><th scope="row">+ pipeline sheet</th><td>37.5</td><td>37.6</td><td>2,924</td></tr>
+            <tr><th scope="row">+ pipeline sheet + relations</th><td>39.8</td><td>40.2</td><td>2,941</td></tr>
+            <tr><th scope="row">Pipeline sheet only (no video)</th><td>29.8</td><td>29.3</td><td>441</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>A correct sheet helps only where it holds the answer.</strong> All of the gold sheet's +5.6 comes from counting (40.1 &rarr; 98.7); relations add another 12.4, all on absolute and relative distance.</li>
+        <li><strong>The pipeline sheet costs 5.8 points</strong>, mostly on object and room size, though its relations raise relative direction from 46.5 to 61.1.</li>
+        <li><strong>The format barely matters.</strong> CSV, Markdown and JSON score the same; plain text scores 1.5 lower. Camera paths do not help.</li>
+        <li><strong>The pipeline's errors</strong>, measured without a model: it finds 78% of the named objects, gets 33% of the counts right, and places objects about half a metre off (median, after alignment to gold).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Analysis -->
+  <section id="analysis">
+    <div class="container">
+      <h2>How does the model use the geometry?</h2>
+      <p class="lead">A mechanistic analysis of SpaceTimeVLM-2B on left/right and front/back questions: where in the network the orientation is decided, and which part of the hidden state carries it.</p>
+      <div class="three-col">
+        <figure class="framed">
+          <img src="static/images/mech_where.png" width="1020" height="750" loading="lazy" alt="Line chart over layers 3 to 19 of the fraction of the effect recovered by patching visual tokens, text tokens, the answer token, or their interaction.">
+          <figcaption><b>Where.</b> Activation patching on 211 questions. The effect sits in the visual tokens up to layer 5, passes through their interaction with the text around layers 7&ndash;10, is carried by the text tokens from layer 11, and reaches the answer token from layer 15.</figcaption>
+        </figure>
+        <figure class="framed">
+          <img src="static/images/mech_when.png" width="1020" height="750" loading="lazy" alt="Bar chart of flip rate per layer reading a mirrored video, for SpaceTimeVLM and a LoRA-only control.">
+          <figcaption><b>When.</b> Flip rate when a single layer reads a mirrored copy of the video. With fusion, 90% of answers flip when layer 7 reads the mirrored video; in the LoRA-only control, 97% flip at layer 11. Mean of two seeds.</figcaption>
+        </figure>
+        <figure class="framed">
+          <img src="static/images/mech_what.png" width="1080" height="750" loading="lazy" alt="Horizontal bar chart of the change in logit toward the swapped heading for five interventions, for left/right and front/back pairs.">
+          <figcaption><b>What.</b> Swapping a fitted subspace <i>Q</i> at the token naming the facing object moves the answer toward the swapped heading (+2.36 left/right, +1.30 front/back). A random subspace, the same subspace with fusion off, or <i>Q</i> at the target token do almost nothing.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qualitative examples -->
+  <section id="demos" class="alt">
+    <div class="container">
+      <h2>Example: swapping the orientation subspace</h2>
+      <p class="lead">One question asked from two viewpoints in the same room, and what happens when part of one run's hidden state is swapped into the other.</p>
+      <div class="tabs" role="tablist" aria-label="Examples">
+        <button role="tab" aria-selected="true" data-demo-tab="pair">1 &middot; The pair</button>
+        <button role="tab" aria-selected="false" data-demo-tab="swap">2 &middot; Swap <i>Q</i></button>
+        <button role="tab" aria-selected="false" data-demo-tab="random">3 &middot; Random control</button>
+      </div>
+      <div class="demo" data-demo-panel="pair">
+        <video src="static/videos/orientation_pair.mp4" poster="static/images/orientation_pair_poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+        <p>Standing by the printer, the refrigerator is front-left when facing the TV and front-right when facing the microwave.</p>
+      </div>
+      <div class="demo" data-demo-panel="swap" hidden>
+        <video src="static/videos/swap_subspace.mp4" poster="static/images/swap_subspace_poster.jpg" muted loop playsinline controls preload="none"></video>
+        <p>Run 1 faces the TV and answers front-left (S&nbsp;=&nbsp;&minus;1.56). Swapping in the layer-9 subspace <i>Q</i> from run 2, which faces the microwave (S&nbsp;=&nbsp;+5.00), flips run 1 to front-right (S&nbsp;=&nbsp;+4.05). S is the log-odds margin between right and left.</p>
+      </div>
+      <div class="demo" data-demo-panel="random" hidden>
+        <video src="static/videos/swap_random.mp4" poster="static/images/swap_random_poster.jpg" muted loop playsinline controls preload="none"></video>
+        <p>Control: a random subspace of the same size, swapped in from run 2, leaves run 1 at front-left (S&nbsp;=&nbsp;&minus;1.60).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section id="bibtex">
+    <div class="narrow">
+      <div class="bib-head">
+        <h2>BibTeX</h2>
+        <button class="copy" id="copy-bibtex" type="button">Copy</button>
+      </div>
+      <!-- TODO: replace with the final citation (venue / arXiv id) once the report is public. -->
+<pre class="bibtex" id="bibtex">@misc{spacetimevlm2026,
+  title  = {SpaceTimeVLM: Enhancing 3D Spatial Reasoning in Vision-Language Models},
+  author = {Grujicic, Tamara and Ramos Fernandez, Nicolas and Prohaska, Vera and Vajda, Dario},
+  year   = {2026},
+  note   = {Machine Visual Perception (L335) project, University of Cambridge}
+}</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>SpaceTimeVLM builds on <a href="https://huggingface.co/Qwen" target="_blank" rel="noopener">Qwen3.5</a> (Apache 2.0) and <a href="https://github.com/facebookresearch/vggt" target="_blank" rel="noopener">VGGT</a>. Because of the VGGT-1B weights, the released models are licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</p>
+    <p>University of Cambridge &middot; Machine Visual Perception (L335), 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>

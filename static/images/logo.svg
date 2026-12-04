@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 290" width="720" height="580">
+<title>SpaceTimeVLM logo</title>
+<defs>
+<linearGradient id="rear" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e3f4df"/><stop offset="1" stop-color="#a8d99e"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#99d38c"/><stop offset="1" stop-color="#d9efd3"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5faf3"/><stop offset="1" stop-color="#c5e5be"/></linearGradient>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round" stroke-width="11">
+<path d="M225 29 Q225 19 236 23 L328 57 Q337 61 337 72 V172 Q337 184 326 180 L225 143 Z" fill="url(#rear)" stroke="#43ad40"/>
+<path d="M169 51 Q169 41 180 45 L282 83 Q291 87 291 98 V205 Q291 217 280 213 L169 172 Z" fill="url(#rear)" stroke="#3ca63b"/>
+<path d="M25 110 L125 65 Q132 62 140 65 L239 102 L150 146 Z" fill="url(#top)" stroke="#166d1c"/>
+<path d="M25 110 L150 146 V270 L35 229 Q25 225 25 214 Z" fill="#f7fbf6" stroke="#166d1c"/>
+<path d="M150 146 L239 102 V218 Q239 225 231 230 L150 270 Z" fill="url(#side)" stroke="#166d1c"/>
+</g>
+<path d="M68 145 Q68 137 75 142 L116 171 Q123 176 116 181 L77 207 Q68 213 68 203 Z" fill="#166d1c"/>
+</svg>
