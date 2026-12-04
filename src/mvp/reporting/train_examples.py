@@ -17,16 +17,10 @@ from PIL import Image, ImageDraw
 
 from mvp.paths import ROOT, TRAIN_ANN, TRAIN_MEDIA
 from mvp.reporting.examples import frame_grid
+from mvp.train.data import task_of
 
 MD = ROOT / "docs" / "training_data_examples.md"
 OUT = ROOT / "docs" / "training_data_examples"  # images
-
-# VLM-3R ScanNet QA has no task field; its questions are VSI-Bench templates, so keywords identify the task
-VLM3R_TASKS = [("route_plan", ["route", "navigate"]), ("room_size", ["size of this room"]),
-               ("abs_distance", ["direct distance", "distance between"]),
-               ("rel_distance", ["closest to", "farthest", "closest"]),
-               ("rel_direction", ["to my left", "left or the right", "left, right", "front-left", "quadrant"]),
-               ("counting", ["how many"]), ("obj_size", ["longest dimension"])]
 
 SPAR_PICKS = [  # (source, task type)
     ("scannet", "distance_prediction_oc"), ("scannet", "obj_spatial_relation_oo_mv"),
@@ -103,8 +97,7 @@ def scannet_section(rng):
     data = json.load(open(TRAIN_ANN / "merged_qa_scannet_train.json"))
     by_task = defaultdict(list)
     for r in data:
-        q = r["conversations"][0]["value"].lower()
-        by_task[next((t for t, keys in VLM3R_TASKS if any(k in q for k in keys)), "other")].append(r)
+        by_task[task_of(r["conversations"][0]["value"])].append(r)
     tasks = sorted(by_task.items(), key=lambda kv: -len(kv[1]))
     (OUT / "vlm3r_tasks.svg").write_text(pie_svg([(t, len(rs)) for t, rs in tasks]))
     md += [f"![Questions per task]({OUT.name}/vlm3r_tasks.svg)", ""]
