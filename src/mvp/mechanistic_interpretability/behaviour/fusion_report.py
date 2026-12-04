@@ -1,4 +1,4 @@
-"""Tables of the forward-only study, from the records of forward_conditions.py. Login node, no model.
+"""Tables of the forward-only study, from the records of fusion_conditions.py. Login node, no model.
 
   Test 1  accuracy of every model on the sampled questions (clean), and the paired differences between models:
           questions that only one of the two models answers correctly, and the accuracy difference
@@ -7,7 +7,12 @@
   Test 3  the anchor/facing swap pairs (pairs.json): the share of pairs with both questions answered correctly.
           Pairs with an entry in the column "exclude" of the pair sheet (--sheet, default pairs_sheet.csv) are left
           out; --all-pairs ignores the column, which reproduces the table of all pairs from a reviewed sheet.
-  Checks  clean and off against the phase 1 records (patch_both.py), and the picks against the benchmark predictions
+          Aligned pairs: when the records of fusion_conditions.py --set aligned exist, every one of them is checked
+          against pairs_aligned.json (prompt hash, options as presented, correct letter, letter -> direction mapping,
+          same video, frames and number of input tokens as the printed question). Only if all of them pass, the pairs
+          marked for option reordering are admitted: the sheet pairs_sheet_aligned_v1.csv is written with their mark
+          cleared, and the table of all pairs with a common option order is reported next to the table as printed.
+  Checks  clean and off against the phase 1 records (patch_tokens.py), and the picks against the benchmark predictions
           of the evaluation (generate) of the same checkpoint
 
 Intervals: 95% percentile bootstrap over videos (--draws resamples of the videos with replacement, seed 0), since the
@@ -17,14 +22,14 @@ The report records how it was made under "provenance": the command, the commit, 
 the fixed inputs (donors, pairs, pair sheet), of the manifest that the job wrote before it ran (manifest/) and of
 every record file read. Two reports are the same analysis of the same records when these agree.
 
-  python -m mvp.explain.forward_report --out results/forward_conditions
-  python -m mvp.explain.forward_report --sheet pairs_sheet_reviewed.csv --report report_reviewed.json     # after the review
-  python -m mvp.explain.forward_report --runs 2B_v10_xa3_qknu_s1 2B_v9_fmix_additive_s1 2B_v9_fmix_lora_s1 --report report_s1.json
+  python -m mvp.mechanistic_interpretability.behaviour.fusion_report --out results/forward_conditions
+  python -m mvp.mechanistic_interpretability.behaviour.fusion_report --sheet pairs_sheet_reviewed.csv --report report_reviewed.json     # after the review
+  python -m mvp.mechanistic_interpretability.behaviour.fusion_report --runs 2B_v10_xa3_qknu_s1 2B_v9_fmix_additive_s1 2B_v9_fmix_lora_s1 --report report_s1.json
 """
 import argparse, csv, glob, hashlib, json, os, re, subprocess, sys
 sys.path.insert(0, "src")
 import numpy as np
-from mvp.explain import ROOT
+from mvp.mechanistic_interpretability import ROOT
 
 MODELS = {"2B_v10_xa3_qknu": "SpaceTime-VLM", "2B_v9_fmix_additive": "additive", "2B_v9_fmix_lora": "LoRA-only"}
 DEFAULT = [f"{m}_s0" for m in MODELS]
@@ -69,6 +74,124 @@ def correct(rec, cond="clean"):
     return rec["runs"][cond]["pick"] == rec["gt"]
 
 
+def aligned_pairs(args, out, pairs, S, P, A):
+    """Test 3 on all pairs with a common option order. Question 1 of a pair is always as printed. Question 2 is as
+    printed where the benchmark already prints the option list of question 1, and otherwise the record of the rerun
+    with that option list (--set aligned). The rerun records are validated first; a failed validation leaves the
+    marked pairs excluded and is reported."""
+    man = json.load(open(f"{out}/{args.aligned}"))
+    raw = open(f"{ROOT}/{man['sheet']}", "rb").read()
+    assert hashlib.sha256(raw).hexdigest() == man["sheet_sha256"], f"{man['sheet']} is not the sheet that {args.aligned} was made from"
+    sheet = {int(r["pair"]): r for r in csv.DictReader(raw.decode("utf-8").splitlines())}
+    assert [(int(r["id_1"]), int(r["id_2"])) for r in sheet.values()] == pairs
+    rerun = {e["pair"]: e for e in man["rerun"]}
+    assert len(rerun) + len(man["as_printed"]) == len(pairs) == man["pairs"]
+    assert sorted(rerun) == sorted(k for k, r in sheet.items() if r["exclude"].strip()), "the marked pairs are not the pairs to rerun"
+    letter = lambda option: option.strip()[0]
+    direction = lambda options: {letter(o): o.strip()[1:].lstrip(". ").strip().lower() for o in options}
+    res = {"manifest": args.aligned, "reviewed_sheet": man["sheet"], "pairs": len(pairs), "rerun": len(rerun), "as_printed": len(man["as_printed"]),
+           "validation": {}, "models": {}, "paired": {}, "against_printed": {}}
+    print(f"\nTest 3 with a common option order. {len(pairs)} pairs: {len(man['as_printed'])} as printed, {len(rerun)} with question 2 rerun")
+
+    # -------- validation of the rerun records: prompt provenance and letter -> direction mapping
+    for run in A:
+        rec, bad = {**S[run], **P.get(run, {})}, []
+        for k, e in rerun.items():
+            a, row = A[run].get(e["id"]), sheet[k]
+            q1, q2 = rec.get(e["id_1"]), rec.get(e["id"])
+            l2d = e["letter_to_direction"]
+            checks = {
+                "record": a is not None and q1 is not None and q2 is not None,
+                "prompt_sha256": a is not None and a.get("prompt_sha256") == e["prompt_sha256"] != e["prompt_sha256_printed"],
+                "options_as_presented": a is not None and a.get("options") == e["options"] and direction(e["options"]) == l2d,
+                "options_of_question_1": " | ".join(e["options"]) == row["options_1"] and " | ".join(e["options_printed"]) == row["options_2"],
+                "correct_letter": a is not None and a["gt"] == e["ground_truth"] and l2d[e["ground_truth"]] == e["direction"]
+                                  and direction(e["options_printed"])[e["gt_printed"]] == e["direction"] and row["answer_2"].split(". ", 1)[1].strip().lower() == e["direction"],
+                "letters_scored": a is not None and sorted(a["runs"]["clean"]["logits"]) == sorted(l2d),
+                "question_1": q1 is not None and q1["gt"] == letter(row["answer_1"]) and l2d[q1["gt"]] != e["direction"],
+                "printed_question_2": q2 is not None and q2["gt"] == e["gt_printed"],
+                "same_inputs": a is not None and q2 is not None and all(a[f] == q2[f] for f in ("video", "frame_indices", "n_input_tokens")),
+                "pair_number": a is not None and a.get("pair") == k}
+            bad += [(k, name) for name, ok in checks.items() if not ok]
+        res["validation"][run] = {"records": len(A[run]), "expected": len(rerun), "failed": [list(b) for b in bad]}
+        print(f"  {NAMES.get(run, run):14s} validation of {len(A[run])}/{len(rerun)} rerun records: " + ("all checks pass" if not bad else f"FAILED {bad[:8]}"))
+    res["admitted"] = sorted(A) == sorted(S) and all(not v["failed"] and v["records"] == v["expected"] for v in res["validation"].values())
+    if not res["admitted"]:
+        print("  the marked pairs stay excluded: not every model has validated records")
+        return res
+
+    # -------- the sheet with the marks cleared, the same file for every model and seed
+    fields = list(next(iter(sheet.values()))) + ["options_2_printed", "answer_2_printed", "aligned_prompt_sha256"]
+    path = f"{out}/{args.aligned_sheet}"
+    rows = []
+    # the note keeps the wording of the frozen v1 sheets, written when this script was src/mvp/explain/forward_report.py
+    for k, r in sheet.items():
+        e = rerun.get(k)
+        rows.append({**r, "options_2_printed": r["options_2"], "answer_2_printed": r["answer_2"], "aligned_prompt_sha256": e["prompt_sha256"] if e else ""}
+                    if not e else
+                    {**r, "exclude": "", "note": "Question 2 presented with the option list of question 1; correct letter remapped by direction (pairs_aligned.json). "
+                                                 "Rerun records validated (forward_report.py).",
+                     "options_2": " | ".join(e["options"]), "answer_2": f"{e['ground_truth']}. {e['direction']}",
+                     "options_2_printed": r["options_2"], "answer_2_printed": r["answer_2"], "aligned_prompt_sha256": e["prompt_sha256"]})
+    import io
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
+    w.writeheader(); w.writerows(rows)
+    assert all(r["options_1"] == r["options_2"] and not r["exclude"].strip() for r in rows), "the aligned sheet is not consistent"
+    if os.path.exists(path):
+        assert open(path, newline="").read() == buf.getvalue(), f"{path} exists with other content: a changed sheet needs a new version name"
+    else:
+        open(path, "w", newline="").write(buf.getvalue())
+    res["aligned_sheet"] = args.aligned_sheet
+
+    # -------- the table
+    diff = np.array([sheet[k]["difficulty"] for k in sheet])
+    both_by_run = {}
+    for run in A:
+        rec = {**S[run], **P.get(run, {})}
+        second = lambda k, p: A[run][p[1]] if k in rerun else rec[p[1]]
+        a = np.array([correct(rec[p[0]]) for p in pairs])
+        b = np.array([correct(second(k, p)) for k, p in zip(sheet, pairs)])
+        b0 = np.array([correct(rec[p[1]]) for p in pairs])
+        pv = [rec[p[0]]["video"] for p in pairs]
+        both, both0 = a & b, a & b0
+        ci = bootstrap(pv, lambda ix: both[ix].mean(), args.draws)
+        # the 80 reruns: does the model point to the same direction when only the order of the options changes?
+        kept_dir = sum(direction(e["options_printed"])[rec[e["id"]]["runs"]["clean"]["pick"]] == e["letter_to_direction"][A[run][e["id"]]["runs"]["clean"]["pick"]]
+                       for e in rerun.values())
+        r2 = np.array([k in rerun for k in sheet])
+        row = {"both_correct": int(both.sum()), "one_correct": int((a ^ b).sum()), "none_correct": int((~a & ~b).sum()),
+               "share_both": float(both.mean()), "ci95": ci, "question_accuracy": float(np.concatenate([a, b]).mean()),
+               "same_letter": int(sum(rec[p[0]]["runs"]["clean"]["pick"] == second(k, p)["runs"]["clean"]["pick"] for k, p in zip(sheet, pairs))),
+               "by_difficulty": {d: {"pairs": int((diff == d).sum()), "both_correct": int(both[diff == d].sum())} for d in ("easy", "medium", "hard")},
+               "question_2_of_reruns": {"correct_printed": int(b0[r2].sum()), "correct_aligned": int(b[r2].sum()),
+                                        "correct_to_wrong": int((b0 & ~b)[r2].sum()), "wrong_to_correct": int((~b0 & b)[r2].sum()),
+                                        "same_direction_picked": int(kept_dir), "of": int(r2.sum())}}
+        res["models"][run] = row
+        both_by_run[run] = (both, pv)
+        d = both.astype(float) - both0
+        res["against_printed"][run] = {"both_correct_printed": int(both0.sum()), "difference": float(d.mean()),
+                                       "ci95": bootstrap(pv, lambda ix: d[ix].mean(), args.draws),
+                                       "gained": int((both & ~both0).sum()), "lost": int((~both & both0).sum())}
+        q, ap = row["question_2_of_reruns"], res["against_printed"][run]
+        print(f"  {NAMES.get(run, run):14s} both correct {row['both_correct']}/{len(pairs)} = {row['share_both']:.3f} [{ci[0]:.3f}, {ci[1]:.3f}]; "
+              f"one {row['one_correct']}, none {row['none_correct']}; same letter in both {row['same_letter']}; "
+              + ", ".join(f"{d_} {v['both_correct']}/{v['pairs']}" for d_, v in row["by_difficulty"].items()))
+        print(f"  {'':14s} as printed {ap['both_correct_printed']}/{len(pairs)}, aligned minus printed {ap['difference']:+.3f} [{ap['ci95'][0]:+.3f}, {ap['ci95'][1]:+.3f}] "
+              f"(pairs gained {ap['gained']}, lost {ap['lost']}); question 2 of the {q['of']} reruns: correct {q['correct_printed']} printed, {q['correct_aligned']} aligned, "
+              f"correct->wrong {q['correct_to_wrong']}, wrong->correct {q['wrong_to_correct']}, same direction picked {q['same_direction_picked']}")
+    runs = list(both_by_run)
+    for i in range(len(runs)):
+        for j in range(i + 1, len(runs)):
+            (x, pv), (y, _) = both_by_run[runs[i]], both_by_run[runs[j]]
+            ci = bootstrap(pv, lambda ix: x[ix].mean() - y[ix].mean(), args.draws)
+            row = {"only_first": int((x & ~y).sum()), "only_second": int((~x & y).sum()), "difference": float(x.mean() - y.mean()), "ci95": ci}
+            res["paired"][f"{runs[i]} - {runs[j]}"] = row
+            print(f"  {NAMES.get(runs[i], runs[i])} minus {NAMES.get(runs[j], runs[j])}: {row['difference']:+.3f} [{ci[0]:+.3f}, {ci[1]:+.3f}]; "
+                  f"pairs with both correct only in the first {row['only_first']}, only in the second {row['only_second']}")
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/forward_conditions")
@@ -76,6 +199,10 @@ def main():
     ap.add_argument("--sheet", default="pairs_sheet.csv", help="pair sheet in --out; rows with an entry under exclude are left out")
     ap.add_argument("--all-pairs", action="store_true", help="ignore the column exclude of the sheet")
     ap.add_argument("--report", default="report.json", help="file name of the report in --out")
+    ap.add_argument("--aligned", default="pairs_aligned.json", help="manifest of the option-aligned questions in --out (align_options.py)")
+    ap.add_argument("--aligned-sheet", default="pairs_sheet_aligned_v1.csv", help="sheet written in --out once the aligned records are validated")
+    ap.add_argument("--aligned-manifest", default="results/patch_donor/manifest",
+                    help="manifest written when the aligned reruns were queued (head.txt, sha256.txt, ...)")
     ap.add_argument("--phase1", default="results/patch_both_v10")
     ap.add_argument("--draws", type=int, default=10000)
     args = ap.parse_args()
@@ -195,6 +322,19 @@ def main():
             print(f"  {NAMES.get(runs3[i], runs3[i])} minus {NAMES.get(runs3[j], runs3[j])}: {row['difference']:+.3f} [{ci[0]:+.3f}, {ci[1]:+.3f}]; "
                   f"pairs with both correct only in the first {row['only_first']}, only in the second {row['only_second']}")
 
+    # ------------------------------------------------------------------ Test 3 with a common option order
+    A = {run: load(out, run, "aligned") for run in S}
+    A = {run: v for run, v in A.items() if v}
+    aligned_files = []
+    if A and os.path.exists(f"{out}/{args.aligned}"):
+        report["test3_aligned"] = aligned_pairs(args, out, pairs, S, P, A)
+        aligned_files = [f"{out}/{args.aligned}", f"{ROOT}/{report['test3_aligned']['reviewed_sheet']}"]
+        aligned_files += [f"{out}/{args.aligned_sheet}"] if report["test3_aligned"]["admitted"] else []
+        aligned_files += sorted(f for run in A for f in glob.glob(f"{out}/{run}/aligned_shard*.jsonl"))
+        man_dir = f"{ROOT}/{args.aligned_manifest}"
+        assert os.path.exists(f"{man_dir}/head.txt"), f"no manifest of the aligned reruns in {man_dir}"
+        aligned_files += sorted(glob.glob(f"{man_dir}/*.txt"))
+
     # ------------------------------------------------------------------ checks
     report["checks"] = {"phase1": {}, "benchmark": {}}
     print("\nChecks")
@@ -240,13 +380,16 @@ def main():
     files = [f"{out}/{name}" for name in ("donors.json", "pairs.json", args.sheet)]
     files += sorted(f for run in S for kind in ("sample", "partners") for f in glob.glob(f"{out}/{run}/{kind}_shard*.jsonl"))
     files += sorted(glob.glob(f"{out}/manifest/*.txt"))
+    files += aligned_files
     files = [f for f in files if os.path.basename(f) != "report_sha256.txt"]        # written after the report, about the report
     head = f"{out}/manifest/head.txt"
     report["provenance"] = {
-        "command": "python -m mvp.explain.forward_report " + " ".join(sys.argv[1:]),
+        "command": "python -m mvp.mechanistic_interpretability.behaviour.fusion_report " + " ".join(sys.argv[1:]),
         "commit": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
         "script_sha256": sha256(__file__),
         "job_commit": open(head).read().strip() if os.path.exists(head) else None,
+        "aligned_job_commit": open(f"{ROOT}/{args.aligned_manifest}/head.txt").read().strip() if aligned_files else None,
+        "aligned_manifest": args.aligned_manifest if aligned_files else None,
         "sha256": {rel(f): sha256(f) for f in files}}
     json.dump(report, open(f"{out}/{args.report}", "w"), indent=1)
     print("written:", f"{out}/{args.report}")

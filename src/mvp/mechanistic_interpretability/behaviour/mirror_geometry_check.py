@@ -1,4 +1,4 @@
-"""How close the "mirror" geometry condition of forward_conditions.py is to a true mirror image of the clean geometry.
+"""How close the "mirror" geometry condition of fusion_conditions.py is to a true mirror image of the clean geometry.
 
 The mirror condition (patch_both.set_mirrored_geometry) runs VGGT on the left-right mirrored frames and flips its
 outputs back onto the cells of the video. VGGT is not built to be reflection-equivariant, so this measures, per video,
@@ -30,9 +30,9 @@ Bootstrap intervals over videos (10,000 draws, seed 0), as aggregate.py.
 Checks: the ScenePoints rebuilt here equal those of the model's own set_geometry and set_mirrored_geometry (exact);
 the geometry tokens rebuilt from the features here match the model's within 1e-2 of their largest magnitude (bf16);
 a repeated clean VGGT pass (reported).
-Videos: those of the 211-question sample of forward_conditions.py (patch_both.sample, 70 per difficulty, seed 0, + 3584).
+Videos: those of the 211-question sample of fusion_conditions.py (patch_both.sample, 70 per difficulty, seed 0, + 3584).
 
-  python -m mvp.explain.mirror_geometry --runs 2B_v10_xa3_qknu_s0 2B_v9_fmix_additive_s0
+  python -m mvp.mechanistic_interpretability.behaviour.mirror_geometry_check --runs 2B_v10_xa3_qknu_s0 2B_v9_fmix_additive_s0
 """
 import argparse, json, os, sys, time
 sys.path.insert(0, "src")
@@ -41,9 +41,9 @@ import torch
 from mvp.benchmarks.vsibench import load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.fusion.points import FLOOR, cell_points
-from mvp.explain import ROOT
-from mvp.explain.forward_conditions import FRAMES
-from mvp.explain.patch_both import sample, set_mirrored_geometry
+from mvp.mechanistic_interpretability import ROOT
+from mvp.mechanistic_interpretability.behaviour.fusion_conditions import FRAMES
+from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample, set_mirrored_geometry
 
 S = torch.tensor([-1.0, 1.0, 1.0], dtype=torch.float64)
 

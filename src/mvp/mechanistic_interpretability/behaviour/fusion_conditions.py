@@ -10,32 +10,32 @@ Conditions (--conditions), one whole forward pass each:
            (patch_both.set_mirrored_geometry)
   donor1, donor2, donor3
            the geometry of another video; the three donors of every video are fixed in a file written before any
-           model ran (forward_prep.py: seed 42, same dataset, another scene, same frames and token grid; the grid and
+           model ran (construct_vsi_pairs_standing_facing_objects.py: seed 42, same dataset, another scene, same frames and token grid; the grid and
            the VGGT input shape are asserted to be equal here)
 Every pass reads, at the last prompt position t (float32 logits),
   logits   z of every option letter
-  margin   m = z_gt - logsumexp(z_alt) over the other option letters (the margin of patch_both.py)
+  margin   m = z_gt - logsumexp(z_alt) over the other option letters (the margin of patch_tokens.py)
   p_gt     softmax(z)[gt] over the vocabulary
   pick     the option letter with the largest logit
   top      the token with the largest logit over the vocabulary
 
 Questions (--set): "sample", the 211 questions of patch_both.sample (70 per difficulty, seed 0, plus 3584), or
 "partners", the questions outside the sample that form an anchor/facing swap pair with one of them (pairs.json of
-forward_prep.py), or "aligned", the second questions of the swap pairs whose options the benchmark prints in another
-order than their partner's, presented with the partner's option list (pairs_aligned.json of aligned_prep.py: only the
+construct_vsi_pairs_standing_facing_objects.py), or "aligned", the second questions of the swap pairs whose options the benchmark prints in another
+order than their partner's, presented with the partner's option list (pairs_aligned.json of align_options.py: only the
 option lines and the correct letter differ from the printed question; the SHA-256 of the prompt is asserted).
 A shard (--shard k/n) is every n-th video, so a video is loaded once. Every record keeps the options as presented and
 the SHA-256 of the prompt text.
 
-  python -m mvp.explain.forward_conditions --run 2B_v10_xa3_qknu_s0 --conditions clean off mirror donor1 donor2 donor3
+  python -m mvp.mechanistic_interpretability.behaviour.fusion_conditions --run 2B_v10_xa3_qknu_s0 --conditions clean off mirror donor1 donor2 donor3
 """
 import argparse, hashlib, json, os, sys, time
 sys.path.insert(0, "src")
 import torch
 from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
-from mvp.explain import ROOT
-from mvp.explain.patch_both import sample, set_mirrored_geometry
+from mvp.mechanistic_interpretability import ROOT
+from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample, set_mirrored_geometry
 
 CONDITIONS = ["clean", "off", "mirror", "donor1", "donor2", "donor3"]
 FRAMES = 32
@@ -63,7 +63,7 @@ def main():
     ap.add_argument("--set", choices=["sample", "partners", "aligned"], default="sample")
     ap.add_argument("--per-type", type=int, default=70, help="sample: questions per difficulty (easy / medium / hard), seed 0")
     ap.add_argument("--add", type=int, nargs="*", default=[3584], help="sample: ids always included")
-    ap.add_argument("--prep", default="results/forward_conditions", help="folder of donors.json and pairs.json (forward_prep.py)")
+    ap.add_argument("--prep", default="results/forward_conditions", help="folder of donors.json and pairs.json (construct_vsi_pairs_standing_facing_objects.py)")
     ap.add_argument("--shard", default="0/1", help="k/n: every n-th video starting at k")
     ap.add_argument("--limit", type=int, help="stop after this many questions (smoke test)")
     ap.add_argument("--out", default="results/forward_conditions")
