@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # DK-VLM's pinned inference environment (third_party/DK-VLM/requirements.txt), inside the container on a GPU node.
-#   bash slurm/dkvlm_env.sh          # .venv-dkvlm: exactly their pins (torch 2.6 + cu124), for A100/H100
-#   bash slurm/dkvlm_env.sh blackwell  # .venv-dkvlm-bw: the same pins except torch 2.14.1 + cu130 (and its torchvision
-#                                      # and triton), since torch 2.6 does not run on B200/B300
+#   bash baselines/dkvlm/env/setup.sh            # .venv-dkvlm: exactly their pins (torch 2.6 + cu124), for A100/H100
+#   bash baselines/dkvlm/env/setup.sh blackwell  # .venv-dkvlm-bw: the same pins except torch 2.14.1 + cu130 (and
+#                                                # its torchvision and triton), since torch 2.6 does not run on B200/B300
 # Create the empty venv first on the login node: /usr/bin/python3 -m venv .venv-dkvlm[-bw]. Their sources (DK-VLM,
-# vggt-omega, Qwen3-VL at the pinned commit) are cloned to third_party/ by data/tmp/dkvlm_download.sh.
+# vggt-omega, Qwen3-VL at the pinned commit) are cloned to third_party/ by download.sh, next to this file.
 # flash-attn is optional: without it the loader uses SDPA (the Blackwell env always uses SDPA).
 set -euo pipefail
-cd /shared/workspace/povejmo/math/projects/mvp
+cd "$(dirname "$0")/../../.."  # the repository root: the venvs are .venv-dkvlm* there
 export PIP_CACHE_DIR=/shared/workspace/povejmo/pip_cache
 req=third_party/DK-VLM/requirements.txt
 if [[ ${1:-} == blackwell ]]; then
