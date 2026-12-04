@@ -99,6 +99,7 @@ def main():
     ap.add_argument("--images", action="store_true", help="frames as separate images through mvp.fusion (SpatialStack's "
                     "protocol: np.linspace frames, VGGT on the same frames), instead of a Qwen video")
     ap.add_argument("--fusion-ckpt", help="trained arm from mvp.train.run (implies --images)")
+    ap.add_argument("--hub", help="a released SpaceTimeVLM checkpoint on the Hugging Face Hub, e.g. DarioVajda/SpaceTimeVLM-2B (implies --images)")
     ap.add_argument("--no-video", action="store_true",
                     help="no video: the scene sheet (--sheet-source, required) and the question as text only, without "
                          "the video sentence; direct reasoning. The sheets' frame and time references still follow "
@@ -167,8 +168,8 @@ def main():
                          "the scene sheet) and exit; loads the processor and the videos, not the model's weights")
     ap.add_argument("--out", help="required unless --print-prompt is given")
     args = ap.parse_args()
-    args.images = args.images or args.fusion_ckpt is not None
-    assert args.model or args.fusion_ckpt, "--model or --fusion-ckpt"
+    args.images = args.images or args.fusion_ckpt is not None or args.hub is not None
+    assert args.model or args.fusion_ckpt or args.hub, "--model, --fusion-ckpt or --hub"
     assert args.out or args.print_prompt, "--out"
     if args.sheet_format and not args.sheet_source:
         ap.error("--sheet-format needs --sheet-source")
@@ -236,8 +237,9 @@ def main():
     if args.images:
         from mvp.fusion.model import FusionVL
         from mvp.fusion.inputs import SYSTEM_PROMPT as FUSION_SYSTEM, uniform_frames
+        from mvp.eval.hub import HubModel
         assert system == FUSION_SYSTEM
-        model = (FusionVL.load(args.fusion_ckpt) if args.fusion_ckpt else FusionVL(args.model, "base")).cuda().eval()
+        model = (HubModel(args.hub) if args.hub else FusionVL.load(args.fusion_ckpt) if args.fusion_ckpt else FusionVL(args.model, "base")).cuda().eval()
         model.geometry_cache = True  # VGGT once per video, not once per batch of its questions
         args.model = model.config["model_id"]
     else:
@@ -312,7 +314,7 @@ def main():
     summary = summarize(res)
     print(json.dumps({k: round(v, 1) for k, v in summary.items()}, indent=1))
     with open(args.out.replace(".jsonl", "_summary.json"), "w") as f:
-        json.dump({"model": args.model, "protocol": "images" if args.images else "text" if args.no_video else "video", "fusion_ckpt": args.fusion_ckpt,
+        json.dump({"model": args.model, "protocol": "images" if args.images else "text" if args.no_video else "video", "fusion_ckpt": args.fusion_ckpt, "hub": args.hub,
                    "arm": model.arm if args.images else None, "nframes": args.nframes, "sampling": args.sampling, "vggt_root": args.vggt_root,
                    "layout": args.layout, "system": system, "fps": args.fps, "max_new_tokens": args.max_new_tokens,
                    "final_answer": args.final_answer, "reasoning": args.reasoning, "split": args.split,

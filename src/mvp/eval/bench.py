@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--bench", required=True, choices=BENCHES)
     ap.add_argument("--model", help="base model id; required unless --fusion-ckpt is given")
     ap.add_argument("--fusion-ckpt", help="trained arm from mvp.train.run")
+    ap.add_argument("--hub", help="a released SpaceTimeVLM checkpoint on the Hugging Face Hub, e.g. DarioVajda/SpaceTimeVLM-2B")
     ap.add_argument("--limit", type=int, default=None, help="only the first this many questions per task")
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--token-budget", type=int, default=120000, help="max total input tokens per batch")
@@ -43,7 +44,7 @@ def main():
     ap.add_argument("--num-shards", type=int, default=1)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    assert args.model or args.fusion_ckpt, "--model or --fusion-ckpt"
+    assert args.model or args.fusion_ckpt or args.hub, "--model, --fusion-ckpt or --hub"
     bench = importlib.import_module(f"mvp.benchmarks.{args.bench}")
     args.max_new_tokens = args.max_new_tokens or bench.MAX_NEW_TOKENS
 
@@ -66,7 +67,8 @@ def main():
 
     from mvp.fusion.model import FusionVL
     from mvp.fusion.inputs import uniform_frames
-    model = (FusionVL.load(args.fusion_ckpt) if args.fusion_ckpt else FusionVL(args.model, "base")).cuda().eval()
+    from mvp.eval.hub import HubModel
+    model = (HubModel(args.hub) if args.hub else FusionVL.load(args.fusion_ckpt) if args.fusion_ckpt else FusionVL(args.model, "base")).cuda().eval()
     model.geometry_cache = True  # VGGT once per frame set, not once per batch of its questions
     args.model = model.config["model_id"]
     groups = {}  # in order of first appearance
@@ -105,7 +107,7 @@ def main():
     summary = bench.summarize(res)
     print(json.dumps({k: round(v, 1) for k, v in summary.items()}, indent=1))
     with open(args.out.replace(".jsonl", "_summary.json"), "w") as f:
-        json.dump({"bench": args.bench, "model": args.model, "fusion_ckpt": args.fusion_ckpt, "arm": model.arm,
+        json.dump({"bench": args.bench, "model": args.model, "fusion_ckpt": args.fusion_ckpt, "hub": args.hub, "arm": model.arm,
                    "limit": args.limit, "max_new_tokens": args.max_new_tokens, "n": len(res), **summary}, f, indent=1)
 
 

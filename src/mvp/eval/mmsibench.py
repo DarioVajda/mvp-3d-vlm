@@ -15,6 +15,7 @@ def main():
     ap.add_argument("--images", action="store_true", help="through mvp.fusion: SpatialStack's eval pixel limits, VGGT on "
                     "the question's images (the inputs the trained arms see)")
     ap.add_argument("--fusion-ckpt", help="trained arm from mvp.train.run (implies --images)")
+    ap.add_argument("--hub", help="a released SpaceTimeVLM checkpoint on the Hugging Face Hub, e.g. DarioVajda/SpaceTimeVLM-2B (implies --images)")
     ap.add_argument("--per-type", type=int, default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-new-tokens", type=int, default=32)
@@ -22,8 +23,8 @@ def main():
     ap.add_argument("--num-shards", type=int, default=1)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    args.images = args.images or args.fusion_ckpt is not None
-    assert args.model or args.fusion_ckpt, "--model or --fusion-ckpt"
+    args.images = args.images or args.fusion_ckpt is not None or args.hub is not None
+    assert args.model or args.fusion_ckpt or args.hub, "--model, --fusion-ckpt or --hub"
 
     df = pd.read_parquet(MMSI_PATH)
     if args.per_type:
@@ -40,7 +41,8 @@ def main():
 
     if args.images:
         from mvp.fusion.model import FusionVL
-        model = (FusionVL.load(args.fusion_ckpt) if args.fusion_ckpt else FusionVL(args.model, "base")).cuda().eval()
+        from mvp.eval.hub import HubModel
+        model = (HubModel(args.hub) if args.hub else FusionVL.load(args.fusion_ckpt) if args.fusion_ckpt else FusionVL(args.model, "base")).cuda().eval()
         args.model = model.config["model_id"]
     else:
         from mvp.models.qwen_vl import QwenVL
@@ -72,7 +74,7 @@ def main():
     summary["parse_rate"] = round(100 * res["choice"].notna().mean(), 1)
     print(json.dumps(summary, indent=1))
     with open(args.out.replace(".jsonl", "_summary.json"), "w") as f:
-        json.dump({"model": args.model, "protocol": "images" if args.images else "qwen_vl", "fusion_ckpt": args.fusion_ckpt,
+        json.dump({"model": args.model, "protocol": "images" if args.images else "qwen_vl", "fusion_ckpt": args.fusion_ckpt, "hub": args.hub,
                    "arm": model.arm if args.images else None, "n": len(res), **summary}, f, indent=1)
 
 
