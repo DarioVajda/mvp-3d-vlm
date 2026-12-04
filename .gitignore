@@ -164,3 +164,7 @@ results/baselines/**/smoke_*
 results/train/*_crashed_*/
 results/train/*_aborted_*/
 results/train/*_oom_*/
+
+# The project page (served by GitHub Pages) is tracked, including its videos
+!website/index.html
+!website/static/videos/*.mp4
