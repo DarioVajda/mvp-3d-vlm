@@ -1,0 +1,189 @@
+{
+ "rule": "see src/mvp/explain/revsi_steer.py",
+ "run": "2B_v9_fmix_lora_s1",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "batch": 64,
+ "recipients": 636,
+ "conditions": 414,
+ "sites": {
+  "site": {
+   "key": "res15",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 15,
+   "npz": "question_directions",
+   "prefix": "site"
+  },
+  "comparison": {
+   "key": "res19",
+   "pos": 4,
+   "file": "res_preopt",
+   "index": 19,
+   "npz": "question_directions",
+   "prefix": "comparison"
+  },
+  "final": {
+   "key": "mix15",
+   "pos": -1,
+   "file": "mix_last",
+   "index": 3,
+   "npz": "directions",
+   "prefix": "L15_attn_t"
+  },
+  "scan3": {
+   "key": "res3",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 3,
+   "npz": null
+  },
+  "scan7": {
+   "key": "res7",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 7,
+   "npz": null
+  },
+  "scan11": {
+   "key": "res11",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 11,
+   "npz": null
+  },
+  "scan19": {
+   "key": "res19",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 19,
+   "npz": null
+  },
+  "scan22": {
+   "key": "res22",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 22,
+   "npz": null
+  }
+ },
+ "seconds": 680.3919308185577,
+ "checks": {
+  "cached_base_vs_stored_max_abs": {
+   "median": 0.04411029815673828,
+   "max": 0.18422698974609375
+  },
+  "cached_base_same_pick": 1.0,
+  "state_rel_diff_median": {
+   "site": 0.009781494736671448,
+   "comparison": 0.007887611165642738,
+   "final": 0.008721116930246353
+  },
+  "state_rel_diff_max": {
+   "site": 0.020684847608208656,
+   "comparison": 0.013815106824040413,
+   "final": 0.03279901295900345
+  },
+  "edited_full_vs_cached_max_abs": 0.07464218139648438,
+  "full_base_vs_stored_max_abs": 3.814697265625e-06
+ },
+ "gap": {
+  "site": {
+   "LR/dom": 0.5991721749305725,
+   "LR/logistic": 0.49008920788764954,
+   "FB/dom": 4.230548739433289,
+   "FB/logistic": 3.1068374812602997
+  },
+  "comparison": {
+   "LR/dom": 0.3581302762031555,
+   "LR/logistic": 0.2025551125407219,
+   "FB/dom": 2.5531044006347656,
+   "FB/logistic": 1.2702837586402893
+  },
+  "final": {
+   "LR/dom": 0.8310545682907104,
+   "LR/logistic": 0.42111559212207794,
+   "FB/dom": 2.6116383373737335,
+   "FB/logistic": 1.646148905158043
+  },
+  "scan3": {
+   "LR/dom": 0.009163815062493086,
+   "FB/dom": 0.16236384585499763
+  },
+  "scan7": {
+   "LR/dom": 0.013365922030061483,
+   "FB/dom": 0.20528704673051834
+  },
+  "scan11": {
+   "LR/dom": 0.06722396984696388,
+   "FB/dom": 0.6584235355257988
+  },
+  "scan19": {
+   "LR/dom": 0.8272128701210022,
+   "FB/dom": 5.716433227062225
+  },
+  "scan22": {
+   "LR/dom": 0.9983764588832855,
+   "FB/dom": 6.918832838535309
+  }
+ },
+ "cos_saved_dom": {
+  "site": {
+   "LR": 1.0000000280480215,
+   "FB": 0.9999999937455246
+  },
+  "comparison": {
+   "LR": 1.000000040836775,
+   "FB": 1.0000000171053063
+  },
+  "final": {
+   "LR": 0.9999999861796963,
+   "FB": 0.9999999865454572
+  },
+  "scan3": {},
+  "scan7": {},
+  "scan11": {},
+  "scan19": {},
+  "scan22": {}
+ },
+ "cos": {
+  "site LR.FB dom": 0.10251683741807938,
+  "site LR.FB logistic": 0.006198212504386902,
+  "site dom.logistic LR": 0.8179439306259155,
+  "site dom.logistic FB": 0.7343816161155701,
+  "perm vs dom LR": [
+   -0.49265432357788086,
+   0.16066110134124756,
+   -0.27124470472335815,
+   -0.37884265184402466,
+   0.02642092853784561
+  ],
+  "perm vs dom FB": [
+   0.3299955427646637,
+   0.017353083938360214,
+   -0.20898021757602692,
+   0.18872804939746857,
+   0.179304301738739
+  ],
+  "cov vs dom LR": [
+   -0.14606991410255432,
+   -0.0008720997720956802,
+   0.020504513755440712,
+   0.14027182757854462,
+   0.09680664539337158
+  ],
+  "cov vs dom FB": [
+   -0.5891004800796509,
+   0.5560006499290466,
+   -0.2506270110607147,
+   0.010941168293356895,
+   -0.38759809732437134
+  ]
+ },
+ "natural_sources": {
+  "per_recipient": {
+   "3": 318
+  },
+  "all_correct_share": 0.7735849056603774
+ }
+}

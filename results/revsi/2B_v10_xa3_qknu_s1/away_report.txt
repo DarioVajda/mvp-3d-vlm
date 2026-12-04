@@ -1,0 +1,122 @@
+{
+ "run": "2B_v10_xa3_qknu_s1",
+ "pairs": 39,
+ "scenes": 35,
+ "on": {
+  "categories": {
+   "keeps toward (toward correct)": 26,
+   "other wrong quadrant": 11,
+   "away correct, toward wrong": 1,
+   "both correct": 1
+  },
+  "toward_correct": 36,
+  "away_correct": 2,
+  "away_aligned_correct": 2,
+  "d_toward": [
+   -6.22482182429387,
+   [
+    -6.9842995428685075,
+    -5.447618841228628
+   ]
+  ],
+  "d_away_aligned": [
+   -3.4444451454358225,
+   [
+    -4.378209957785723,
+    -2.4581084470122936
+   ]
+  ],
+  "shift_aligned": {
+   "mean_ci": [
+    2.780376678858048,
+    [
+     2.1726986248957476,
+     3.5002777637579494
+    ]
+   ],
+   "median": 2.0052642822265625,
+   "share_positive": 0.9743589743589743
+  },
+  "shift_printed": {
+   "mean_ci": [
+    2.9105230478140025,
+    [
+     2.2795298790931704,
+     3.6356401228229034
+    ]
+   ],
+   "median": 2.040956497192383,
+   "share_positive": 0.9743589743589743
+  },
+  "shift_aligned_when_away_repeats_toward": {
+   "n": 26,
+   "mean_ci": [
+    2.0628640835101786,
+    [
+     1.5944337911605835,
+     2.671197098096212
+    ]
+   ],
+   "share_positive": 0.9615384615384616
+  }
+ },
+ "off": {
+  "categories": {
+   "other wrong quadrant": 11,
+   "keeps toward (toward correct)": 14,
+   "keeps toward (toward wrong)": 11,
+   "away correct, toward wrong": 2,
+   "both correct": 1
+  },
+  "toward_correct": 20,
+  "away_correct": 6,
+  "away_aligned_correct": 4,
+  "d_toward": [
+   -2.6897515517014723,
+   [
+    -3.4109360707772742,
+    -1.9386077501607502
+   ]
+  ],
+  "d_away_aligned": [
+   -1.6735223623422475,
+   [
+    -2.1953483313635775,
+    -1.1122144415249697
+   ]
+  ],
+  "shift_aligned": {
+   "mean_ci": [
+    1.0162291893592248,
+    [
+     0.607534563250658,
+     1.411687327755822
+    ]
+   ],
+   "median": 1.0026798248291016,
+   "share_positive": 0.8461538461538461
+  },
+  "shift_printed": {
+   "mean_ci": [
+    1.084631846501277,
+    [
+     0.6145756752019587,
+     1.5430600410554467
+    ]
+   ],
+   "median": 1.3429298400878906,
+   "share_positive": 0.7948717948717948
+  },
+  "shift_aligned_when_away_repeats_toward": {
+   "n": 25,
+   "mean_ci": [
+    0.9720607757568359,
+    [
+     0.5895553635756174,
+     1.3686267837026844
+    ]
+   ],
+   "share_positive": 0.84
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "rule": "see src/mvp/explain/revsi_interchange.py",
+ "run": "2B_v10_xa3_qknu_s0",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "batch": 128,
+ "pairs": 318,
+ "recipients": 636,
+ "conditions": 1798,
+ "seconds": 2826.9202296733856,
+ "checks": {
+  "base_vs_stored_max_abs": {
+   "median": 0.046905517578125,
+   "max": 0.1563892364501953
+  },
+  "base_same_pick": 0.99842768907547,
+  "q_base_vs_base": {
+   "median": 0.04854393005371094,
+   "max": 0.1911602020263672
+  },
+  "t_base_vs_base": {
+   "median": 0.048583030700683594,
+   "max": 0.19522476196289062
+  },
+  "visual_all_vs_source_base": {
+   "median": 0.0,
+   "max": 0.0
+  },
+  "joint_text_vs_visual_of_source": {
+   "median": 0.11517333984375,
+   "max": 0.300140380859375
+  },
+  "last_position_last_layer_vs_source_base": {
+   "median": 0.034010887145996094,
+   "max": 0.1692790985107422
+  },
+  "final_site_rel_diff": {
+   "median": 0.00860553327947855,
+   "max": 0.046965088695287704
+  },
+  "res_qend_rel_diff": {
+   "median": 0.00952724926173687,
+   "max": 0.01401577889919281
+  },
+  "res_t_rel_diff": {
+   "median": 0.007735051214694977,
+   "max": 0.012232189998030663
+  },
+  "final_full_vs_steer": {
+   "median": 0.039101600646972656,
+   "max": 0.1693439483642578
+  },
+  "edited_full_vs_cached": {
+   "median": 0.0724172592163086,
+   "max": 0.12227439880371094
+  },
+  "full_base_vs_stored": {
+   "median": 3.814697265625e-06,
+   "max": 5.7220458984375e-06
+  },
+  "grad_vs_nograd_max_abs": 0.10928153991699219
+ },
+ "k_star": {
+  "LR": 16,
+  "FB": 8,
+  "Q": 8
+ },
+ "straddling_tokens": 0,
+ "folds": {
+  "scene0378": 0,
+  "7b6477cb95": 1,
+  "arkit_visit_422826": 2,
+  "6115eddb86": 0,
+  "arkit_visit_466849": 1,
+  "arkit_visit_469781": 2,
+  "38770ca1-86d7-27b8-8619-ab66f67d9adf": 0,
+  "fb5a96b1a2": 1,
+  "c50d2d1d42": 2,
+  "arkit_visit_469011": 0,
+  "f3d64c30f8": 1,
+  "arkit_visit_467172": 2,
+  "arkit_visit_435385": 0,
+  "25f3b7a318": 1,
+  "arkit_visit_423441": 2,
+  "31a2c91c43": 0,
+  "0d2ee665be": 1,
+  "scene_00022": 2,
+  "scene0695": 0,
+  "3f15a9266d": 1,
+  "arkit_visit_460414": 2,
+  "scene0207": 0,
+  "arkit_visit_422829": 1,
+  "scene0435": 2,
+  "arkit_visit_421383": 0,
+  "arkit_visit_422015": 1,
+  "arkit_visit_468301": 2,
+  "scene0046": 0,
+  "arkit_visit_470831": 1,
+  "09c1414f1b": 2,
+  "5630cfcf-12bf-2860-8784-83d28a611a83": 0,
+  "scene0645": 1,
+  "scene0221": 2,
+  "scene_00086": 0,
+  "bcd2436daf": 1,
+  "arkit_visit_467314": 2,
+  "scene0593": 0,
+  "5942004064": 1,
+  "scene0050": 2,
+  "scene0231": 0,
+  "scene0426": 1,
+  "scene0149": 2,
+  "arkit_visit_381658": 0,
+  "acd95847c5": 1,
+  "4fbad31e-465b-2a5d-84b7-c0ddea978db4": 2,
+  "scene0356": 0,
+  "scene0144": 1,
+  "scene_00097": 2,
+  "3db0a1c8f3": 0,
+  "scene0580": 1,
+  "arkit_visit_381879": 2,
+  "arkit_visit_469786": 0,
+  "scene0164": 1,
+  "c49a8c6cff": 2,
+  "arkit_visit_421380": 0,
+  "arkit_visit_471210": 1
+ },
+ "peak_gb": 85.73380327224731
+}

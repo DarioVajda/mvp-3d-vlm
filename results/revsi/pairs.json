@@ -1,0 +1,512 @@
+{
+ "rule": "see src/mvp/explain/revsi_prep.py",
+ "pairs": [
+  {
+   "toward": 5637,
+   "away": 5999,
+   "scene": "38770cb0-86d7-27b8-8466-1782505891fd",
+   "dataset": "3RScan",
+   "names": [
+    "floor lamp",
+    "door",
+    "ukulele"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5509,
+   "away": 5880,
+   "scene": "42444950",
+   "dataset": "ARKitScenes",
+   "names": [
+    "wardrobe",
+    "trash can",
+    "table"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5534,
+   "away": 5903,
+   "scene": "42898849",
+   "dataset": "ARKitScenes",
+   "names": [
+    "wall clock",
+    "piano",
+    "tv"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5567,
+   "away": 5930,
+   "scene": "47115460",
+   "dataset": "ARKitScenes",
+   "names": [
+    "table",
+    "range hood",
+    "trash bin"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5580,
+   "away": 5947,
+   "scene": "47333452",
+   "dataset": "ARKitScenes",
+   "names": [
+    "washer",
+    "range oven",
+    "tv"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5603,
+   "away": 5966,
+   "scene": "47895353",
+   "dataset": "ARKitScenes",
+   "names": [
+    "wall clock",
+    "microwave",
+    "water filter pitcher"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5612,
+   "away": 5978,
+   "scene": "48018368",
+   "dataset": "ARKitScenes",
+   "names": [
+    "range oven",
+    "refrigerator",
+    "coffee table"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5623,
+   "away": 5987,
+   "scene": "48458415",
+   "dataset": "ARKitScenes",
+   "names": [
+    "range oven",
+    "trash can",
+    "floor lamp"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5644,
+   "away": 6005,
+   "scene": "5341b7e3-8a66-2cdd-8709-66a2159f0017",
+   "dataset": "3RScan",
+   "names": [
+    "step ladder",
+    "oven",
+    "double-bowl sink"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5646,
+   "away": 6007,
+   "scene": "5630cfcf-12bf-2860-8784-83d28a611a83",
+   "dataset": "3RScan",
+   "names": [
+    "clock",
+    "chair",
+    "radiator"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5738,
+   "away": 6081,
+   "scene": "578511c8a9",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "platform trolley",
+    "fire extinguisher",
+    "table lamp"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5753,
+   "away": 6094,
+   "scene": "6115eddb86",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "standing lamp",
+    "tv",
+    "toilet"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5651,
+   "away": 6009,
+   "scene": "7747a50c-9431-24e8-877d-e60c3a341cc2",
+   "dataset": "3RScan",
+   "names": [
+    "tv",
+    "microwave",
+    "oven"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5764,
+   "away": 6100,
+   "scene": "acd95847c5",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "room door",
+    "whiteboard eraser",
+    "headphones"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5765,
+   "away": 6103,
+   "scene": "acd95847c5",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "clothes",
+    "headphones",
+    "bookshelf"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5766,
+   "away": 6105,
+   "scene": "bcd2436daf",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "radiator",
+    "potted plant",
+    "nightstand"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5770,
+   "away": 6109,
+   "scene": "bde1e479ad",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "projector",
+    "clock",
+    "soap dispenser"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5654,
+   "away": 6016,
+   "scene": "bf9a3de9-45a5-2e80-8022-277108d67404",
+   "dataset": "3RScan",
+   "names": [
+    "wall clock",
+    "window",
+    "drainboard kitchen sink"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5777,
+   "away": 6117,
+   "scene": "c4c04e6d6c",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "wall clock",
+    "paper towel dispenser",
+    "rolling cart"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5780,
+   "away": 6119,
+   "scene": "c50d2d1d42",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "vacuum flask",
+    "desk fan",
+    "light switch"
+   ],
+   "toward_quadrant": "back-left",
+   "away_quadrant": "front-right"
+  },
+  {
+   "toward": 5782,
+   "away": 6123,
+   "scene": "f3d64c30f8",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "light switch",
+    "wooden shelf",
+    "clock"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5786,
+   "away": 6124,
+   "scene": "fb5a96b1a2",
+   "dataset": "ScanNetPPv2",
+   "names": [
+    "light switch",
+    "mouse",
+    "telephone"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5797,
+   "away": 6134,
+   "scene": "scene0084_01",
+   "dataset": "ScanNetv2",
+   "names": [
+    "shower seat",
+    "radiator",
+    "jacket"
+   ],
+   "toward_quadrant": "back-right",
+   "away_quadrant": "front-left"
+  },
+  {
+   "toward": 5803,
+   "away": 6141,
+   "scene": "scene0149_00",
+   "dataset": "ScanNetv2",
+   "names": [
+    "trash can",
+    "water filter pitcher",
+    "range oven"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5806,
+   "away": 6140,
+   "scene": "scene0149_00",
+   "dataset": "ScanNetv2",
+   "names": [
+    "water filter pitcher",
+    "refrigerator",
+    "trash can"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5811,
+   "away": 6143,
+   "scene": "scene0164_02",
+   "dataset": "ScanNetv2",
+   "names": [
+    "backpack",
+    "towel",
+    "paper towel roll"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5817,
+   "away": 6153,
+   "scene": "scene0221_00",
+   "dataset": "ScanNetv2",
+   "names": [
+    "nightstand",
+    "bathroom vanity",
+    "radiator"
+   ],
+   "toward_quadrant": "back-left",
+   "away_quadrant": "front-right"
+  },
+  {
+   "toward": 5818,
+   "away": 6156,
+   "scene": "scene0231_01",
+   "dataset": "ScanNetv2",
+   "names": [
+    "rice cooker",
+    "yoga mat",
+    "double-bowl kitchen sink"
+   ],
+   "toward_quadrant": "back-left",
+   "away_quadrant": "front-right"
+  },
+  {
+   "toward": 5832,
+   "away": 6162,
+   "scene": "scene0426_00",
+   "dataset": "ScanNetv2",
+   "names": [
+    "tissue box",
+    "folded ladder",
+    "coat rack"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5839,
+   "away": 6172,
+   "scene": "scene0474_01",
+   "dataset": "ScanNetv2",
+   "names": [
+    "blue trash can",
+    "telephone",
+    "laptop"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5840,
+   "away": 6171,
+   "scene": "scene0474_01",
+   "dataset": "ScanNetv2",
+   "names": [
+    "cart",
+    "laptop",
+    "telephone"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5841,
+   "away": 6173,
+   "scene": "scene0552_00",
+   "dataset": "ScanNetv2",
+   "names": [
+    "paper towel dispenser",
+    "refrigerator",
+    "paper cutter"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5851,
+   "away": 6185,
+   "scene": "scene0645_00",
+   "dataset": "ScanNetv2",
+   "names": [
+    "floor lamp",
+    "sink",
+    "nightstand"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5860,
+   "away": 6186,
+   "scene": "scene0670_01",
+   "dataset": "ScanNetv2",
+   "names": [
+    "vending machine",
+    "kitchen apron",
+    "dishwasher"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5862,
+   "away": 6190,
+   "scene": "scene0695_00",
+   "dataset": "ScanNetv2",
+   "names": [
+    "floor lamp",
+    "bookshelf",
+    "door"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5672,
+   "away": 6028,
+   "scene": "scene_00074_00",
+   "dataset": "MultiScan",
+   "names": [
+    "floor lamp",
+    "paper towel",
+    "backpack"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5675,
+   "away": 6030,
+   "scene": "scene_00084_00",
+   "dataset": "MultiScan",
+   "names": [
+    "paper towel",
+    "refrigerator",
+    "knife block set"
+   ],
+   "toward_quadrant": "front-left",
+   "away_quadrant": "back-right"
+  },
+  {
+   "toward": 5678,
+   "away": 6029,
+   "scene": "scene_00084_00",
+   "dataset": "MultiScan",
+   "names": [
+    "refrigerator",
+    "paper towel",
+    "rice cooker"
+   ],
+   "toward_quadrant": "front-right",
+   "away_quadrant": "back-left"
+  },
+  {
+   "toward": 5687,
+   "away": 6040,
+   "scene": "scene_00089_00",
+   "dataset": "MultiScan",
+   "names": [
+    "trash bin",
+    "oven",
+    "double-bowl kitchen sink"
+   ],
+   "toward_quadrant": "back-right",
+   "away_quadrant": "front-left"
+  }
+ ]
+}

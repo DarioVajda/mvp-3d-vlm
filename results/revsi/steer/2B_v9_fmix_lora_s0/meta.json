@@ -1,0 +1,189 @@
+{
+ "rule": "see src/mvp/explain/revsi_steer.py",
+ "run": "2B_v9_fmix_lora_s0",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "batch": 64,
+ "recipients": 636,
+ "conditions": 414,
+ "sites": {
+  "site": {
+   "key": "res19",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 19,
+   "npz": "question_directions",
+   "prefix": "site"
+  },
+  "comparison": {
+   "key": "res15",
+   "pos": 4,
+   "file": "res_preopt",
+   "index": 15,
+   "npz": "question_directions",
+   "prefix": "comparison"
+  },
+  "final": {
+   "key": "mix15",
+   "pos": -1,
+   "file": "mix_last",
+   "index": 3,
+   "npz": "directions",
+   "prefix": "L15_attn_t"
+  },
+  "scan3": {
+   "key": "res3",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 3,
+   "npz": null
+  },
+  "scan7": {
+   "key": "res7",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 7,
+   "npz": null
+  },
+  "scan11": {
+   "key": "res11",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 11,
+   "npz": null
+  },
+  "scan15": {
+   "key": "res15",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 15,
+   "npz": null
+  },
+  "scan22": {
+   "key": "res22",
+   "pos": 0,
+   "file": "res_qend",
+   "index": 22,
+   "npz": null
+  }
+ },
+ "seconds": 680.1822662353516,
+ "checks": {
+  "cached_base_vs_stored_max_abs": {
+   "median": 0.043015480041503906,
+   "max": 0.16063499450683594
+  },
+  "cached_base_same_pick": 0.9952830076217651,
+  "state_rel_diff_median": {
+   "site": 0.009077503345906734,
+   "comparison": 0.009785945527255535,
+   "final": 0.008869405835866928
+  },
+  "state_rel_diff_max": {
+   "site": 0.015453962609171867,
+   "comparison": 0.016343597322702408,
+   "final": 0.02564769797027111
+  },
+  "edited_full_vs_cached_max_abs": 0.09444427490234375,
+  "full_base_vs_stored_max_abs": 5.7220458984375e-06
+ },
+ "gap": {
+  "site": {
+   "LR/dom": 0.6462321281433105,
+   "LR/logistic": 0.535812497138977,
+   "FB/dom": 5.281900763511658,
+   "FB/logistic": 4.4572572112083435
+  },
+  "comparison": {
+   "LR/dom": 0.2323945313692093,
+   "LR/logistic": 0.20432987064123154,
+   "FB/dom": 1.6452538222074509,
+   "FB/logistic": 1.069439247250557
+  },
+  "final": {
+   "LR/dom": 0.8746516704559326,
+   "LR/logistic": 0.5195415616035461,
+   "FB/dom": 2.444719582796097,
+   "FB/logistic": 1.1715096533298492
+  },
+  "scan3": {
+   "LR/dom": 0.009864863008260727,
+   "FB/dom": 0.16255575232207775
+  },
+  "scan7": {
+   "LR/dom": 0.014047238975763321,
+   "FB/dom": 0.20800215937197208
+  },
+  "scan11": {
+   "LR/dom": 0.09061937406659126,
+   "FB/dom": 0.8106725290417671
+  },
+  "scan15": {
+   "LR/dom": 0.44423431158065796,
+   "FB/dom": 3.8894785940647125
+  },
+  "scan22": {
+   "LR/dom": 0.8026784360408783,
+   "FB/dom": 6.394861221313477
+  }
+ },
+ "cos_saved_dom": {
+  "site": {
+   "LR": 1.0000000466571728,
+   "FB": 0.9999999835608673
+  },
+  "comparison": {
+   "LR": 1.0000000061041083,
+   "FB": 0.999999993518401
+  },
+  "final": {
+   "LR": 0.9999999660371504,
+   "FB": 0.9999999986946957
+  },
+  "scan3": {},
+  "scan7": {},
+  "scan11": {},
+  "scan15": {},
+  "scan22": {}
+ },
+ "cos": {
+  "site LR.FB dom": 0.13467669486999512,
+  "site LR.FB logistic": -0.02085176855325699,
+  "site dom.logistic LR": 0.8291332125663757,
+  "site dom.logistic FB": 0.8438737988471985,
+  "perm vs dom LR": [
+   -0.3227141499519348,
+   -0.004288902040570974,
+   -0.12144772708415985,
+   -0.366928368806839,
+   -0.10287566483020782
+  ],
+  "perm vs dom FB": [
+   0.3219015300273895,
+   0.038723427802324295,
+   -0.16616518795490265,
+   0.14692340791225433,
+   0.2444634735584259
+  ],
+  "cov vs dom LR": [
+   -0.17930635809898376,
+   -0.05367444083094597,
+   -0.1391574889421463,
+   0.2128528505563736,
+   -0.09685184061527252
+  ],
+  "cov vs dom FB": [
+   -0.6183156371116638,
+   0.459078311920166,
+   -0.34149736166000366,
+   0.2991847097873688,
+   -0.3416736125946045
+  ]
+ },
+ "natural_sources": {
+  "per_recipient": {
+   "3": 318
+  },
+  "all_correct_share": 0.7735849056603774
+ }
+}

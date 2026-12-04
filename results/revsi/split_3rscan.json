@@ -1,0 +1,70 @@
+{
+ "rule": "see src/mvp/explain/revsi_split.py (--rescan-check)",
+ "source_commit": "e7922106cc932c77bc6fc6b28eee076788616dfd",
+ "files": {
+  "train": {
+   "path": "data/meta/3rscan/train_references.txt",
+   "url": "https://raw.githubusercontent.com/WaldJohannaU/3RScan/master/splits/train.txt",
+   "references": 385,
+   "sha256": "151403c8aa9c25d5c0e1bad1d714119e5ca4411348ffa53e92c1afabcb411907"
+  },
+  "val": {
+   "path": "data/meta/3rscan/val_references.txt",
+   "url": "https://raw.githubusercontent.com/WaldJohannaU/3RScan/master/splits/val.txt",
+   "references": 47,
+   "sha256": "41af7cd5381e24d25f193cf6bd435cc5a6394147d565586f88d8104052072a63"
+  },
+  "test": {
+   "path": "data/meta/3rscan/test_references.txt",
+   "url": "https://raw.githubusercontent.com/WaldJohannaU/3RScan/master/splits/test.txt",
+   "references": 46,
+   "sha256": "db6e26a51987623ee77def82e0777bab986d563ae5a1b43c59bbb17ca4a0d971"
+  }
+ },
+ "references_total": 478,
+ "scans": {
+  "00d42bed-778d-2ac6-86a7-0e0e5f5f5660": {
+   "reference_list": "test",
+   "partition": "confirmation"
+  },
+  "0988ea72-eb32-2e61-8344-99e2283c2728": {
+   "reference_list": "val",
+   "partition": "confirmation"
+  },
+  "38770ca1-86d7-27b8-8619-ab66f67d9adf": {
+   "reference_list": "val",
+   "partition": "discovery"
+  },
+  "38770cb0-86d7-27b8-8466-1782505891fd": {
+   "reference_list": "test",
+   "partition": "confirmation"
+  },
+  "4fbad31e-465b-2a5d-84b7-c0ddea978db4": {
+   "reference_list": "val",
+   "partition": "discovery"
+  },
+  "5341b7e3-8a66-2cdd-8709-66a2159f0017": {
+   "reference_list": "val",
+   "partition": "confirmation"
+  },
+  "5630cfcf-12bf-2860-8784-83d28a611a83": {
+   "reference_list": "val",
+   "partition": "discovery"
+  },
+  "7747a50c-9431-24e8-877d-e60c3a341cc2": {
+   "reference_list": "val",
+   "partition": "confirmation"
+  },
+  "bf9a3da4-45a5-2e80-8082-be634b241693": {
+   "reference_list": "test",
+   "partition": "confirmation"
+  },
+  "bf9a3de9-45a5-2e80-8022-277108d67404": {
+   "reference_list": "val",
+   "partition": "confirmation"
+  }
+ },
+ "all_reference_scans": true,
+ "unresolved": [],
+ "conclusion": "all 10 3RScan scans of the benchmark are reference scans, so they are 10 different scenes and none is a rescan of another: every one is its own room, as in split.json"
+}

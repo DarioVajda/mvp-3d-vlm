@@ -1,0 +1,207 @@
+{
+ "questions": 1185,
+ "scenes": 135,
+ "by_type": {
+  "object_rel_direction_backward_easy": 219,
+  "object_rel_direction_backward_hard": 289,
+  "object_rel_direction_forward_easy": 359,
+  "object_rel_direction_forward_hard": 318
+ },
+ "agree_by_up_axis": {
+  "x": "499/1185",
+  "y": "485/1185",
+  "z": "1185/1185"
+ },
+ "all_three_objects_visible_32": "1185/1185",
+ "four_option_boundary_deg": {
+  "min": 35.01067278681464,
+  "max": 44.99972950928182
+ },
+ "four_option_quadrant": {
+  "toward": {
+   "back-left": 18,
+   "back-right": 21,
+   "front-left": 144,
+   "front-right": 135
+  },
+  "away": {
+   "back-left": 117,
+   "back-right": 135,
+   "front-left": 18,
+   "front-right": 19
+  }
+ },
+ "four_option_letter": {
+  "toward": {
+   "A": 84,
+   "B": 75,
+   "C": 81,
+   "D": 78
+  },
+  "away": {
+   "A": 58,
+   "B": 90,
+   "C": 75,
+   "D": 66
+  }
+ },
+ "pairs": {
+  "n": 39,
+  "scenes": 35,
+  "by_dataset": {
+   "3RScan": 5,
+   "ARKitScenes": 7,
+   "MultiScan": 4,
+   "ScanNetPPv2": 10,
+   "ScanNetv2": 13
+  },
+  "toward_quadrant": {
+   "back-left": 3,
+   "back-right": 2,
+   "front-left": 22,
+   "front-right": 12
+  },
+  "pairs_per_scene": {
+   "1": 31,
+   "2": 4
+  }
+ },
+ "hand_check": {
+  "5534": {
+   "names": [
+    "wall clock",
+    "piano",
+    "tv"
+   ],
+   "answer": "front-left",
+   "right": -5.868018886977437,
+   "forward": 7.856059768729404,
+   "angle": -36.75758836383033
+  },
+  "5903": {
+   "names": [
+    "wall clock",
+    "piano",
+    "tv"
+   ],
+   "answer": "back-right",
+   "right": 5.868018886977437,
+   "forward": -7.856059768729404,
+   "angle": 143.24241163616966
+  }
+ },
+ "prior_study_overlap": {
+  "discovery": [
+   "25f3b7a318",
+   "3db0a1c8f3",
+   "3e8bba0176",
+   "41159525",
+   "42445031",
+   "42446049",
+   "42446167",
+   "42899461",
+   "45260928",
+   "45261121",
+   "47333899",
+   "47334117",
+   "5942004064",
+   "6115eddb86",
+   "7b6477cb95",
+   "bcd2436daf",
+   "c50d2d1d42",
+   "f3d64c30f8",
+   "fb5a96b1a2",
+   "scene0149_00",
+   "scene0164_02",
+   "scene0356_00",
+   "scene0426_00",
+   "scene0435_00",
+   "scene0593_00",
+   "scene0608_02",
+   "scene0629_01",
+   "scene0699_00"
+  ],
+  "confirmation": [
+   "09c1414f1b",
+   "0d2ee665be",
+   "3f15a9266d",
+   "42444976",
+   "42445026",
+   "42897528",
+   "42897538",
+   "42897688",
+   "44358499",
+   "45663164",
+   "47331970",
+   "47430468",
+   "5eb31827b7",
+   "acd95847c5",
+   "c49a8c6cff",
+   "d755b3d9d8",
+   "scene0050_00",
+   "scene0221_00",
+   "scene0354_00",
+   "scene0378_00",
+   "scene0645_00"
+  ],
+  "pilot": [
+   "42445031",
+   "6115eddb86",
+   "scene0164_02"
+  ],
+  "donor": [
+   "09c1414f1b",
+   "0d2ee665be",
+   "25f3b7a318",
+   "31a2c91c43",
+   "3db0a1c8f3",
+   "3e8bba0176",
+   "3f15a9266d",
+   "41159525",
+   "42444976",
+   "42445026",
+   "42445031",
+   "42446049",
+   "42446167",
+   "42446529",
+   "42897528",
+   "42897538",
+   "42897688",
+   "42899461",
+   "44358499",
+   "45260928",
+   "45261121",
+   "45663164",
+   "47331316",
+   "47331970",
+   "47334117",
+   "47430468",
+   "5942004064",
+   "5eb31827b7",
+   "6115eddb86",
+   "acd95847c5",
+   "bcd2436daf",
+   "c49a8c6cff",
+   "c50d2d1d42",
+   "cc5237fd77",
+   "d755b3d9d8",
+   "f3d64c30f8",
+   "scene0046_01",
+   "scene0144_00",
+   "scene0149_00",
+   "scene0164_02",
+   "scene0207_02",
+   "scene0221_00",
+   "scene0231_01",
+   "scene0356_00",
+   "scene0378_00",
+   "scene0426_00",
+   "scene0580_01",
+   "scene0593_00",
+   "scene0629_01",
+   "scene0645_00",
+   "scene0695_00",
+   "scene0699_00"
+  ]
+ }
+}

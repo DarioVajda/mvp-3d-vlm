@@ -1,0 +1,50 @@
+{
+ "rule": "see src/mvp/explain/revsi_heading.py",
+ "stage": "calib",
+ "run": "2B_v9_fmix_additive_s0",
+ "step": 5750,
+ "rev": "d368a6454f50e6b73d9ef9856fde9da2535c8406+uncommitted",
+ "layer": 9,
+ "pairs": 318,
+ "batch": 96,
+ "seconds": 319.4915566444397,
+ "checks": {
+  "repeat_logits": {
+   "median": 0.04508209228515625,
+   "max": 0.1730937957763672,
+   "n": 636
+  },
+  "identity": {
+   "median": 0.03976726531982422,
+   "max": 0.16556549072265625,
+   "n": 636
+  },
+  "base_vs_stored": {
+   "median": 0.041695594787597656,
+   "max": 0.17078018188476562,
+   "n": 636
+  },
+  "das_joint_vs_stored": {
+   "median": 0.041492462158203125,
+   "max": 0.15717124938964844,
+   "n": 636
+  },
+  "whole_joint_vs_stored": {
+   "median": 0.046217918395996094,
+   "max": 0.18247604370117188,
+   "n": 636
+  },
+  "full_base": {
+   "median": 0.052491188049316406,
+   "max": 0.11580467224121094,
+   "n": 6
+  },
+  "full_edit": {
+   "median": 0.05447196960449219,
+   "max": 0.11516761779785156,
+   "n": 6
+  }
+ },
+ "tolerance": 0.35,
+ "gpu": "NVIDIA B300 SXM6 AC"
+}
