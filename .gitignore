@@ -9,7 +9,7 @@ __pycache__/
 
 app/
 
-# Local data (README, "Data preparation"): benchmarks, VGGT outputs, media and caches; none of it is tracked.
+# Local data: benchmarks, VGGT outputs, media and caches; none of it is tracked.
 data/
 
 # Slurm logs (logs/<area>/, see slurm/submit.sh LOGDIR)

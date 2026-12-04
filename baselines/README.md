@@ -1,7 +1,7 @@
 # Baselines
 
 Released 3D-aware VLMs, run with their authors' code to check their reported numbers and to compare them with ours.
-Their scores are in the README's "Zero-shot baselines" table, and every run's outputs in `experiments/results/baselines/`.
+Every run's outputs and scores are in `experiments/results/baselines/<method>/`.
 
 | Folder | Model | Upstream code (`third_party/`) | Outputs (`experiments/results/baselines/`) |
 |---|---|---|---|

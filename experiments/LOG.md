@@ -12,7 +12,7 @@ to the study's launch script or results folder. An empty cell has not been fille
 
 | Dates | Question | Changed | Runs | Result | Decision | Details |
 |---|---|---|---|---|---|---|
-| Oct 20–24 | How good are plain Qwen3-VL and Qwen3.5, and do released 3D-aware models reproduce their reported scores? | model, frames, frame sampling | many | README table | baseline set | [`README.md`](../README.md), "Zero-shot baselines" |
+| Oct 20–24 | How good are plain Qwen3-VL and Qwen3.5, and do released 3D-aware models reproduce their reported scores? | model, frames, frame sampling | many | see results | baseline set | [`zeroshot/`](results/zeroshot/), [`baselines/`](results/baselines/) |
 | Oct 21–24 | Do Qwen3.5's linear-attention kernels change speed or scores? | kernels on/off | 4 GPU types | 1.8–8.8× faster; VSI 48.4 vs 48.3 | adopt | [`linear_attn_kernels/`](../src/mvp/models/linear_attn_kernels/) |
 | Oct 24–28 | Pilot (v1, v2): does any arm train at all? | arm; 3 → 10 epochs | 6, 1 seed | | | |
 | Oct 28 | v3: shorter schedule, larger data cap, first 4B | epochs, cap | | | | |
@@ -29,7 +29,7 @@ to the study's launch script or results folder. An empty cell has not been fille
 | Nov 20–29 | One pass over a larger mix (~450k, then 500k), 2B to 35B-A3B | data size, model size | 10, 1 seed | see entry | | [`extended.sh`](../slurm/experiment_launchers/extended.sh) |
 | Nov 26–29 | How much do the visual tokens matter after layer L? (dropped from the decoder) | L | | | | [`drop_visual.sh`](../slurm/experiment_launchers/drop_visual.sh) |
 | Dec 1–3 | Cosine attention and pooling variants | attention / pooling variant | 3 + 4 × 1 | cosine 70.2 ± 0.8; entropy penalty 70.1, DropKey 69.0, early pooling 66.8, early + cosine 67.0 | | branch `extra-training-tests` (not on main) |
-| Oct 26–Dec 1 | Scene sheets, no training: formats, gold vs pipeline, relations, camera path, chain of thought, sheet errors | see each | R1–R26 | README, "Results" | done | [`scene_sheets/`](../src/mvp/scene_sheets/) |
+| Oct 26–Dec 1 | Scene sheets, no training: formats, gold vs pipeline, relations, camera path, chain of thought, sheet errors | see each | R1–R26 | video only 43.3; + gold sheet and relations 61.3 | done | [`scene_sheets/`](../src/mvp/scene_sheets/) |
 | Nov 1–14 | Explainability, first wave: saliency, J-lens readouts, object words, swaps | | | | | [`explain_v7/`](results/explainability/explain_v7/), [`jspace_v7/`](results/explainability/jspace_v7/), [`objwords_v7/`](results/explainability/objwords_v7/) |
 | Nov 15–30 | Mechanistic: forward conditions, activation patching, attention tests | | | | | [`mechanistic_interpretability/`](../src/mvp/mechanistic_interpretability/) |
 | Nov 15–30 | ReVSI: mirror interchange, DAS subspace, RGB × geometry, heading swaps | | | | | [`revsi/`](results/explainability/revsi/) |
