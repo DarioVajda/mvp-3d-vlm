@@ -6,9 +6,6 @@
   <title>SpaceTimeVLM: Enhancing 3D Spatial Reasoning in Vision-Language Models</title>
   <meta name="description" content="SpaceTimeVLM gives a video language model explicit 3D cues from a frozen VGGT encoder, through aligned cross-attention or through a scene sheet in the prompt.">
   <link rel="icon" href="static/images/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/style.css">
   <script src="static/js/main.js" defer></script>
 </head>
@@ -18,6 +15,7 @@
   <div class="container">
     <a class="brand" href="#top"><img src="static/images/logo.svg" alt="">SpaceTimeVLM</a>
     <nav aria-label="Sections">
+      <a href="#talk">Talk</a>
       <a href="#abstract">Abstract</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
@@ -61,16 +59,22 @@
         <a class="btn" href="https://huggingface.co/spaces/vtwo/SpaceTimeVLM" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>Demo
         </a>
-        <!-- TODO: link the recorded talk once it is hosted (e.g. YouTube). -->
-        <a class="btn pending" href="#" title="Coming soon">
+        <a class="btn" href="#talk">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Talk
         </a>
       </div>
     </div>
   </section>
 
+  <!-- Talk recording -->
+  <section id="talk" class="talk">
+    <div class="container">
+      <video class="player" src="static/videos/talk.mp4" poster="static/images/talk_poster.jpg" controls preload="metadata" playsinline></video>
+    </div>
+  </section>
+
   <!-- Teaser -->
-  <section class="teaser" style="padding-top: 8px;">
+  <section class="teaser">
     <div class="container">
       <figure class="framed">
         <img src="static/images/architecture.jpg" width="1760" height="755" alt="SpaceTimeVLM architecture: video frames go to a frozen VGGT-1B and to Qwen3.5's frozen visual encoder. VGGT blocks 11, 17 and 23 feed three trainable aligned cross-attention modules placed after decoder layers 0, 1 and 2 of Qwen3.5, which is fine-tuned with LoRA.">
@@ -80,7 +84,7 @@
   </section>
 
   <!-- Abstract -->
-  <section id="abstract" class="abstract alt">
+  <section id="abstract" class="abstract">
     <div class="narrow">
       <h2>Abstract</h2>
       <p>Small open vision-language models still struggle with questions about the 3D layout of a scene seen in a video: where one object lies relative to another from a given viewpoint, how far apart two objects are, how large a room is. We ask whether explicit 3D cues from a frozen reconstruction model, VGGT-1B, can close part of this gap cheaply, and compare two ways of delivering them. The first trains nothing: SAM&nbsp;3 masks, VGGT geometry and a tracker turn the objects a question names into a <strong>scene sheet</strong>, a short table of 3D positions and sizes in metres that is written into the prompt. The second, <strong>SpaceTimeVLM</strong>, lets the visual tokens of Qwen3.5 read VGGT features through an aligned cross-attention with 3D positional encodings, trained together with LoRA adapters.</p>
@@ -91,13 +95,14 @@
   <!-- Method -->
   <section id="method">
     <div class="container">
+      <p class="sec-num">1</p>
       <h2>Two ways to give a VLM 3D cues</h2>
       <p class="lead">Both routes start from the same frozen 3D reconstruction model, VGGT-1B, run on the frames the VLM sees. One feeds its features into the language model and trains the connection; the other turns its geometry into text and trains nothing.</p>
 
-      <div class="two-col" style="margin-top: 28px;">
-        <div class="card">
-          <span class="tag">Trained</span>
-          <h3 style="margin-top: 0;">SpaceTimeVLM: aligned cross-attention</h3>
+      <div class="two-col routes">
+        <div class="route">
+          <p class="kicker">Trained</p>
+          <h3>SpaceTimeVLM: aligned cross-attention</h3>
           <ol class="steps">
             <li>Qwen3.5's vision encoder turns each frame into visual tokens, one per 28&nbsp;&times;&nbsp;28&nbsp;px cell.</li>
             <li>VGGT-1B runs on the same frames. Its point head gives a 3D point per pixel, averaged per cell, so every visual token gets a position in the scene.</li>
@@ -105,11 +110,11 @@
           </ol>
           <p class="note">The language model is fine-tuned with LoRA (rank 64), the mergers and cross-attention are trained from scratch, and VGGT stays frozen. The released models are trained on a 500K question-answer mix of spatial and general video data.</p>
         </div>
-        <div class="card">
-          <span class="tag">No training</span>
-          <h3 style="margin-top: 0;">Scene sheets: 3D cues as text</h3>
+        <div class="route">
+          <p class="kicker">No training</p>
+          <h3>Scene sheets: 3D cues as text</h3>
           <p>For each question, a scene sheet lists the objects the question names, each with its 3D centre and size in metres, between the video and the question. Optional relations add the closest-point distances between the named objects.</p>
-          <ul>
+          <ul class="dots">
             <li><strong>Pipeline sheets</strong> are built from what a model can see, on the 16 frames the VLM sees.</li>
             <li><strong>Gold sheets</strong> come from VSI-Bench's labelled 3D boxes and serve as an upper bound.</li>
           </ul>
@@ -123,12 +128,12 @@
       </figure>
 
       <div class="two-col">
-        <figure class="framed" style="margin-top: 0;">
+        <figure class="framed flush">
           <img src="static/images/vggt_points.jpg" width="1540" height="660" alt="Left: the first frame of a video, showing a poster on a wooden floor. Right: a top view of VGGT's point cloud of the scene with the camera path coloured from purple to yellow over time and the patch points of the first frame marked.">
           <figcaption><b>What VGGT provides.</b> One frame (left) and a top view of VGGT's reconstruction (right), with the camera path from purple to yellow and the 3D points of the first frame's patches. The scale is arbitrary, so metric answers need a separate scale source.</figcaption>
         </figure>
         <div>
-          <p style="margin-bottom: 8px;"><strong>A gold scene sheet</strong> for VSI-Bench question 706, as the model receives it after the video:</p>
+          <p class="pre-label"><strong>A gold scene sheet</strong> for VSI-Bench question 706, as the model receives it after the video:</p>
 <pre class="prompt">These are frames of a video.
 Scene sheet. Positions x, y, z are object centres in metres,
 with the z axis pointing up. size_x, size_y and size_z are each
@@ -145,8 +150,9 @@ Please answer the question using a single word or phrase.</pre>
   </section>
 
   <!-- Results -->
-  <section id="results" class="alt">
+  <section id="results">
     <div class="container">
+      <p class="sec-num">2</p>
       <h2>Results</h2>
       <p class="lead">SpaceTimeVLM is evaluated on six spatial benchmarks: VSI-Bench, MMSI-Bench, MindCube, ViewSpatial, SITE and CV-Bench. Scene sheets are evaluated zero-shot with Qwen3.5-2B on VSI-Bench.</p>
 
@@ -202,7 +208,7 @@ Please answer the question using a single word or phrase.</pre>
           </tbody>
         </table>
       </div>
-      <p class="note">Scores in %; higher is better. Avg. is the mean of the six overall scores. <strong style="color: var(--best);">Bold</strong> and <u>underlined</u> mark the best and second-best result in each column. SpaceTimeVLM's VSI-Bench scores use 32 frames.</p>
+      <p class="note">Scores in %; higher is better. Avg. is the mean of the six overall scores. <strong class="best-key">Bold</strong> and <u>underlined</u> mark the best and second-best result in each column. SpaceTimeVLM's VSI-Bench scores use 32 frames.</p>
 
       <h3>Ablations on Qwen3.5-2B</h3>
       <p>Every trained row uses the same base model, frozen VGGT-1B, the same data and the same schedule (5,750 steps plus a 750-step decay), so only the listed change differs. Trained rows are the mean &plusmn; standard deviation over 3 seeds; the zero-shot row is a single evaluation. Differences are against the full model.</p>
@@ -257,7 +263,7 @@ Please answer the question using a single word or phrase.</pre>
           </tbody>
         </table>
       </div>
-      <ul>
+      <ul class="dots">
         <li><strong>A correct sheet helps only where it holds the answer.</strong> All of the gold sheet's +5.6 comes from counting (40.1 &rarr; 98.7); relations add another 12.4, all on absolute and relative distance.</li>
         <li><strong>The pipeline sheet costs 5.8 points</strong>, mostly on object and room size, though its relations raise relative direction from 46.5 to 61.1.</li>
         <li><strong>The format barely matters.</strong> CSV, Markdown and JSON score the same; plain text scores 1.5 lower. Camera paths do not help.</li>
@@ -269,6 +275,7 @@ Please answer the question using a single word or phrase.</pre>
   <!-- Analysis -->
   <section id="analysis">
     <div class="container">
+      <p class="sec-num">3</p>
       <h2>How does the model use the geometry?</h2>
       <p class="lead">A mechanistic analysis of SpaceTimeVLM-2B on left/right and front/back questions: where in the network the orientation is decided, and which part of the hidden state carries it.</p>
       <div class="three-col">
@@ -289,27 +296,20 @@ Please answer the question using a single word or phrase.</pre>
   </section>
 
   <!-- Qualitative examples -->
-  <section id="demos" class="alt">
+  <section id="demos">
     <div class="container">
       <h2>Example: swapping the orientation subspace</h2>
       <p class="lead">One question asked from two viewpoints in the same room, and what happens when part of one run's hidden state is swapped into the other.</p>
-      <div class="tabs" role="tablist" aria-label="Examples">
-        <button role="tab" aria-selected="true" data-demo-tab="pair">1 &middot; The pair</button>
-        <button role="tab" aria-selected="false" data-demo-tab="swap">2 &middot; Swap <i>Q</i></button>
-        <button role="tab" aria-selected="false" data-demo-tab="random">3 &middot; Random control</button>
-      </div>
-      <div class="demo" data-demo-panel="pair">
-        <video src="static/videos/orientation_pair.mp4" poster="static/images/orientation_pair_poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
-        <p>Standing by the printer, the refrigerator is front-left when facing the TV and front-right when facing the microwave.</p>
-      </div>
-      <div class="demo" data-demo-panel="swap" hidden>
-        <video src="static/videos/swap_subspace.mp4" poster="static/images/swap_subspace_poster.jpg" muted loop playsinline controls preload="none"></video>
-        <p>Run 1 faces the TV and answers front-left (S&nbsp;=&nbsp;&minus;1.56). Swapping in the layer-9 subspace <i>Q</i> from run 2, which faces the microwave (S&nbsp;=&nbsp;+5.00), flips run 1 to front-right (S&nbsp;=&nbsp;+4.05). S is the log-odds margin between right and left.</p>
-      </div>
-      <div class="demo" data-demo-panel="random" hidden>
-        <video src="static/videos/swap_random.mp4" poster="static/images/swap_random_poster.jpg" muted loop playsinline controls preload="none"></video>
-        <p>Control: a random subspace of the same size, swapped in from run 2, leaves run 1 at front-left (S&nbsp;=&nbsp;&minus;1.60).</p>
-      </div>
+      <figure class="demo">
+        <video class="player" src="static/videos/mech_interp.mp4" poster="static/images/mech_interp_poster.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption>
+          <ol class="steps">
+            <li><b>The orientation pair.</b> Standing by the printer, the refrigerator is front-left when facing the TV and front-right when facing the microwave.</li>
+            <li><b>Swapping the learned subspace.</b> Run 1 faces the TV and answers front-left (S&nbsp;=&nbsp;&minus;1.56). Swapping in the layer-9 subspace <i>Q</i> from run 2, which faces the microwave (S&nbsp;=&nbsp;+5.00), flips run 1 to front-right (S&nbsp;=&nbsp;+4.05). S is the log-odds margin between right and left.</li>
+            <li><b>Swapping a random subspace (control).</b> A random subspace of the same size, swapped in from run 2, leaves run 1 at front-left (S&nbsp;=&nbsp;&minus;1.60).</li>
+          </ol>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -321,7 +321,7 @@ Please answer the question using a single word or phrase.</pre>
         <button class="copy" id="copy-bibtex" type="button">Copy</button>
       </div>
       <!-- TODO: replace with the final citation (venue / arXiv id) once the report is public. -->
-<pre class="bibtex" id="bibtex">@misc{spacetimevlm2026,
+<pre class="bibtex" id="bibtex-text">@misc{spacetimevlm2026,
   title  = {SpaceTimeVLM: Enhancing 3D Spatial Reasoning in Vision-Language Models},
   author = {Grujicic, Tamara and Ramos Fernandez, Nicolas and Prohaska, Vera and Vajda, Dario},
   year   = {2026},
