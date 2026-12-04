@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="website/static/SpaceTimeVLM.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b" alt="Paper (PDF)"></a>
-  <a href="https://vtwoptwo.github.io/mvp-3d-vlm/"><img src="https://img.shields.io/badge/Project-Page-133844" alt="Project Page"></a>
+  <a href="https://dariovajda.github.io/mvp-3d-vlm/"><img src="https://img.shields.io/badge/Project-Page-133844" alt="Project Page"></a>
   <a href="https://huggingface.co/collections/DarioVajda/spacetimevlm-6b0c4bc86e3219e3f333b3d4"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-SpaceTimeVLM-yellow" alt="Models on Hugging Face"></a>
   <a href="https://huggingface.co/datasets/DarioVajda/SpaceTimeVLM-500K"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-SpaceTimeVLM--500K-yellow" alt="Dataset on Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"></a>
