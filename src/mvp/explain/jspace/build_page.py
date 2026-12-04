@@ -1,4 +1,4 @@
-"""Build explainability-analysis/jspace_v7/index.html from the J-lens readouts: what the lens reads at salient cells, random cells, the geometry delta and the answer token."""
+"""Build results/explainability-analysis/jspace_v7/index.html from the J-lens readouts: what the lens reads at salient cells, random cells, the geometry delta and the answer token."""
 import json
 from collections import Counter
 import numpy as np
@@ -403,7 +403,7 @@ footer {{ margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); f
 <footer>Method and code: Anthropic, "A global workspace in language models" (2026) and <code>github.com/anthropics/jacobian-lens</code>; our script <code>src/mvp/explain/jspace/jspace.py</code>.</footer>
 </main></body></html>
 '''
-DEST = os.environ.get("JSPACE_PAGE", f"{ROOT}/explainability-analysis/jspace_v7/index.html")
+DEST = os.environ.get("JSPACE_PAGE", f"{ROOT}/results/explainability-analysis/jspace_v7/index.html")
 os.makedirs(os.path.dirname(DEST), exist_ok=True)
 open(DEST, "w").write(PAGE)
 print(len(PAGE))

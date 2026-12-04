@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The explainability runs behind explainability-analysis/ and results/{explain_v7,jspace_v7,objwords_v7,objsal_test*,
+# The explainability runs behind results/explainability-analysis/ and results/{explain_v7,jspace_v7,objwords_v7,objsal_test*,
 # detail_v10*,ablation_v10}, with the arguments they were run with. Each group submits its own jobs through
 # slurm/submit.sh (logs in logs/explain/); job ids go to stdout.
 #
