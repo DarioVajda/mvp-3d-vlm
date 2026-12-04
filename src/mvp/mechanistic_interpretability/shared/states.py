@@ -60,7 +60,7 @@ import argparse, collections, hashlib, json, os, sys, time
 sys.path.insert(0, "src")
 import numpy as np
 from mvp.mechanistic_interpretability import ROOT
-from mvp.explain.contrast_prep import MIRROR
+from mvp.mechanistic_interpretability.activation_patching.contrast_prep import MIRROR
 from mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.revsi_labels import MCA_POST, MEDIA, PRE, letters, prompt, snapshot
 
 NA_POST = "Answer the question using a single integer or decimal number."     # mvp.benchmarks.revsi on main
@@ -182,7 +182,7 @@ def main():
     from PIL import Image
     from mvp.fusion.inputs import uniform_frames
     from mvp.fusion.model import FusionVL
-    from mvp.explain.patch_donor import Hooks
+    from mvp.mechanistic_interpretability.activation_patching.patch_donor import Hooks
     from mvp.mechanistic_interpretability.activation_patching.patch_modules import component_sites
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)

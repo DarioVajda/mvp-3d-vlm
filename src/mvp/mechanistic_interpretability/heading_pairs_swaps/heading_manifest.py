@@ -1,7 +1,7 @@
 """Provenance manifest of the heading study (CPU; hashes files, loads no model).
 
 Lists every file the study read and every file they wrote, with its size and sha256, the code as it was run
-(git revision plus the hash of every source file, since the modules are not committed), the Slurm job and the exact
+(git revision plus the hash of every source file, since the modules were not committed when it ran), the Slurm job and the exact
 commands. Nothing is recomputed: a second run with the same files gives the same manifest apart from its date.
 
 Output <out>/ (results/revsi/heading_v1/provenance):

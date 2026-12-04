@@ -28,7 +28,7 @@ Contrast B, video. The question and its option list are fixed; the video changes
                 video. Discovery: the broad-scan question of every discovery video (split.json). Confirmation: every
                 sampled question on a confirmation video.
 
-  python -m mvp.explain.contrast_prep --out results/patch_donor
+  python -m mvp.mechanistic_interpretability.activation_patching.contrast_prep --out results/patch_donor
 """
 import argparse, collections, csv, hashlib, json, os, sys
 sys.path.insert(0, "src")
@@ -38,7 +38,7 @@ from mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects
 from mvp.mechanistic_interpretability.datasets.vsi_pairs_standing_facing_objects.construct_vsi_pairs_standing_facing_objects import OBJECTS, answer_text, video_shape
 from mvp.mechanistic_interpretability.activation_patching.patch_tokens import scene
 from mvp.mechanistic_interpretability.activation_patching.patch_text import TYPES
-from mvp.explain.split_prep import digest, draw
+from mvp.mechanistic_interpretability.activation_patching.split_prep import digest, draw
 
 MIRROR = {"left": "right", "right": "left", "back": "back", "front-left": "front-right", "front-right": "front-left",
           "back-left": "back-right", "back-right": "back-left"}
@@ -183,7 +183,7 @@ def main():
     sampled = [by_id[q] for v in split["videos"].values() for q in v["questions"]]
     assert len(sampled) == split["sample"]["questions"]
 
-    report = {"rule": "see src/mvp/explain/contrast_prep.py", "date": date,
+    report = {"rule": "see src/mvp/mechanistic_interpretability/activation_patching/contrast_prep.py", "date": date,
               "inputs": {"split_sha256": hashlib.sha256(open(f"{out}/split.json", "rb").read()).hexdigest(), "sheet": args.sheet,
                          "sheet_sha256": man["sheet_sha256"],
                          "pairs_aligned_sha256": hashlib.sha256(open(f"{ROOT}/{args.prep}/pairs_aligned.json", "rb").read()).hexdigest()},

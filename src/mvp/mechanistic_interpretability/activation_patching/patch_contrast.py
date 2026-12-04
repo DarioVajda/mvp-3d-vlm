@@ -78,7 +78,7 @@ Checks of every case (logit differences; a failure is printed, kept in the recor
   joint_fuse       C: all fusion updates replaced at once give the source's logits
   prefix           a row before the first differing input whose stored values disagree by more than TOL_TENSOR
 
-  python -m mvp.explain.patch_contrast --run 2B_v10_xa3_qknu_s0 --contrast C --shard 0/3 --rev $(git rev-parse HEAD)
+  python -m mvp.mechanistic_interpretability.activation_patching.patch_contrast --run 2B_v10_xa3_qknu_s0 --contrast C --shard 0/3 --rev $(git rev-parse HEAD)
 """
 import argparse, csv, hashlib, json, os, re, sys, time, types
 sys.path.insert(0, "src")
@@ -87,7 +87,7 @@ from mvp.benchmarks.vsibench import build_prompt, load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.explain import ROOT
 from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample
-from mvp.explain.patch_donor import ALL, FRAMES, TOL_LOGIT, TOL_TENSOR, Hooks, file_sha, tdiff
+from mvp.mechanistic_interpretability.activation_patching.patch_donor import ALL, FRAMES, TOL_LOGIT, TOL_TENSOR, Hooks, file_sha, tdiff
 from mvp.mechanistic_interpretability.activation_patching.patch_modules import component_sites, position_masks
 
 BEFORE = ["V", "M", "video_boundary", "anchor", "facing", "target", "question_rest", "options_header"]
@@ -97,8 +97,8 @@ SLOTS = ["anchor", "facing"]                # rows whose tokens differ between t
 STATE = 11                                  # the layer of the whole-state check
 OBJECT_ROWS = ["V_target", "V_random", "V_rest"]
 VISUAL = ["V", "V_mirror"] + OBJECT_ROWS
-CODE = ["src/mvp/explain/patch_contrast.py", "src/mvp/explain/patch_donor.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_modules.py",
-        "src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py", "src/mvp/explain/contrast_prep.py", "src/mvp/explain/split_prep.py",
+CODE = ["src/mvp/mechanistic_interpretability/activation_patching/patch_contrast.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_donor.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_modules.py",
+        "src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py", "src/mvp/mechanistic_interpretability/activation_patching/contrast_prep.py", "src/mvp/mechanistic_interpretability/activation_patching/split_prep.py",
         "src/mvp/fusion/model.py", "src/mvp/fusion/inputs.py", "src/mvp/benchmarks/vsibench.py"]
 sha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()
 

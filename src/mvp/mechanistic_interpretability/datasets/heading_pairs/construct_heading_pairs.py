@@ -37,7 +37,7 @@ import argparse, collections, csv, hashlib, json, os, shutil, sys
 sys.path.insert(0, "src")
 import numpy as np
 from mvp.mechanistic_interpretability import ROOT
-from mvp.explain.contrast_prep import MIRROR
+from mvp.mechanistic_interpretability.activation_patching.contrast_prep import MIRROR
 from mvp.mechanistic_interpretability.mirror_layer_map.interchange import TAIL, segments
 from mvp.mechanistic_interpretability.datasets.orientation_subspace_dataset.revsi_labels import MEDIA, TEXT, coordinates, letters, prompt, snapshot
 from mvp.mechanistic_interpretability.shared.states import FRAMES, offsets

@@ -63,7 +63,7 @@ absolute difference of two activations that must agree, divided by the largest a
                    only ever compared with a baseline of its own shape)
   sources          the stored source values are unchanged at the end
 
-  python -m mvp.explain.patch_donor --run 2B_v10_xa3_qknu_s0 --stage pilot --rev $(git rev-parse HEAD)
+  python -m mvp.mechanistic_interpretability.activation_patching.patch_donor --run 2B_v10_xa3_qknu_s0 --stage pilot --rev $(git rev-parse HEAD)
 """
 import argparse, glob, hashlib, json, os, sys, time
 sys.path.insert(0, "src")
@@ -81,8 +81,8 @@ CHECK_LAYERS = [10, 11]                 # one DeltaNet and one softmax layer
 TOL_LOGIT, TOL_TENSOR = 0.05, 0.02
 TOL = {"hard": 0.0, "logit": TOL_LOGIT, "tensor": TOL_TENSOR, "info": float("inf")}   # "info" is reported and never fails
 ALL = slice(None)
-CODE = ["src/mvp/explain/patch_donor.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_modules.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py",
-        "src/mvp/explain/split_prep.py", "src/mvp/fusion/model.py", "src/mvp/fusion/inputs.py", "src/mvp/benchmarks/vsibench.py"]
+CODE = ["src/mvp/mechanistic_interpretability/activation_patching/patch_donor.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_modules.py", "src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py",
+        "src/mvp/mechanistic_interpretability/activation_patching/split_prep.py", "src/mvp/fusion/model.py", "src/mvp/fusion/inputs.py", "src/mvp/benchmarks/vsibench.py"]
 
 
 def file_sha(path):

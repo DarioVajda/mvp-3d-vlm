@@ -25,7 +25,7 @@ Also written: the question of every extra pilot scene (the first non-pilot disco
 order, with its broad-scan question), all questions of the confirmation videos, and where confirmation videos were
 used as geometry donors (donors.json of construct_vsi_pairs_standing_facing_objects.py).
 
-  python -m mvp.explain.split_prep --out results/patch_donor
+  python -m mvp.mechanistic_interpretability.activation_patching.split_prep --out results/patch_donor
 """
 import argparse, collections, hashlib, json, os, sys
 sys.path.insert(0, "src")
@@ -158,7 +158,7 @@ def main():
                for v in confirmation if used_by[v]}
     same_scene = sorted({d for d in used_by if d not in videos and scene(d) in conf_scenes})   # another video of a confirmation scene
     report = {
-        "rule": "see src/mvp/explain/split_prep.py", "date": args.date,
+        "rule": "see src/mvp/mechanistic_interpretability/activation_patching/split_prep.py", "date": args.date,
         "hash_strings": {"split": f"{args.date}|split|<dataset>|<video id>", "question": f"{args.date}|question|<video id>|<question id>"},
         "sample": {"questions": len(docs), "videos": len(videos), "per_type": args.per_type, "add": args.add, "seed": 0},
         "quota": {ds: {"discovery": a, "confirmation": b} for ds, (a, b) in QUOTA.items()},

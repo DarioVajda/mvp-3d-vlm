@@ -42,7 +42,7 @@ With --full-checks also, inside the hook, in passes of --batch rows (first donor
 for one head and for all heads of a softmax layer, a DeltaNet layer and the first fusion site at every mask, and for
 one batch with a different site in every row; and the timing of passes with 1, 8 and 32 head patches.
 
-  python -m mvp.explain.patch_heads --run 2B_v10_xa3_qknu_s0 --stage screen --rev $(git rev-parse HEAD)
+  python -m mvp.mechanistic_interpretability.activation_patching.patch_heads --run 2B_v10_xa3_qknu_s0 --stage screen --rev $(git rev-parse HEAD)
 """
 import argparse, glob, hashlib, json, os, sys, time
 sys.path.insert(0, "src")
@@ -51,13 +51,13 @@ from mvp.benchmarks.vsibench import load_vsibench
 from mvp.fusion.inputs import uniform_frames
 from mvp.explain import ROOT
 from mvp.mechanistic_interpretability.activation_patching.patch_tokens import sample
-from mvp.explain.patch_donor import ALL, BROAD_MASKS, CHECK_LAYERS, CODE, FRAMES, TOL, Checks, Question, file_sha, tdiff
+from mvp.mechanistic_interpretability.activation_patching.patch_donor import ALL, BROAD_MASKS, CHECK_LAYERS, CODE, FRAMES, TOL, Checks, Question, file_sha, tdiff
 from mvp.mechanistic_interpretability.activation_patching.patch_modules import component_sites
 
 TOL_PARENT = 1e-3                       # logits; all heads of a module against the module, within one scan
 TOLS = {**TOL, "parent": TOL_PARENT}
 SHOWN = {k: v for k, v in TOLS.items() if k != "info"}                    # "info" is reported and never fails
-CODE = CODE + ["src/mvp/explain/patch_heads.py", "src/mvp/explain/head_screen_prep.py"]
+CODE = CODE + ["src/mvp/mechanistic_interpretability/activation_patching/patch_heads.py", "src/mvp/mechanistic_interpretability/activation_patching/head_screen_prep.py"]
 TIME_SIZES, TIME_JOBS = [1, 8, 32], 64
 
 

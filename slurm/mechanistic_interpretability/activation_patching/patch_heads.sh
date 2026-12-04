@@ -16,10 +16,10 @@
 # committed, since every run records `git rev-parse HEAD` (a part is not submitted if a hashed code file differs from it).
 # Logs: logs/heads/<job name>_<job id>.out and, per process, logs/heads/<tag>_<run>_<k>of<n>_<job id>.out.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../../.."
 GEOMETRY="2B_v10_xa3_qknu 2B_v9_fmix_additive"
-CODE="src/mvp/explain/patch_heads.py src/mvp/explain/head_screen_prep.py src/mvp/explain/patch_donor.py src/mvp/mechanistic_interpretability/activation_patching/patch_modules.py
-      src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py src/mvp/explain/split_prep.py src/mvp/fusion/model.py src/mvp/fusion/inputs.py src/mvp/benchmarks/vsibench.py"
+CODE="src/mvp/mechanistic_interpretability/activation_patching/patch_heads.py src/mvp/mechanistic_interpretability/activation_patching/head_screen_prep.py src/mvp/mechanistic_interpretability/activation_patching/patch_donor.py src/mvp/mechanistic_interpretability/activation_patching/patch_modules.py
+      src/mvp/mechanistic_interpretability/activation_patching/patch_tokens.py src/mvp/mechanistic_interpretability/activation_patching/split_prep.py src/mvp/fusion/model.py src/mvp/fusion/inputs.py src/mvp/benchmarks/vsibench.py"
 
 submit() {  # submit <job name> <GPUs> <hours> <tag> <shards per checkpoint> <patch_heads.py options ...>
     local name=$1 gpus=$2 hours=$3 rev
@@ -30,7 +30,7 @@ submit() {  # submit <job name> <GPUs> <hours> <tag> <shards per checkpoint> <pa
     git ls-files --error-unmatch $CODE > /dev/null && git diff --quiet HEAD -- $CODE || { echo "commit the code first: $(git status --short -- $CODE | tr '\n' ' ')" >&2; exit 1; }
     rev=$(git rev-parse HEAD)
     LOGDIR=heads slurm/submit.sh -J "$name" -c $((8 * gpus)) --mem $((128 * gpus))G --gres "gpu:$gpus" -t "$((hours / 24))-$((hours % 24)):00:00" \
-        --constraint GPU_BRD:B200 -- bash slurm/patch_heads.sh worker "$@" --rev "$rev"
+        --constraint GPU_BRD:B200 -- bash slurm/mechanistic_interpretability/activation_patching/patch_heads.sh worker "$@" --rev "$rev"
 }
 
 case ${1:-} in
@@ -55,7 +55,7 @@ case ${1:-} in
         rc=0
         one() {  # one <GPU> <run> <shard>
             local log="logs/heads/${tag}_${2}_s0_${3}of${n}_$job.out"
-            CUDA_VISIBLE_DEVICES=$1 PYTHONPATH=src python -m mvp.explain.patch_heads --run "${2}_s0" --shard "$3/$n" "${@:4}" > "$log" 2>&1 \
+            CUDA_VISIBLE_DEVICES=$1 PYTHONPATH=src python -m mvp.mechanistic_interpretability.activation_patching.patch_heads --run "${2}_s0" --shard "$3/$n" "${@:4}" > "$log" 2>&1 \
                 && echo "[$(date '+%F %T')] $2 shard $3/$n done ($log)" \
                 || { echo "[$(date '+%F %T')] $2 shard $3/$n FAILED ($log)"; return 1; }
         }

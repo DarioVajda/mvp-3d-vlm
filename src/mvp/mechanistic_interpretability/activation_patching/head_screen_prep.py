@@ -10,7 +10,7 @@ Rule (fixed before any head was patched)
   3. the other questions of the dataset are the validation part.
 The 37 confirmation videos of split.json are not touched.
 
-  python -m mvp.explain.head_screen_prep        writes results/patch_donor/head_screen.json
+  python -m mvp.mechanistic_interpretability.activation_patching.head_screen_prep        writes results/patch_donor/head_screen.json
 """
 import argparse, hashlib, json, os, sys
 from collections import Counter
@@ -51,7 +51,7 @@ def main():
         parts["validation"] += mine[quota[d]:]
     assert len(parts["screen"]) == N_SCREEN and len(parts["validation"]) == len(Q) - N_SCREEN
     count = lambda P, key: dict(sorted(Counter(q[key] for q in P).items()))
-    report = {"rule": "see src/mvp/explain/head_screen_prep.py", "split": args.split, "split_sha256": hashlib.sha256(open(f"{ROOT}/{args.split}", "rb").read()).hexdigest(),
+    report = {"rule": "see src/mvp/mechanistic_interpretability/activation_patching/head_screen_prep.py", "split": args.split, "split_sha256": hashlib.sha256(open(f"{ROOT}/{args.split}", "rb").read()).hexdigest(),
               "questions_per_dataset": dict(sorted(n.items())), "exact_share_of_the_screen": share, "quota_of_the_screen": quota}
     for name, P in parts.items():
         P = sorted(P, key=lambda q: q["id"])
